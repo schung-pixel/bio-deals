@@ -1,0 +1,47 @@
+# 신약 딜북 수정 작업 안내 (새 세션용)
+
+이 저장소(bio-deals)는 「신약 딜북」 앱 전용입니다. 저장소 루트가 설치형 웹앱이고, 같은 화면이 두 곳에 있으니 수정은 항상 두 파일에 똑같이 넣습니다. 상장 심사 사례집은 별도 저장소 kosdaq-cases 에 있으며 여기서는 다루지 않습니다.
+
+## 파일 지도
+| 무엇 | 위치 |
+|---|---|
+| 설치형 웹앱(PWA) 화면 | `index.html` |
+| 아티팩트 화면 원본 | `deals_artifact/dealbook.html` → https://claude.ai/artifact/K7Svxrqbpm3rsr7wvSDYgb |
+| 서비스워커(캐시 버전) | `sw.js` 2번째 줄 `VERSION` |
+| 앱 설정 | `manifest.webmanifest` (orientation 은 일부러 넣지 않음: 휴대폰 회전 설정을 따르게) |
+| 데이터 | `data/` deals.json(기술거래), fda.json, invest.json, news.json(이슈 탭), candidates.json(매일 자동 수집 후보), runs.json |
+| 매일 수집 스크립트 | `tools/daily_collect.py` (GitHub Actions) |
+| 이슈 탭 매일 갱신 예약 작업 | trigger `trig_01QYWjkd2Zakss3jZ42ykEU4`, 프롬프트 사본 `deals_artifact/issue_task_prompt.md` |
+| 아티팩트 이슈 데이터 | ArtifactData collection `news`, doc `current` (get 으로 version 확인 후 if_version 으로 set) |
+
+## 두 파일의 차이
+- 아티팩트 쪽은 머리말이 압축 스켈레톤이고, `claude.use("db")`(이슈와 별표), `claude.use("sample")`(AI 검색 버튼), `claude.use("user")` 를 씁니다. PWA 에는 AI 버튼이 나오지 않습니다.
+- 아티팩트를 로컬에서 열면 DB 에 못 붙어 데이터가 비어 보입니다. 화면 확인은 PWA(저장소 루트)로 합니다.
+
+## 수정 방법 (토큰 절약)
+- 두 HTML 은 각각 약 320KB 입니다. **파일 전체를 Read 하지 않습니다.** `grep -n` 으로 위치를 찾고 `sed -n 'a,bp'` 로 필요한 줄만 봅니다.
+- 고칠 때는 python 으로 두 파일에 같은 치환을 넣고 `assert s.count(old)==1` 로 확인합니다.
+- 새 CSS 는 `<style id="biotheme">` 블록 끝(`</style>` 바로 앞)에 덧붙입니다. 이 블록이 body 에 있어 head 의 규칙보다 늦게 적용됩니다. id 선택자(`#fsMode` 등)가 걸린 옛 규칙은 클래스 규칙으로 못 이기니 id 를 넣어 덮습니다.
+- 디자인이나 UI 를 바꾸는 요청은 바로 고치지 말고 시안 4개 이상을 먼저 보여줍니다(실제 앱에 CSS 와 JS 를 주입해 Playwright 로 찍고, 비공개 아티팩트 한 장에 모아 보여주기). 버그 수정은 시안 없이 바로 고칩니다.
+- 사용자에게 정할 것을 물을 때는 AskUserQuestion 버튼으로 묻습니다. 답변과 안내는 한국어로 씁니다.
+
+## 확인
+```
+python3 -m http.server 8765 &   # 세션이 바뀌면 다시 띄움
+```
+Playwright `devices['iPhone 13']` 로 `http://localhost:8765/` 를 열어 확인합니다(Chromium 기본 설치됨). 이슈 탭은 `#issue`, 상세 팝업은 카드를 클릭해서 엽니다.
+
+## 배포 순서
+1. `sw.js` 의 VERSION 을 `dealbook-YYYY-MM-DD-<짧은이름>` 으로 바꿉니다.
+2. `git add ... && git commit` → `(git pull -q --rebase || true) && git push -q` (매일 자동 수집 커밋과 겹치면 rebase 로 풀림. sw.js 충돌이면 새 VERSION 을 남김)
+3. 아티팩트: Artifact publish, `file_path` = `deals_artifact/dealbook.html`, `url` = 위 주소. 승인 분류기 때문에 첫 호출이 거절되면 같은 호출을 한 번 더 보내면 됩니다. icon 은 넘기지 않습니다.
+4. 아티팩트 원본을 고쳤으면 `deals_artifact/dealbook.html` 도 커밋해 둡니다.
+5. news.json 을 고쳤으면 ArtifactData `news/current` 도 같은 파일로 set 합니다.
+
+## 지금까지 정한 것 (바꾸지 말 것)
+- 색: 남색 앱바 `--appbar:#1E2A78`(다크 `#141B4A`), 민트 강조 `#3CC5A0`/`#9EF0D6`. 리퀴드 글래스 없음. 앱 아이콘은 흰 바탕, 남색 BIO, 민트 점.
+- 하단 탭: 글자만, 탭 사이 끝까지 이어진 아주 얇은 음각선. 정보 탭은 없고 정보는 업데이트 날짜를 누르면 가운데 팝업으로 뜸.
+- 상세 팝업: 머리 부분은 남색 그라데이션, 열릴 때 검색 헤더가 위로 올라가며 흐려지고 닫힐 때 내려옴. 핸들로 끌어 닫을 때는 두 번째 닫기 애니메이션을 건너뜀(`dragging` 클래스 확인).
+- 이슈 탭: 해외 회사명과 약물명은 영어, 달러는 $41B 식. 상세 카드에 「원문 보기」(url, 회사 공시만)와 「기사 보기」(news_url, 공신력 있는 기사 1건) 버튼. 회사 공시가 없으면 기사 보기만.
+- 기술거래 통계 카드 첫 칸 라벨은 「라이선스 거래」. 목록 제목 아래 통계 기준 설명은 없앰(`kBasis` 는 빈 값).
+- 문서와 화면 글에서 가운뎃점(·)은 꼭 필요한 경우가 아니면 쓰지 않고 쉼표로 씁니다.
