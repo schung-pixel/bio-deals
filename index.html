@@ -1234,6 +1234,19 @@ html.hdr-up .top,html.hdr-up .srow{transform:translateY(calc(-.5 * var(--hup,120
 .nw-go2{background:transparent!important;color:var(--accent)!important;border:1.5px solid var(--accent)}
 /* FDA 검색창: AI 버튼을 기술거래처럼 필터 버튼 왼쪽에 나란히 */
 #fqform #fsMode{position:static;transform:none;flex:none}
+
+/* 카드 정돈: 간격 축소, 선급 비공개 글자 통일, 표적/적응증 한 줄 구분 */
+#secList .cards .card{padding:11px 14px;row-gap:3px}
+#secList .cards .card>.who{gap:1px;font-size:15px}
+#secList .cards .card .role{min-width:3em}
+#secList .cards .card>.drug{margin-top:4px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#secList .cards .card>.drug .an{font-size:14px}
+#secList .cards .card>.drug .ti.tx{display:flex;align-items:baseline;overflow:hidden;-webkit-line-clamp:unset;font-size:12px;line-height:1.45;color:var(--muted);min-width:0}
+#secList .cards .card .tx .c{min-width:0;display:flex;gap:4px;align-items:baseline;overflow:hidden}
+#secList .cards .card .tx .k{font-size:11px;font-weight:500;color:var(--faint);white-space:nowrap;flex:none}
+#secList .cards .card .tx .v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#secList .cards .card .tx .c:first-child{flex:0 1 auto;max-width:46%}
+#secList .cards .card .tx .c+.c{flex:1 1 0;border-left:1px solid var(--line);margin-left:10px;padding-left:10px}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -2098,6 +2111,7 @@ function party(d,side,koFirst){
   const main=NM(d,side), sub="";
   return `<span class="party ${side}"><span class="role">${(ROLE[DCLS(d)]||["수출","도입"])[side==="lr"?0:1]}</span><span class="nm">${esc(main)}${sub?`<small class="ko">${esc(sub)}</small>`:""}</span></span>`;
 }
+const cardDrug=d=>{const c=[];if(d.target)c.push(`<span class="c"><span class="k">표적</span><span class="v">${esc(d.target)}</span></span>`);if(d.indication)c.push(`<span class="c"><span class="k">적응증</span><span class="v">${esc(d.indication)}</span></span>`);return c.length?`<span class="ti tx">${c.join("")}</span>`:""};
 const drugLine=d=>{const t=[];if(d.target)t.push(`<b>표적</b>${esc(d.target)}`);if(d.indication)t.push(`<b>적응증</b>${esc(d.indication)}`);return t.length?`<span class="ti">${t.join(" &nbsp;")}</span>`:""};
 const stageTag=d=>d.stage&&d.stage!=="미상"?`<span class="stage">${esc(d.stage)}</span>`:`<span class="stage none">단계 미상</span>`;
 const isQA=d=>!!d.qa&&!/^출처 확인/.test(d.qa);
@@ -2114,10 +2128,10 @@ function drawList(){
       <div class="meta"><span class="num">${esc(d.date)}</span>${isNew(d)}${stTag(d)}</div>
       <div>${star(d)}</div>
       <div class="who">${party(d,"lr",true)}${party(d,"le",true)}</div>
-      <div class="drug"><span class="an">${esc(d.asset||"물질 비공개")}</span>${drugLine(d)}</div>
+      <div class="drug"><span class="an">${esc(d.asset||"물질 비공개")}</span>${cardDrug(d)}</div>
       ${MODE&&MODE.why&&MODE.why[d.id]?`<div class="why">↳ ${esc(MODE.why[d.id])}</div>`:""}${!MODE&&d._near?`<div class="why near">≈ ${esc(d._near)}만 다름</div>`:""}
       <div class="tags">${stageTag(d)}${modPill(d.modality,d.mod_sub,d.platform==="Y"?"plat":"",d.mod_multi)}${d.platform==="Y"?'<span class="tag plat">플랫폼</span>':""}${fdaTag(d)}</div>
-      <div class="money"><span><span class="lab">총액</span><b>${d.total==null?"–":"$"+fmtM(d.total)+(d.total>=10000?"":"M")}</b></span><span class="${d.upfront==null?"":"up"}"><span class="lab">Upfront</span><b>${d.upfront==null?"비공개":"$"+fmt(d.upfront,d.upfront<10?1:0)+"M"}</b>${d.ratio==null?"":` <span class="hint">(${fmt(d.ratio*100,1)}%)</span>`}</span>${qaTag(d)}</div>
+      <div class="money"><span><span class="lab">총액</span><b>${d.total==null?"–":"$"+fmtM(d.total)+(d.total>=10000?"":"M")}</b></span><span class="up"><span class="lab">Upfront</span><b>${d.upfront==null?"비공개":"$"+fmt(d.upfront,d.upfront<10?1:0)+"M"}</b>${d.ratio==null?"":` <span class="hint">(${fmt(d.ratio*100,1)}%)</span>`}</span>${qaTag(d)}</div>
     </article>`).join("");
   }else{
     $("rows").innerHTML=list.map((d,i)=>`<tr data-i="${i}" tabindex="0">
