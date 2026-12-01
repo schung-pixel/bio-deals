@@ -4,6 +4,7 @@
 .cls.roy{background:var(--good-soft);color:var(--good)}
 .cls.rt{background:var(--info-soft);color:var(--info)}
 .cls.eq{background:var(--bad-soft);color:var(--bad)}
+.cls.lic{background:var(--accent-soft);color:var(--accent)}
 .cls.oth{background:var(--neutral-soft);color:var(--neutral)}
 .kbasis{margin:0;font-size:12px;color:var(--muted);font-weight:400}
 .kbasis:empty{display:none}
@@ -1616,9 +1617,9 @@ function normalize(d,i){
 
 /* ---------- filters ---------- */
 const CLS_ORDER=["라이선스","M&A","로열티 매각","판권 이전","지분투자","옵션 행사","제네릭/바이오시밀러","진단/기기"];
-const CLS_CSS={"M&A":"ma","로열티 매각":"roy","판권 이전":"rt","지분투자":"eq"};
+const CLS_CSS={"M&A":"ma","로열티 매각":"roy","판권 이전":"rt","지분투자":"eq","라이선스":"lic"};
 const DCLS=d=>d.deal_class||"라이선스", isLic=d=>DCLS(d)==="라이선스";
-const clsTag=d=>isLic(d)?"":`<span class="cls ${CLS_CSS[DCLS(d)]||"oth"}">${esc(DCLS(d))}</span>`;
+const clsTag=d=>`<span class="cls ${CLS_CSS[DCLS(d)]||"oth"}">${esc(DCLS(d))}</span>`;
 const ROLE={"M&A":["피인수","인수"],"로열티 매각":["매도","매수"],"판권 이전":["매도","매수"],"지분투자":["피투자","투자"]};
 let LVIEW=[];
 const GROUPS={
