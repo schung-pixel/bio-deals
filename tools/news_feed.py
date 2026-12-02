@@ -1,0 +1,166 @@
+"""딜북 「뉴스」 탭: 바이오 전문지 RSS 헤드라인 자동 수집(토큰 없음).
+
+- 결과: data/feed.json {"updated": ISO(KST), "sources": [...], "items": [...]}
+- 항목: {"id", "rg": "kr"|"us", "src", "t": "YYYY-MM-DDTHH:MM"(KST), "cat", "title", "url"}
+- 최근 7일, 최대 400건 보관. 이전 파일과 합쳐 피드에서 밀려난 기사도 유지한다.
+- 표준 라이브러리만 쓴다(GitHub Actions 에서 실행).
+"""
+import email.utils
+import hashlib
+import html
+import json
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+KST = ZoneInfo("Asia/Seoul")
+ET_TZ = ZoneInfo("America/New_York")
+OUT = Path(__file__).resolve().parent.parent / "data" / "feed.json"
+KEEP_DAYS = 7
+MAX_ITEMS = 400
+
+# 매체 추가는 여기 한 줄씩. tz: 피드 날짜에 시간대가 없을 때 쓸 시간대
+FEEDS = [
+    {"src": "더바이오", "rg": "kr", "url": "https://www.thebionews.net/rss/allArticle.xml", "tz": KST, "ko_only": True},
+    {"src": "히트뉴스", "rg": "kr", "url": "https://www.hitnews.co.kr/rss/allArticle.xml", "tz": KST, "ko_only": True},
+    {"src": "Endpoints", "rg": "us", "url": "https://endpoints.news/feed/", "tz": ET_TZ},
+    {"src": "Fierce Biotech", "rg": "us", "url": "https://www.fiercebiotech.com/rss/xml", "tz": ET_TZ},  # 봇 차단(403)이 잦음, 실패해도 나머지로 진행
+    {"src": "BioPharma Dive", "rg": "us", "url": "https://www.biopharmadive.com/feeds/news/", "tz": ET_TZ},
+    {"src": "STAT", "rg": "us", "url": "https://www.statnews.com/category/biotech/feed/", "tz": ET_TZ},
+]
+
+# 바이오와 무관한 항목(채용, 기부, 화장품 시상 등)과 광고성 글
+SKIP = re.compile(r"\[경력채용\]|\[채용\]|기부|어워즈|\[인사\]|\[부고\]|\[포토\]|/sponsored/|Layoff Tracker|Fundraising Tracker", re.I)
+
+# 분류 규칙: 위에서부터 먼저 맞는 것
+RULES = [
+    ("규제", r"commissioner|국장|처장|직무대행|장관"),
+    ("허가", r"\bapprov|\bCRL\b|complete response|PDUFA|accelerated approval|green light|on the market|FDA (?:delays|decision|clears|rejects)|marketing authori|품목허가|허가|승인|가속승인|\bEUA\b"),
+    ("임상", r"\bphase\s?[123]|\bph[123]\b|\btrial\b|topline|readout|\bdata\b|efficacy|임상|[123]상|탑라인|\bORR\b|\bOS\b|\bPFS\b|유효성|투약"),
+    ("딜", r"acqui|\bbuy(?:s|out)?\b|takeover|merger|\bM&A\b|licens|\bdeals?\b|dealmak|\bpact\b|partner|collaborat|alliance|option to|royalt|인수|합병|기술이전|기술수출|라이선스|공개매수|계약|협력|제휴|도입"),
+    ("시장", r"\[주식\]|주가|급등|급락|shares? (?:jump|soar|sink|fall|plunge|rise)|stock (?:sinks|soars|jumps|falls|plunges)"),
+    ("투자", r"\braises?\b|series [a-f]\b|financing|funding|venture|\bround\b|private placement|\bPIPE\b|(?:reloads|banks|bags|nets|secures|lands|lines up|collects|closes)\b.*\$\d|투자 유치|투자유치|시리즈 ?[a-f]|유상증자|전환사채"),
+    ("상장", r"\bIPO\b|go(?:es|ing)? public|\bSPAC\b|상장|공모|코스닥|코스피|기술특례|기술성 ?평가|예비심사|실질심사"),
+    ("규제", r"\bHHS\b|\bCMS\b|\bDEA\b|\bMFN\b|most favored|tariff|policy|regulat|guidance|\brule\b|식약처|복지부|정책|규제|약가|급여|가이드라인|법안"),
+]
+RULES = [(c, re.compile(p, re.I)) for c, p in RULES]
+
+
+def classify(title):
+    for c, rx in RULES:
+        if rx.search(title):
+            return c
+    return "업계"
+
+
+def text(el):
+    if el is None:
+        return ""
+    s = "".join(el.itertext()) if len(el) else (el.text or "")
+    s = re.sub(r"<[^>]+>", "", s)
+    return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+def parse_date(s, tz):
+    s = (s or "").strip()
+    if not s:
+        return None
+    try:  # RFC 822 (Endpoints)
+        d = email.utils.parsedate_to_datetime(s)
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=tz)
+        return d.astimezone(KST)
+    except (TypeError, ValueError):
+        pass
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%b %d, %Y %I:%M%p", "%Y-%m-%dT%H:%M:%S%z"):
+        try:
+            d = datetime.strptime(s, fmt)
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=tz)
+            return d.astimezone(KST)
+        except ValueError:
+            continue
+    return None
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (dealbook news feed; +https://schung-pixel.github.io/bio-deals/)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
+
+
+def collect(feed, since):
+    root = ET.fromstring(fetch(feed["url"]))
+    out = []
+    for it in root.iter("item"):
+        title = text(it.find("title"))
+        link = text(it.find("link"))
+        if not title or not link or SKIP.search(title) or SKIP.search(link):
+            continue
+        if feed.get("ko_only") and not re.search(r"[가-힣]", title):
+            continue  # 국내 매체의 영문판 기사는 국문 기사와 겹치므로 뺀다
+        d = parse_date(text(it.find("pubDate")), feed["tz"])
+        if d is None or d < since or d > datetime.now(KST) + timedelta(hours=1):
+            continue
+        out.append({
+            "id": hashlib.sha1(link.encode()).hexdigest()[:10],
+            "rg": feed["rg"],
+            "src": feed["src"],
+            "t": d.strftime("%Y-%m-%dT%H:%M"),
+            "cat": classify(title),
+            "title": title[:240],
+            "url": link,
+        })
+    return out
+
+
+def main():
+    now = datetime.now(KST)
+    since = now - timedelta(days=KEEP_DAYS)
+    old = []
+    if OUT.exists():
+        try:
+            old = json.loads(OUT.read_text(encoding="utf-8")).get("items", [])
+        except (ValueError, OSError):
+            old = []
+    items, ok, fail = {}, [], []
+    for x in old:
+        if x.get("t", "") >= since.strftime("%Y-%m-%dT%H:%M"):
+            items[x["id"]] = x
+    for f in FEEDS:
+        try:
+            got = collect(f, since)
+            for x in got:
+                items[x["id"]] = x
+            ok.append(f["src"])
+            print(f"{f['src']}: {len(got)}건")
+        except Exception as e:  # 한 매체가 실패해도 나머지는 반영
+            fail.append(f["src"])
+            print(f"{f['src']}: 실패 {e}", file=sys.stderr)
+    if not ok:
+        print("모든 매체 수집 실패, 파일을 바꾸지 않습니다.", file=sys.stderr)
+        return 1
+    # 같은 매체의 같은 제목(주소만 다른 재게시)은 하나만
+    seen, uniq = set(), []
+    for x in sorted(items.values(), key=lambda x: x["t"], reverse=True):
+        k = (x["src"], re.sub(r"\W+", "", x["title"]).lower())
+        if k in seen:
+            continue
+        seen.add(k)
+        uniq.append(x)
+    data = {
+        "updated": now.strftime("%Y-%m-%dT%H:%M+09:00"),
+        "sources": [{"src": f["src"], "rg": f["rg"], "ok": f["src"] in ok} for f in FEEDS],
+        "items": uniq[:MAX_ITEMS],
+    }
+    OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"저장 {len(data['items'])}건, 실패 매체 {fail or '없음'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

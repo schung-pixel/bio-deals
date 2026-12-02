@@ -1214,6 +1214,39 @@ html.hdr-up .top,html.hdr-up .srow{transform:translateY(calc(-.5 * var(--hup,120
 #secList .cards .card .tx .v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #secList .cards .card .tx .c:first-child{flex:0 1 auto;max-width:46%}
 #secList .cards .card .tx .c+.c{flex:1 1 0;border-left:1px solid var(--line);margin-left:10px;padding-left:10px}
+
+/* 뉴스 탭: 바이오 전문지 RSS 헤드라인(3시간마다 자동 수집) */
+html[data-page="news"] [data-pg]:not([data-pg="news"]){display:none!important}
+html[data-page="news"] .main{grid-template-columns:minmax(0,1fr)}
+html[data-page="news"] #fpanel,html[data-page="news"] #ffpanel,html[data-page="news"] #ipanel{display:none!important}
+html:not([data-page="news"]) #secNews{display:none!important}
+#secNews{display:grid;gap:12px;padding:6px 0 24px;min-width:0}
+@media (min-width:821px){#secNews{max-width:920px;width:100%;margin:0 auto}}
+.ns-q{display:flex;align-items:center;gap:8px;height:44px;border-radius:12px;background:var(--surface);border:1px solid var(--line2);padding:0 6px 0 14px;color:var(--faint)}
+.ns-q input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:0;min-width:0;height:100%}
+.ns-q input::placeholder{color:var(--faint)}
+.ns-q .ns-x{border:0;background:none;color:var(--faint);width:36px;height:36px;font-size:18px;cursor:pointer}
+.ns-q:focus-within{border-color:#3CC5A0}
+.ns-seg{display:flex;background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:3px;gap:3px}
+.ns-seg button{flex:1;border:0;background:none;height:34px;border-radius:7px;font:inherit;font-size:13.5px;color:var(--muted);cursor:pointer}
+.ns-seg button[aria-pressed="true"]{background:var(--appbar);color:#fff;font-weight:700}
+.ns-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:0 max(16px,env(safe-area-inset-left,0px))}
+.ns-chips::-webkit-scrollbar{display:none}
+.ns-chips button{flex:0 0 auto;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.ns-chips button[aria-pressed="true"]{border-color:#3CC5A0;background:var(--eosin-soft);color:var(--eosin);font-weight:700}
+.ns-chips .nw-n{font-size:11px;color:inherit;opacity:.7;margin-left:3px;font-weight:500}
+.ns-day{font-size:12.5px;font-weight:700;color:var(--muted);margin:6px 2px -4px;display:flex;justify-content:space-between}
+.ns-day span{font-weight:500;color:var(--faint)}
+.ns-list{background:var(--surface);border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.ns-row{display:block;padding:12px 14px;border-top:1px solid var(--line2);text-decoration:none;color:inherit}
+.ns-row:first-child{border-top:0}.ns-row:active{background:var(--surface2)}
+.ns-row:focus-visible{outline:2px solid #3CC5A0;outline-offset:-2px}
+.ns-t{font-size:14.5px;line-height:1.42;font-weight:600;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ns-mt{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--faint);margin-top:5px}
+.ns-src{font-weight:600;color:var(--accent)}
+.ns-tm{font-family:var(--f-mono);font-size:11.5px;color:var(--faint)}
+.ns-more{height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--accent);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.ns-foot{font-size:11.5px;color:var(--faint);line-height:1.6;padding:0 2px}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -1223,6 +1256,7 @@ html.hdr-up .top,html.hdr-up .srow{transform:translateY(calc(-.5 * var(--hup,120
       <button class="tab" type="button" data-sec="secFda">FDA 승인</button>
       <button class="tab" type="button" data-sec="secInv">투자 사례</button>
       <button class="tab" type="button" data-sec="secIssue">이슈</button>
+      <button class="tab" type="button" data-sec="secNews">뉴스</button>
       <button class="tab" type="button" data-sec="secInfo">정보</button>
     </nav>
     <div class="topacts">
@@ -1522,6 +1556,7 @@ html.hdr-up .top,html.hdr-up .srow{transform:translateY(calc(-.5 * var(--hup,120
       </section>
 
       <section class="issue" id="secIssue" data-pg="issue" aria-label="이슈"></section>
+      <section class="news" id="secNews" data-pg="news" aria-label="뉴스"></section>
       <section class="info" id="secInfo" data-pg="info" aria-label="정보">
         <h2>수록 기준과 설정</h2>
         <div class="infogrid">
@@ -1568,6 +1603,7 @@ html.hdr-up .top,html.hdr-up .srow{transform:translateY(calc(-.5 * var(--hup,120
   <button class="tb" type="button" data-sec="secFda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 3v5.2c0 4.2-2.9 7.3-7 8.8-4.1-1.5-7-4.6-7-8.8V6.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>FDA 승인</button>
   <button class="tb" type="button" data-sec="secInv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></svg>투자 사례</button>
   <button class="tb" type="button" data-sec="secIssue">이슈</button>
+  <button class="tb" type="button" data-sec="secNews">뉴스</button>
   <button class="tb" type="button" data-sec="secInfo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></svg>정보</button>
 </nav>
 
@@ -3452,6 +3488,62 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   const ud=$("updDate");if(ud)new MutationObserver(()=>{if(document.documentElement.dataset.page!=="issue"||!NUPD)return;const t=String(NUPD).slice(0,10);if(ud.textContent!==t){ud.dataset.deal=ud.textContent;ud.textContent=t}}).observe(ud,{childList:true,characterData:true,subtree:true});
   let h0="";try{const nv=performance.getEntriesByType("navigation")[0];h0=new URL(nv?nv.name:location.href).hash}catch(e){}
   if((h0||location.hash||"").replace("#","")==="issue")setPage("issue");
+})();
+</script>
+<script>
+/* 뉴스 탭: 국내외 바이오 전문지 RSS 헤드라인(GitHub Actions 가 3시간마다 data/feed.json 갱신) */
+(function(){
+  const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  try{PAGE_OF.secNews="news";PAGE_TAB.news="secNews";PAGE_NAME.news="뉴스"}catch(e){return}
+  let FEED=[],FUPD=null,SRCS=[],RG="all",CT="all",Q="",LIM=60;
+  const CB={"딜":"purple","임상":"good","허가":"info","규제":"info","투자":"warn","상장":"warn","업계":"neutral","시장":"neutral"};
+  const GRP={"all":null,"deal":["딜"],"trial":["임상"],"reg":["허가","규제"],"fund":["투자","상장"],"etc":["업계","시장"]};
+  const GN=[["all","전체"],["deal","딜"],["trial","임상"],["reg","허가, 규제"],["fund","투자, 상장"],["etc","업계"]];
+  const pad=n=>String(n).padStart(2,"0");
+  const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  function dayLabel(k){const t=new Date(),y=new Date(Date.now()-864e5),p=k.split("-"),md=`${+p[1]}월 ${+p[2]}일`;return k===ymd(t)?`오늘 ${md}`:k===ymd(y)?`어제 ${md}`:md}
+  const inQ=x=>!Q||(x.title+" "+x.src).toLowerCase().includes(Q);
+  function draw(){
+    const sec=$("secNews");if(!sec)return;
+    const act=document.activeElement&&document.activeElement.id==="nsQ";
+    if(!FEED.length){sec.innerHTML=`<div class="ns-list"><div class="nw-empty">뉴스를 불러오는 중입니다.</div></div>`;return}
+    const base=FEED.filter(inQ),byRg=base.filter(x=>RG==="all"||x.rg===RG);
+    const list=byRg.filter(x=>!GRP[CT]||GRP[CT].includes(x.cat));
+    const nKr=base.filter(x=>x.rg==="kr").length;
+    let h=`<label class="ns-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="nsQ" type="search" placeholder="회사, 물질, 키워드 검색" value="${E(Q)}" aria-label="뉴스 검색" autocomplete="off">${Q?`<button type="button" class="ns-x" id="nsX" aria-label="검색어 지우기">×</button>`:""}</label>`;
+    h+=`<div class="ns-seg" role="group" aria-label="지역">${[["all","전체",base.length],["kr","국내",nKr],["us","해외",base.length-nKr]].map(([k,t,n])=>`<button type="button" data-rg="${k}" aria-pressed="${RG===k}">${t} ${n}</button>`).join("")}</div>`;
+    h+=`<div class="ns-chips" role="group" aria-label="분류">${GN.map(([k,t])=>{const n=k==="all"?byRg.length:byRg.filter(x=>GRP[k].includes(x.cat)).length;return `<button type="button" data-ct="${k}" aria-pressed="${CT===k}">${t}<span class="nw-n">${n}</span></button>`}).join("")}</div>`;
+    if(!list.length)h+=`<div class="ns-list"><div class="nw-empty">조건에 맞는 뉴스가 없습니다.</div></div>`;
+    const shown=list.slice(0,LIM);let day="",buf="";
+    const flush=()=>{if(buf)h+=buf+"</div>";buf=""};
+    shown.forEach(x=>{const k=x.t.slice(0,10);if(k!==day){flush();day=k;const n=list.filter(y=>y.t.slice(0,10)===k).length;buf=`<div class="ns-day">${dayLabel(k)}<span>${n}건</span></div><div class="ns-list">`}
+      buf+=`<a class="ns-row" href="${E(x.url)}" target="_blank" rel="noopener noreferrer"><div class="ns-t">${E(x.title)}</div><div class="ns-mt"><span class="nw-b nw-b-${CB[x.cat]||"neutral"}">${E(x.cat)}</span><span class="ns-src">${E(x.src)}</span><span class="ns-tm">${E(x.t.slice(11,16))}</span></div></a>`});
+    flush();
+    if(list.length>LIM)h+=`<button type="button" class="ns-more" id="nsMore">더 보기 (${list.length-LIM}건 남음)</button>`;
+    const okS=SRCS.filter(s=>s.ok).map(s=>s.src),bad=SRCS.filter(s=>!s.ok).map(s=>s.src);
+    h+=`<p class="ns-foot">${okS.length?`수집 매체: ${E(okS.join(", "))}. `:""}${bad.length?`이번 수집 실패: ${E(bad.join(", "))}. `:""}최근 7일 헤드라인을 3시간마다 자동으로 모읍니다. 분류는 제목 키워드 기준이라 틀릴 수 있습니다.</p>`;
+    sec.innerHTML=h;
+    sec.querySelectorAll("[data-rg]").forEach(b=>b.onclick=()=>{RG=b.dataset.rg;LIM=60;draw()});
+    sec.querySelectorAll("[data-ct]").forEach(b=>b.onclick=()=>{CT=b.dataset.ct;LIM=60;draw()});
+    const m=$("nsMore");if(m)m.onclick=()=>{LIM+=60;draw()};
+    const q=$("nsQ");let tm=0;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{Q=q.value.trim().toLowerCase();LIM=60;draw()},200)};
+    if(act){q.focus();const v=q.value.length;try{q.setSelectionRange(v,v)}catch(e){}}
+    const x=$("nsX");if(x)x.onclick=()=>{Q="";draw();$("nsQ").focus()};
+  }
+  function stamp(){const u=$("updDate");if(!u||document.documentElement.dataset.page!=="news"||!FUPD)return;const t=String(FUPD).slice(0,16).replace("T"," ");if(u.textContent!==t){if(u.textContent)u.dataset.deal=u.textContent;u.textContent=t}}
+  function setFeed(j){
+    const cut=ymd(new Date(Date.now()-7*864e5));
+    FEED=((j&&j.items)||[]).filter(x=>x&&x.id&&x.title&&x.url&&/^https?:\/\//.test(x.url)&&String(x.t||"")>=cut).sort((a,b)=>String(b.t).localeCompare(String(a.t)));
+    FUPD=(j&&j.updated)||null;SRCS=(j&&j.sources)||[];draw();stamp()}
+  const viaFile=()=>fetch("data/feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(setFeed).catch(()=>{const sec=$("secNews");if(sec&&!FEED.length)sec.innerHTML=`<div class="ns-list"><div class="nw-empty">뉴스를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div></div>`});
+  if(window.claude&&typeof claude.use==="function"){claude.use("db").then(db=>{if(!db)return viaFile();
+    db.collection("feed").onSnapshot(sn=>{let best=null;sn.docs.forEach(d=>{const v=d.data()||{};if(v.items&&(!best||String(v.updated)>String(best.updated)))best=v});if(best)setFeed(best);else viaFile()},()=>viaFile())}).catch(viaFile)}
+  else viaFile();
+  draw();
+  new MutationObserver(stamp).observe(document.documentElement,{attributes:true,attributeFilter:["data-page"]});
+  const ud=$("updDate");if(ud)new MutationObserver(stamp).observe(ud,{childList:true,characterData:true,subtree:true});
+  let h0="";try{const nv=performance.getEntriesByType("navigation")[0];h0=new URL(nv?nv.name:location.href).hash}catch(e){}
+  if((h0||location.hash||"").replace("#","")==="news")setPage("news");
 })();
 </script>
 <script>

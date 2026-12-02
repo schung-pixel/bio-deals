@@ -9,7 +9,9 @@
 | 아티팩트 화면 원본 | `deals_artifact/dealbook.html` → https://claude.ai/artifact/K7Svxrqbpm3rsr7wvSDYgb |
 | 서비스워커(캐시 버전) | `sw.js` 2번째 줄 `VERSION` |
 | 앱 설정 | `manifest.webmanifest` (orientation 은 일부러 넣지 않음: 휴대폰 회전 설정을 따르게) |
-| 데이터 | `data/` deals.json(기술거래), fda.json, invest.json, news.json(이슈 탭), candidates.json(매일 자동 수집 후보), runs.json |
+| 데이터 | `data/` deals.json(기술거래), fda.json, invest.json, news.json(이슈 탭), feed.json(뉴스 탭), candidates.json(매일 자동 수집 후보), runs.json |
+| 뉴스 탭 RSS 수집 | `tools/news_feed.py` (GitHub Actions `news-feed.yml`, 3시간마다, 토큰 없음). 매체 추가는 FEEDS 목록에 한 줄 |
+| 아티팩트 뉴스 데이터 | ArtifactData collection `feed`, doc `current` (이슈 갱신 예약 작업이 data/feed.json 을 복사) |
 | 매일 수집 스크립트 | `tools/daily_collect.py` (GitHub Actions) |
 | 이슈 탭 매일 갱신 예약 작업 | trigger `trig_01QYWjkd2Zakss3jZ42ykEU4`, 프롬프트 사본 `deals_artifact/issue_task_prompt.md` |
 | 아티팩트 이슈 데이터 | ArtifactData collection `news`, doc `current` (get 으로 version 확인 후 if_version 으로 set) |
@@ -43,5 +45,6 @@ Playwright `devices['iPhone 13']` 로 `http://localhost:8765/` 를 열어 확인
 - 하단 탭: 글자만, 탭 사이 끝까지 이어진 아주 얇은 음각선. 정보 탭은 없고 정보는 업데이트 날짜를 누르면 가운데 팝업으로 뜸.
 - 상세 팝업: 머리 부분은 남색 그라데이션, 열릴 때 검색 헤더가 위로 올라가며 흐려지고 닫힐 때 내려옴. 핸들로 끌어 닫을 때는 두 번째 닫기 애니메이션을 건너뜀(`dragging` 클래스 확인).
 - 이슈 탭: 해외 회사명과 약물명은 영어, 달러는 $41B 식. 상세 카드에 「원문 보기」(url, 회사 공시만)와 「기사 보기」(news_url, 공신력 있는 기사 1건) 버튼. 회사 공시가 없으면 기사 보기만.
+- 뉴스 탭(하단 5번째): 시안 A 날짜별 타임라인. 검색, 국내/해외 전환, 분류 칩(딜, 임상, 허가와 규제, 투자와 상장, 업계), 오늘과 어제 묶음, 줄을 누르면 기사 원문으로 이동. 헤드라인은 원문 그대로 두고 요약하지 않음. Fierce Biotech RSS 는 봇 차단(403)이 잦아 BioPharma Dive, STAT 을 함께 받음.
 - 기술거래 통계 카드 첫 칸 라벨은 「라이선스 거래」. 목록 제목 아래 통계 기준 설명은 없앰(`kBasis` 는 빈 값).
 - 문서와 화면 글에서 가운뎃점(·)은 꼭 필요한 경우가 아니면 쓰지 않고 쉼표로 씁니다.

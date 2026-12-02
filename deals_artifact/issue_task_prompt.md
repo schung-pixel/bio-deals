@@ -45,7 +45,7 @@ NH투자증권 IB 바이오헬스케어 담당자(약학 박사)입니다. 기�
 
 ## 6. 반영
 - 앱(PWA): data/news.json 만 git add 하여 "딜북 이슈 갱신 YYYY-MM-DD (신규 N건)" 으로 커밋하고 `(git pull -q --rebase || true) && git push -q` 로 푸시합니다. 푸시가 거절되면 한 번 더 pull --rebase 후 재시도합니다. 다른 파일은 고치지 않습니다.
-- 아티팩트: ToolSearch로 ArtifactData 를 불러옵니다. url "https://claude.ai/artifact/K7Svxrqbpm3rsr7wvSDYgb", collection "news", doc_id "current" 를 get 으로 읽어 version 을 확인하고, action "set" 으로 file_path 에 방금 저장한 news.json 을 넣고 if_version 을 붙여 씁니다. 버전 충돌이면 다시 읽고 한 번 더 씁니다. 다른 컬렉션은 건드리지 않습니다.
+- 아티팩트: ToolSearch로 ArtifactData 를 불러옵니다. url "https://claude.ai/artifact/K7Svxrqbpm3rsr7wvSDYgb", collection "news", doc_id "current" 를 get 으로 읽어 version 을 확인하고, action "set" 으로 file_path 에 방금 저장한 news.json 을 넣고 if_version 을 붙여 씁니다. 버전 충돌이면 다시 읽고 한 번 더 씁니다. 이어서 같은 방법으로 collection "feed", doc_id "current" 에 data/feed.json(뉴스 탭 헤드라인, GitHub Actions 가 갱신)을 그대로 set 합니다(가공하지 않음, 없으면 생략). 다른 컬렉션은 건드리지 않습니다.
 
 ## 7. 보고
 SendUserMessage 로 짧게 보고합니다. 첫 줄은 "오늘의 핫 이슈" 상위 3건 제목, 다음 줄에 신규 추가 건수(임상 결과 N, 업계 뉴스 N), 앱과 아티팩트 반영 성공 여부를 적습니다. 실패한 단계가 있으면 단계와 이유를 적습니다.
