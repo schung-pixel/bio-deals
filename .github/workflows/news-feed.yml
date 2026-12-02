@@ -1,7 +1,7 @@
 name: 딜북 뉴스 탭 RSS 수집
 on:
   schedule:
-    - cron: '25 * * * *'   # 매시 25분
+    - cron: '25,55 * * * *'   # 30분마다(매시 25분, 55분)
   workflow_dispatch:
   push:
     branches: [main]

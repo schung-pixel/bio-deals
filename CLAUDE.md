@@ -10,7 +10,7 @@
 | 서비스워커(캐시 버전) | `sw.js` 2번째 줄 `VERSION` |
 | 앱 설정 | `manifest.webmanifest` (orientation 은 일부러 넣지 않음: 휴대폰 회전 설정을 따르게) |
 | 데이터 | `data/` deals.json(기술거래), fda.json, invest.json, news.json(이슈 탭), feed.json(뉴스 탭), candidates.json(매일 자동 수집 후보), runs.json |
-| 뉴스 탭 RSS 수집 | `tools/news_feed.py` (GitHub Actions `news-feed.yml`, 매시 25분, 토큰 없음). 매체 추가는 FEEDS 목록에 한 줄 |
+| 뉴스 탭 RSS 수집 | `tools/news_feed.py` (GitHub Actions `news-feed.yml`, 30분마다, 토큰 없음. GitHub 예약 실행은 몇 분 늦어질 수 있음). 매체 추가는 FEEDS 목록에 한 줄 |
 | 아티팩트 뉴스 데이터 | 아티팩트에 같이 올린 `data/feed.json` 파일(게시할 때의 스냅샷). ArtifactData collection `feed`, doc `current` 가 있으면 그쪽을 우선 읽음(아직 비어 있음. 이슈 갱신 예약 작업에 복사 단계를 넣으려면 trigger 프롬프트 수정 승인이 필요) |
 | 매일 수집 스크립트 | `tools/daily_collect.py` (GitHub Actions) |
 | 이슈 탭 매일 갱신 예약 작업 | trigger `trig_01QYWjkd2Zakss3jZ42ykEU4`, 프롬프트 사본 `deals_artifact/issue_task_prompt.md` |
@@ -42,10 +42,10 @@ Playwright `devices['iPhone 13']` 로 `http://localhost:8765/` 를 열어 확인
 
 ## 지금까지 정한 것 (바꾸지 말 것)
 - 색: 남색 앱바 `--appbar:#1E2A78`(다크 `#141B4A`), 민트 강조 `#3CC5A0`/`#9EF0D6`. 리퀴드 글래스 없음. 앱 아이콘은 흰 바탕, 남색 BIO, 민트 점.
-- 탭 순서와 이름: 뉴스, 이슈, 거래, 사례, 승인(위쪽 탭과 하단 탭 모두). 머리글 큰 제목은 기술거래, FDA 승인, 투자 사례 그대로.
+- 탭 순서와 이름: 뉴스, 이슈, 거래, 사례, 승인(위쪽 탭과 하단 탭 모두). 앱을 열면 첫 화면은 뉴스(주소에 #issue 같은 해시가 있으면 그 탭). 머리글 큰 제목은 기술거래, FDA 승인, 투자 사례 그대로.
 - 하단 탭: 글자만, 탭 사이 끝까지 이어진 아주 얇은 음각선. 정보 탭은 없고 정보는 업데이트 날짜를 누르면 가운데 팝업으로 뜸.
 - 상세 팝업: 머리 부분은 남색 그라데이션, 열릴 때 검색 헤더가 위로 올라가며 흐려지고 닫힐 때 내려옴. 핸들로 끌어 닫을 때는 두 번째 닫기 애니메이션을 건너뜀(`dragging` 클래스 확인).
 - 이슈 탭: 해외 회사명과 약물명은 영어, 달러는 $41B 식. 상세 카드에 「원문 보기」(url, 회사 공시만)와 「기사 보기」(news_url, 공신력 있는 기사 1건) 버튼. 회사 공시가 없으면 기사 보기만.
-- 뉴스 탭(하단 5번째): 시안 A 날짜별 타임라인. 검색, 국내/해외 전환, 분류 칩(딜, 임상, 허가와 규제, 투자와 상장, 업계), 오늘과 어제 묶음, 상대 시각. 줄을 누르면 그 자리에서 요약(d)과 「원문 보기」, 「별표」가 펼쳐짐(펼침 시안 B). 안 읽은 기사는 왼쪽 민트 점, 펼치거나 원문을 열면 읽음. 읽음과 별표는 localStorage(`dealbook.news.read`, `dealbook.news.star`)에만 저장하고, 별표는 분류 칩 끝 「★ 별표」에서 모아 봄. 헤드라인은 원문 그대로 두고 요약하지 않음. Fierce, 메디파나뉴스, 팜뉴스 RSS 는 봇 차단(403)이라 Google News 사이트 검색 RSS 로 받음(링크는 Google 경유). 국내: 더바이오, 히트뉴스, 바이오타임즈, 메디파나뉴스, 팜뉴스 / 해외: Endpoints, STAT, BioPharma Dive, KoreaBiomed, Fierce Biotech, Fierce Pharma. 항목 d 는 RSS 설명문 앞 160자.
+- 뉴스 탭(하단 5번째): 시안 A 날짜별 타임라인. 검색, 국내/해외 전환, 분류 칩(딜, 임상, 허가와 규제, 투자와 상장, 업계), 오늘과 어제 묶음, 상대 시각. 줄을 누르면 그 자리에서 요약(d)과 「원문 보기」, 「별표」가 펼쳐짐(펼침 시안 B). 안 읽은 기사는 왼쪽 민트 점, 펼치거나 원문을 열면 읽음. 읽음과 별표는 localStorage(`dealbook.news.read`, `dealbook.news.star`)에만 저장하고, 별표는 분류 칩 끝 「★ 별표」에서 모아 봄. 「새로고침」 버튼(PWA만)은 수집 결과 파일을 캐시 없이 다시 읽고 새 기사 건수를 알려 줌(즉시 재수집은 아님). 앱을 10분 넘게 쉬었다 돌아오면 자동으로 다시 읽음. 헤드라인은 원문 그대로 두고 요약하지 않음. Fierce, 메디파나뉴스, 팜뉴스 RSS 는 봇 차단(403)이라 Google News 사이트 검색 RSS 로 받음(링크는 Google 경유). 국내: 더바이오, 히트뉴스, 바이오타임즈, 메디파나뉴스, 팜뉴스 / 해외: Endpoints, STAT, BioPharma Dive, KoreaBiomed, Fierce Biotech, Fierce Pharma. 항목 d 는 RSS 설명문 앞 160자.
 - 기술거래 통계 카드 첫 칸 라벨은 「라이선스 거래」. 목록 제목 아래 통계 기준 설명은 없앰(`kBasis` 는 빈 값).
 - 문서와 화면 글에서 가운뎃점(·)은 꼭 필요한 경우가 아니면 쓰지 않고 쉼표로 씁니다.
