@@ -21,16 +21,25 @@ KST = ZoneInfo("Asia/Seoul")
 ET_TZ = ZoneInfo("America/New_York")
 OUT = Path(__file__).resolve().parent.parent / "data" / "feed.json"
 KEEP_DAYS = 7
-MAX_ITEMS = 400
+MAX_ITEMS = 800
 
 # 매체 추가는 여기 한 줄씩. tz: 피드 날짜에 시간대가 없을 때 쓸 시간대
+GN = "https://news.google.com/rss/search?hl={hl}&gl={gl}&ceid={gl}:{hl}&q="
 FEEDS = [
     {"src": "더바이오", "rg": "kr", "url": "https://www.thebionews.net/rss/allArticle.xml", "tz": KST, "ko_only": True},
     {"src": "히트뉴스", "rg": "kr", "url": "https://www.hitnews.co.kr/rss/allArticle.xml", "tz": KST, "ko_only": True},
+    {"src": "바이오타임즈", "rg": "kr", "url": "https://www.biotimes.co.kr/rss/allArticle.xml", "tz": KST, "ko_only": True},
+    # 메디파나뉴스, 팜뉴스는 RSS 가 봇 차단(403)이라 Google News 사이트 검색으로 받는다
+    {"src": "메디파나뉴스, 팜뉴스", "rg": "kr", "gnews": True, "tz": timezone.utc,
+     "url": GN.format(hl="ko", gl="KR") + "site:medipana.com+OR+site:pharmnews.com+when:3d"},
     {"src": "Endpoints", "rg": "us", "url": "https://endpoints.news/feed/", "tz": ET_TZ},
-    {"src": "Fierce Biotech", "rg": "us", "url": "https://www.fiercebiotech.com/rss/xml", "tz": ET_TZ},  # 봇 차단(403)이 잦음, 실패해도 나머지로 진행
-    {"src": "BioPharma Dive", "rg": "us", "url": "https://www.biopharmadive.com/feeds/news/", "tz": ET_TZ},
     {"src": "STAT", "rg": "us", "url": "https://www.statnews.com/category/biotech/feed/", "tz": ET_TZ},
+    {"src": "BioPharma Dive", "rg": "us", "url": "https://www.biopharmadive.com/feeds/news/", "tz": ET_TZ},
+    {"src": "KoreaBiomed", "rg": "us", "url": "https://www.koreabiomed.com/rss/allArticle.xml", "tz": KST},
+    # Fierce 공식 RSS 는 403 이 잦아 Google News 사이트 검색을 함께 쓴다(같은 제목은 하나만 남김)
+    {"src": "Fierce Biotech", "rg": "us", "url": "https://www.fiercebiotech.com/rss/xml", "tz": ET_TZ, "quiet": True},
+    {"src": "Fierce Biotech, Fierce Pharma", "rg": "us", "gnews": True, "tz": timezone.utc,
+     "url": GN.format(hl="en-US", gl="US") + "site:fiercebiotech.com+OR+site:fiercepharma.com+when:3d"},
 ]
 
 # 바이오와 무관한 항목(채용, 기부, 화장품 시상 등)과 광고성 글
@@ -99,6 +108,10 @@ def collect(feed, since):
     for it in root.iter("item"):
         title = text(it.find("title"))
         link = text(it.find("link"))
+        src = feed["src"]
+        if feed.get("gnews"):  # 제목 끝 " - 매체명" 을 떼고 매체명은 source 에서
+            src = text(it.find("source")) or src
+            title = re.sub(r"\s+-\s+" + re.escape(src) + r"$", "", title)
         if not title or not link or SKIP.search(title) or SKIP.search(link):
             continue
         if feed.get("ko_only") and not re.search(r"[가-힣]", title):
@@ -106,14 +119,17 @@ def collect(feed, since):
         d = parse_date(text(it.find("pubDate")), feed["tz"])
         if d is None or d < since or d > datetime.now(KST) + timedelta(hours=1):
             continue
+        desc = "" if feed.get("gnews") else text(it.find("description"))
+        desc = re.sub(r"^(?:STAT\+:|\[[^\]]{1,15}\])\s*", "", desc)[:160]
         out.append({
             "id": hashlib.sha1(link.encode()).hexdigest()[:10],
             "rg": feed["rg"],
-            "src": feed["src"],
+            "src": src,
             "t": d.strftime("%Y-%m-%dT%H:%M"),
             "cat": classify(title),
             "title": title[:240],
             "url": link,
+            **({"d": desc} if desc else {}),
         })
     return out
 
@@ -154,7 +170,7 @@ def main():
         uniq.append(x)
     data = {
         "updated": now.strftime("%Y-%m-%dT%H:%M+09:00"),
-        "sources": [{"src": f["src"], "rg": f["rg"], "ok": f["src"] in ok} for f in FEEDS],
+        "sources": [{"src": f["src"], "rg": f["rg"], "ok": f["src"] in ok} for f in FEEDS if f["src"] in ok or not f.get("quiet")],
         "items": uniq[:MAX_ITEMS],
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
