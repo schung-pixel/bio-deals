@@ -1273,6 +1273,29 @@ html:not([data-page="news"]) #npanel,html:not([data-page="news"]) #nShade{displa
 .nw-chips>.ind{background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;z-index:0}
 .nw-chips>.ind::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:#3CC5A0}
 
+/* 뉴스 탭: 많이 다뤄지는 기사(48시간 안에 3개 이상 매체가 다룬 소식, 수집 스크립트의 trend) */
+.ntr{background:var(--surface);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.ntr-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line2)}
+.ntr-h b{font-size:14.5px;display:flex;align-items:center;gap:7px;color:var(--ink)}
+.ntr-h b i{width:8px;height:8px;border-radius:50%;background:#3CC5A0}
+.ntr-h b small{font-size:11.5px;font-weight:500;color:var(--faint)}
+.ntr-h button{border:0;background:none;font:inherit;font-size:12.5px;color:var(--accent);font-weight:600;cursor:pointer;padding:6px 0}
+.ntr-r{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:11px 14px;border-top:1px solid var(--line2);cursor:pointer}
+.ntr-h+.ntr-r{border-top:0}
+.ntr-r:focus-visible{outline:2px solid #3CC5A0;outline-offset:-2px}
+.ntr-r.op{background:var(--surface2)}
+.ntr-r .rk{font:800 15px/1.35 var(--f-mono);color:var(--eosin)}
+.ntr-r .ns-t{font-size:14px}
+.ntr-r .mt{display:flex;gap:6px;align-items:center;margin-top:5px;min-width:0}
+.ntr-n{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;border:1.5px solid #3CC5A0;color:var(--eosin);font-size:11px;font-weight:700;white-space:nowrap;background:var(--surface)}
+.ntr-lab{flex:none;max-width:45%;font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntr-src{min-width:0;font-size:11.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntr-sub{grid-column:2;display:grid;gap:2px;margin-top:8px}
+.ntr-sub a,.ntr-sub button{all:unset;cursor:pointer;display:block;padding:7px 8px;border-radius:8px;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.ntr-sub a:hover,.ntr-sub button:hover,.ntr-sub a:focus-visible,.ntr-sub button:focus-visible{background:var(--surface)}
+.ntr-sub em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--accent);margin-right:6px}
+.ntr-sub .ns-tm{margin-left:6px}
+
 /* 데스크탑(821px 이상): 뉴스, 이슈 목록 + 오른쪽 미리보기 칸 */
 .dpane{display:none}
 @media (min-width:821px){
@@ -3601,7 +3624,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
 (function(){
   const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   try{PAGE_OF.secNews="news";PAGE_TAB.news="secNews";PAGE_NAME.news="뉴스"}catch(e){return}
-  let FEED=[],FUPD=null,SRCS=[],RG="all",CATS=new Set(),PEND=null,STARV=false,Q="",LIM=60,OPEN=null,MSG="",LOADED=0,BUSY=false,SEL=null,SHOWN=[];
+  let FEED=[],FUPD=null,SRCS=[],RG="all",CATS=new Set(),PEND=null,STARV=false,Q="",LIM=60,OPEN=null,MSG="",LOADED=0,BUSY=false,SEL=null,SHOWN=[],TREND=[],TALL=false,TOPEN=null;
   const DESK=()=>matchMedia("(min-width:821px)").matches;
   const CAN_RF=!(window.claude&&typeof claude.use==="function");
   const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
@@ -3635,8 +3658,10 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
       nc.querySelectorAll("[data-rg]").forEach(b=>b.onclick=()=>{RG=b.dataset.rg;LIM=60;OPEN=null;draw()});requestAnimationFrame(nInd)}
     const sbn=$("nStarBtn");if(sbn)sbn.setAttribute("aria-pressed",String(STARV));
     const fc=$("nfCnt");if(fc)fc.textContent=CATS.size?String(CATS.size):"";
-    let h=`<div class="ns-cnt"><span role="status">${MSG?E(MSG):STARV?`별표한 기사 <b>${list.length}</b>건`:`안 읽은 기사 <b>${unread}</b>건`}</span><span class="ns-cb">${CAN_RF?`<button type="button" id="nsRf"${BUSY?" disabled":""}>${BUSY?"불러오는 중":"새로고침"}</button>`:""}<button type="button" id="nsAll"${unread?"":" disabled"}>모두 읽음으로</button></span></div>`;
+    let h=trendBox();
+    h+=`<div class="ns-cnt"><span role="status">${MSG?E(MSG):STARV?`별표한 기사 <b>${list.length}</b>건`:`안 읽은 기사 <b>${unread}</b>건`}</span><span class="ns-cb">${CAN_RF?`<button type="button" id="nsRf"${BUSY?" disabled":""}>${BUSY?"불러오는 중":"새로고침"}</button>`:""}<button type="button" id="nsAll"${unread?"":" disabled"}>모두 읽음으로</button></span></div>`;
     if(!list.length)h+=`<div class="ns-list"><div class="nw-empty">${STARV?"별표한 기사가 없습니다. 기사를 펼쳐 별표를 눌러 두면 여기 모입니다.":"조건에 맞는 뉴스가 없습니다."}</div></div>`;
+    if(DESK()&&SEL){const si=list.findIndex(x=>x.id===SEL);if(si>=LIM)LIM=Math.ceil((si+1)/60)*60}
     const shown=list.slice(0,LIM);SHOWN=shown;if(DESK()&&!shown.some(x=>x.id===SEL))SEL=shown.length?shown[0].id:null;let day="",buf="";
     const flush=()=>{if(buf)h+=buf+"</div>";buf=""};
     shown.forEach(x=>{const k=String(x.t).slice(0,10);if(k!==day){flush();day=k;const n=list.filter(y=>String(y.t).slice(0,10)===k).length;buf=`<div class="ns-day">${dayLabel(k)}<span>${n}건</span></div><div class="ns-list">`}buf+=row(x)});
@@ -3664,7 +3689,27 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;if(!$("sheet").hidden)return;const p=$("npanel");if(p&&!p.hidden)return;
     const i=SHOWN.findIndex(y=>y.id===SEL),d=(e.key==="ArrowDown"||e.key==="j")?1:-1,n=SHOWN[i+d];if(!n)return;e.preventDefault();pick(n.id,true)});
   {let wasD=DESK();addEventListener("resize",()=>{const d=DESK();if(d!==wasD){wasD=d;OPEN=null;draw()}})}
-  function bind(sec,list){
+  const TPRI=["Endpoints","STAT","Fierce Biotech","Fierce Pharma","BioPharma Dive","더바이오","히트뉴스"];
+  function trendBox(){
+    if(STARV||Q||!TREND.length)return "";
+    const byId={};FEED.forEach(x=>byId[x.id]=x);
+    const gs=TREND.map(g=>({...g,xs:(g.ids||[]).map(i=>byId[i]).filter(Boolean)})).filter(g=>g.xs.length&&(RG==="all"||g.xs.some(x=>x.rg===RG))&&(!CATS.size||g.xs.some(x=>inCat(x,CATS))));
+    if(!gs.length)return "";
+    const show=TALL?gs:gs.slice(0,4);
+    const rep=g=>[...g.xs].sort((a,b)=>{const pa=TPRI.indexOf(a.src),pb=TPRI.indexOf(b.src);return (pa<0?99:pa)-(pb<0?99:pb)})[0];
+    return `<section class="ntr" aria-label="많이 다뤄지는 기사"><div class="ntr-h"><b><i></i>많이 다뤄지는 기사 <small>48시간, 3개 매체 이상</small></b>${gs.length>4?`<button type="button" id="ntrAll" aria-expanded="${TALL}">${TALL?"접기":`전체 ${gs.length}건 ›`}</button>`:""}</div>`+
+      show.map((g,i)=>{const r=rep(g),key=g.ids[0],op=TOPEN===key;
+        return `<div class="ntr-r${op?" op":""}" tabindex="0" role="button" aria-expanded="${op}" data-tk="${E(key)}"><span class="rk">${i+1}</span><div style="min-width:0"><div class="ns-t">${E(r.title)}</div><div class="mt"><span class="ntr-n">${g.n}개 매체 ${g.xs.length}건</span><span class="ntr-lab">${E(g.label)}</span><span class="ntr-src">${E((g.srcs||[]).join(", "))}</span></div></div>`+
+          (op?`<div class="ntr-sub">${g.xs.map(x=>DESK()?`<button type="button" data-tsel="${E(x.id)}"><em>${E(x.src)}</em>${E(x.title)}<span class="ns-tm">${E(rel(x.t))}</span></button>`:`<a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-tgo="${E(x.id)}"><em>${E(x.src)}</em>${E(x.title)}<span class="ns-tm">${E(rel(x.t))}</span></a>`).join("")}</div>`:"")+`</div>`}).join("")+`</section>`}
+  function bindTrend(sec){
+    const all=sec.querySelector("#ntrAll");if(all)all.onclick=()=>{TALL=!TALL;draw()};
+    sec.querySelectorAll(".ntr-r").forEach(el=>{const tog=()=>{TOPEN=TOPEN===el.dataset.tk?null:el.dataset.tk;draw()};
+      el.onclick=e=>{if(e.target.closest("[data-tgo],[data-tsel]"))return;tog()};
+      el.onkeydown=e=>{if(e.target!==el)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}}});
+    sec.querySelectorAll("[data-tgo]").forEach(a=>a.onclick=()=>{READ.add(a.dataset.tgo);saveRead()});
+    sec.querySelectorAll("[data-tsel]").forEach(b=>b.onclick=()=>{const id=b.dataset.tsel,x=FEED.find(y=>y.id===id);if(x&&((RG!=="all"&&x.rg!==RG)||(CATS.size&&!inCat(x,CATS)))){RG="all";CATS=new Set()}pick(id,true)});
+  }
+  function bind(sec,list){bindTrend(sec);
     const m=$("nsMore");if(m)m.onclick=()=>{LIM+=60;draw()};
     const all=$("nsAll");if(all)all.onclick=()=>{list.forEach(y=>READ.add(y.id));saveRead();draw()};
     const rf=$("nsRf");if(rf)rf.onclick=()=>refresh(true);
@@ -3702,7 +3747,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   function setFeed(j){
     const cut=ymd(new Date(Date.now()-7*864e5));
     FEED=((j&&j.items)||[]).filter(x=>x&&x.id&&x.title&&x.url&&/^https?:\/\//.test(x.url)&&String(x.t||"")>=cut).sort((a,b)=>String(b.t).localeCompare(String(a.t)));
-    FUPD=(j&&j.updated)||null;SRCS=(j&&j.sources)||[];LOADED=Date.now();draw();stamp()}
+    FUPD=(j&&j.updated)||null;SRCS=(j&&j.sources)||[];TREND=Array.isArray(j&&j.trend)?j.trend:[];LOADED=Date.now();draw();stamp()}
   let mt=0;const say=m=>{MSG=m;draw();clearTimeout(mt);mt=setTimeout(()=>{MSG="";draw()},4000)};
   function refresh(show){if(BUSY||!CAN_RF)return;BUSY=true;if(show)draw();const before=new Set(FEED.map(x=>x.id));
     fetch("data/feed.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{BUSY=false;setFeed(j);const n=FEED.filter(x=>!before.has(x.id)).length;if(show||n)say(n?`새 기사 ${n}건을 불러왔습니다`:`새 기사 없음, 마지막 수집 ${String(FUPD||"").slice(11,16)}`)}).catch(()=>{BUSY=false;if(show)say("불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.");else draw()})}
