@@ -11,9 +11,10 @@
 | 앱 설정 | `manifest.webmanifest` (orientation 은 일부러 넣지 않음: 휴대폰 회전 설정을 따르게) |
 | 데이터 | `data/` deals.json(기술거래), fda.json, invest.json, news.json(이슈 탭), feed.json(뉴스 탭), candidates.json(매일 자동 수집 후보), runs.json |
 | 뉴스 탭 RSS 수집 | `tools/news_feed.py` (GitHub Actions `news-feed.yml`, 30분마다, 토큰 없음. GitHub 예약 실행은 몇 분 늦어질 수 있음). 매체 추가는 FEEDS 목록에 한 줄 |
-| 아티팩트 뉴스 데이터 | 아티팩트에 같이 올린 `data/feed.json` 파일(게시할 때의 스냅샷). ArtifactData collection `feed`, doc `current` 가 있으면 그쪽을 우선 읽음(아직 비어 있음. 이슈 갱신 예약 작업에 복사 단계를 넣으려면 trigger 프롬프트 수정 승인이 필요) |
+| 아티팩트 뉴스 데이터 | 아티팩트에 같이 올린 `data/feed.json` 파일(게시할 때의 스냅샷). ArtifactData collection `feed`, doc `current` 가 있으면 그쪽을 우선 읽음(이슈 갱신 예약 작업이 매일 아침 data/feed.json 을 복사, 12/3 프롬프트 반영) |
 | 매일 수집 스크립트 | `tools/daily_collect.py` (GitHub Actions) |
-| 이슈 탭 매일 갱신 예약 작업 | trigger `trig_01QYWjkd2Zakss3jZ42ykEU4`, 프롬프트 사본 `deals_artifact/issue_task_prompt.md` |
+| 이슈 탭 매일 갱신 예약 작업 | trigger `trig_01QYWjkd2Zakss3jZ42ykEU4`, 프롬프트 사본 `deals_artifact/issue_task_prompt.md`. 12/1~12/3 실행은 아티팩트에만 쓰고 저장소 push 를 못 함(무인 실행의 저장소 연결 거절로 추정). 12/3 수동 동기화. 앱 news.json 이 아티팩트보다 뒤처지면 db news/current 를 data/news.json 으로 복사 |
+| GitHub 예약 실행 | 이 저장소에서 수 시간~하루씩 밀리거나 누락됨(12/3 확인). 외부 스케줄러(cron-job.org)로 workflow_dispatch 호출 설정 중 |
 | 아티팩트 이슈 데이터 | ArtifactData collection `news`, doc `current` (get 으로 version 확인 후 if_version 으로 set) |
 
 ## 두 파일의 차이
