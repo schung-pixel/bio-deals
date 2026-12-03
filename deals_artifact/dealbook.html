@@ -1260,6 +1260,19 @@ html:not([data-page="news"]) #secNews{display:none!important}
 html:not([data-page="news"]) #npanel,html:not([data-page="news"]) #nShade{display:none!important}
 #nStarBtn[aria-pressed="true"] svg{fill:#F5B301;stroke:#F5B301}
 
+/* 하단 탭: 민트 선을 하나의 막대로 만들어 탭 사이를 부드럽게 이동(굵기 4px) */
+.tb[aria-current="true"]::before{display:none!important}
+#tabbar>.ind{display:block!important;top:0!important;height:4px!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;z-index:2}
+#tabbar>.ind::after{content:"";position:absolute;left:18%;right:18%;top:0;height:4px;border-radius:0 0 4px 4px;background:#3CC5A0}
+/* 이슈 탭 분류 메뉴: 다른 페이지 메뉴와 같은 글자 크기, 민트 선 이동 */
+.nw-chips{position:relative}
+.nw-chips button{font-size:12.5px!important;font-weight:500}
+.nw-chips button[aria-pressed="true"]{font-weight:700}
+.nw-chips .nw-n{font-size:11px!important}
+.nw-chips button[aria-pressed="true"]::after{display:none!important}
+.nw-chips>.ind{background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;z-index:0}
+.nw-chips>.ind::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:#3CC5A0}
+
 /* 데스크탑(821px 이상): 뉴스, 이슈 목록 + 오른쪽 미리보기 칸 */
 .dpane{display:none}
 @media (min-width:821px){
@@ -3538,9 +3551,16 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     <div class="nw-chips" role="group" aria-label="이슈 분류">${[["all","전체",NEWS.length],["trial","임상 결과",nT],["news","업계 뉴스",nW]].map(([k,t,n])=>`<button type="button" data-nf="${k}" aria-pressed="${NF===k}">${t}<span class="nw-n">${n}</span></button>`).join("")}</div>
     <div class="nw-list">${list.length?list.map(x=>`<article class="nw-row" tabindex="0" data-nid="${E(x.id)}"><div class="nw-top">${badge(x)}<span class="nw-d">${md(x.date)}</span></div><b class="nw-t">${E(x.title)}</b><p class="nw-why">${E(x.why)}</p>${meta(x)}</article>`).join(""):`<div class="nw-empty">해당하는 이슈가 없습니다.</div>`}</div>`;
     sec.querySelectorAll("[data-nf]").forEach(b=>b.onclick=()=>{NF=b.dataset.nf;draw()});
+    {const w=sec.querySelector(".nw-chips");if(w){w.insertAdjacentHTML("afterbegin",`<span class="ind" aria-hidden="true"></span>`);const ind=w.firstElementChild;
+      if(ILAST){ind.style.transition="none";ind.style.transform=`translateX(${ILAST[0]}px)`;ind.style.width=ILAST[1]+"px";ind.style.top=ILAST[2]+"px";ind.style.height=ILAST[3]+"px";ind.style.opacity="1";void ind.offsetWidth;ind.style.transition=""}
+      requestAnimationFrame(iInd)}}
     sec.querySelectorAll("[data-nid]").forEach(el=>{el.onclick=()=>openNews(el.dataset.nid);el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openNews(el.dataset.nid)}}});
     if(IDESK()&&list.length){sec.insertAdjacentHTML("beforeend",`<aside class="dpane" id="isPane" aria-label="이슈 상세"></aside>`);if(!list.some(x=>x.id===ISEL))ISEL=list[0].id;openNews(ISEL)}
   }
+  let ILAST=null;
+  function iInd(){const w=document.querySelector("#secIssue .nw-chips");if(!w||!w.offsetWidth)return;const b=w.querySelector('button[aria-pressed="true"]');if(!b)return;
+    try{moveInd(w,b,false)}catch(e){}ILAST=[b.offsetLeft,b.offsetWidth,b.offsetTop,b.offsetHeight]}
+  addEventListener("resize",iInd);new MutationObserver(()=>requestAnimationFrame(iInd)).observe(document.documentElement,{attributes:true,attributeFilter:["data-page"]});
   let ISEL=null;const IDESK=()=>matchMedia("(min-width:821px)").matches;
   {let wasD=IDESK();addEventListener("resize",()=>{const d=IDESK();if(d!==wasD){wasD=d;draw()}})}
   function openNews(id){
