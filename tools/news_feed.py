@@ -17,6 +17,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 KST = ZoneInfo("Asia/Seoul")
 ET_TZ = ZoneInfo("America/New_York")
 OUT = Path(__file__).resolve().parent.parent / "data" / "feed.json"
@@ -168,8 +170,15 @@ def main():
             continue
         seen.add(k)
         uniq.append(x)
+    try:
+        from trending import compute as trend_compute
+        trend = trend_compute(uniq[:MAX_ITEMS], now)
+    except Exception as e:  # 트렌딩 계산이 실패해도 수집 결과는 저장
+        print(f"트렌딩 계산 실패 {e}", file=sys.stderr)
+        trend = []
     data = {
         "updated": now.strftime("%Y-%m-%dT%H:%M+09:00"),
+        "trend": trend,
         "sources": [{"src": f["src"], "rg": f["rg"], "ok": f["src"] in ok} for f in FEEDS if f["src"] in ok or not f.get("quiet")],
         "items": uniq[:MAX_ITEMS],
     }
