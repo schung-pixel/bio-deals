@@ -5,6 +5,7 @@ NH투자증권 IB 바이오헬스케어 담당자(약학 박사)입니다. 기�
 
 ## 1. 저장소 준비
 - mcp__claude-code-remote__add_repo(owner "schung-pixel", repo "bio-deals", access "push")로 추가하고 안내된 명령으로 /home/claude/bio-deals 에 clone 합니다(이미 있으면 `git -C /home/claude/bio-deals pull -q --rebase`).
+- add_repo 가 거절되면 같은 호출을 한 번 더 보냅니다. 그래도 거절되면 저장소 없이 계속하되, 읽을 파일은 공개 주소(https://raw.githubusercontent.com/schung-pixel/bio-deals/main/data/파일명)에서 WebFetch 로 받고, 6단계의 앱 반영은 건너뛰고 아티팩트 반영만 합니다. 이 경우 7단계 보고 첫머리에 "앱 저장소 반영 실패: 저장소 연결 거절"을 반드시 적습니다.
 - 읽을 파일: data/news.json(현재 이슈 목록), data/candidates.json(매일 자동 수집된 기사 후보), data/deals.json(딜북 거래, 관련 거래 연결용).
 
 ## 2. 조사(대상: 직전 48시간, 월요일 실행이면 직전 72시간)
