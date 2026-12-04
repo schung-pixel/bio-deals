@@ -122,7 +122,14 @@ def collect(feed, since):
         if d is None or d < since or d > datetime.now(KST) + timedelta(hours=1):
             continue
         desc = "" if feed.get("gnews") else text(it.find("description"))
-        desc = re.sub(r"^(?:STAT\+:|\[[^\]]{1,15}\])\s*", "", desc)[:160]
+        if not feed.get("gnews"):  # 매체가 RSS 로 내보낸 범위 안에서 가장 긴 글(일부 매체는 content:encoded 에 첫 문단을 넣음)
+            ce = text(it.find("{http://purl.org/rss/1.0/modules/content/}encoded"))
+            if len(ce) > len(desc):
+                desc = ce
+        desc = re.sub(r"^(?:STAT\+:|\[[^\]]{1,15}\])\s*", "", desc)
+        desc = re.sub(r"([.!?])(?=[가-힣A-Z“\"‘])", r"\1 ", desc)  # 국내 RSS 는 문장 사이 띄어쓰기가 빠져 있음
+        desc = re.sub(r"^Want to stay on top of .{0,160}?inbox\.\s*", "", desc)
+        desc = re.sub(r"\s*(?:The post .{0,200} appeared first on .{0,80}|Continue (?:reading|to STAT\+).*|Read more.*)$", "", desc, flags=re.S)[:800]
         out.append({
             "id": hashlib.sha1(link.encode()).hexdigest()[:10],
             "rg": feed["rg"],

@@ -3688,7 +3688,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   const inQ=x=>!Q||(x.title+" "+x.src+" "+(x.d||"")).toLowerCase().includes(Q);
   function row(x){const op=!DESK()&&OPEN===x.id,st=isStar(x.id);
     return `<article class="ns-row${READ.has(x.id)?" rd":""}${op?" op":""}${DESK()&&SEL===x.id?" dsel":""}" tabindex="0" data-nid="${E(x.id)}" aria-expanded="${op}"><div class="ns-t">${E(x.title)}</div><div class="ns-mt"><span class="nw-b nw-b-${CB[x.cat]||"neutral"}">${E(x.cat)}</span><span class="ns-src">${E(x.src)}</span><span class="ns-tm" title="${E(String(x.t).replace("T"," "))}">${E(rel(x.t))}</span>${st&&!op?`<span class="ns-star" aria-label="별표">${SVGS(true)}</span>`:""}</div>`+
-      (op?`<div class="ns-ex${x.d?"":" none"}">${x.d?E(x.d)+(x.d.length>=158?"…":""):"이 매체는 요약을 제공하지 않습니다. 원문에서 확인해 주세요."}</div><div class="ns-ac"><a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-go>원문 보기 ›</a><button type="button" data-star aria-pressed="${st}">${SVGS(st)}${st?"별표 해제":"별표"}</button></div>`:"")+`</article>`}
+      (op?`<div class="ns-ex${x.d?"":" none"}">${x.d?E(x.d)+(/[.!?다”"’)\]]$/.test(x.d.trim())?"":"…"):"이 매체는 요약을 제공하지 않습니다. 원문에서 확인해 주세요."}</div><div class="ns-ac"><a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-go>원문 보기 ›</a><button type="button" data-star aria-pressed="${st}">${SVGS(st)}${st?"별표 해제":"별표"}</button></div>`:"")+`</article>`}
   function draw(){
     const sec=$("secNews");if(!sec)return;
     if(!FEED.length&&!STAR.length){sec.innerHTML=`<div class="ns-list"><div class="nw-empty">뉴스를 불러오는 중입니다.</div></div>`;return}
@@ -3717,7 +3717,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     if(!x)return `<aside class="dpane" id="nsPane"><div class="dempty">왼쪽에서 기사를 고르면 요약이 여기에 보입니다.</div></aside>`;
     const st=isStar(x.id),same=FEED.filter(y=>y.src===x.src&&y.id!==x.id).slice(0,5);
     return `<aside class="dpane" id="nsPane" aria-label="기사 미리보기"><div class="ns-mt"><span class="nw-b nw-b-${CB[x.cat]||"neutral"}">${E(x.cat)}</span><span class="ns-src">${E(x.src)}</span><span class="ns-tm" title="${E(String(x.t).replace("T"," "))}">${E(rel(x.t))}</span></div><h2>${E(x.title)}</h2>`+
-      (x.d?`<div class="dlab">RSS 요약</div><p>${E(x.d)}${x.d.length>=158?"…":""}</p>`:`<p class="none">이 매체는 요약을 제공하지 않습니다. 원문에서 확인해 주세요.</p>`)+
+      (x.d?`<div class="dlab">RSS 요약</div><p>${E(x.d)}${/[.!?다”"’)\]]$/.test(x.d.trim())?"":"…"}</p>`:`<p class="none">이 매체는 요약을 제공하지 않습니다. 원문에서 확인해 주세요.</p>`)+
       `<div class="ns-ac"><a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-pgo>원문 보기 ›</a><button type="button" data-pstar aria-pressed="${st}">${SVGS(st)}${st?"별표 해제":"별표"}</button></div>`+
       (same.length?`<div class="dlab">${E(x.src)} 최근 기사</div><div class="dsame">${same.map(y=>`<button type="button" data-psel="${E(y.id)}">${E(y.title)}<span class="ns-tm">${E(rel(y.t))}</span></button>`).join("")}</div>`:"")+`</aside>`}
   function pick(id,read){SEL=id;if(read){READ.add(id);saveRead()}draw();const n=document.querySelector(`#secNews .ns-row[data-nid="${CSS.escape(id)}"]`);if(n){n.focus({preventScroll:true});const r=n.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-10)n.scrollIntoView({block:"nearest"})}}
