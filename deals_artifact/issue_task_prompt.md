@@ -45,8 +45,24 @@ NH투자증권 IB 바이오헬스케어 담당자(약학 박사)입니다. 기�
 - 결과를 data/news.json 에 {"updated":"...","items":[...]} 형태로 저장합니다(공백 없는 압축 JSON, ensure_ascii=False). python 으로 JSON이 올바른지, 필수 필드(id, date, cat, title, why, figs, points, next)가 모두 있고 url 과 news_url 중 하나 이상이 있는지, id 중복이 없는지 확인합니다.
 
 ## 6. 반영
-- 앱(PWA): data/news.json 만 git add 하여 "딜북 이슈 갱신 YYYY-MM-DD (신규 N건)" 으로 커밋하고 `(git pull -q --rebase || true) && git push -q` 로 푸시합니다. 푸시가 거절되면 한 번 더 pull --rebase 후 재시도합니다. 다른 파일은 고치지 않습니다.
-- 아티팩트: ToolSearch로 ArtifactData 를 불러옵니다. url "https://claude.ai/artifact/K7Svxrqbpm3rsr7wvSDYgb", collection "news", doc_id "current" 를 get 으로 읽어 version 을 확인하고, action "set" 으로 file_path 에 방금 저장한 news.json 을 넣고 if_version 을 붙여 씁니다. 버전 충돌이면 다시 읽고 한 번 더 씁니다. 이어서 같은 방법으로 collection "feed", doc_id "current" 에 data/feed.json(뉴스 탭 헤드라인, GitHub Actions 가 갱신)을 그대로 set 합니다(가공하지 않음, 없으면 생략). 다른 컬렉션은 건드리지 않습니다.
+- 앱(PWA): data/news.json 만 git add 하여 "딜북 이슈 갱신 YYYY-MM-DD (신규 N건)" 으로 커밋하고 `(git pull -q --rebase || true) && git push -q` 로 푸시합니다. 푸시가 거절되면 한 번 더 pull --rebase 후 재시도합니다. 다른 파일은 고치지 않습니다. 푸시가 끝내 실패하면 7단계 보고 첫머리에 "앱 저장소 반영 실패"와 이유를 반드시 적습니다.
+- 아티팩트: ToolSearch로 ArtifactData 를 불러옵니다. url "https://claude.ai/artifact/K7Svxrqbpm3rsr7wvSDYgb", collection "news", doc_id "current" 를 get 으로 읽어 version 을 확인하고, action "set" 으로 file_path 에 방금 저장한 news.json 을 넣고 if_version 을 붙여 씁니다. 버전 충돌이면 다시 읽고 한 번 더 씁니다. 다른 컬렉션은 건드리지 않습니다(아래 feed 제외).
+- 아티팩트 뉴스 탭(feed): data/feed.json 전체(약 470KB)는 ArtifactData 저장 한도(262KB)를 넘으므로 그대로 올리지 않습니다. 아래 python 으로 최근 48시간 항목만 남긴 /tmp/feed_artifact.json 을 만들고(trend, sources, updated 는 그대로, 240KB 를 넘으면 최신순으로 더 자름), 그 파일을 collection "feed", doc_id "current" 에 news 와 같은 방법(get 으로 version 확인, set, if_version)으로 씁니다. 저장소 없이 진행했거나 feed.json 이 없으면 이 단계는 생략합니다. 크기 때문에 거절되면 같은 코드의 LIMIT 를 150000 으로 낮춰 한 번만 다시 시도하고, 그래도 실패하면 보고에 적고 넘어갑니다.
+```
+python3 - <<'EOF'
+import json
+from datetime import datetime,timedelta
+LIMIT=240000
+d=json.load(open('/home/claude/bio-deals/data/feed.json'))
+now=datetime.fromisoformat(d['updated'][:16])
+cut=(now-timedelta(hours=48)).strftime('%Y-%m-%dT%H:%M')
+items=sorted([x for x in d['items'] if x.get('t','')>=cut],key=lambda x:x.get('t',''),reverse=True)
+dump=lambda it:json.dumps({**{k:v for k,v in d.items() if k!='items'},'items':it},ensure_ascii=False,separators=(',',':'))
+while items and len(dump(items).encode())>LIMIT: items=items[:int(len(items)*0.9)]
+open('/tmp/feed_artifact.json','w').write(dump(items))
+print(len(items),'건',len(dump(items).encode()),'bytes')
+EOF
+```
 
 ## 7. 보고
-SendUserMessage 로 짧게 보고합니다. 첫 줄은 "오늘의 핫 이슈" 상위 3건 제목, 다음 줄에 신규 추가 건수(임상 결과 N, 업계 뉴스 N), 앱과 아티팩트 반영 성공 여부를 적습니다. 실패한 단계가 있으면 단계와 이유를 적습니다.
+SendUserMessage 로 짧게 보고합니다. 첫 줄은 "오늘의 핫 이슈" 상위 3건 제목, 다음 줄에 신규 추가 건수(임상 결과 N, 업계 뉴스 N), 앱, 아티팩트 이슈(news), 아티팩트 뉴스(feed, 올린 건수) 반영 성공 여부를 적습니다. 실패한 단계가 있으면 단계와 이유를 적습니다.
