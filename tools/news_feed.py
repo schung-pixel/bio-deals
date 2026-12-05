@@ -11,6 +11,7 @@ import email.utils
 import hashlib
 import html
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -39,10 +40,11 @@ FEEDS = [
      "fallback": GN.format(hl="ko", gl="KR") + "site:medipana.com+when:3d"},
     {"src": "팜뉴스", "rg": "kr", "url": "https://www.pharmnews.com/rss/allArticle.xml", "tz": KST, "ko_only": True,
      "fallback": GN.format(hl="ko", gl="KR") + "site:pharmnews.com+when:3d"},
-    # 데일리팜은 RSS 가 없어 섹션 목록 화면을 읽는다(약국·병원 섹션은 받지 않음)
-    {"src": "데일리팜", "rg": "kr", "html": "dailypharm", "tz": KST,
-     "url": ["https://www.dailypharm.com/user/news?group=%EC%A0%9C%EC%95%BD%C2%B7%EB%B0%94%EC%9D%B4%EC%98%A4",
-             "https://www.dailypharm.com/user/news?group=%EC%A0%95%EC%B1%85%C2%B7%EB%B2%95%EB%A5%A0"],
+    # 데일리팜은 RSS 가 없어 전체 기사 목록 화면(한 쪽 10건, 최신순)을 앞 3쪽 읽는다.
+    # 섹션 목록은 다른 섹션으로 분류된 제약 기사가 빠져서 쓰지 않고, 약국 기사는 PHARMACY 로 거른다.
+    # Google News 는 기사 시각 대신 색인 시각을 주는 경우가 있어(12/4 기사가 12/5 오후로) 예비로만 쓴다
+    {"src": "데일리팜", "rg": "kr", "html": "dailypharm", "tz": KST, "pages": 3,
+     "url": "https://www.dailypharm.com/user/news?page={page}",
      "fallback": GN.format(hl="ko", gl="KR") + "site:dailypharm.com+when:3d"},
     # 바이오스펙테이터는 RSS 가 없어 전체 기사 목록 화면을 읽는다(Google News 는 www 를 붙여야 검색됨)
     {"src": "바이오스펙테이터", "rg": "kr", "html": "biospectator", "tz": KST,
@@ -166,8 +168,8 @@ def lead(s, n=300):
 
 
 def raw_dailypharm(feed):
-    for url in feed["url"]:
-        page = fetch(url).decode("utf-8", "replace")
+    for n in range(1, int(os.environ.get("DEALBOOK_PAGES") or feed.get("pages", 1)) + 1):
+        page = fetch(feed["url"].format(page=n)).decode("utf-8", "replace")
         for li in re.findall(r"<li[^>]*>(.*?)</li>", page, re.S):
             m = re.search(r'href="(https://www\.dailypharm\.com/user/news/\d+)"', li)
             t = re.search(r'class="lin_title">(.*?)</div>', li, re.S)
