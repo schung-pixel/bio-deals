@@ -1385,6 +1385,17 @@ html:not([data-page="news"]):not([data-page="deals"]):not([data-page="fda"]):not
 .sact .btn,.sact .nw-go{flex:1 1 0;min-width:0;height:46px;display:grid;place-items:center;border-radius:14px;font-size:14px;font-weight:600;margin:0!important;white-space:nowrap;padding:0 6px;text-align:center}
 .sact .sact-x{flex:0 0 52px;border:1px solid var(--line);background:var(--surface2);color:var(--ink)}
 }
+@media (max-width:820px){
+#ffab{position:fixed;right:16px;bottom:calc(var(--tbh,59px) + 72px);width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);display:grid;place-items:center;box-shadow:0 8px 22px rgba(20,27,74,.24);z-index:36;padding:0;transition:transform .15s,opacity .15s .3s}
+#ffab:active{transform:scale(.94)}
+#ffab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+#ffab.on::after{content:"";position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#3CC5A0;border:2px solid var(--surface)}
+html.sopen #ffab{opacity:0;pointer-events:none;transition:none}
+html.typing #ffab{display:none}
+html:not([data-page="news"]):not([data-page="deals"]):not([data-page="fda"]):not([data-page="inv"]):not([data-page="issue"]) #ffab{display:none}
+}
+#ffab{display:none}
+@media (max-width:820px){#ffab{display:grid}}
 
 /* 하위 메뉴를 필터로 통합(휴대폰): 위쪽 바는 숨기고 필터 시트 첫 항목과 목록 위 요약 칩으로 대체 */
 .sumbar{display:none}
@@ -1786,6 +1797,7 @@ html:not([data-page="news"]):not([data-page="deals"]):not([data-page="fda"]):not
 </div>
 
 <button id="sfab" type="button" aria-label="검색 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+<button id="ffab" type="button" aria-label="필터 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
 <nav class="tabbar glass" id="tabbar" aria-label="페이지 이동">
   <span class="ind" aria-hidden="true"></span>
   <button class="tb" type="button" data-sec="secNews">뉴스</button>
@@ -3877,7 +3889,11 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     else if(o.c.parentElement!==o.p)o.p.insertBefore(o.c,o.n&&o.n.parentElement===o.p?o.n:null)});
     try{layoutInd()}catch(e){}};
   const setTb=()=>H.style.setProperty("--tbh",tb.offsetHeight+"px");
-  const sync=()=>{const r=row(),i=inp();fab.classList.toggle("on",!!((i&&i.value)||(r&&(r.querySelector('.cmpchip[aria-pressed="true"]')||[...r.querySelectorAll(".cnt")].some(c=>c.textContent.trim())))))};
+  const ffab=$("ffab");
+  const sync=()=>{const r=row(),i=inp();fab.classList.toggle("on",!!((i&&i.value)||(r&&r.querySelector('.cmpchip[aria-pressed="true"]'))));
+    if(ffab)ffab.classList.toggle("on",!!(r&&([...r.querySelectorAll(".cnt")].some(c=>c.textContent.trim())||[...document.querySelectorAll(".sumbar")].some(e=>e.offsetParent&&e.children.length))))};
+  if(ffab)ffab.onclick=()=>{const r=row(),b=r&&r.querySelector(".sfbtn");if(b)b.click()};
+  ["click","input"].forEach(t=>document.addEventListener(t,()=>setTimeout(sync,120),true));
   const open=()=>{H.classList.add("sopen");const i=inp();if(i)i.focus({preventScroll:true})};
   const close=()=>{H.classList.remove("sopen");const i=inp();if(i)i.blur();sync()};
   fab.onclick=open;
