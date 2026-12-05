@@ -3323,8 +3323,8 @@ $("fpanel").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)
   F[g].has(v)?F[g].delete(v):F[g].add(v);apply();updateApplyLabel()});
 for(const id of ["yFrom","yTo"])$(id).addEventListener("change",()=>{F.yFrom=+$("yFrom").value;F.yTo=+$("yTo").value;F.since=null;apply();updateApplyLabel()});
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||b.disabled)return;
-  if(b.dataset.c==="all"){CHIPS.forEach(c=>{if(c.on())c.set(false)});apply();return}
-  const c=CHIPS.find(x=>x.id===b.dataset.c),was=c.on();CHIPS.forEach(x=>{if(x!==c&&x.on())x.set(false)});c.set(!was);apply()});
+  if(b.dataset.c==="all"){CHIPS.forEach(c=>{if(c.on())c.set(false)});apply();updateApplyLabel();return}
+  const c=CHIPS.find(x=>x.id===b.dataset.c),was=c.on();CHIPS.forEach(x=>{if(x!==c&&x.on())x.set(false)});c.set(!was);apply();updateApplyLabel()});
 $("active").addEventListener("click",e=>{
   if(e.target.closest("#clearAll")){resetFilters();apply();return}
   const b=e.target.closest(".tagx");if(!b)return;const g=b.dataset.g,v=b.dataset.v;
@@ -3801,7 +3801,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     const base=src.filter(inQ).filter(x=>inCat(x,CATS)),list=base.filter(x=>RG==="all"||x.rg===RG);
     const nKr=base.filter(x=>x.rg==="kr").length,unread=list.filter(x=>!READ.has(x.id)).length;
     const nc=$("nchips");if(nc){nc.innerHTML=[["all","전체",base.length],["kr","국내",nKr],["us","해외",base.length-nKr]].map(([k,t,n])=>`<button type="button" class="chip" data-rg="${k}" aria-pressed="${RG===k}">${t} ${n}</button>`).join("");
-      nc.querySelectorAll("[data-rg]").forEach(b=>b.onclick=()=>{RG=b.dataset.rg;LIM=60;OPEN=null;draw()});requestAnimationFrame(nInd)}
+      nc.querySelectorAll("[data-rg]").forEach(b=>b.onclick=()=>{RG=b.dataset.rg;LIM=60;OPEN=null;draw();if(PEND)nOpts()});requestAnimationFrame(nInd)}
     const sbn=$("nStarBtn");if(sbn)sbn.setAttribute("aria-pressed",String(STARV));
     const fc=$("nfCnt");if(fc)fc.textContent=CATS.size?String(CATS.size):"";
     let h=trendBox();
