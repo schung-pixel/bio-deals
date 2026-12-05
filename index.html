@@ -3878,6 +3878,10 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   addEventListener("resize",typing);if(window.visualViewport)visualViewport.addEventListener("resize",typing);
   addEventListener("orientationchange",()=>setTimeout(()=>{base=innerHeight},500));
   document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches(".srow input"))e.target.blur()});
+  /* 키보드가 올라온 채로 필터, 별 버튼을 누르면 포커스가 먼저 빠지며 레이아웃이 움직여 클릭이 사라지던 문제: 눌러도 포커스를 유지하고, 클릭 처리 뒤에 키보드를 내림 */
+  const BTN=".srow .sfbtn,.srow .cmpchip";
+  document.addEventListener("mousedown",e=>{if(e.target.closest&&e.target.closest(BTN)&&document.activeElement&&document.activeElement.matches&&document.activeElement.matches(".srow input"))e.preventDefault()});
+  document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(BTN)){const a=document.activeElement;if(a&&a.matches&&a.matches(".srow input"))setTimeout(()=>a.blur(),60)}});
   document.addEventListener("pointerdown",e=>{if(!H.classList.contains("sopen"))return;if(e.target.closest(".srow,#sfab,.fpanel,#npanel,#ipanel,#ffpanel,.shade,#sheet,.dd-menu"))return;close()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&H.classList.contains("sopen"))close()});
   document.querySelectorAll("[data-sec]").forEach(b=>b.addEventListener("click",()=>{if(H.classList.contains("sopen"))close()}));
