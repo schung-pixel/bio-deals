@@ -1282,6 +1282,8 @@ html:not([data-page="news"]) #npanel,html:not([data-page="news"]) #nShade{displa
 .ntr-h button{border:0;background:none;font:inherit;font-size:12.5px;color:var(--accent);font-weight:600;cursor:pointer;padding:6px 0}
 .ntr-r{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:11px 14px;border-top:1px solid var(--line2);cursor:pointer}
 .ntr-h+.ntr-r{border-top:0}
+.ntr-f{display:block;width:100%;border:0;border-top:1px solid var(--line2);background:none;font:inherit;font-size:13px;font-weight:600;color:var(--accent);padding:12px 14px;cursor:pointer;text-align:center}
+.ntr-f:focus-visible{outline:2px solid #3CC5A0;outline-offset:-2px}
 .ntr-r:focus-visible{outline:2px solid #3CC5A0;outline-offset:-2px}
 .ntr-r.op{background:var(--surface2)}
 .ntr-r .rk{font:800 15px/1.35 var(--f-mono);color:var(--eosin)}
@@ -3697,12 +3699,12 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     if(!gs.length)return "";
     const show=TALL?gs:gs.slice(0,4);
     const rep=g=>[...g.xs].sort((a,b)=>{const pa=TPRI.indexOf(a.src),pb=TPRI.indexOf(b.src);return (pa<0?99:pa)-(pb<0?99:pb)})[0];
-    return `<section class="ntr" aria-label="많이 다뤄지는 기사"><div class="ntr-h"><b><i></i>많이 다뤄지는 기사 <small>48시간, 3개 매체 이상</small></b>${gs.length>4?`<button type="button" id="ntrAll" aria-expanded="${TALL}">${TALL?"접기":`전체 ${gs.length}건 ›`}</button>`:""}</div>`+
+    return `<section class="ntr" aria-label="많이 다뤄지는 기사"><div class="ntr-h"><b><i></i>많이 다뤄지는 기사 <small>48시간, 3개 매체 이상</small></b></div>`+
       show.map((g,i)=>{const r=rep(g),key=g.ids[0],op=TOPEN===key;
         return `<div class="ntr-r${op?" op":""}" tabindex="0" role="button" aria-expanded="${op}" data-tk="${E(key)}"><span class="rk">${i+1}</span><div style="min-width:0"><div class="ns-t">${E(r.title)}</div><div class="mt"><span class="ntr-n">${g.n}개 매체 ${g.xs.length}건</span><span class="ntr-lab">${E(g.label)}</span><span class="ntr-src">${E((g.srcs||[]).join(", "))}</span></div></div>`+
-          (op?`<div class="ntr-sub">${g.xs.map(x=>DESK()?`<button type="button" data-tsel="${E(x.id)}"><em>${E(x.src)}</em>${E(x.title)}<span class="ns-tm">${E(rel(x.t))}</span></button>`:`<a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-tgo="${E(x.id)}"><em>${E(x.src)}</em>${E(x.title)}<span class="ns-tm">${E(rel(x.t))}</span></a>`).join("")}</div>`:"")+`</div>`}).join("")+`</section>`}
+          (op?`<div class="ntr-sub">${g.xs.map(x=>DESK()?`<button type="button" data-tsel="${E(x.id)}"><em>${E(x.src)}</em>${E(x.title)}<span class="ns-tm">${E(rel(x.t))}</span></button>`:`<a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-tgo="${E(x.id)}"><em>${E(x.src)}</em>${E(x.title)}<span class="ns-tm">${E(rel(x.t))}</span></a>`).join("")}</div>`:"")+`</div>`}).join("")+(gs.length>4?`<button type="button" class="ntr-f" id="ntrAll" aria-expanded="${TALL}">${TALL?"접기 ▴":`전체 ${gs.length}건 펼치기 ▾`}</button>`:"")+`</section>`}
   function bindTrend(sec){
-    const all=sec.querySelector("#ntrAll");if(all)all.onclick=()=>{TALL=!TALL;draw()};
+    const all=sec.querySelector("#ntrAll");if(all)all.onclick=()=>{const was=TALL;TALL=!TALL;draw();if(was){const s=document.querySelector(".ntr");if(s&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:"start"})}};
     sec.querySelectorAll(".ntr-r").forEach(el=>{const tog=()=>{TOPEN=TOPEN===el.dataset.tk?null:el.dataset.tk;draw()};
       el.onclick=e=>{if(e.target.closest("[data-tgo],[data-tsel]"))return;tog()};
       el.onkeydown=e=>{if(e.target!==el)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}}});
