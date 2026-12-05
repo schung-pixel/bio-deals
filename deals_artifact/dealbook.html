@@ -1345,6 +1345,30 @@ html[data-page="news"] #secNews>.dpane{grid-column:2;grid-row:1/span 400}
 .ns-cb{display:flex;gap:14px;flex:none}
 .ns-cnt>span:first-child{min-width:0}
 #nsRf{color:var(--accent);font-weight:600}
+
+#sfab{display:none}
+/* 모바일 엄지 영역: 검색은 하단 검색 버튼으로 펼침, 별표와 비교 버튼은 검색 줄로, 상세 팝업 액션은 하단 고정 */
+@media (max-width:820px){
+html:not(.sopen) .srow[data-pg]{display:none!important}
+.srow[data-pg]{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:max(var(--tbh,59px),var(--kb,0px))!important;margin:0!important;padding:9px 12px 8px!important;background:var(--surface)!important;border-top:1px solid var(--line);box-shadow:0 -8px 20px rgba(20,27,74,.10)!important;z-index:34;gap:8px;align-items:center}
+.srow[data-pg] .sbox{flex:1 1 auto;min-width:0;background:var(--surface2)!important;border:0!important;box-shadow:none!important;border-radius:24px!important;height:44px}
+.srow[data-pg] .sbox input{color:var(--ink)!important}
+.srow[data-pg] .cmpchip{flex:none;width:44px;height:44px;border-radius:50%!important;display:grid;place-items:center;padding:0!important}
+.srow[data-pg] .cmpchip:not([aria-pressed="true"]){background:var(--surface2)!important;border:0!important}
+html.hdr-up .srow[data-pg]{transform:none!important}
+#top{margin-bottom:0!important}
+.content{padding-top:12px}
+#sfab{position:fixed;right:16px;bottom:calc(var(--tbh,59px) + 16px);width:54px;height:54px;border-radius:50%;border:0;background:#1E2A78;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 22px rgba(20,27,74,.35);z-index:36;padding:0;transition:transform .15s}
+#sfab:active{transform:scale(.94)}
+#sfab svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round}
+#sfab.on::after{content:"";position:absolute;top:9px;right:9px;width:11px;height:11px;border-radius:50%;background:#3CC5A0;border:2px solid #1E2A78}
+html.sopen #sfab{display:none}
+html:not([data-page="news"]):not([data-page="deals"]):not([data-page="fda"]):not([data-page="inv"]) #sfab{display:none}
+.sact{flex:0 0 auto;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 20px rgba(20,27,74,.10);position:relative;z-index:3}
+.sact>div{display:flex!important;flex:1 1 auto;gap:8px!important;flex-wrap:nowrap!important;margin:0!important;padding:0!important;min-width:0}
+.sact .btn,.sact .nw-go{flex:1 1 0;min-width:0;height:46px;display:grid;place-items:center;border-radius:14px;font-size:14px;font-weight:600;margin:0!important;white-space:nowrap;padding:0 6px;text-align:center}
+.sact .sact-x{flex:0 0 52px;border:1px solid var(--line);background:var(--surface2);color:var(--ink)}
+}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -1715,6 +1739,7 @@ html[data-page="news"] #secNews>.dpane{grid-column:2;grid-row:1/span 400}
   </div>
 </div>
 
+<button id="sfab" type="button" aria-label="검색 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
 <nav class="tabbar glass" id="tabbar" aria-label="페이지 이동">
   <span class="ind" aria-hidden="true"></span>
   <button class="tb" type="button" data-sec="secNews">뉴스</button>
@@ -3319,7 +3344,7 @@ function setPageNow(p,top,vt){const prev=curPage;if(prev)PAGE_Y[prev]=scrollY;
   setActiveSec(PAGE_TAB[p]);
   if(window.top===window)try{history.replaceState(history.state,"",p==="deals"?location.pathname+location.search:"#"+p)}catch(e){}
   if(false&&!vt&&prev&&prev!==p&&!reduceMotion()){const c=document.querySelector(".content");c.classList.remove("pgin");void c.offsetWidth;c.classList.add("pgin");setTimeout(()=>c.classList.remove("pgin"),400)}
-  if(top!==false)scrollTo({top:prev===p?0:(PAGE_Y[p]||0),behavior:"auto"});
+  if(top!==false)scrollTo({top:prev===p?0:(PAGE_Y[p]||0),behavior:prev===p&&!reduceMotion()?"smooth":"auto"});
   measure();layoutInd();requestAnimationFrame(()=>{layoutInd();fadeAll();edges()})}
 function goSec(id){const p=PAGE_OF[id]||"deals";const same=p===curPage;setPage(p,false);const el=$(id);if(!el)return;
   requestAnimationFrame(()=>el.scrollIntoView({behavior:same&&!reduceMotion()?"smooth":"auto",block:"start"}))}
@@ -3350,7 +3375,7 @@ initCar("iktrack","ikdots",[["iyearChart",()=>iDrawYears()]]);
 const visSrow=()=>[...document.querySelectorAll(".srow")].find(e=>e.offsetParent)||document.querySelector(".srow");
 function measure(){const r=document.documentElement.style,top=$("top"),sr=visSrow();
   const hh=top.offsetHeight;r.setProperty("--hh",hh+"px");
-  r.setProperty("--sm",(isPhone()?sr.offsetHeight+12:10+hh+16)+"px")}
+  r.setProperty("--sm",(isPhone()?12:10+hh+16)+"px")}
 /* edge fades under the floating bars: --et (top) and --eb (bottom) */
 function edges(){const html=document.documentElement,r=html.style;
   if(isPhone()){const sr=visSrow(),rc=sr.getBoundingClientRect(),st=parseFloat(getComputedStyle(sr).top)||0,stuck=rc.top<=st+1&&scrollY>4;
@@ -3778,5 +3803,39 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   setTimeout(()=>setUp(false),V==='V3'?220:0);
   setTimeout(()=>{s.style.transition='';s.style.transform='';bg.style.transition='';bg.style.opacity='';delete s.dataset.closing;H.classList.remove('closing');_cs.call(this,fromPop)},300)};
 })('V2');
+/* 모바일 하단 검색: 검색 버튼(#sfab)을 누르면 검색 줄이 탭바 위로 올라옴. 별표, 비교 버튼은 검색 줄로 이동. 상세 팝업 액션은 하단 고정 줄 */
+(()=>{
+  const H=document.documentElement,mq=matchMedia("(max-width:820px)"),fab=$("sfab"),tb=$("tabbar");
+  const row=()=>document.querySelector('.srow[data-pg="'+H.dataset.page+'"]');
+  const inp=()=>{const r=row();return r&&r.querySelector("input.search")};
+  const chips=[...document.querySelectorAll("section.bar[data-pg] .cmpchip")].map(c=>({c,p:c.parentElement,n:c.nextSibling,pg:c.closest("section.bar").dataset.pg}));
+  const place=()=>{chips.forEach(o=>{const r=document.querySelector('.srow[data-pg="'+o.pg+'"]');
+    if(mq.matches){if(r&&o.c.parentElement!==r)r.appendChild(o.c)}
+    else if(o.c.parentElement!==o.p)o.p.insertBefore(o.c,o.n&&o.n.parentElement===o.p?o.n:null)});
+    try{layoutInd()}catch(e){}};
+  const setTb=()=>H.style.setProperty("--tbh",tb.offsetHeight+"px");
+  const sync=()=>{const r=row(),i=inp();fab.classList.toggle("on",!!((i&&i.value)||(r&&(r.querySelector('.cmpchip[aria-pressed="true"]')||[...r.querySelectorAll(".cnt")].some(c=>c.textContent.trim())))))};
+  const open=()=>{H.classList.add("sopen");const i=inp();if(i)setTimeout(()=>i.focus(),40)};
+  const close=()=>{H.classList.remove("sopen");const i=inp();if(i)i.blur();sync()};
+  fab.onclick=open;
+  document.addEventListener("pointerdown",e=>{if(!H.classList.contains("sopen"))return;if(e.target.closest(".srow,#sfab,.fpanel,#npanel,#ipanel,#ffpanel,.shade,#sheet,.dd-menu"))return;close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&H.classList.contains("sopen"))close()});
+  document.querySelectorAll("[data-sec]").forEach(b=>b.addEventListener("click",()=>{if(H.classList.contains("sopen"))close()}));
+  ["input","click","change"].forEach(t=>document.addEventListener(t,()=>requestAnimationFrame(sync)));
+  const kb=()=>{const v=window.visualViewport;if(!v)return;H.style.setProperty("--kb",Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+"px")};
+  if(window.visualViewport){visualViewport.addEventListener("resize",kb);visualViewport.addEventListener("scroll",kb)}
+  mq.addEventListener("change",()=>{place();setTb();H.classList.remove("sopen")});
+  try{new ResizeObserver(setTb).observe(tb)}catch(e){}
+  try{new MutationObserver(()=>{requestAnimationFrame(sync)}).observe(H,{attributes:true,attributeFilter:["data-page"]})}catch(e){}
+  place();setTb();sync();
+  /* 상세 팝업: 담기, 비슷한 거래, 원문 보기 줄을 아래로 고정하고 닫기 버튼 추가 */
+  const s=$("sheet");
+  const dock=()=>{if(!mq.matches||s.hidden||s.querySelector(".sact"))return;
+    const st=s.querySelector(".sstar"),nb=s.querySelector(".nw-btns"),r=st?st.parentElement:nb;if(!r)return;
+    const bar=document.createElement("div");bar.className="sact";bar.appendChild(r);
+    const x=document.createElement("button");x.type="button";x.className="btn sact-x";x.textContent="닫기";x.onclick=()=>closeSheet();
+    bar.appendChild(x);s.appendChild(bar)};
+  new MutationObserver(dock).observe(s,{childList:true,attributes:true,attributeFilter:["hidden"]});
+})();
 </script>
 </body></html>
