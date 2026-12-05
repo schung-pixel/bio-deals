@@ -56,6 +56,17 @@ SKIP = re.compile(r"\[경력채용\]|\[채용\]|기부|어워즈|\[인사\]|\[�
 # Google News 경유 매체 중 기사가 아닌 곳(데일리팜 채용 사이트 등)
 SKIP_SRC = {"팜리쿠르트"}
 
+# 약국, 약사 단체 기사(약국 경영, 약사회 회무, 한약사 문제, 약대 입시 등)는 거른다.
+# 「제약사」, 「약사법」은 남기고, 상장, 투자, 인수 같은 딜 기사는 약국 업체라도 남긴다
+PHARMACY = re.compile(r"약국|(?<![제한])약사(?!법)|한약사|약대|약학대|대체조제|팜엑스포"
+                      r"|(?:서울시|부산시|대구시|인천시|광주시|대전시|울산시|세종시|경기도|강원도|충북도|충남도|전북도|전남도|경북도|경남도|제주도)약")
+PHARMACY_KEEP = re.compile(r"코스닥|코스피|상장|\bIPO\b|투자|인수|합병|기술이전|임상|\bGMP\b")
+
+
+def is_pharmacy(title):
+    return bool(PHARMACY.search(title)) and not PHARMACY_KEEP.search(title)
+
+
 # 분류 규칙: 위에서부터 먼저 맞는 것
 RULES = [
     ("규제", r"commissioner|국장|처장|직무대행|장관"),
@@ -125,7 +136,7 @@ def collect(feed, since):
             title = re.sub(r"\s+-\s+" + re.escape(src) + r"$", "", title)
             if src in SKIP_SRC:
                 continue
-        if not title or not link or SKIP.search(title) or SKIP.search(link):
+        if not title or not link or SKIP.search(title) or SKIP.search(link) or is_pharmacy(title):
             continue
         if feed.get("ko_only") and not re.search(r"[가-힣]", title):
             continue  # 국내 매체의 영문판 기사는 국문 기사와 겹치므로 뺀다
@@ -165,7 +176,8 @@ def main():
             old = []
     items, ok, fail = {}, [], []
     for x in old:
-        if x.get("t", "") >= since.strftime("%Y-%m-%dT%H:%M") and x.get("src") not in SKIP_SRC:
+        if x.get("t", "") >= since.strftime("%Y-%m-%dT%H:%M") and x.get("src") not in SKIP_SRC \
+                and not is_pharmacy(x.get("title", "")):
             items[x["id"]] = x
     for f in FEEDS:
         try:
