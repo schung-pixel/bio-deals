@@ -23,7 +23,7 @@ KST = ZoneInfo("Asia/Seoul")
 ET_TZ = ZoneInfo("America/New_York")
 OUT = Path(__file__).resolve().parent.parent / "data" / "feed.json"
 KEEP_DAYS = 7
-MAX_ITEMS = 800
+MAX_ITEMS = 1000  # 데일리팜, 바이오스펙테이터 추가로 800 이면 보관 기간이 4일 안팎으로 줄어 늘림
 
 # 매체 추가는 여기 한 줄씩. tz: 피드 날짜에 시간대가 없을 때 쓸 시간대
 GN = "https://news.google.com/rss/search?hl={hl}&gl={gl}&ceid={gl}:{hl}&q="
@@ -34,6 +34,12 @@ FEEDS = [
     # 메디파나뉴스, 팜뉴스는 RSS 가 봇 차단(403)이라 Google News 사이트 검색으로 받는다
     {"src": "메디파나뉴스, 팜뉴스", "rg": "kr", "gnews": True, "tz": timezone.utc,
      "url": GN.format(hl="ko", gl="KR") + "site:medipana.com+OR+site:pharmnews.com+when:3d"},
+    # 데일리팜은 RSS 가 봇 차단(403), 바이오스펙테이터는 RSS 가 없어 Google News 사이트 검색으로 받는다
+    # 바이오스펙테이터는 www 를 붙여야 검색된다(site:biospectator.com+when:3d 는 0건)
+    {"src": "데일리팜", "rg": "kr", "gnews": True, "tz": timezone.utc,
+     "url": GN.format(hl="ko", gl="KR") + "site:dailypharm.com+when:3d"},
+    {"src": "바이오스펙테이터", "rg": "kr", "gnews": True, "tz": timezone.utc,
+     "url": GN.format(hl="ko", gl="KR") + "site:www.biospectator.com+when:3d"},
     {"src": "Endpoints", "rg": "us", "url": "https://endpoints.news/feed/", "tz": ET_TZ},
     {"src": "STAT", "rg": "us", "url": "https://www.statnews.com/category/biotech/feed/", "tz": ET_TZ},
     {"src": "BioPharma Dive", "rg": "us", "url": "https://www.biopharmadive.com/feeds/news/", "tz": ET_TZ},
@@ -46,6 +52,9 @@ FEEDS = [
 
 # 바이오와 무관한 항목(채용, 기부, 화장품 시상 등)과 광고성 글
 SKIP = re.compile(r"\[경력채용\]|\[채용\]|기부|어워즈|\[인사\]|\[부고\]|\[포토\]|/sponsored/|Layoff Tracker|Fundraising Tracker", re.I)
+
+# Google News 경유 매체 중 기사가 아닌 곳(데일리팜 채용 사이트 등)
+SKIP_SRC = {"팜리쿠르트"}
 
 # 분류 규칙: 위에서부터 먼저 맞는 것
 RULES = [
@@ -114,6 +123,8 @@ def collect(feed, since):
         if feed.get("gnews"):  # 제목 끝 " - 매체명" 을 떼고 매체명은 source 에서
             src = text(it.find("source")) or src
             title = re.sub(r"\s+-\s+" + re.escape(src) + r"$", "", title)
+            if src in SKIP_SRC:
+                continue
         if not title or not link or SKIP.search(title) or SKIP.search(link):
             continue
         if feed.get("ko_only") and not re.search(r"[가-힣]", title):
@@ -154,7 +165,7 @@ def main():
             old = []
     items, ok, fail = {}, [], []
     for x in old:
-        if x.get("t", "") >= since.strftime("%Y-%m-%dT%H:%M"):
+        if x.get("t", "") >= since.strftime("%Y-%m-%dT%H:%M") and x.get("src") not in SKIP_SRC:
             items[x["id"]] = x
     for f in FEEDS:
         try:
