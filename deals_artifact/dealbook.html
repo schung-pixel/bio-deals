@@ -1399,6 +1399,11 @@ html:not([data-page="news"]):not([data-page="deals"]):not([data-page="fda"]):not
 
 /* 하위 메뉴를 필터로 통합(휴대폰): 위쪽 바는 숨기고 필터 시트 첫 항목과 목록 위 요약 칩으로 대체 */
 .sumbar{display:none}
+.simchips{flex:0 0 100%;width:100%;display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.simchip{height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:12.5px}
+.simchip i{font-style:normal;font-size:11px;color:var(--faint);margin-left:4px}
+.simchip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:800}
+.simchip:disabled{opacity:.4}
 .fpanel .mirror .opts{display:flex;flex-wrap:wrap;gap:8px}
 .fpanel .mopt{display:flex;align-items:center;gap:6px;width:auto;min-height:38px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
 .fpanel .mopt[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
@@ -1997,6 +2002,9 @@ function drawMode(){
   el.classList.toggle("err",!!MODE.error);
   const ai=MODE.type==="ai",rich=ai&&!MODE.loading&&!MODE.error&&(MODE.summary||MODE.bench);
   el.innerHTML=`<span class="t${MODE.loading?" dots":""}">${ai?'<span style="color:var(--accent)">✦</span> ':""}${esc(MODE.label)}</span><span class="acts">${MODE.loading?'<button class="btn sm" id="modeStop" type="button">중지</button>':(ai&&MODE.ids.length?'<button class="btn sm star" id="modeStar" type="button">☆ 모두 비교에 담기</button>':"")+'<button class="btn sm" id="modeOff" type="button">전체 목록으로</button>'}</span>${rich?`<div class="aisum">${MODE.summary?`<p>${esc(MODE.summary)}</p>`:""}${MODE.bench?`<div class="askbench"><span class="label">조건 범위</span>${esc(MODE.bench)}</div>`:""}</div>`:""}`;
+  if(MODE.type==="similar"){const cn=k=>MODE.rows.filter(r=>r.g.includes(k)).length;
+    el.insertAdjacentHTML("beforeend",`<div class="simchips">${SIM_G.map(([k,t])=>`<button type="button" class="simchip" data-k="${k}" aria-pressed="${MODE.sel.has(k)}"${cn(k)?"":" disabled"}>${t}<i>${cn(k)}</i></button>`).join("")}</div>`);
+    el.querySelectorAll(".simchip").forEach(b=>b.onclick=()=>{const k=b.dataset.k;MODE.sel.has(k)?MODE.sel.delete(k):MODE.sel.add(k);simSync();apply()})}
   el.hidden=false;
   const off=()=>{aiCtl?.abort();MODE=null;apply()};
   if($("modeStop"))$("modeStop").onclick=off; if($("modeOff"))$("modeOff").onclick=off;
@@ -2180,22 +2188,16 @@ function nlFails(d,P){
 const TGT_STOP=new Set(["inhibitor","inhibitors","agonist","antagonist","antibody","antibodies","targeted","targeting","target","targets","undisclosed","multiple","novel","programs","program","and","the","with","for","dual","receptor","small","molecule","bispecific","adc","oral","selective","degrader","modulator","platform","next","generation","based"]);
 const toks=s=>new Set(String(s||"").toLowerCase().split(/[^a-z0-9\-]+/).filter(t=>t.length>=2&&!TGT_STOP.has(t)));
 function overlap(a,b){for(const x of a)if(b.has(x))return true;return false}
+const SIM_G=[["tgt","같은 표적"],["ind","같은 적응증"],["area","같은 치료영역"],["mod","같은 모달리티"]];
 function similarTo(base){
   const bt=toks(base.target),bi=toks(base.indication);
-  return ALL.filter(d=>d.id!==base.id).map(d=>{
-    let sc=0;const why=[];
-    if(bt.size&&overlap(bt,toks(d.target))){sc+=4;why.push("같은 표적")}
-    if(bi.size&&overlap(bi,toks(d.indication))){sc+=3;why.push("같은 적응증")}
-    else if(base.area&&d.area&&base.area.toLowerCase()===d.area.toLowerCase()){sc+=1.5;why.push("같은 치료영역")}
-    if(base.modality&&d.modality===base.modality){sc+=2;why.push("같은 모달리티")}
-    if(base.stage&&base.stage!=="미상"&&d.stage===base.stage){sc+=2;why.push("같은 단계")}
-    if(d.platform===base.platform)sc+=.8;
-    if(base.lr_region&&d.lr_region===base.lr_region){sc+=1;why.push(`${base.lr_region} 원천`)}
-    if(base.upfront&&d.upfront&&Math.max(base.upfront,d.upfront)/Math.min(base.upfront,d.upfront)<=2){sc+=1;why.push("비슷한 upfront")}
-    if(base.total&&d.total&&Math.max(base.total,d.total)/Math.min(base.total,d.total)<=2)sc+=.5;
-    return {d,sc,why};
-  }).filter(x=>x.sc>=4).sort((a,b)=>b.sc-a.sc||b.d.date.localeCompare(a.d.date)).slice(0,20);
+  const T={tgt:d=>bt.size&&overlap(bt,toks(d.target)),ind:d=>bi.size&&overlap(bi,toks(d.indication)),
+    area:d=>base.area&&d.area&&String(d.area).toLowerCase()===String(base.area).toLowerCase(),mod:d=>base.modality&&d.modality===base.modality};
+  return ALL.filter(d=>d.id!==base.id).map(d=>({d,g:SIM_G.map(x=>x[0]).filter(k=>T[k](d))})).filter(r=>r.g.length);
 }
+function simSync(){const M=MODE;if(!M||M.type!=="similar")return;
+  const rows=M.rows.filter(r=>!M.sel.size||[...M.sel].every(k=>r.g.includes(k))).sort((a,b)=>b.g.length-a.g.length||b.d.date.localeCompare(a.d.date));
+  const nm=Object.fromEntries(SIM_G);M.ids=rows.map(r=>r.d.id);M.why=Object.fromEntries(rows.map(r=>[r.d.id,r.g.map(k=>nm[k]).join(", ")]));M.label=`${M.base}와 비슷한 거래 ${rows.length}건`}
 
 /* ---------- Claude에게 묻기 (Claude 딜북 only; SAMPLE is set by the loader when available) ---------- */
 let SAMPLE=null, askCtl=null, aiCtl=null, aiQuery="", ASK_LAST=null;
@@ -3241,8 +3243,9 @@ function openSheet(d){
    ${d.notes?`<div><div class="label" style="margin-bottom:4px">수집 메모</div><div class="notes">${esc(d.notes)}</div></div>`:""}</div>`;
   const wasOpen=!s.hidden;
   s.hidden=false;$("sheetBg").hidden=false;lockSync();$("sClose").onclick=closeSheet;if(!wasOpen)pushLayer("sheet");$("sStar").onclick=()=>toggleStar(d.id);
-  $("sSim").onclick=()=>{const r=similarTo(d);closeSheet();aiCtl?.abort();
-    MODE={type:"similar",label:`${NM(d,"lr")} → ${NM(d,"le")} (${d.asset||d.date})와 비슷한 거래 ${r.length}건`,ids:r.map(x=>x.d.id),why:Object.fromEntries(r.map(x=>[x.d.id,x.why.join(" · ")]))};
+  $("sSim").onclick=()=>{const rows=similarTo(d);closeSheet();aiCtl?.abort();
+    const first=SIM_G.find(([k])=>rows.some(r=>r.g.includes(k)));
+    MODE={type:"similar",base:`${NM(d,"lr")} → ${NM(d,"le")} (${d.asset||d.date})`,rows,sel:new Set(first?[first[0]]:[]),ids:[],why:{},label:""};simSync();
     apply();setPage("deals",false);document.querySelector(".summary").scrollIntoView({behavior:"smooth",block:"start"})};$("sClose").focus();
   const sb=s.querySelector(".sbody");if(sb)sb.scrollTop=0;
 }
