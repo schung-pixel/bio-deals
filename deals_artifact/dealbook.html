@@ -1360,6 +1360,11 @@ html.sopen .srow[data-pg]>*{opacity:1;transition:opacity .25s .14s}
 .srow[data-pg] .sbox .sfbtn:has(.cnt:empty){border:0!important;background:transparent!important}
 .srow[data-pg] .cmpchip{flex:none;width:40px;height:40px;margin-right:3px;border-radius:50%!important;display:grid;place-items:center;padding:0!important}
 .srow[data-pg] .cmpchip:not([aria-pressed="true"]){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--muted)}
+.srow[data-pg] .sbox .sfbtn:not(:has(.cnt:empty)){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--accent)!important}
+.srow[data-pg] .sbox .sfbtn .cnt{display:none!important}
+.srow[data-pg] .cmpchip[aria-pressed="true"]{background:transparent!important;border:0!important;box-shadow:none!important;color:#F5B800!important}
+.srow[data-pg] .cmpchip[aria-pressed="true"] svg{fill:currentColor}
+.srow[data-pg] .cmpchip[aria-pressed="true"] .cnt{display:none!important}
 html.hdr-up .srow[data-pg]{transform:none!important}
 #top{margin-bottom:0!important}
 .content{padding-top:12px}
