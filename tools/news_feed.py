@@ -2,7 +2,9 @@
 
 - 결과: data/feed.json {"updated": ISO(KST), "sources": [...], "items": [...]}
 - 항목: {"id", "rg": "kr"|"us", "src", "t": "YYYY-MM-DDTHH:MM"(KST), "cat", "title", "url"}
-- 최근 7일, 최대 400건 보관. 이전 파일과 합쳐 피드에서 밀려난 기사도 유지한다.
+- 최근 7일, 최대 MAX_ITEMS 건 보관. 이전 파일과 합쳐 피드에서 밀려난 기사도 유지한다.
+- 매체 RSS 가 없거나 막힌 곳은 목록 화면을 직접 읽고(RAW), 실패하면 Google News 사이트 검색(fallback)으로 받는다.
+  sources 의 via 에 실제로 받은 경로("직접" 또는 "Google News")를 남긴다.
 - 표준 라이브러리만 쓴다(GitHub Actions 에서 실행).
 """
 import email.utils
@@ -31,23 +33,30 @@ FEEDS = [
     {"src": "더바이오", "rg": "kr", "url": "https://www.thebionews.net/rss/allArticle.xml", "tz": KST, "ko_only": True},
     {"src": "히트뉴스", "rg": "kr", "url": "https://www.hitnews.co.kr/rss/allArticle.xml", "tz": KST, "ko_only": True},
     {"src": "바이오타임즈", "rg": "kr", "url": "https://www.biotimes.co.kr/rss/allArticle.xml", "tz": KST, "ko_only": True},
-    # 메디파나뉴스, 팜뉴스는 RSS 가 봇 차단(403)이라 Google News 사이트 검색으로 받는다
-    {"src": "메디파나뉴스, 팜뉴스", "rg": "kr", "gnews": True, "tz": timezone.utc,
-     "url": GN.format(hl="ko", gl="KR") + "site:medipana.com+OR+site:pharmnews.com+when:3d"},
-    # 데일리팜은 RSS 가 봇 차단(403), 바이오스펙테이터는 RSS 가 없어 Google News 사이트 검색으로 받는다
-    # 바이오스펙테이터는 www 를 붙여야 검색된다(site:biospectator.com+when:3d 는 0건)
-    {"src": "데일리팜", "rg": "kr", "gnews": True, "tz": timezone.utc,
-     "url": GN.format(hl="ko", gl="KR") + "site:dailypharm.com+when:3d"},
-    {"src": "바이오스펙테이터", "rg": "kr", "gnews": True, "tz": timezone.utc,
-     "url": GN.format(hl="ko", gl="KR") + "site:www.biospectator.com+when:3d"},
+    # 아래 매체는 원래 Google News 사이트 검색으로 받다가 12/5 직접 수집으로 바꿈.
+    # 직접 수집이 실패하거나 0건이면 fallback(Google News 사이트 검색)으로 받는다.
+    {"src": "메디파나뉴스", "rg": "kr", "url": "https://www.medipana.com/rss/allArticle.xml", "tz": KST, "ko_only": True,
+     "fallback": GN.format(hl="ko", gl="KR") + "site:medipana.com+when:3d"},
+    {"src": "팜뉴스", "rg": "kr", "url": "https://www.pharmnews.com/rss/allArticle.xml", "tz": KST, "ko_only": True,
+     "fallback": GN.format(hl="ko", gl="KR") + "site:pharmnews.com+when:3d"},
+    # 데일리팜은 RSS 가 없어 섹션 목록 화면을 읽는다(약국·병원 섹션은 받지 않음)
+    {"src": "데일리팜", "rg": "kr", "html": "dailypharm", "tz": KST,
+     "url": ["https://www.dailypharm.com/user/news?group=%EC%A0%9C%EC%95%BD%C2%B7%EB%B0%94%EC%9D%B4%EC%98%A4",
+             "https://www.dailypharm.com/user/news?group=%EC%A0%95%EC%B1%85%C2%B7%EB%B2%95%EB%A5%A0"],
+     "fallback": GN.format(hl="ko", gl="KR") + "site:dailypharm.com+when:3d"},
+    # 바이오스펙테이터는 RSS 가 없어 전체 기사 목록 화면을 읽는다(Google News 는 www 를 붙여야 검색됨)
+    {"src": "바이오스펙테이터", "rg": "kr", "html": "biospectator", "tz": KST,
+     "url": "https://www.biospectator.com/section/section_list?MID=10000",
+     "fallback": GN.format(hl="ko", gl="KR") + "site:www.biospectator.com+when:3d"},
     {"src": "Endpoints", "rg": "us", "url": "https://endpoints.news/feed/", "tz": ET_TZ},
     {"src": "STAT", "rg": "us", "url": "https://www.statnews.com/category/biotech/feed/", "tz": ET_TZ},
     {"src": "BioPharma Dive", "rg": "us", "url": "https://www.biopharmadive.com/feeds/news/", "tz": ET_TZ},
     {"src": "KoreaBiomed", "rg": "us", "url": "https://www.koreabiomed.com/rss/allArticle.xml", "tz": KST},
-    # Fierce 공식 RSS 는 403 이 잦아 Google News 사이트 검색을 함께 쓴다(같은 제목은 하나만 남김)
-    {"src": "Fierce Biotech", "rg": "us", "url": "https://www.fiercebiotech.com/rss/xml", "tz": ET_TZ, "quiet": True},
-    {"src": "Fierce Biotech, Fierce Pharma", "rg": "us", "gnews": True, "tz": timezone.utc,
-     "url": GN.format(hl="en-US", gl="US") + "site:fiercebiotech.com+OR+site:fiercepharma.com+when:3d"},
+    # Fierce 공식 RSS 는 GitHub 서버에서는 받아지지만 막힐 때가 있어 Google News 를 예비로 둔다
+    {"src": "Fierce Biotech", "rg": "us", "url": "https://www.fiercebiotech.com/rss/xml", "tz": ET_TZ,
+     "fallback": GN.format(hl="en-US", gl="US") + "site:fiercebiotech.com+when:3d"},
+    {"src": "Fierce Pharma", "rg": "us", "url": "https://www.fiercepharma.com/rss/xml", "tz": ET_TZ,
+     "fallback": GN.format(hl="en-US", gl="US") + "site:fiercepharma.com+when:3d"},
 ]
 
 # 바이오와 무관한 항목(채용, 기부, 화장품 시상 등)과 광고성 글
@@ -124,30 +133,79 @@ def fetch(url):
         return r.read()
 
 
-def collect(feed, since):
+def raw_rss(feed):
+    """RSS(매체 직접 또는 Google News) → (매체명, 제목, 링크, 날짜 문자열, 설명)"""
     root = ET.fromstring(fetch(feed["url"]))
-    out = []
     for it in root.iter("item"):
         title = text(it.find("title"))
-        link = text(it.find("link"))
         src = feed["src"]
+        desc = ""
         if feed.get("gnews"):  # 제목 끝 " - 매체명" 을 떼고 매체명은 source 에서
             src = text(it.find("source")) or src
             title = re.sub(r"\s+-\s+" + re.escape(src) + r"$", "", title)
-            if src in SKIP_SRC:
+        else:  # 매체가 RSS 로 내보낸 범위 안에서 가장 긴 글(일부 매체는 content:encoded 에 첫 문단을 넣음)
+            desc = text(it.find("description"))
+            ce = text(it.find("{http://purl.org/rss/1.0/modules/content/}encoded"))
+            if len(ce) > len(desc):
+                desc = ce
+        yield src, title, text(it.find("link")), text(it.find("pubDate")), desc
+
+
+def strip_tags(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+
+
+def lead(s, n=300):
+    """목록 화면의 기사 앞부분은 본문 전체가 들어 있기도 해서 RSS 국내 매체 수준(약 300자)으로 자른다"""
+    s = re.sub(r"^\[[^\]]{1,30}\]\s*", "", s)  # [데일리팜=기자명 기자]
+    if len(s) <= n:
+        return s
+    cut = s[:n]
+    m = re.search(r".*[.!?다]\s", cut)  # 문장 끝에서 자른다
+    return (m.group(0).strip() if m and len(m.group(0)) > n * 0.5 else cut.rstrip() + "…")
+
+
+def raw_dailypharm(feed):
+    for url in feed["url"]:
+        page = fetch(url).decode("utf-8", "replace")
+        for li in re.findall(r"<li[^>]*>(.*?)</li>", page, re.S):
+            m = re.search(r'href="(https://www\.dailypharm\.com/user/news/\d+)"', li)
+            t = re.search(r'class="lin_title">(.*?)</div>', li, re.S)
+            d = re.search(r'class="lin_data">\s*<div>([^<]+)</div>', li)
+            if not (m and t and d):
                 continue
+            c = re.search(r'class="lin_cont[^"]*">(.*?)</div>', li, re.S)
+            yield feed["src"], strip_tags(t.group(1)), m.group(1), d.group(1), lead(strip_tags(c.group(1)) if c else "")
+
+
+def raw_biospectator(feed):
+    page = fetch(feed["url"]).decode("utf-8", "replace")
+    for li in re.findall(r"<li[^>]*>(.*?)</li>", page, re.S):
+        t = re.search(r'class="article_tit[^"]*">\s*<a href="(/news/view/\d+)">(.*?)</a>', li, re.S)
+        d = re.search(r'class="date">([^<]+)<', li)
+        if not (t and d):
+            continue
+        title = strip_tags(re.sub(r'<span class="pay-icon">.*?</span>', "", t.group(2)))
+        c = re.search(r'class="article_txt">(.*?)</p>', li, re.S)
+        yield feed["src"], title, "https://www.biospectator.com" + t.group(1), d.group(1), lead(strip_tags(c.group(1)) if c else "")
+
+
+RAW = {"dailypharm": raw_dailypharm, "biospectator": raw_biospectator}
+
+
+def collect(feed, since):
+    out = []
+    raw = RAW[feed["html"]](feed) if feed.get("html") else raw_rss(feed)
+    for src, title, link, date_s, desc in raw:
+        if src in SKIP_SRC:
+            continue
         if not title or not link or SKIP.search(title) or SKIP.search(link) or is_pharmacy(title):
             continue
         if feed.get("ko_only") and not re.search(r"[가-힣]", title):
             continue  # 국내 매체의 영문판 기사는 국문 기사와 겹치므로 뺀다
-        d = parse_date(text(it.find("pubDate")), feed["tz"])
+        d = parse_date(date_s, feed["tz"])
         if d is None or d < since or d > datetime.now(KST) + timedelta(hours=1):
             continue
-        desc = "" if feed.get("gnews") else text(it.find("description"))
-        if not feed.get("gnews"):  # 매체가 RSS 로 내보낸 범위 안에서 가장 긴 글(일부 매체는 content:encoded 에 첫 문단을 넣음)
-            ce = text(it.find("{http://purl.org/rss/1.0/modules/content/}encoded"))
-            if len(ce) > len(desc):
-                desc = ce
         desc = re.sub(r"^(?:STAT\+:|\[[^\]]{1,15}\])\s*", "", desc)
         desc = re.sub(r"([.!?])(?=[가-힣A-Z“\"‘])", r"\1 ", desc)  # 국내 RSS 는 문장 사이 띄어쓰기가 빠져 있음
         desc = re.sub(r"^Want to stay on top of .{0,160}?inbox\.\s*", "", desc)
@@ -180,22 +238,41 @@ def main():
                 and not is_pharmacy(x.get("title", "")):
             items[x["id"]] = x
     for f in FEEDS:
+        got, via, err = None, "직접", None
         try:
             got = collect(f, since)
-            for x in got:
-                items[x["id"]] = x
-            ok.append(f["src"])
-            print(f"{f['src']}: {len(got)}건")
+            if not got and f.get("fallback"):
+                err = "0건"
+                got = None
         except Exception as e:  # 한 매체가 실패해도 나머지는 반영
+            err = str(e)[:120]
+        if got is None and f.get("fallback"):  # 직접 수집이 막히면 Google News 사이트 검색으로
+            print(f"{f['src']}: 직접 수집 실패({err}), Google News 로 받음", file=sys.stderr)
+            try:
+                got = collect({**f, "url": f["fallback"], "gnews": True, "html": None, "tz": timezone.utc}, since)
+                via = "Google News"
+            except Exception as e:
+                err = f"{err} / Google News {str(e)[:80]}"
+        if got is None:
             fail.append(f["src"])
-            print(f"{f['src']}: 실패 {e}", file=sys.stderr)
+            print(f"{f['src']}: 실패 {err}", file=sys.stderr)
+            continue
+        for x in got:
+            items[x["id"]] = x
+        ok.append(f["src"])
+        f["_via"], f["_err"] = via, (err if via != "직접" else None)
+        print(f"{f['src']}: {len(got)}건 ({via})")
     if not ok:
         print("모든 매체 수집 실패, 파일을 바꾸지 않습니다.", file=sys.stderr)
         return 1
     # 같은 매체의 같은 제목(주소만 다른 재게시)은 하나만
+    key = lambda x: (x["src"], re.sub(r"\W+", "", x["title"]).lower())
+    direct = {key(x) for x in items.values() if "news.google.com" not in x["url"]}
     seen, uniq = set(), []
     for x in sorted(items.values(), key=lambda x: x["t"], reverse=True):
-        k = (x["src"], re.sub(r"\W+", "", x["title"]).lower())
+        k = key(x)
+        if "news.google.com" in x["url"] and k in direct:
+            continue  # 직접 수집으로 바꾸기 전 Google 경유로 받아 둔 같은 기사
         if k in seen:
             continue
         seen.add(k)
@@ -209,7 +286,9 @@ def main():
     data = {
         "updated": now.strftime("%Y-%m-%dT%H:%M+09:00"),
         "trend": trend,
-        "sources": [{"src": f["src"], "rg": f["rg"], "ok": f["src"] in ok} for f in FEEDS if f["src"] in ok or not f.get("quiet")],
+        "sources": [{"src": f["src"], "rg": f["rg"], "ok": f["src"] in ok,
+                     **({"via": f["_via"]} if f.get("_via") else {}), **({"err": f["_err"]} if f.get("_err") else {})}
+                    for f in FEEDS if f["src"] in ok or not f.get("quiet")],
         "items": uniq[:MAX_ITEMS],
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
