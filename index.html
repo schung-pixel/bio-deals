@@ -1408,7 +1408,7 @@ html.hdr-up .srow[data-pg]{transform:none!important}
 #sfab.on::after{content:"";position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#3CC5A0;border:2px solid #1E2A78}
 html.sopen #sfab{opacity:0;pointer-events:none;transition:opacity .12s}
 @media (prefers-reduced-motion:reduce){.srow[data-pg],html.sopen .srow[data-pg],.srow[data-pg]>*,html.sopen .srow[data-pg]>*{transition:none!important}}
-html:not([data-page="news"]):not([data-page="deals"]):not([data-page="fda"]):not([data-page="inv"]) #sfab{display:none}
+html:not([data-page="news"]):not([data-page="deals"]):not([data-page="fda"]):not([data-page="inv"]):not([data-page="issue"]) #sfab{display:none}
 .sact{flex:0 0 auto;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 20px rgba(20,27,74,.10);position:relative;z-index:3}
 .sact>div{display:flex!important;flex:1 1 auto;gap:8px!important;flex-wrap:nowrap!important;margin:0!important;padding:0!important;min-width:0}
 .sact .btn,.sact .nw-go{flex:1 1 0;min-width:0;height:46px;display:grid;place-items:center;border-radius:14px;font-size:14px;font-weight:600;margin:0!important;white-space:nowrap;padding:0 6px;text-align:center}
@@ -1599,6 +1599,13 @@ html:not([data-page="news"]):not([data-page="deals"]):not([data-page="fda"]):not
         <div class="more" id="moreWrap" hidden><button class="btn sm" id="more" type="button">더 보기</button></div>
       </section>
 
+      <div class="srow" data-pg="issue">
+        <form class="sbox" id="isForm" role="search" action="#" autocomplete="off">
+          <svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="isQ" class="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="회사, 물질, 키워드 검색" aria-label="이슈 검색">
+          <button class="sclear" id="isX" type="button" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </form>
+      </div>
       <div class="srow" data-pg="fda">
         <form class="sbox" id="fqform" role="search" action="#" autocomplete="off">
           <svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -3637,7 +3644,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
 (function(){
   const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   try{PAGE_OF.secIssue="issue";PAGE_TAB.issue="secIssue";PAGE_NAME.issue="이슈"}catch(e){return}
-  let NEWS=[],NUPD=null,NF="all";
+  let NEWS=[],NUPD=null,NF="all",IQ="";
   const md=d=>{const p=String(d||"").split("-");return p.length===3?`${+p[1]}월 ${+p[2]}일`:E(d)};
   const BG=x=>x.cat==="trial"?({pos:["성공","good"],neg:["실패","bad"],mixed:["확인 필요","warn"]}[x.result]||["발표","neutral"])
     :({"M&A":["M&A","purple"],"CRL":["CRL","bad"],"허가":["허가","good"],"지연":["심사 지연","warn"],"IPO":["IPO","info"],"투자":["투자","info"],"PDUFA":["결정 예정","neutral"],"정책":["정책","neutral"],"전략":["전략","neutral"],"라이선스":["라이선스","purple"]}[x.kind]||[x.kind||"뉴스","neutral"]);
@@ -3648,10 +3655,11 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     if(!NEWS.length){sec.innerHTML=`<div class="nw-list"><div class="nw-empty">이슈를 불러오는 중입니다.</div></div>`;return}
     const hot=NEWS.filter(x=>x.hot).sort((a,b)=>a.hot-b.hot).slice(0,5);
     const nT=NEWS.filter(x=>x.cat==="trial").length,nW=NEWS.length-nT;
-    const list=NEWS.filter(x=>NF==="all"||x.cat===NF);
-    sec.innerHTML=`${hot.length?`<h3 class="nw-h">이번 주 핫 이슈</h3><div class="nw-hot">${hot.map((x,i)=>`<button type="button" class="nw-hc" data-nid="${E(x.id)}"><span class="nw-rank">${i+1}</span><span>${badge(x)}</span><b class="nw-t">${E(x.title)}</b><p class="nw-why">${E(x.why)}</p><span class="nw-d">${md(x.date)}</span></button>`).join("")}</div>`:""}
+    const toks=IQ.split(/\s+/).filter(Boolean),hay=x=>[x.title,x.why,x.co,x.asset,x.area,x.phase,x.kind,x.news_src,x.src].filter(Boolean).join(" ").toLowerCase();
+    const list=NEWS.filter(x=>(NF==="all"||x.cat===NF)&&toks.every(t=>hay(x).includes(t)));
+    sec.innerHTML=`${hot.length&&!IQ?`<h3 class="nw-h">이번 주 핫 이슈</h3><div class="nw-hot">${hot.map((x,i)=>`<button type="button" class="nw-hc" data-nid="${E(x.id)}"><span class="nw-rank">${i+1}</span><span>${badge(x)}</span><b class="nw-t">${E(x.title)}</b><p class="nw-why">${E(x.why)}</p><span class="nw-d">${md(x.date)}</span></button>`).join("")}</div>`:""}
     <div class="nw-chips" role="group" aria-label="이슈 분류">${[["all","전체",NEWS.length],["trial","임상 결과",nT],["news","업계 뉴스",nW]].map(([k,t,n])=>`<button type="button" data-nf="${k}" aria-pressed="${NF===k}">${t}<span class="nw-n">${n}</span></button>`).join("")}</div>
-    <div class="nw-list">${list.length?list.map(x=>`<article class="nw-row" tabindex="0" data-nid="${E(x.id)}"><div class="nw-top">${badge(x)}<span class="nw-d">${md(x.date)}</span></div><b class="nw-t">${E(x.title)}</b><p class="nw-why">${E(x.why)}</p>${meta(x)}</article>`).join(""):`<div class="nw-empty">해당하는 이슈가 없습니다.</div>`}</div>`;
+    <div class="nw-list">${list.length?list.map(x=>`<article class="nw-row" tabindex="0" data-nid="${E(x.id)}"><div class="nw-top">${badge(x)}<span class="nw-d">${md(x.date)}</span></div><b class="nw-t">${E(x.title)}</b><p class="nw-why">${E(x.why)}</p>${meta(x)}</article>`).join(""):`<div class="nw-empty">${IQ?"검색 결과가 없습니다.":"해당하는 이슈가 없습니다."}</div>`}</div>`;
     sec.querySelectorAll("[data-nf]").forEach(b=>b.onclick=()=>{NF=b.dataset.nf;draw()});
     {const w=sec.querySelector(".nw-chips");if(w){w.insertAdjacentHTML("afterbegin",`<span class="ind" aria-hidden="true"></span>`);const ind=w.firstElementChild;
       if(ILAST){ind.style.transition="none";ind.style.transform=`translateX(${ILAST[0]}px)`;ind.style.width=ILAST[1]+"px";ind.style.top=ILAST[2]+"px";ind.style.height=ILAST[3]+"px";ind.style.opacity="1";void ind.offsetWidth;ind.style.transition=""}
@@ -3660,6 +3668,11 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     if(IDESK()&&list.length){sec.insertAdjacentHTML("beforeend",`<aside class="dpane" id="isPane" aria-label="이슈 상세"></aside>`);if(!list.some(x=>x.id===ISEL))ISEL=list[0].id;openNews(ISEL)}
   }
   let ILAST=null;
+  {const q=$("isQ"),x=$("isX");let tm=0;
+    const go=()=>{IQ=(q.value||"").trim().toLowerCase();draw()};
+    if(q)q.addEventListener("input",()=>{if(x)x.hidden=!q.value;clearTimeout(tm);tm=setTimeout(go,120)});
+    if(x)x.onclick=()=>{q.value="";x.hidden=true;go();q.focus()};
+    const f=$("isForm");if(f)f.onsubmit=e=>{e.preventDefault();if(q)q.blur()}}
   function iInd(){const w=document.querySelector("#secIssue .nw-chips");if(!w||!w.offsetWidth)return;const b=w.querySelector('button[aria-pressed="true"]');if(!b)return;
     try{moveInd(w,b,false)}catch(e){}ILAST=[b.offsetLeft,b.offsetWidth,b.offsetTop,b.offsetHeight]}
   addEventListener("resize",iInd);new MutationObserver(()=>requestAnimationFrame(iInd)).observe(document.documentElement,{attributes:true,attributeFilter:["data-page"]});

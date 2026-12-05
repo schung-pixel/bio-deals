@@ -1,5 +1,5 @@
 // 신약 딜북 - 오프라인 캐시
-const VERSION = 'dealbook-2026-12-05-kbtap';
+const VERSION = 'dealbook-2026-12-05-issuesearch';
 const CORE = ['./', './index.html', './manifest.webmanifest', './data/deals.json', './data/runs.json', './data/fda.json', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
