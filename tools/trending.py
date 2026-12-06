@@ -1,4 +1,4 @@
-"""뉴스 탭 트렌딩: 최근 48시간 안에 서로 다른 매체 3곳 이상이 다룬 회사, 물질을 찾아 기사들을 사건 단위로 묶는다.
+"""뉴스 탭 트렌딩: 최근 72시간 안에 서로 다른 매체 3곳 이상이 다룬 회사, 물질을 찾아 기사들을 사건 단위로 묶는다.
 
 - 고유명사 사전: data/deals.json 의 licensor/licensee(영문)와 lr_ko/le_ko(국문), data/invest.json 의 company 를 별칭으로 쓴다.
 - 사전 밖 고유명사: 물질 코드(ABL001, HS-20122), INN 어미(-mab, -nib 등), 영문 제목의 대문자 단어를 함께 본다.
@@ -11,7 +11,7 @@ from datetime import timedelta
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-WINDOW_H = 48
+WINDOW_H = 72  # 12/6 48시간에서 늘림: 주말에는 48시간이면 기사 수가 적어 상자가 비었음
 MIN_SRC = 3
 MAX_TREND = 10
 

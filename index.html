@@ -1307,7 +1307,7 @@ html:not([data-page="news"]) #npanel,html:not([data-page="news"]) #nShade{displa
 .nw-chips>.ind{background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;z-index:0}
 .nw-chips>.ind::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:#3CC5A0}
 
-/* 뉴스 탭: 많이 다뤄지는 기사(48시간 안에 3개 이상 매체가 다룬 소식, 수집 스크립트의 trend) */
+/* 뉴스 탭: 많이 다뤄지는 기사(72시간 안에 3개 이상 매체가 다룬 소식, 수집 스크립트의 trend) */
 .ntr{background:var(--surface);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
 .ntr-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line2)}
 .ntr-h b{font-size:14.5px;display:flex;align-items:center;gap:7px;color:var(--ink)}
@@ -3843,7 +3843,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     if(!gs.length)return "";
     const show=TALL?gs:gs.slice(0,4);
     const rep=g=>[...g.xs].sort((a,b)=>{const pa=TPRI.indexOf(a.src),pb=TPRI.indexOf(b.src);return (pa<0?99:pa)-(pb<0?99:pb)})[0];
-    return `<section class="ntr" aria-label="많이 다뤄지는 기사"><div class="ntr-h"><b><i></i>많이 다뤄지는 기사 <small>48시간, 3개 매체 이상</small></b></div>`+
+    return `<section class="ntr" aria-label="많이 다뤄지는 기사"><div class="ntr-h"><b><i></i>많이 다뤄지는 기사 <small>72시간, 3개 매체 이상</small></b></div>`+
       show.map((g,i)=>{const r=rep(g),key=g.ids[0],op=TOPEN===key;
         return `<div class="ntr-r${op?" op":""}" tabindex="0" role="button" aria-expanded="${op}" data-tk="${E(key)}"><span class="rk">${i+1}</span><div style="min-width:0"><div class="ns-t">${E(r.title)}</div><div class="mt"><span class="ntr-n">${g.n}개 매체 ${g.xs.length}건</span><span class="ntr-lab">${E(g.label)}</span><span class="ntr-src">${E((g.srcs||[]).join(", "))}</span></div></div>`+
           (op?`<div class="ntr-sub">${g.xs.map(x=>DESK()?`<button type="button" data-tsel="${E(x.id)}"><em>${E(x.src)}</em>${E(x.title)}<span class="ns-tm">${E(rel(x.t))}</span></button>`:`<a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-tgo="${E(x.id)}"><em>${E(x.src)}</em>${E(x.title)}<span class="ns-tm">${E(rel(x.t))}</span></a>`).join("")}</div>`:"")+`</div>`}).join("")+(gs.length>4?`<button type="button" class="ntr-f" id="ntrAll" aria-expanded="${TALL}">${TALL?"접기 ▴":`전체 ${gs.length}건 펼치기 ▾`}</button>`:"")+`</section>`}
