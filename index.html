@@ -2533,6 +2533,66 @@ function taDeal(d){let s=taFromArea(d.area);if(!s.size)s=taFromText(d.indication
 function taFda(a){return taSort(taFromText(a.indication))}
 /* 투자: area 우선, 없거나 Multiple/Other면 파이프라인 적응증 */
 function taInv(a){let s=taFromArea(a.area);if(!s.size)s=taFromText((a.pipeline||[]).map(p=>p.indication).join(" "),a.lead_asset);if(!s.size)s=taFromText(a.about);return taSort(s)}
+/* ===== 뉴스, 이슈 자동 태그(12/9): 모달리티, 치료영역, 타겟. 거래, 승인, 투자 데이터의 물질명 사전 + 키워드 규칙 ===== */
+const NT={n:-1,re:null,dict:null,tre:null,tset:null,cache:new Map()};
+const NT_CODE=/^[A-Z][A-Z0-9]{0,5}-?\d{2,6}[A-Z]?$/,NT_INN=/^[a-z]{3,}(?:mab|nib|lisib|ciclib|cept|tide|glutide|tatide|siran|rsen|parib|vec|cel|leucel|degib|sertib|lutamide|platin|taxel|tecan|vedotin|deruxtecan|govitecan|rafenib|stat|gene|ase|dex|bart|mig|fusp)$/i;
+const NT_TSTOP=/^(undisclosed|미상|unknown|multiple|various|n\/?a|none|platform|other|-)/i;
+const NT_MOD=[
+ ["ADC",/\bADCs?\b|항체[- ]?약물[- ]?접합체|vedotin|deruxtecan|govitecan|\bDXd\b|mafodotin/i],
+ ["Multispecific Antibody",/이중\s?항체|삼중\s?항체|다중\s?항체|bispecific|trispecific|T세포\s?인게이저|T-cell engager|\bTCEs?\b/i],
+ ["Cell Therapy",/CAR-?T|CAR-?NK|세포\s?치료|cell therap|\bTILs?\b|TCR-T|줄기세포|stem cell|iPSC|NK세포/i],
+ ["Gene Editing",/유전자\s?(?:편집|교정|가위)|gene[- ]edit|CRISPR|base edit|염기\s?편집|prime edit/i],
+ ["Gene Therapy",/유전자\s?치료|gene therap|\bAAV\b|항암\s?바이러스|oncolytic/i],
+ ["Vaccine",/백신|vaccin/i],
+ ["RNA Therapeutics",/siRNA|RNAi|\bASOs?\b|안티센스|antisense|올리고뉴클레오타이드|oligonucleotide|\bmRNA\b(?!\s*(?:백신|vaccin))/i],
+ ["Radiopharmaceutical",/방사성\s?(?:의약품|리간드|동위원소)|radiopharm|radioligand|\bRLTs?\b|lutetium|actinium|\b177Lu|\b225Ac/i],
+ ["Protein Degrader",/PROTAC|프로탁|분자\s?접착제|molecular glue|단백질\s?분해|degrader|\bTPD\b/i],
+ ["Peptide",/펩타이드|펩티드|peptide|GLP-?1|인크레틴|incretin|amylin|아밀린/i],
+ ["Protein Therapeutic",/융합\s?단백|fusion protein|효소\s?대체|enzyme replacement|사이토카인|\bcytokines?\b|인슐린|\binsulin/i],
+ ["Antibody",/단일\s?클론|단클론|monoclonal|항체(?!\s?약물)|antibod/i],
+ ["Small Molecule",/저분자|small[- ]molecule|합성\s?신약|kinase inhibitor|키나아?제\s?억제|\bTKIs?\b/i],
+ ["Microbiome/Other",/마이크로바이옴|microbiome/i]];
+const ntEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function ntSplitT(t){return String(t||"").replace(/\([^)]*\)/g," ").split(/\s*(?:[;,\/+]|\bx\b|×| and | 및 )\s*/i).map(s=>s.replace(/\b(receptors?|agonists?|antagonists?|inhibitors?|targeting|targets?|ADCs?|bispecifics?|CAR-?T|CAR-?NK|degraders?|antibod(?:y|ies)|vaccines?|cells?|mRNA|siRNA|engagers?|platforms?)\b/gi," ").replace(/\s+/g," ").trim()).filter(s=>s.length>=2&&s.length<=24&&!NT_TSTOP.test(s)&&/[A-Za-z0-9]/.test(s)&&!/[가-힣]/.test(s))}
+/* 국내 기사는 약 이름을 한글로 쓰므로 주요 약물만 한글 별칭으로 직접 연결: [패턴, 타겟, 모달리티, 치료영역] */
+const NT_KO=[[/키트루다|펨브롤리주맙/,["PD-1"],"Antibody","항암"],[/옵디보|니볼루맙/,["PD-1"],"Antibody","항암"],[/임핀지|더발루맙/,["PD-L1"],"Antibody","항암"],[/티쎈트릭|아테졸리주맙/,["PD-L1"],"Antibody","항암"],
+ [/엔허투|트라스투주맙\s?데룩스테칸/,["HER2"],"ADC","항암"],[/허셉틴/,["HER2"],"Antibody","항암"],[/트로델비|사시투주맙/,["TROP2"],"ADC","항암"],[/다토로웨이|다토포타맙/,["TROP2"],"ADC","항암"],[/파드셉|엔포투맙/,["Nectin-4"],"ADC","항암"],
+ [/렉라자|레이저티닙/,["EGFR"],"Small Molecule","항암"],[/타그리소|오시머티닙/,["EGFR"],"Small Molecule","항암"],[/리브리반트|아미반타맙/,["EGFR","MET"],"Multispecific Antibody","항암"],[/빌로이|졸베툭시맙/,["CLDN18.2"],"Antibody","항암"],
+ [/엡킨리|엡코리타맙/,["CD20","CD3"],"Multispecific Antibody","항암"],[/컬럼비|글로피타맙/,["CD20","CD3"],"Multispecific Antibody","항암"],[/룬수미오|모수네투주맙/,["CD20","CD3"],"Multispecific Antibody","항암"],[/카빅티|실타캡타진/,["BCMA"],"Cell Therapy","항암"],
+ [/위고비|오젬픽|리벨서스|세마글루타이드/,["GLP-1"],"Peptide","대사·내분비"],[/마운자로|젭바운드|터제파타이드|티르제파타이드/,["GLP-1","GIP"],"Peptide","대사·내분비"],[/레타트루타이드/,["GLP-1","GIP","GCG"],"Peptide","대사·내분비"],[/오르포글리프론/,["GLP-1"],"Small Molecule","대사·내분비"],[/카그리세마|카그릴린타이드/,["Amylin","GLP-1"],"Peptide","대사·내분비"],
+ [/레켐비|레카네맙/,["Amyloid beta"],"Antibody","신경·정신"],[/키썬라|도나네맙/,["Amyloid beta"],"Antibody","신경·정신"],[/듀피젠트|두필루맙/,["IL-4Rα"],"Antibody","면역·염증"],[/스카이리치|리산키주맙/,["IL-23"],"Antibody","면역·염증"],[/린버크|유파다시티닙/,["JAK1"],"Small Molecule","면역·염증"]];
+function ntBuild(){
+  const n=(typeof ALL!=="undefined"?ALL.length:0)+(typeof FDA!=="undefined"?FDA.length:0)+(typeof INV!=="undefined"?INV.length:0);
+  if(n===NT.n)return;NT.n=n;NT.cache.clear();
+  const dict=new Map(),tset=new Set();
+  const put=(name,tg,mod,ta)=>{name=String(name||"").trim();if(name.length<4)return;const k=name.toLowerCase();
+    const e=dict.get(k)||{tg:new Set(),mod:new Set(),ta:new Set()};tg.forEach(t=>e.tg.add(t));if(mod&&mod!=="Microbiome/Other"&&mod!=="Discovery/AI Platform"&&mod!=="Delivery/Formulation Platform")e.mod.add(mod);(ta||[]).forEach(t=>{if(t!=="기타")e.ta.add(t)});dict.set(k,e)};
+  const names=s=>String(s||"").split(/[;,()+\/]|\s(?:and|및|\+)\s/).map(x=>x.trim()).flatMap(x=>{const w=x.split(/\s+/);return [x,w[0]]}).filter(x=>!/\s/.test(x)&&(NT_CODE.test(x)||NT_INN.test(x)));
+  (typeof ALL!=="undefined"?ALL:[]).forEach(d=>{const tg=ntSplitT(d.target);tg.forEach(t=>tset.add(t));const nm=[...new Set(names(d.asset).map(x=>x.toLowerCase()))];if(nm.length===1)put(nm[0],tg,d.modality?modL1(d.modality):"",d._ta)});
+  const tsx=[...tset].filter(t=>/[A-Z0-9]/.test(t)).sort((a,b)=>b.length-a.length),tsr=tsx.length?new RegExp("(?:^|[^A-Za-z0-9-])("+tsx.map(ntEsc).join("|")+")(?![A-Za-z0-9])","g"):null;
+  (typeof FDA!=="undefined"?FDA:[]).forEach(a=>{const tg=new Set();if(tsr){tsr.lastIndex=0;let m;while((m=tsr.exec(a.moa||"")))tg.add(m[1])}
+    [a.generic,a.brand].forEach(x=>{const w=String(x||"").trim().split(/\s+/)[0];if(!w||w.length<5)return;const k=w.toLowerCase(),e=dict.get(k);if(e&&a._mod){e.mod=new Set()}put(w,[...tg],a._mod,a._ta)})});
+  (typeof INV!=="undefined"?INV:[]).forEach(a=>{(a.pipeline||[]).forEach(p=>{const tg=ntSplitT(p.target);tg.forEach(t=>tset.add(t));names(p.name).forEach(x=>put(x,tg,"",[]))})});
+  NT.dict=dict;
+  const ks=[...dict.keys()].sort((a,b)=>b.length-a.length);
+  NT.re=ks.length?new RegExp("(?:^|[^A-Za-z0-9가-힣-])("+ks.map(ntEsc).join("|")+")(?![A-Za-z0-9-])","gi"):null;
+  const ts=[...tset].filter(t=>/[A-Z0-9]/.test(t)&&/^[A-Za-z0-9.\-αβγ ]+$/.test(t)&&!/^\d+$/.test(t)).sort((a,b)=>b.length-a.length);
+  NT.tset=ts;NT.tre=ts.length?new RegExp("(?:^|[^A-Za-z0-9-])("+ts.map(ntEsc).join("|")+")(?![A-Za-z0-9])","g"):null}
+/* 기사 하나의 태그: {mod:[], ta:[], tg:[], hay:"검색용 문자열"} */
+function ntTags(id,text){
+  ntBuild();const c=NT.cache.get(id);if(c)return c;
+  const s=String(text||""),mod=new Set(),ta=new Set(),tg=new Set(),hit=new Set();
+  NT_MOD.forEach(([k,re])=>{if(re.test(s))mod.add(k)});
+  if(mod.has("ADC")||mod.has("Multispecific Antibody"))mod.delete("Antibody");
+  taFromText(s.replace(/매출\s?신장|신장세|신장률|신장했|성장/g," ")).forEach(t=>ta.add(t));
+  if(NT.re){NT.re.lastIndex=0;let m;while((m=NT.re.exec(s))){const e=NT.dict.get(m[1].toLowerCase());if(!e)continue;hit.add(m[1]);e.tg.forEach(t=>tg.add(t));e.mod.forEach(t=>mod.add(t));e.ta.forEach(t=>ta.add(t))}}
+  if(NT.tre){NT.tre.lastIndex=0;let m;while((m=NT.tre.exec(s)))tg.add(m[1])}
+  NT_KO.forEach(([re,t,md,a])=>{const m=s.match(re);if(m){hit.add(m[0]);t.forEach(x=>tg.add(x));mod.add(md);ta.add(a)}});
+  if(mod.has("ADC")||mod.has("Multispecific Antibody"))mod.delete("Antibody");
+  ta.delete("기타");
+  const r={mod:MOD_ORDER.filter(k=>mod.has(k)),ta:TA_ORDER.filter(k=>ta.has(k)),tg:[...tg],
+    hay:[...tg,...hit,...[...mod].map(k=>k+" "+(MOD_KO[k]||"")),...ta].join(" ").toLowerCase()};
+  NT.cache.set(id,r);return r}
 let lastFocus=null;
 function termsBlock(d){
   const rows=[["선급금",d.t_upfront],["마일스톤",d.t_miles],["총 계약규모",d.t_total],["지분투자",d.t_equity],["로열티",d.t_royalty],["계약 범위",d.t_scope]].filter(r=>r[1]);
@@ -3710,7 +3770,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     if(!NEWS.length){sec.innerHTML=`<div class="nw-list"><div class="nw-empty">이슈를 불러오는 중입니다.</div></div>`;return}
     const hot=NEWS.filter(x=>x.hot).sort((a,b)=>a.hot-b.hot).slice(0,5);
     const nT=NEWS.filter(x=>x.cat==="trial").length,nW=NEWS.length-nT;
-    const toks=IQ.split(/\s+/).filter(Boolean),hay=x=>[x.title,x.why,x.co,x.asset,x.area,x.phase,x.kind,x.news_src,x.src].filter(Boolean).join(" ").toLowerCase();
+    const toks=IQ.split(/\s+/).filter(Boolean),itx=x=>ntTags("i:"+x.id,[x.title,x.asset,x.area,x.why].filter(Boolean).join(" ")),hay=x=>[x.title,x.why,x.co,x.asset,x.area,x.phase,x.kind,x.news_src,x.src,itx(x).hay].filter(Boolean).join(" ").toLowerCase();
     const list=NEWS.filter(x=>(NF==="all"||x.cat===NF)&&toks.every(t=>hay(x).includes(t)));
     sec.innerHTML=`${hot.length&&!IQ?`<h3 class="nw-h">이번 주 핫 이슈</h3><div class="nw-hot">${hot.map((x,i)=>`<button type="button" class="nw-hc" data-nid="${E(x.id)}"><span class="nw-rank">${i+1}</span><span>${badge(x)}</span><b class="nw-t">${E(x.title)}</b><p class="nw-why">${E(x.why)}</p><span class="nw-d">${md(x.date)}</span></button>`).join("")}</div>`:""}
     <div class="nw-chips" role="group" aria-label="이슈 분류">${[["all","전체",NEWS.length],["trial","임상 결과",nT],["news","업계 뉴스",nW]].map(([k,t,n])=>`<button type="button" data-nf="${k}" aria-pressed="${NF===k}">${t}<span class="nw-n">${n}</span></button>`).join("")}</div>
@@ -3802,7 +3862,8 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   const kst=t=>new Date(String(t).slice(0,16)+":00+09:00");
   function rel(t){const m=Math.round((Date.now()-kst(t))/6e4);if(!(m>=0))return String(t).slice(11,16);return m<1?"방금":m<60?`${m}분 전`:m<1440?`${Math.floor(m/60)}시간 전`:String(t).slice(11,16)}
   function dayLabel(k){const t=new Date(),y=new Date(Date.now()-864e5),p=k.split("-"),md=`${+p[1]}월 ${+p[2]}일`;return k===ymd(t)?`오늘 ${md}`:k===ymd(y)?`어제 ${md}`:md}
-  const inQ=x=>!Q||(x.title+" "+x.src+" "+(x.d||"")).toLowerCase().includes(Q);
+  const ntx=x=>ntTags("n:"+x.id,x.title+" "+(x.d||""));
+  const inQ=x=>!Q||(x.title+" "+x.src+" "+(x.d||"")+" "+ntx(x).hay).toLowerCase().includes(Q);
   function row(x){const op=!DESK()&&OPEN===x.id,st=isStar(x.id);
     return `<article class="ns-row${READ.has(x.id)?" rd":""}${op?" op":""}${DESK()&&SEL===x.id?" dsel":""}" tabindex="0" data-nid="${E(x.id)}" aria-expanded="${op}"><div class="ns-t">${E(x.title)}</div><div class="ns-mt"><span class="nw-b nw-b-${CB[x.cat]||"neutral"}">${E(x.cat)}</span><span class="ns-src">${E(x.src)}</span><span class="ns-tm" title="${E(String(x.t).replace("T"," "))}">${E(rel(x.t))}</span>${st&&!op?`<span class="ns-star" aria-label="별표">${SVGS(true)}</span>`:""}</div>`+
       (op?`<div class="ns-ex${x.d?"":" none"}">${x.d?E(x.d)+(/[.!?다”"’)\]]$/.test(x.d.trim())?"":"…"):"이 매체는 요약을 제공하지 않습니다. 원문에서 확인해 주세요."}</div><div class="ns-ac"><a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-go>원문 보기 ›</a><button type="button" data-star aria-pressed="${st}">${SVGS(st)}${st?"별표 해제":"별표"}</button></div>`:"")+`</article>`}
