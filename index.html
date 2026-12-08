@@ -2286,7 +2286,7 @@ function miniCard(d){
     <div class="meta"><span class="num">${esc(d.date)}</span>${stTag(d)}<span style="margin-left:auto">${star(d)}</span></div>
     <div class="who">${party(d,"lr",true)}${party(d,"le",true)}</div>
     <div class="an">${esc(d.asset||"물질 비공개")}</div>${drugLine(d)}
-    <div class="tags">${stageTag(d)}${modPill(d.modality,d.mod_sub,d.platform==="Y"?"plat":"",d.mod_multi)}</div>
+    <div class="tags">${stageTag(d)}${modPill(d.modality,d.mod_sub,"",d.mod_multi)}${d.platform==="Y"?'<span class="tag plat">플랫폼</span>':""}</div>
     <div class="money"><span><span class="lab">총액</span><b>${d.total==null?"–":"$"+fmtM(d.total)+(d.total>=10000?"":"M")}</b></span><span class="${d.upfront==null?"":"up"}"><span class="lab">Upfront</span><b>${d.upfront==null?"비공개":"$"+fmt(d.upfront,d.upfront<10?1:0)+"M"}</b></span></div>
   </div>`;
 }
@@ -2384,7 +2384,7 @@ function drawList(){
       <div class="who">${party(d,"lr",true)}${party(d,"le",true)}</div>
       <div class="drug"><span class="an">${esc(d.asset||"물질 비공개")}</span>${cardDrug(d)}</div>
       ${MODE&&MODE.why&&MODE.why[d.id]?`<div class="why">↳ ${esc(MODE.why[d.id])}</div>`:""}${!MODE&&d._near?`<div class="why near">≈ ${esc(d._near)}만 다름</div>`:""}
-      <div class="tags">${stageTag(d)}${modPill(d.modality,d.mod_sub,d.platform==="Y"?"plat":"",d.mod_multi)}${d.platform==="Y"?'<span class="tag plat">플랫폼</span>':""}${fdaTag(d)}</div>
+      <div class="tags">${stageTag(d)}${modPill(d.modality,d.mod_sub,"",d.mod_multi)}${d.platform==="Y"?'<span class="tag plat">플랫폼</span>':""}${fdaTag(d)}</div>
       <div class="money"><span><span class="lab">총액</span><b>${d.total==null?"–":"$"+fmtM(d.total)+(d.total>=10000?"":"M")}</b></span><span class="up"><span class="lab">Upfront</span><b>${d.upfront==null?"비공개":"$"+fmt(d.upfront,d.upfront<10?1:0)+"M"}</b>${d.ratio==null?"":` <span class="hint">(${fmt(d.ratio*100,1)}%)</span>`}</span>${qaTag(d)}</div>
     </article>`).join("");
   }else{
