@@ -1297,6 +1297,18 @@ html:not([data-page="news"]) #npanel,html:not([data-page="news"]) #nShade{displa
 .ntr-sub a:hover,.ntr-sub button:hover,.ntr-sub a:focus-visible,.ntr-sub button:focus-visible{background:var(--surface)}
 .ntr-sub em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--accent);margin-right:6px}
 .ntr-sub .ns-tm{margin-left:6px}
+.ntr-v{grid-column:2;margin-top:10px;min-width:0}
+.ntr-ch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.ntr-ch::-webkit-scrollbar{display:none}
+.ntr-ch button{flex:none;height:32px;display:inline-flex;align-items:center;gap:4px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.ntr-ch button small{font-size:11px;font-weight:500;color:var(--faint)}
+.ntr-ch button[aria-selected="true"]{border-color:var(--accent);color:var(--accent);background:var(--surface2)}
+.ntr-ch button:focus-visible,.ntr-vm button:focus-visible{outline:2px solid #3CC5A0;outline-offset:2px}
+.ntr-vt{font-size:14.5px;font-weight:700;line-height:1.45;margin-top:12px;color:var(--ink)}
+.ntr-vm{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11.5px;color:var(--faint)}
+.ntr-vm span:first-child{font-weight:700;color:var(--accent)}
+.ntr-vm button{margin-left:auto;border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--accent);padding:4px 0;cursor:pointer}
+.ntr-v .ns-ex{margin-top:8px}
 
 /* 데스크탑(821px 이상): 뉴스, 이슈 목록 + 오른쪽 미리보기 칸 */
 .dpane{display:none}
@@ -3729,7 +3741,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
 (function(){
   const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   try{PAGE_OF.secNews="news";PAGE_TAB.news="secNews";PAGE_NAME.news="뉴스"}catch(e){return}
-  let FEED=[],FUPD=null,SRCS=[],RG="all",CATS=new Set(),PEND=null,STARV=false,Q="",LIM=60,OPEN=null,MSG="",LOADED=0,BUSY=false,SEL=null,SHOWN=[],TREND=[],TALL=false,TOPEN=null;
+  let FEED=[],FUPD=null,SRCS=[],RG="all",CATS=new Set(),PEND=null,STARV=false,Q="",LIM=60,OPEN=null,MSG="",LOADED=0,BUSY=false,SEL=null,SHOWN=[],TREND=[],TALL=false,TOPEN=null,TSRC=null,TIDX=0;
   const DESK=()=>matchMedia("(min-width:821px)").matches;
   const CAN_RF=!(window.claude&&typeof claude.use==="function");
   const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
@@ -3794,24 +3806,36 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;if(!$("sheet").hidden)return;const p=$("npanel");if(p&&!p.hidden)return;
     const i=SHOWN.findIndex(y=>y.id===SEL),d=(e.key==="ArrowDown"||e.key==="j")?1:-1,n=SHOWN[i+d];if(!n)return;e.preventDefault();pick(n.id,true)});
   {let wasD=DESK();addEventListener("resize",()=>{const d=DESK();if(d!==wasD){wasD=d;OPEN=null;draw()}})}
-  const TPRI=["Endpoints","STAT","Fierce Biotech","Fierce Pharma","BioPharma Dive","더바이오","히트뉴스"];
+  // 매체 영향력 순서(12/9 사용자 지정 방식): 해외 전문지 → 국내 전문지. 대표 기사와 펼침 칩 순서에 씀
+  const TPRI=["Endpoints","STAT","Fierce Biotech","Fierce Pharma","BioPharma Dive","바이오스펙테이터","데일리팜","히트뉴스","메디파나뉴스","더바이오","팜뉴스","KoreaBiomed","바이오타임즈"];
+  const tpri=s=>{const i=TPRI.indexOf(s);return i<0?99:i};
   function trendBox(){
     if(STARV||Q||!TREND.length)return "";
     const byId={};FEED.forEach(x=>byId[x.id]=x);
     const gs=TREND.map(g=>({...g,xs:(g.ids||[]).map(i=>byId[i]).filter(Boolean)})).filter(g=>g.xs.length&&(RG==="all"||g.xs.some(x=>x.rg===RG))&&(!CATS.size||g.xs.some(x=>inCat(x,CATS))));
     if(!gs.length)return "";
     const show=TALL?gs:gs.slice(0,4);
-    const rep=g=>[...g.xs].sort((a,b)=>{const pa=TPRI.indexOf(a.src),pb=TPRI.indexOf(b.src);return (pa<0?99:pa)-(pb<0?99:pb)})[0];
+    const rep=g=>[...g.xs].sort((a,b)=>tpri(a.src)-tpri(b.src)||String(b.t).localeCompare(String(a.t)))[0];
+    const view=g=>{const srcs=[...new Set(g.xs.map(x=>x.src))].sort((a,b)=>tpri(a)-tpri(b));const cur=srcs.includes(TSRC)?TSRC:srcs[0];
+      const arts=g.xs.filter(x=>x.src===cur).sort((a,b)=>String(b.t).localeCompare(String(a.t)));const k=Math.min(TIDX,arts.length-1),x=arts[k],st=isStar(x.id);
+      return `<div class="ntr-v"><div class="ntr-ch" role="tablist" aria-label="매체">${srcs.map(sr=>{const n=g.xs.filter(y=>y.src===sr).length;return `<button type="button" role="tab" data-tsrc="${E(sr)}" aria-selected="${sr===cur}">${E(sr)}${n>1?`<small>${n}</small>`:""}</button>`}).join("")}</div>`+
+        `<div class="ntr-vt">${E(x.title)}</div><div class="ntr-vm"><span>${E(x.src)}</span><span>${E(rel(x.t))}</span>${arts.length>1?`<button type="button" data-tnext aria-label="같은 매체 다음 기사">${k+1}/${arts.length} ›</button>`:""}</div>`+
+        `<div class="ns-ex${x.d?"":" none"}">${x.d?E(x.d)+(/[.!?다”"’)\]]$/.test(x.d.trim())?"":"…"):"이 매체는 요약을 제공하지 않습니다. 원문에서 확인해 주세요."}</div><div class="ns-ac"><a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-tgo="${E(x.id)}">원문 보기 ›</a><button type="button" data-tstar="${E(x.id)}" aria-pressed="${st}">${SVGS(st)}${st?"별표 해제":"별표"}</button></div></div>`};
     return `<section class="ntr" aria-label="많이 다뤄지는 기사"><div class="ntr-h"><b><i></i>많이 다뤄지는 기사 <small>72시간, 3개 매체 이상</small></b></div>`+
       show.map((g,i)=>{const r=rep(g),key=g.ids[0],op=TOPEN===key;
-        return `<div class="ntr-r${op?" op":""}" tabindex="0" role="button" aria-expanded="${op}" data-tk="${E(key)}"><span class="rk">${i+1}</span><div style="min-width:0"><div class="ns-t">${E(r.title)}</div><div class="mt"><span class="ntr-n">${g.n}개 매체 ${g.xs.length}건</span><span class="ntr-lab">${E(g.label)}</span><span class="ntr-src">${E((g.srcs||[]).join(", "))}</span></div></div>`+
-          (op?`<div class="ntr-sub">${g.xs.map(x=>DESK()?`<button type="button" data-tsel="${E(x.id)}"><em>${E(x.src)}</em>${E(x.title)}<span class="ns-tm">${E(rel(x.t))}</span></button>`:`<a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-tgo="${E(x.id)}"><em>${E(x.src)}</em>${E(x.title)}<span class="ns-tm">${E(rel(x.t))}</span></a>`).join("")}</div>`:"")+`</div>`}).join("")+(gs.length>4?`<button type="button" class="ntr-f" id="ntrAll" aria-expanded="${TALL}">${TALL?"접기 ▴":`전체 ${gs.length}건 펼치기 ▾`}</button>`:"")+`</section>`}
+        return `<div class="ntr-r${op?" op":""}" tabindex="0" role="button" aria-expanded="${op}" data-tk="${E(key)}"><span class="rk">${i+1}</span><div style="min-width:0"><div class="ns-t">${E(r.title)}</div><div class="mt"><span class="ntr-n">${g.n}개 매체 ${g.xs.length}건</span><span class="ntr-lab">${E(g.label)}</span><span class="ntr-src">${E((g.srcs||[]).slice().sort((a,b)=>tpri(a)-tpri(b)).join(", "))}</span></div></div>`+
+          (op?(DESK()?`<div class="ntr-sub">${g.xs.map(x=>DESK()?`<button type="button" data-tsel="${E(x.id)}"><em>${E(x.src)}</em>${E(x.title)}<span class="ns-tm">${E(rel(x.t))}</span></button>`:`<a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-tgo="${E(x.id)}"><em>${E(x.src)}</em>${E(x.title)}<span class="ns-tm">${E(rel(x.t))}</span></a>`).join("")}</div>`:view(g)):"")+`</div>`}).join("")+(gs.length>4?`<button type="button" class="ntr-f" id="ntrAll" aria-expanded="${TALL}">${TALL?"접기 ▴":`전체 ${gs.length}건 펼치기 ▾`}</button>`:"")+`</section>`}
   function bindTrend(sec){
     const all=sec.querySelector("#ntrAll");if(all)all.onclick=()=>{const was=TALL;TALL=!TALL;draw();if(was){const s=document.querySelector(".ntr");if(s&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:"start"})}};
-    sec.querySelectorAll(".ntr-r").forEach(el=>{const tog=()=>{TOPEN=TOPEN===el.dataset.tk?null:el.dataset.tk;draw()};
-      el.onclick=e=>{if(e.target.closest("[data-tgo],[data-tsel]"))return;tog()};
+    sec.querySelectorAll(".ntr-r").forEach(el=>{const tog=()=>{TOPEN=TOPEN===el.dataset.tk?null:el.dataset.tk;TSRC=null;TIDX=0;draw()};
+      el.onclick=e=>{if(e.target.closest("[data-tgo],[data-tsel],.ntr-v"))return;tog()};
       el.onkeydown=e=>{if(e.target!==el)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}}});
     sec.querySelectorAll("[data-tgo]").forEach(a=>a.onclick=()=>{READ.add(a.dataset.tgo);saveRead()});
+    sec.querySelectorAll("[data-tsrc]").forEach(b=>b.onclick=()=>{TSRC=b.dataset.tsrc;TIDX=0;draw()});
+    sec.querySelectorAll("[data-tnext]").forEach(b=>b.onclick=()=>{TIDX++;const m=b.textContent.match(/\/(\d+)/);if(m&&TIDX>=+m[1])TIDX=0;draw()});
+    sec.querySelectorAll("[data-tstar]").forEach(b=>b.onclick=()=>{const id=b.dataset.tstar,it=FEED.find(y=>y.id===id)||STAR.find(y=>y.id===id);if(!it)return;
+      if(isStar(id))STAR=STAR.filter(y=>y.id!==id);else STAR.unshift({id:it.id,rg:it.rg,src:it.src,t:it.t,cat:it.cat,title:it.title,url:it.url,d:it.d||""});saveStar();draw()});
+    {const ch=sec.querySelector(".ntr-ch"),on=ch&&ch.querySelector('[aria-selected="true"]');if(on)ch.scrollLeft=Math.max(0,on.offsetLeft-ch.offsetLeft-14)}
     sec.querySelectorAll("[data-tsel]").forEach(b=>b.onclick=()=>{const id=b.dataset.tsel,x=FEED.find(y=>y.id===id);if(x&&((RG!=="all"&&x.rg!==RG)||(CATS.size&&!inCat(x,CATS)))){RG="all";CATS=new Set()}pick(id,true)});
   }
   function bind(sec,list){bindTrend(sec);
