@@ -1431,6 +1431,32 @@ html:not([data-page="news"]):not([data-page="deals"]):not([data-page="fda"]):not
 .sumbar button{height:30px;padding:0 12px;border-radius:999px;border:0;background:var(--accent-soft);color:var(--accent);font:inherit;font-size:12.5px;font-weight:700}
 .srow[data-pg] .sbox .sfbtn .cnt{display:none!important}
 }
+
+/* 데스크탑 거래, 투자, 승인(시안 A, 12/9): 필터는 필터 버튼 아래 말풍선, 목록 옆 오른쪽 상세 칸 */
+.dlhost{display:none}
+.lsplit{display:contents}
+@media (min-width:821px){
+html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] .main{grid-template-columns:minmax(0,1fr)!important}
+#fpanel:not(.dpop),#ffpanel:not(.dpop),#ipanel:not(.dpop){display:none!important}
+#fBtn,#ffBtn,#iBtn{display:flex!important}
+.fpanel.dpop{display:grid!important;position:fixed!important;z-index:60!important;top:var(--dpt,150px)!important;right:var(--dpr,24px)!important;left:auto!important;bottom:auto!important;width:min(660px,calc(100vw - 48px))!important;max-height:calc(100vh - var(--dpt,150px) - 20px)!important;border-radius:16px!important;box-shadow:0 18px 48px rgba(20,27,74,.24)!important;animation:dpopin .16s ease-out}
+.fpanel.dpop .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+@keyframes dpopin{from{opacity:0;transform:translateY(-6px)}}
+.lsplit{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,38vw,520px);gap:20px;align-items:start}
+.lsplit table.deals,.lsplit .ledger .scroll{display:none!important}
+.lsplit .cards{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;padding:0!important}
+.lsplit .icards{display:block!important}
+.lsplit .cards .card,.lsplit .icards .card{border:0!important;border-bottom:1px solid var(--line2)!important;border-radius:0!important;cursor:pointer}
+.lsplit .card.dsel{background:var(--accent-soft)!important;box-shadow:inset 3px 0 0 #3CC5A0}
+.dlhost{display:flex;flex-direction:column;position:sticky;top:88px;height:calc(100vh - 108px);min-width:0}
+.dlhost .dlempty{padding:28px 22px;color:var(--faint);font-size:13.5px;background:var(--surface);border:1px solid var(--line2);border-radius:14px}
+.dlhost:has(>.sheet:not([hidden])) .dlempty{display:none}
+#sheet.inpane{position:relative!important;inset:auto!important;transform:none!important;width:auto!important;max-height:none!important;flex:1 1 auto;min-height:0;z-index:auto!important;box-shadow:none!important;border:1px solid var(--line2);border-radius:14px!important;animation:none!important}
+#sheet.inpane .sheet-head{border-radius:14px 14px 0 0}
+#sheet.inpane .sbody{padding:16px 22px 22px}
+.dlhost{container-type:inline-size}
+@container (max-width:500px){#sheet.inpane .terms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -1854,7 +1880,7 @@ const evType=e=>e.type==="권리반환·종료"&&e.partial?"일부 반환":e.typ
 const EVT={ret:["권리반환·종료"],stop:["개발 중단"],down:["우선순위 하향"],appr:["허가"],opt:["옵션 행사","계약 확장"],acq:["인수"]};
 const hasEv=(d,k)=>(d.events||[]).some(e=>EVT[k].includes(e.type));
 const isPhone=()=>matchMedia("(max-width:820px)").matches;
-const useCards=()=>matchMedia("(max-width:1180px)").matches;
+const useCards=()=>matchMedia("(max-width:1180px)").matches||matchMedia("(min-width:821px)").matches;
 
 /* environment hooks: the hosting page may replace these */
 let saveCSV=(text,filename)=>{const blob=new Blob([text],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
@@ -4045,6 +4071,52 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     const x=document.createElement("button");x.type="button";x.className="btn sact-x";x.textContent="닫기";x.onclick=()=>closeSheet();
     bar.appendChild(x);s.appendChild(bar)};
   new MutationObserver(dock).observe(s,{childList:true,attributes:true,attributeFilter:["hidden"]});
+})();
+</script>
+<script>
+/* 데스크탑(821px 이상) 거래, 투자, 승인 탭(시안 A, 12/9): 필터 버튼을 누르면 버튼 아래 말풍선으로 필터가 뜨고, 목록 카드를 누르면 같은 상세(#sheet)를 목록 오른쪽 칸(.dlhost)에 띄움. 휴대폰은 기존 그대로 */
+(function(){
+  const H=document.documentElement,DK=()=>matchMedia("(min-width:821px)").matches;
+  const PG={deals:{sec:"secList",p:"fpanel",b:"fBtn",op:"openSheet",li:"#cards [data-i]",k:"i",V:()=>VIEW},
+            fda:{sec:"secFda",p:"ffpanel",b:"ffBtn",op:"openFda",li:"#fcards [data-fi]",k:"fi",V:()=>FVIEW},
+            inv:{sec:"secInv",p:"ipanel",b:"iBtn",op:"openInv",li:"#icards [data-ii]",k:"ii",V:()=>IVIEW}};
+  const pg=()=>H.dataset.page||"deals",on=()=>DK()&&!!PG[pg()];
+  const s=$("sheet"),home=s.parentNode,nxt=s.nextSibling;if(!s)return;
+  for(const k in PG){const sec=$(PG[k].sec);if(!sec)continue;const w=document.createElement("div");w.className="lsplit";w.dataset.pg=k;sec.parentNode.insertBefore(w,sec);w.appendChild(sec);
+    const h=document.createElement("aside");h.className="dlhost";h.setAttribute("aria-label","상세 보기");h.innerHTML='<div class="dlempty">목록에서 항목을 고르면 상세가 여기에 보입니다.</div>';w.appendChild(h);PG[k].h=h}
+  let IN=false;const LAST={},SEL={};
+  const _ls=lockSync;window.lockSync=function(){_ls.apply(this,arguments);if(IN&&!isPhone())H.classList.remove("lock")};
+  const toPane=()=>{const h=PG[pg()].h;if(s.parentNode!==h)h.appendChild(s);s.classList.add("inpane");IN=true};
+  const toModal=()=>{if(!IN)return;IN=false;s.classList.remove("inpane");home.insertBefore(s,nxt&&nxt.parentNode===home?nxt:null);s.hidden=true;$("sheetBg").hidden=true;lockSync()};
+  const mark=()=>{const k=pg(),c=PG[k];if(!c)return;let V;try{V=c.V()}catch(e){return}document.querySelectorAll(c.li).forEach(el=>el.classList.toggle("dsel",!!SEL[k]&&V[+el.dataset[c.k]]===SEL[k]))};
+  for(const k in PG){const name=PG[k].op,f=window[name];if(typeof f!=="function")continue;
+    window[name]=function(){if(!on()){if(IN)toModal();return f.apply(this,arguments)}
+      const ae=document.activeElement,y=scrollY,inner=!!(ae&&s.contains(ae)&&s.classList.contains("inpane"));
+      if(!inner){try{SHEET_STACK.length=0}catch(e){}}
+      toPane();s.hidden=false;const r=f.apply(this,arguments);s.hidden=false;$("sheetBg").hidden=true;lockSync();
+      const p=pg(),a=[...arguments];LAST[p]=()=>window[name].apply(null,a);if(name===PG[p].op)SEL[p]=a[0];mark();
+      if(scrollY!==y)scrollTo(0,y);if(!inner&&ae&&ae!==document.body&&ae.focus)ae.focus({preventScroll:true});return r}}
+  const _cs=closeSheet;window.closeSheet=function(){if(IN&&on()&&!s.hidden)return;const r=_cs.apply(this,arguments);if(on()&&!IN)setTimeout(()=>{if(on()&&!IN&&s.hidden)show()},0);return r};
+  if(typeof window.openInfo==="function"){const _oi=window.openInfo;window.openInfo=function(){if(IN)toModal();return _oi.apply(this,arguments)}}
+  function show(){if(!on()){if(IN)toModal();return}const k=pg(),c=PG[k];if(IN&&s.parentNode===c.h&&!s.hidden){mark();return}
+    if(!IN&&!s.hidden)return;
+    if(LAST[k]){LAST[k]();return}let V=[];try{V=c.V()||[]}catch(e){}if(V.length){window[c.op](V[0]);return}if(IN)toModal()}
+  /* 필터 말풍선 */
+  let OP=null;
+  const pos=()=>{if(!OP)return;const b=$(PG[OP].b),r=b.getBoundingClientRect();H.style.setProperty("--dpt",Math.round(Math.max(r.bottom+10,76))+"px");H.style.setProperty("--dpr",Math.round(Math.max(innerWidth-r.right-8,16))+"px")};
+  const closeP=()=>{if(!OP)return;const c=PG[OP];$(c.p).classList.remove("dpop");$(c.b).setAttribute("aria-expanded","false");OP=null};
+  const openP=k=>{if(OP===k)return;closeP();OP=k;pos();const c=PG[k];$(c.p).classList.add("dpop");$(c.b).setAttribute("aria-expanded","true");$(c.p).scrollTop=0};
+  for(const k in PG){const b=$(PG[k].b);if(b)b.addEventListener("click",e=>{if(!DK())return;e.stopImmediatePropagation();e.preventDefault();OP===k?closeP():openP(k)},true)}
+  [["openPanel","deals"],["openFPanel","fda"],["openIPanel","inv"]].forEach(([n,k])=>{const f=window[n];if(typeof f==="function")window[n]=function(){if(DK())return openP(k);return f.apply(this,arguments)}});
+  [["closePanel","deals"],["closeFPanel","fda"],["closeIPanel","inv"]].forEach(([n,k])=>{const f=window[n];if(typeof f==="function")window[n]=function(){if(DK()&&OP===k)closeP();return f.apply(this,arguments)}});
+  document.addEventListener("pointerdown",e=>{if(!OP)return;const t=e.target;if(t.closest&&t.closest(".fpanel.dpop,.dd-menu,#"+PG[OP].b))return;closeP()},true);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&OP){closeP();e.stopImmediatePropagation()}},true);
+  addEventListener("scroll",()=>{if(OP)requestAnimationFrame(pos)},{passive:true});addEventListener("resize",()=>{if(OP)pos()});
+  /* 전환과 목록 갱신 */
+  new MutationObserver(()=>{closeP();requestAnimationFrame(show)}).observe(H,{attributes:true,attributeFilter:["data-page"]});
+  ["cards","fcards","icards"].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>requestAnimationFrame(()=>{mark();if(on()&&!(IN&&s.parentNode===PG[pg()].h))show()})).observe(el,{childList:true})});
+  matchMedia("(min-width:821px)").addEventListener("change",()=>{closeP();if(!DK()){if(IN)toModal()}else requestAnimationFrame(show)});
+  requestAnimationFrame(show);
 })();
 </script>
 </body></html>
