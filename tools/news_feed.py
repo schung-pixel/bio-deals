@@ -285,6 +285,11 @@ def main():
     except Exception as e:  # 트렌딩 계산이 실패해도 수집 결과는 저장
         print(f"트렌딩 계산 실패 {e}", file=sys.stderr)
         trend = []
+    try:  # 다른 매체가 같은 사건을 제목만 바꿔 낸 기사는 dup 으로 표시(앱 목록에서 숨김, 트렌딩 계산 뒤에 해서 매체 수는 그대로)
+        from dedup import mark as dedup_mark
+        print(f"중복 기사 {dedup_mark(uniq[:MAX_ITEMS])}건 표시")
+    except Exception as e:
+        print(f"중복 판정 실패 {e}", file=sys.stderr)
     data = {
         "updated": now.strftime("%Y-%m-%dT%H:%M+09:00"),
         "trend": trend,
