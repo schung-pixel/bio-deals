@@ -1374,10 +1374,8 @@ html[data-page="news"] #secNews>.dpane{grid-column:2;grid-row:1/span 400}
 #isPane .sbody{overflow:visible!important;max-height:none!important;padding:16px 24px 22px}
 }
 
-/* 뉴스 탭: 펼쳐 보기(요약, 읽음, 별표) */
-.ns-row{position:relative;padding-left:26px!important;cursor:pointer}
-.ns-row::before{content:"";position:absolute;left:11px;top:19px;width:7px;height:7px;border-radius:50%;background:#3CC5A0}
-.ns-row.rd::before{display:none}
+/* 뉴스 탭: 펼쳐 보기(요약, 별표) */
+.ns-row{position:relative;cursor:pointer}
 .ns-row.op{background:var(--surface)}
 .ns-ex{margin-top:10px;font-size:14.5px;line-height:1.7;color:var(--ink);background:var(--surface2);border-left:3px solid #3CC5A0;border-radius:4px 10px 10px 4px;padding:11px 13px;word-break:keep-all;overflow-wrap:anywhere}
 .ns-ex.none{color:var(--faint);font-size:12.5px;border-left-color:var(--line);line-height:1.6}
@@ -3878,7 +3876,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
 })();
 </script>
 <script>
-/* 뉴스 탭: 국내외 바이오 전문지 RSS 헤드라인(GitHub Actions 가 매시 data/feed.json 갱신). 줄을 누르면 요약과 원문, 별표가 펼쳐짐. 읽음과 별표는 이 기기에만 저장 */
+/* 뉴스 탭: 국내외 바이오 전문지 RSS 헤드라인(GitHub Actions 가 매시 data/feed.json 갱신). 줄을 누르면 요약과 원문, 별표가 펼쳐짐. 별표는 이 기기에만 저장 */
 (function(){
   const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   try{PAGE_OF.secNews="news";PAGE_TAB.news="secNews";PAGE_NAME.news="뉴스"}catch(e){return}
@@ -3887,14 +3885,12 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   const CAN_RF=!(window.claude&&typeof claude.use==="function");
   const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
   const SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-  const READ=new Set(LS("dealbook.news.read")||[]);
+  try{localStorage.removeItem("dealbook.news.read")}catch(e){}
   let STAR=LS("dealbook.news.star")||[];
-  const saveRead=()=>SV("dealbook.news.read",[...READ].slice(-3000));
   const saveStar=()=>SV("dealbook.news.star",STAR.slice(0,300));
   const isStar=id=>STAR.some(s=>s.id===id);
-  /* 다른 매체가 같은 사건을 다룬 중복 기사(수집 스크립트 dedup.py 의 dup)는 목록에서 숨기고, 묶인 기사 중 하나라도 읽었으면 읽음 */
+  /* 다른 매체가 같은 사건을 다룬 중복 기사(수집 스크립트 dedup.py 의 dup)는 목록에서 숨김 */
   let DUPS={},HID=new Set();
-  const isRd=x=>READ.has(x.id)||(DUPS[x.id]||[]).some(i=>READ.has(i));
   const vis=()=>FEED.filter(x=>!HID.has(x.id));
   const CB={"딜":"purple","임상":"good","허가":"info","규제":"info","투자":"warn","상장":"warn","업계":"neutral","시장":"neutral"};
   const GRP={"deal":["딜"],"trial":["임상"],"reg":["허가","규제"],"fund":["투자","상장"],"etc":["업계","시장"]};
@@ -3909,20 +3905,20 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   const ntx=x=>ntTags("n:"+x.id,x.title+" "+(x.d||""));
   const inQ=x=>!Q||(x.title+" "+x.src+" "+(x.d||"")+" "+ntx(x).hay).toLowerCase().includes(Q);
   function row(x){const op=!DESK()&&OPEN===x.id,st=isStar(x.id);
-    return `<article class="ns-row${isRd(x)?" rd":""}${op?" op":""}${DESK()&&SEL===x.id?" dsel":""}" tabindex="0" data-nid="${E(x.id)}" aria-expanded="${op}"><div class="ns-t">${E(x.title)}</div><div class="ns-mt"><span class="nw-b nw-b-${CB[x.cat]||"neutral"}">${E(x.cat)}</span><span class="ns-src">${E(x.src)}</span><span class="ns-tm" title="${E(String(x.t).replace("T"," "))}">${E(rel(x.t))}</span>${st&&!op?`<span class="ns-star" aria-label="별표">${SVGS(true)}</span>`:""}</div>`+
+    return `<article class="ns-row${op?" op":""}${DESK()&&SEL===x.id?" dsel":""}" tabindex="0" data-nid="${E(x.id)}" aria-expanded="${op}"><div class="ns-t">${E(x.title)}</div><div class="ns-mt"><span class="nw-b nw-b-${CB[x.cat]||"neutral"}">${E(x.cat)}</span><span class="ns-src">${E(x.src)}</span><span class="ns-tm" title="${E(String(x.t).replace("T"," "))}">${E(rel(x.t))}</span>${st&&!op?`<span class="ns-star" aria-label="별표">${SVGS(true)}</span>`:""}</div>`+
       (op?`<div class="ns-ex${x.d?"":" none"}">${x.d?E(x.d)+(/[.!?다”"’)\]]$/.test(x.d.trim())?"":"…"):"이 매체는 요약을 제공하지 않습니다. 원문에서 확인해 주세요."}</div><div class="ns-ac"><a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-go>원문 보기 ›</a><button type="button" data-star aria-pressed="${st}">${SVGS(st)}${st?"별표 해제":"별표"}</button></div>`:"")+`</article>`}
   function draw(){
     const sec=$("secNews");if(!sec)return;
     if(!FEED.length&&!STAR.length){sec.innerHTML=`<div class="ns-list"><div class="nw-empty">뉴스를 불러오는 중입니다.</div></div>`;return}
     const src=STARV?STAR:vis();
     const base=src.filter(inQ).filter(x=>inCat(x,CATS)&&ntPass(ntx(x),MODS,TAS)),list=base.filter(x=>RG==="all"||x.rg===RG);
-    const nKr=base.filter(x=>x.rg==="kr").length,unread=list.filter(x=>!isRd(x)).length;
+    const nKr=base.filter(x=>x.rg==="kr").length;
     const nc=$("nchips");if(nc){nc.innerHTML=[["all","전체",base.length],["kr","국내",nKr],["us","해외",base.length-nKr]].map(([k,t,n])=>`<button type="button" class="chip" data-rg="${k}" aria-pressed="${RG===k}">${t} ${n}</button>`).join("");
       nc.querySelectorAll("[data-rg]").forEach(b=>b.onclick=()=>{RG=b.dataset.rg;LIM=60;OPEN=null;draw();if(PEND)nOpts()});requestAnimationFrame(nInd)}
     const sbn=$("nStarBtn");if(sbn)sbn.setAttribute("aria-pressed",String(STARV));
     const fc=$("nfCnt");if(fc)fc.textContent=(CATS.size+MODS.size+TAS.size)?String(CATS.size+MODS.size+TAS.size):"";
     let h=trendBox();
-    h+=`<div class="ns-cnt"><span role="status">${MSG?E(MSG):STARV?`별표한 기사 <b>${list.length}</b>건`:`안 읽은 기사 <b>${unread}</b>건`}</span><span class="ns-cb">${CAN_RF?`<button type="button" id="nsRf"${BUSY?" disabled":""}>${BUSY?"불러오는 중":"새로고침"}</button>`:""}<button type="button" id="nsAll"${unread?"":" disabled"}>모두 읽음으로</button></span></div>`;
+    if(MSG||STARV||CAN_RF)h+=`<div class="ns-cnt"><span role="status">${MSG?E(MSG):STARV?`별표한 기사 <b>${list.length}</b>건`:""}</span><span class="ns-cb">${CAN_RF?`<button type="button" id="nsRf"${BUSY?" disabled":""}>${BUSY?"불러오는 중":"새로고침"}</button>`:""}</span></div>`;
     if(!list.length)h+=`<div class="ns-list"><div class="nw-empty">${STARV?"별표한 기사가 없습니다. 기사를 펼쳐 별표를 눌러 두면 여기 모입니다.":"조건에 맞는 뉴스가 없습니다."}</div></div>`;
     if(DESK()&&SEL){const si=list.findIndex(x=>x.id===SEL);if(si>=LIM)LIM=Math.ceil((si+1)/60)*60}
     const shown=list.slice(0,LIM);SHOWN=shown;if(DESK()&&!shown.some(x=>x.id===SEL))SEL=shown.length?shown[0].id:null;let day="",buf="";
@@ -3931,7 +3927,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     flush();
     if(list.length>LIM)h+=`<button type="button" class="ns-more" id="nsMore">더 보기 (${list.length-LIM}건 남음)</button>`;
     const okS=SRCS.filter(s=>s.ok).map(s=>s.src),bad=SRCS.filter(s=>!s.ok).map(s=>s.src);
-    h+=`<p class="ns-foot">${okS.length?`수집 매체: ${E(okS.join(", "))}. `:""}${bad.length?`이번 수집 실패: ${E(bad.join(", "))}. `:""}최근 7일 헤드라인을 30분마다 자동으로 모읍니다. 분류는 제목 키워드 기준이라 틀릴 수 있습니다. 읽음과 별표는 이 기기에만 저장됩니다.</p>`;
+    h+=`<p class="ns-foot">${okS.length?`수집 매체: ${E(okS.join(", "))}. `:""}${bad.length?`이번 수집 실패: ${E(bad.join(", "))}. `:""}최근 7일 헤드라인을 30분마다 자동으로 모읍니다. 분류는 제목 키워드 기준이라 틀릴 수 있습니다. 별표는 이 기기에만 저장됩니다.</p>`;
     if(DESK())h+=pane();
     sec.innerHTML=h;bind(sec,list);bindPane(sec);
   }
@@ -3942,9 +3938,8 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
       (x.d?`<div class="dlab">RSS 요약</div><p>${E(x.d)}${/[.!?다”"’)\]]$/.test(x.d.trim())?"":"…"}</p>`:`<p class="none">이 매체는 요약을 제공하지 않습니다. 원문에서 확인해 주세요.</p>`)+
       `<div class="ns-ac"><a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-pgo>원문 보기 ›</a><button type="button" data-pstar aria-pressed="${st}">${SVGS(st)}${st?"별표 해제":"별표"}</button></div>`+
       (same.length?`<div class="dlab">${E(x.src)} 최근 기사</div><div class="dsame">${same.map(y=>`<button type="button" data-psel="${E(y.id)}">${E(y.title)}<span class="ns-tm">${E(rel(y.t))}</span></button>`).join("")}</div>`:"")+`</aside>`}
-  function pick(id,read){SEL=id;if(read){READ.add(id);saveRead()}draw();const n=document.querySelector(`#secNews .ns-row[data-nid="${CSS.escape(id)}"]`);if(n){n.focus({preventScroll:true});const r=n.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-10)n.scrollIntoView({block:"nearest"})}}
+  function pick(id,read){SEL=id;draw();const n=document.querySelector(`#secNews .ns-row[data-nid="${CSS.escape(id)}"]`);if(n){n.focus({preventScroll:true});const r=n.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-10)n.scrollIntoView({block:"nearest"})}}
   function bindPane(sec){const p=sec.querySelector("#nsPane");if(!p)return;
-    const go=p.querySelector("[data-pgo]");if(go)go.onclick=()=>{READ.add(SEL);saveRead();draw()};
     const sb=p.querySelector("[data-pstar]");if(sb)sb.onclick=()=>{const it=FEED.find(y=>y.id===SEL)||STAR.find(y=>y.id===SEL);if(!it)return;
       if(isStar(SEL))STAR=STAR.filter(y=>y.id!==SEL);else STAR.unshift({id:it.id,rg:it.rg,src:it.src,t:it.t,cat:it.cat,title:it.title,url:it.url,d:it.d||""});saveStar();draw()};
     p.querySelectorAll("[data-psel]").forEach(b=>b.onclick=()=>{const id=b.dataset.psel;if(!SHOWN.some(y=>y.id===id)){RG="all";CATS=new Set();MODS=new Set();TAS=new Set();STARV=false;Q="";const q=$("nsQ");if(q)q.value=""}pick(id,true)})}
@@ -3976,7 +3971,6 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     sec.querySelectorAll(".ntr-r").forEach(el=>{const tog=()=>{TOPEN=TOPEN===el.dataset.tk?null:el.dataset.tk;TSRC=null;TIDX=0;draw()};
       el.onclick=e=>{if(e.target.closest("[data-tgo],[data-tsel],.ntr-v"))return;tog()};
       el.onkeydown=e=>{if(e.target!==el)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}}});
-    sec.querySelectorAll("[data-tgo]").forEach(a=>a.onclick=()=>{READ.add(a.dataset.tgo);saveRead()});
     sec.querySelectorAll("[data-tsrc]").forEach(b=>b.onclick=()=>{TSRC=b.dataset.tsrc;TIDX=0;draw()});
     sec.querySelectorAll("[data-tnext]").forEach(b=>b.onclick=()=>{TIDX++;const m=b.textContent.match(/\/(\d+)/);if(m&&TIDX>=+m[1])TIDX=0;draw()});
     sec.querySelectorAll("[data-tstar]").forEach(b=>b.onclick=()=>{const id=b.dataset.tstar,it=FEED.find(y=>y.id===id)||STAR.find(y=>y.id===id);if(!it)return;
@@ -3986,14 +3980,12 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   }
   function bind(sec,list){bindTrend(sec);
     const m=$("nsMore");if(m)m.onclick=()=>{LIM+=60;draw()};
-    const all=$("nsAll");if(all)all.onclick=()=>{list.forEach(y=>READ.add(y.id));saveRead();draw()};
     const rf=$("nsRf");if(rf)rf.onclick=()=>refresh(true);
     sec.querySelectorAll(".ns-row").forEach(el=>{
       const id=el.dataset.nid;
-      const tog=()=>{if(DESK()){pick(id,true);return}OPEN=OPEN===id?null:id;if(OPEN){READ.add(id);saveRead()}draw();const n=sec.querySelector(`.ns-row[data-nid="${CSS.escape(id)}"]`);if(n&&OPEN){n.focus({preventScroll:true});const r=n.getBoundingClientRect();if(r.bottom>innerHeight-70)n.scrollIntoView({block:"nearest",behavior:"smooth"})}};
+      const tog=()=>{if(DESK()){pick(id,true);return}OPEN=OPEN===id?null:id;draw();const n=sec.querySelector(`.ns-row[data-nid="${CSS.escape(id)}"]`);if(n&&OPEN){n.focus({preventScroll:true});const r=n.getBoundingClientRect();if(r.bottom>innerHeight-70)n.scrollIntoView({block:"nearest",behavior:"smooth"})}};
       el.onclick=e=>{if(e.target.closest("[data-go],[data-star]"))return;tog()};
       el.onkeydown=e=>{if(e.target!==el)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}};
-      const go=el.querySelector("[data-go]");if(go)go.onclick=()=>{READ.add(id);saveRead()};
       const sb=el.querySelector("[data-star]");if(sb)sb.onclick=()=>{const it=FEED.find(y=>y.id===id)||STAR.find(y=>y.id===id);if(!it)return;
         if(isStar(id))STAR=STAR.filter(y=>y.id!==id);else STAR.unshift({id:it.id,rg:it.rg,src:it.src,t:it.t,cat:it.cat,title:it.title,url:it.url,d:it.d||""});saveStar();draw()};
     });
