@@ -14,6 +14,7 @@
 | 아티팩트 뉴스 데이터 | 아티팩트에 같이 올린 `data/feed.json` 파일(게시할 때의 스냅샷). ArtifactData collection `feed`, doc `current` 가 있으면 그쪽을 우선 읽음. feed.json 전체(약 470KB)는 저장 한도 262KB 를 넘어 실패하므로, 이슈 갱신 예약 작업이 매일 아침 최근 48시간 항목만 잘라(240KB 이하) 올림(12/5 프롬프트 반영) |
 | 매일 수집 스크립트 | `tools/daily_collect.py` (GitHub Actions) |
 | 이슈 탭 매일 갱신 예약 작업 | trigger `trig_01LMuvsA678W6sYvwnMtMNd5`(12/5 bio-deals 기준으로 새로 만듦, 옛 `trig_01QYWjkd2Zakss3jZ42ykEU4` 는 삭제), 매일 05:47 KST, 프롬프트 사본 `deals_artifact/issue_task_prompt.md`. 12/5 이전 kosdaq-cases 에 쓰던 딜북 파일은 모두 이 저장소로 옮기고 그쪽에서는 삭제함. 12/1~12/3 실행은 아티팩트에만 쓰고 저장소 push 를 못 함(무인 실행의 저장소 연결 거절로 추정). 12/3 수동 동기화. 앱 news.json 이 아티팩트보다 뒤처지면 db news/current 를 data/news.json 으로 복사 |
+| 뉴스 주제 모델 분류 예약 작업 | trigger `trig_014pCuzLdTW44LHEztrJrH6u`, 12/13 사용자 결정. 하루 3회(06:49, 11:49, 17:49 KST) 새 세션에서 feed.json 미분류 기사에 [주제 키, 관련도 0~3] 을 붙여 `data/news_tags.json` 과 아티팩트 DB `feed/tags` 에 씀. 프롬프트 사본 `deals_artifact/news_tag_task_prompt.md`. 앱은 이 태그가 있으면 사전보다 우선(`etc` 는 주제 없음), 관련도 2 이상이면 주제째 숨기지 않음 |
 | GitHub 예약 실행 | 이 저장소에서 수 시간~하루씩 밀리거나 누락됨(12/3 확인). 외부 스케줄러(cron-job.org)로 workflow_dispatch 호출 설정 중 |
 | 아티팩트 이슈 데이터 | ArtifactData collection `news`, doc `current` (get 으로 version 확인 후 if_version 으로 set) |
 

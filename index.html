@@ -5761,7 +5761,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   let TAG={};const TPC=new Map();
   const s1=x=>{const d=String(x.d||"");const m=d.match(/^[\s\S]{0,160}?[.!?다](\s|$)/);return m?m[0]:d.slice(0,120)};
   function topicsOf(x){let r=TPC.get(x.id);if(r)return r;const g=TAG[x.id];
-    if(g&&g[0]&&TLAB[g[0]])r=[{k:g[0],t:TLAB[g[0]],strong:false,model:true}];
+    if(g&&g[0]==="etc")r=[];else if(g&&g[0]&&TLAB[g[0]])r=[{k:g[0],t:TLAB[g[0]],strong:false,model:true}];
     else{const s=String(x.title||"")+" "+s1(x);r=TOPIC.filter(t=>t[2].test(s)).map(t=>({k:t[0],t:t[1],strong:!!(t[3]&&t[3].test(String(x.title||""))),model:false}))}
     TPC.set(x.id,r);return r}
   const isCore=x=>{const g=TAG[x.id];if(g)return CORE_KEYS.has(g[0])||(g[1]||0)>=2;if(CORE_CAT.has(x.cat)||CORE_RE.test(x.title||""))return true;const n=ntx(x);return !!(n.tg.length||n.mod.length)};
