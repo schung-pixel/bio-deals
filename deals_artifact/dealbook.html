@@ -5693,30 +5693,47 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   const isStar=id=>STAR.some(s=>s.id===id);
 
   /* 좋아요, 관심 없음(12/13). 관심 없음은 그 기사의 주제(제목 키워드 사전)를 바로 숨김. 신약 핵심 기사(분류 딜, 임상, 허가, 투자, 상장, 물질명/타겟/모달리티 태그, 제목의 거래, 임상, 허가 낱말)는 주제로 숨기지 않고 그 기사만 숨김. 단 [주가], [책갈피] 같은 정기 꼭지(strong)는 예외. 좋아요, 관심 없음, 별표(0.5) 기록으로 주제, 매체, 태그 점수를 쌓아 같은 날짜 안에서 순서를 조정. PWA 는 localStorage, 아티팩트는 계정별 DB(data/users/<uid>/newsfb) */
+  /* 주제 체계(12/13 사용자 확정): 숨길 수 있는 주제 17개 + 신약 사업 주제 5개(CORE_TOPIC, 숨김 제외, 좋아요와 추천에만). 사전은 제목 + 요약 첫 문장으로 판정. 모델 분류(data/news_tags.json, 아티팩트는 DB feed/tags)가 붙은 기사는 그 주제 하나를 씀. 주제째 숨김은 모델 분류가 붙은 기사와 정기 꼭지(strong)에만 적용하고, 분류 전 기사는 점수로 아래로만 내림 */
   const TOPIC=[
-    ["stock","주가, 시황",/\[(주가|주식)\]|시가총액|시총|증시|株|하한가|상한가|주가|\bshares?\b|\bstocks?\b|Wall Street|Nasdaq/i,/^\s*\[(주가|주식|시가총액|증시|마감|시황|특징주)/],
-    ["digest","정기 묶음 기사",/책갈피|많이 본 기사|주간 ?(브리핑|리뷰|이슈|동향)|위클리|모아 ?보기|헤드라인|뉴스 ?브리핑|\b(newsletter|week in review|roundup|recap)\b/i,/^\s*\[[^\]]*(책갈피|많이 본|주간|위클리|브리핑|ABC|헤드라인)/],
-    ["people","인사, 행사, 사회공헌",/인사(?!이트)|취임|선임|임명|수상|시상|표창|기부|후원|봉사|사회공헌|채용|인재|간담회|세미나|심포지엄|포럼|행사|성료|송년|신년회|창립|기념식|\b(appoints?|names? (new )?(CEO|CFO|CSO|CMO|chief)|hires?|steps? down|layoffs?|job cuts?|workforce)\b/i],
-    ["earn","실적, 재무",/실적|매출|영업이익|순이익|흑자|적자|재무|신용도|배당|공시|\b(earnings|revenue|quarterly results|Q[1-4] results)\b/i],
-    ["pharmacy","약국, 조제",/약국|조제|(?<!제)약사(?!법)|한약/],
-    ["beauty","화장품, 뷰티",/화장품|뷰티|코스메틱|메이크업|스킨케어|미용/],
-    ["supp","건강기능식품",/건강기능식품|건기식|유산균|프로바이오틱스|영양제/],
-    ["health","건강 정보",/건강|증상|예방법|낙상|겨울철|여름철|환절기|시력|다이어트|운동법|수면|탈모|치아|생활 ?습관|식습관|주의보/],
-    ["infect","감염병, 방역",/질병청|질병관리청|감염병|독감|인플루엔자|뎅기|코로나|방역|예방접종/],
-    ["hosp","병원 소식",/병원|의료원|의원|의대|의과대|간호|전공의|의료진|병상|응급실|응급의료|진료|\bhospitals?\b|health systems?/i],
-    ["policy","의료 정책, 수가",/수가|건강보험|건보|심평원|복지부|보건복지|의협|한의협|치협|의사협회|의료법|특사경|돌봄|필수의료|국회|입법|비대면|약가|\b(Medicare|Medicaid|CMS|drug pricing|price negotiation|tariffs?|PBMs?|Congress|Senate|MFN|most.favored)\b/],
-    ["device","의료기기",/의료기기|진단기기|웨어러블|디지털 ?헬스|로봇|\b(medtech|device)\b/i]];
+    ["digest","정기 묶음 기사",/책갈피|많이 본 기사|주간 ?(브리핑|리뷰|이슈|동향)|위클리|모아 ?보기|뉴스 ?브리핑|\[주가\]|\[시가총액|\b(newsletter|week in review|roundup|recap)\b/i,/^\s*\[[^\]]*(책갈피|많이 본|주간|위클리|브리핑|ABC|헤드라인|주가|주식|시가총액|증시|마감|시황|특징주)/],
+    ["stock","주가, 시황",/(?<![\d])주가(?!치)|시가총액|시총|증시|株|하한가|상한가|특징주|\bshares? (rise|fall|jump|surge|plunge|plummet|soar|slide|drop|tumble)|\bstocks?\b|Wall Street|Nasdaq/i],
+    ["people","인사, 경조사, 수상, 사회공헌",/인사(?!이트)|취임|선임|임명|승진|부고|별세|모친상|부친상|빙모상|결혼|(?:아들|딸) \(|수상|시상|표창|훈장|대상 수상|기부|후원금|봉사|사회공헌|나눔|채용|가족친화|\b(appoints?|names? (new )?(CEO|CFO|CSO|CMO|chief)|hires?|steps? down|retires?|layoffs?|job cuts?|workforce)\b/i],
+    ["event","학회, 행사, 세미나",/세미나|심포지엄|포럼|간담회|설명회|박람회|전시회|컨퍼런스|콘퍼런스|행사(?! ?(했|한다|키로|예정|권))|성료|개최|송년|신년회|창립|기념식|팝업|강좌|특강|\b(conference|summit|webinar)\b/i],
+    ["earn","실적, 재무 전망",/실적|매출|영업이익|영업익|순이익|흑자|적자|재무|신용도|배당|순현금|주주환원|\b(earnings|revenue|quarterly results|Q[1-4] results|guidance)\b/i],
+    ["gov","주주, 지배구조, 소송",/최대주주|소액주주|주주총회|주총|경영권|지배구조|소송|승소|패소|항소|고발|배임|횡령|압수수색|\b(lawsuit|sues?|litigation|settlement|activist)\b/i],
+    ["mfg","생산, 설비, CMO",/공장|생산(?!성)|설비|CMO|CDMO|GMP|위탁생산|증설|착공|준공|\b(manufactur|plant|facility|CDMO|CMO)\w*/i],
+    ["launch","제품 출시, 마케팅",/출시|론칭|런칭|광고|모델 발탁|홈쇼핑|프로모션|판매 개시|코프로모션|\b(launch(es|ed)?|commerciali[sz])\w*/i],
+    ["price","약가, 급여",/약가|급여|등재|보험 ?적용|실손|건강보험|건보|참조가격|\b(drug pricing|price negotiation|MFN|most.favored|reimburs)\w*/i],
+    ["fee","의료기관 수가, 의료 인력",/수가|전공의|의대 ?(정원|증원)|의사 인력|간호 ?인력|필수의료|지역의료|의료 ?인력|수련/],
+    ["law","국내 규제, 법안",/국회|입법|법안|개정안|시행령|고시|특사경|의료법|약사법|규제|식약처(?!.*(허가|승인))|복지부|보건복지|심평원|의협|한의협|치협|약사회|통합돌봄|돌봄/],
+    ["intl","해외 보건 정책",/\b(Medicare|Medicaid|CMS|HHS|RFK|Kennedy|MAHA|tariffs?|PBMs?|Congress|Senate|White House|Trump|BIOSECURE|IRA)\b|관세|미국 정부|트럼프/],
+    ["hosp","병원 소식",/병원|의료원|(?<!국회)의원|의대|의과대|간호|의료진|병상|응급실|응급의료|진료|수술|\bhospitals?\b|health systems?/i],
+    ["pharmacy","약국, 유통, 품절",/약국|(?<!참)조제|(?<!제)약사(?!법|회)|도매|유통|품절|공급 ?(중단|부족)|\b(shortage|wholesal|distribut)\w*/i],
+    ["health","건강 정보",/건강 ?(정보|관리|상식|강좌)|증상|예방법|낙상|겨울철|여름철|환절기|시력|다이어트|운동법|수면|탈모|치아|임플란트|잇몸|생활 ?습관|식습관|주의보|주의해야|하는 이유|도움 ?될까/],
+    ["supp","건기식, 화장품",/건강기능식품|건기식|유산균|프로바이오틱스|영양제|화장품|뷰티|코스메틱|메이크업|스킨케어|더마|미용|샴푸/],
+    ["infect","감염병, 방역 행정",/질병청|질병관리청|감염병|독감|인플루엔자|뎅기|코로나|방역|예방접종|\b(outbreak|measles|bird flu|H5N1)\b/i]];
+  const CORE_TOPIC=[["deal","기술거래, 제휴"],["trial","임상 결과"],["appr","허가, 승인"],["fund","투자, 상장"],["rnd","R&D, 파이프라인 전략"]];
+  const TLAB=Object.fromEntries([...TOPIC.map(t=>[t[0],t[1]]),...CORE_TOPIC]);
+  const CORE_KEYS=new Set(CORE_TOPIC.map(t=>t[0]));
   const CORE_CAT=new Set(["딜","임상","허가","투자","상장"]);
-  const CORE_RE=/L\/O|공급|수주|계약|기술이전|기술수출|라이선스|임상|FDA|EMA|품목허가|허가|승인|신약|파이프라인|후보물질|IND|NDA|BLA|ADC|IPO|상장|인수|합병|M&A|투자 ?유치|시리즈 ?[A-D]|licens|acqui|merger|\bdeal\b|phase|trial|approv|financing|raises|series [A-D]|\b(buys|buyout|partner)/i;
+  const CORE_RE=/L\/O|딜|공급계약|수주|계약|기술이전|기술수출|라이선스|임상|FDA|EMA|품목허가|허가|승인|신약|파이프라인|후보물질|IND|NDA|BLA|ADC|IPO|상장|인수|합병|M&A|투자 ?유치|시리즈 ?[A-D]|licens|acqui|merger|\bdeal\b|phase|trial|approv|financing|raises|series [A-D]|\b(buys|buyout|partner)/i;
   const FBK="dealbook.news.fb";
-  let FB=(()=>{const o=LS(FBK)||{};return{v:o.v||{},ht:o.ht||[],hi:o.hi||[],sh:o.sh||[],m:o.m||0}})(),FBW=null,FBDB=null;const TPC=new Map();
-  function topicsOf(x){let r=TPC.get(x.id);if(r)return r;const s=String(x.title||"");r=TOPIC.filter(t=>t[2].test(s)).map(t=>({k:t[0],t:t[1],strong:!!(t[3]&&t[3].test(s))}));TPC.set(x.id,r);return r}
-  const isCore=x=>{if(CORE_CAT.has(x.cat)||CORE_RE.test(x.title||""))return true;const g=ntx(x);return !!(g.tg.length||g.mod.length)};
-  const hidBy=(x,k)=>topicsOf(x).some(t=>t.k===k&&(t.strong||!isCore(x)));
+  let FB=(()=>{const o=LS(FBK)||{};return{v:o.v||{},ht:o.ht||[],hi:o.hi||[],sh:o.sh||[],m:o.m||0}})(),FBW=null,FBDB=null;
+  let TAG={};const TPC=new Map();
+  const s1=x=>{const d=String(x.d||"");const m=d.match(/^[\s\S]{0,160}?[.!?다](\s|$)/);return m?m[0]:d.slice(0,120)};
+  function topicsOf(x){let r=TPC.get(x.id);if(r)return r;const g=TAG[x.id];
+    if(g&&g[0]&&TLAB[g[0]])r=[{k:g[0],t:TLAB[g[0]],strong:false,model:true}];
+    else{const s=String(x.title||"")+" "+s1(x);r=TOPIC.filter(t=>t[2].test(s)).map(t=>({k:t[0],t:t[1],strong:!!(t[3]&&t[3].test(String(x.title||""))),model:false}))}
+    TPC.set(x.id,r);return r}
+  const isCore=x=>{const g=TAG[x.id];if(g)return CORE_KEYS.has(g[0])||(g[1]||0)>=2;if(CORE_CAT.has(x.cat)||CORE_RE.test(x.title||""))return true;const n=ntx(x);return !!(n.tg.length||n.mod.length)};
+  const hidBy=(x,k)=>topicsOf(x).some(t=>t.k===k&&!CORE_KEYS.has(k)&&(t.strong||(t.model&&!isCore(x))));
+  function tagLoad(j){if(!j||!j.tags)return;TAG=j.tags;TPC.clear();FBW=null;draw()}
+  fetch("data/news_tags.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&!Object.keys(TAG).length)tagLoad(j)}).catch(()=>{});
+  if(window.claude&&typeof claude.use==="function")claude.use("db").then(db=>{if(db)db.doc("feed/tags").get().then(s=>{if(s.exists)tagLoad(s.data())}).catch(()=>{})}).catch(()=>{});
   const fbHid=x=>FB.hi.includes(x.id)||(!(FB.sh||[]).includes(x.id)&&FB.ht.some(k=>hidBy(x,k)));
   /* 날짜별 「숨긴 기사 n건」(12/13 시안 B): 묶음 맨 아래 한 줄, 누르면 흐린 줄로 펼침, 「다시 보기」로 그 기사만 되살림(FB.sh) */
   const HOPEN=new Set();
-  function hidWhy(x){if(FB.hi.includes(x.id))return"관심 없음";const k=FB.ht.find(k=>hidBy(x,k));const T=TOPIC.find(t=>t[0]===k);return T?T[1]+" 주제":"숨김"}
+  function hidWhy(x){if(FB.hi.includes(x.id))return"관심 없음";const k=FB.ht.find(k=>hidBy(x,k));return TLAB[k]?TLAB[k]+" 주제":"숨김"}
   function hidRows(k,xs){const op=HOPEN.has(k);return `<button type="button" class="ns-hrow" data-hday="${k}" aria-expanded="${op}">숨긴 기사 ${xs.length}건<i>${op?"접기 ⌃":"보기 ⌄"}</i></button>`+(op?xs.map(x=>`<article class="ns-row ns-hid"><div class="ns-t"><a href="${E(x.url)}" target="_blank" rel="noopener noreferrer">${E(x.title)}</a></div><div class="ns-mt"><span class="ns-src">${E(x.src)}</span><span class="ns-tm">${E(rel(x.t))}</span><span class="ns-htag">${E(hidWhy(x))}</span><button type="button" class="ns-hback" data-unhide="${E(x.id)}">다시 보기</button></div></article>`).join(""):"")}
   function unhide(id){if(FB.hi.includes(id)){FB.hi=FB.hi.filter(k=>k!==id);const v=FB.v[id];if(v&&v.s<0)delete FB.v[id]}else{FB.sh=(FB.sh||[]).concat(id).slice(-500)}fbSave();draw()}
   function fbF(x){const g=ntx(x);return[...topicsOf(x).map(t=>"t:"+t.k),"s:"+x.src,...g.mod.map(k=>"m:"+k),...g.tg.map(k=>"g:"+k),...g.ta.map(k=>"a:"+k)]}
@@ -5750,11 +5767,11 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     const hadHi=FB.hi.includes(id);if(!hadHi)FB.hi.push(id);
     const tp=topicsOf(x).find(t=>q.includes(t.k)&&!FB.ht.includes(t.k)),n=tp?fbNet(tp.k):0,lk=tp?fbPos(tp.k)>0:false;let msg,undo;
     const back=()=>{if(prev)FB.v[id]=prev;else delete FB.v[id];if(!hadHi)FB.hi=FB.hi.filter(k=>k!==id)};
-    if(tp&&n>=FB_N){FB.ht.push(tp.k);const c=vis().filter(y=>hidBy(y,tp.k)).length;msg=`관심 없음이 쌓여 「${tp.t}」 주제 기사 ${c}건을 숨겼습니다`;undo=()=>{FB.ht=FB.ht.filter(k=>k!==tp.k);back();fbSave();draw()}}
+    if(tp&&n>=FB_N){FB.ht.push(tp.k);const c=vis().filter(y=>hidBy(y,tp.k)).length;msg=c?`관심 없음이 쌓여 「${tp.t}」 주제 기사 ${c}건을 숨겼습니다`:`관심 없음이 쌓여 「${tp.t}」 주제를 숨김 목록에 넣었습니다. 주제 분류가 끝난 기사부터 숨겨집니다`;undo=()=>{FB.ht=FB.ht.filter(k=>k!==tp.k);back();fbSave();draw()}}
     else{msg=tp?`이 기사를 숨겼습니다. 「${tp.t}」 관심 없음 ${Math.max(0,Math.floor(n))}/${FB_N}${lk?" (좋아요 반영)":""}`:core?"이 기사를 숨겼습니다. 신약 관련 기사는 주제로 숨기지 않습니다":"이 기사를 숨겼습니다";undo=()=>{back();fbSave();draw()}}
     if(OPEN===id)OPEN=null;fbSave();draw();fbToast(msg,undo)}
   function hidG(){const g=$("nHidG"),o=$("nHid");if(!g||!o)return;const all=vis();
-    const it=FB.ht.map(k=>{const T=TOPIC.find(t=>t[0]===k);return{k,t:T?T[1]:k,n:all.filter(y=>hidBy(y,k)).length}});
+    const it=FB.ht.map(k=>{return{k,t:TLAB[k]||k,n:all.filter(y=>hidBy(y,k)).length}});
     g.hidden=!it.length&&!FB.hi.length;
     o.innerHTML=it.map(i=>`<button type="button" class="opt hrm" data-hk="${E(i.k)}" aria-label="${E(i.t)} 다시 보기"><span>${E(i.t)}</span><small>${i.n}</small><b aria-hidden="true">✕</b></button>`).join("")+(FB.hi.length?`<button type="button" class="opt hrm" data-hk="_one" aria-label="하나씩 숨긴 기사 다시 보기"><span>하나씩 숨긴 기사</span><small>${FB.hi.length}</small><b aria-hidden="true">✕</b></button>`:"");
     o.querySelectorAll("[data-hk]").forEach(b=>b.onclick=()=>{const k=b.dataset.hk;if(k==="_one"){FB.v=Object.fromEntries(Object.entries(FB.v).filter(([i,v])=>!(v.s<0&&FB.hi.includes(i))));FB.hi=[]}else FB.ht=FB.ht.filter(z=>z!==k);fbSave();draw();if(PEND)nOpts();else hidG()})}
