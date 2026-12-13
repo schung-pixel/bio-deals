@@ -5660,8 +5660,8 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   draw();
   new MutationObserver(stamp).observe(document.documentElement,{attributes:true,attributeFilter:["data-page"]});
   const ud=$("updDate");if(ud)new MutationObserver(()=>{if(document.documentElement.dataset.page!=="issue"||!NUPD)return;const t=String(NUPD).slice(0,10);if(ud.textContent!==t){ud.dataset.deal=ud.textContent;ud.textContent=t}}).observe(ud,{childList:true,characterData:true,subtree:true});
-  let h0="";try{const nv=performance.getEntriesByType("navigation")[0];h0=new URL(nv?nv.name:location.href).hash}catch(e){}
-  if((h0||location.hash||"").replace("#","")==="issue")setPage("issue");
+  let h0=null;try{const nv=performance.getEntriesByType("navigation")[0];h0=new URL(nv?nv.name:location.href).hash}catch(e){}
+  if((h0!=null?h0:(location.hash||"")).replace("#","")==="issue")setPage("issue");
 })();
 </script>
 <script>
@@ -5880,8 +5880,8 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   setInterval(()=>{if(document.documentElement.dataset.page==="news"&&!document.hidden)draw()},60000);
   new MutationObserver(()=>{stamp();requestAnimationFrame(nInd)}).observe(document.documentElement,{attributes:true,attributeFilter:["data-page"]});
   const ud=$("updDate");if(ud)new MutationObserver(stamp).observe(ud,{childList:true,characterData:true,subtree:true});
-  let h0="";try{const nv=performance.getEntriesByType("navigation")[0];h0=new URL(nv?nv.name:location.href).hash}catch(e){}
-  {const hh=(h0||location.hash||"").replace("#","");if(hh==="news"||!hh)setPage("news",false)}
+  let h0=null;try{const nv=performance.getEntriesByType("navigation")[0];h0=new URL(nv?nv.name:location.href).hash}catch(e){}
+  {const hh=(h0!=null?h0:(location.hash||"")).replace("#","");if(hh==="news"||!hh)setPage("news",false)}
 })();
 </script>
 <script>
