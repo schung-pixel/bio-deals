@@ -64,6 +64,18 @@ FEEDS = [
 # 바이오와 무관한 항목(채용, 기부, 화장품 시상 등)과 광고성 글
 SKIP = re.compile(r"\[경력채용\]|\[채용\]|기부|어워즈|\[인사\]|\[부고\]|\[포토\]|/sponsored/|Layoff Tracker|Fundraising Tracker", re.I)
 
+# 후원, 자료 내려받기, 웨비나 글(Google News 로 받은 Fierce 「Resources」 면 등. 12/13)
+SPONSOR = re.compile(r", Free\b|studioID|\bwebinar\b|\bwhite ?paper\b|\be-?book\b|\bsponsored\b|^Precision for All:"
+                     r"|How to build a successful launch|\[(?:AD|광고|후원)\]", re.I)
+
+
+def is_noise(title):
+    """기사가 아닌 항목: 후원 글, 회사명이나 학회명만 있는 영문 제목(태그 면)"""
+    if SPONSOR.search(title):
+        return True
+    return not re.search(r"[가-힣]", title) and len(title.split()) <= 2
+
+
 # Google News 경유 매체 중 기사가 아닌 곳(데일리팜 채용 사이트 등)
 SKIP_SRC = {"팜리쿠르트"}
 
@@ -82,12 +94,12 @@ def is_pharmacy(title):
 RULES = [
     ("규제", r"commissioner|국장|처장|직무대행|장관"),
     ("허가", r"\bapprov|\bCRL\b|complete response|PDUFA|accelerated approval|green light|on the market|FDA (?:delays|decision|clears|rejects)|marketing authori|품목허가|허가|승인|가속승인|\bEUA\b"),
-    ("임상", r"\bphase\s?[123]|\bph[123]\b|\btrial\b|topline|readout|\bdata\b|efficacy|임상|[123]상|탑라인|\bORR\b|\bOS\b|\bPFS\b|유효성|투약"),
-    ("딜", r"acqui|\bbuy(?:s|out)?\b|takeover|merger|\bM&A\b|licens|\bdeals?\b|dealmak|\bpact\b|partner|collaborat|alliance|option to|royalt|인수|합병|기술이전|기술수출|라이선스|공개매수|계약|협력|제휴|도입"),
+    ("임상", r"\bASH\b|\bASCO\b|\bESMO\b|\bAACR\b|\bSABCS\b|\bEASL\b|\bAAN\b|preclinical|biomarker|전임상|비임상|학회서|발표 예정|초록|\bphase\s?[123]|\bph[123]\b|\btrial\b|topline|readout|\bdata\b|efficacy|임상|[123]상|탑라인|\bORR\b|\bOS\b|\bPFS\b|유효성|투약"),
+    ("딜", r"acqui|\bbuy(?:s|out)?\b|takeover|merger|\bM&A\b|licens|\bdeals?\b|dealmak|\bpact\b|partner|collaborat|alliance|option to|royalt|co-?develop|joint develop|rights to|divest|spin ?off|인수|합병|기술이전|기술수출|라이선스|공개매수|계약|협력|제휴|도입|공동 ?개발|공동 ?연구|(?<!양도)양도(?!양수)|판권|독점 ?공급|독점 ?판매|코프로모션|공동 ?판매|매각|분할"),
     ("시장", r"\[주식\]|주가|급등|급락|shares? (?:jump|soar|sink|fall|plunge|rise)|stock (?:sinks|soars|jumps|falls|plunges)"),
-    ("투자", r"\braises?\b|series [a-f]\b|financing|funding|venture|\bround\b|private placement|\bPIPE\b|(?:reloads|banks|bags|nets|secures|lands|lines up|collects|closes)\b.*\$\d|투자 유치|투자유치|시리즈 ?[a-f]|유상증자|전환사채"),
+    ("투자", r"\braises?\b|series [a-f]\b|financing|funding|venture|\bround\b|private placement|\bPIPE\b|(?:gets|reloads|banks|bags|nets|secures|lands|lines up|collects|closes)\b.*\$\d|emerges? from stealth|stealth|\bseed\b|\$\d+(?:\.\d+)?\s?[MB]\b.*(?:raise|round|launch|debut)|(?:launch|debut)s? with \$|투자 유치|투자유치|시리즈 ?[a-f]|유상증자|전환사채|\bCB\b|\bBW\b|납입|프리 ?IPO|자금 조달|펀딩"),
     ("상장", r"\bIPO\b|go(?:es|ing)? public|\bSPAC\b|상장|공모|코스닥|코스피|기술특례|기술성 ?평가|예비심사|실질심사"),
-    ("규제", r"\bHHS\b|\bCMS\b|\bDEA\b|\bMFN\b|most favored|tariff|policy|regulat|guidance|\brule\b|식약처|복지부|정책|규제|약가|급여|가이드라인|법안"),
+    ("규제", r"\bHHS\b|\bCMS\b|\bDEA\b|\bMFN\b|most favored|tariff|policy|regulat|guidance|\brule\b|\bIRA\b|Medicare|Medicaid|\bPBM|drug pric|price negotiat|lawmakers|Congress|Senate|lawsuit|litigation|court|식약처|복지부|심평원|건보공단|정책|규제|약가|급여|수가|가이드라인|법안|특사경|국회|시행령|고시|특허 ?(?:소송|분쟁|심판)|소송|판결|재판"),
 ]
 RULES = [(c, re.compile(p, re.I)) for c, p in RULES]
 
@@ -201,7 +213,7 @@ def collect(feed, since):
     for src, title, link, date_s, desc in raw:
         if src in SKIP_SRC:
             continue
-        if not title or not link or SKIP.search(title) or SKIP.search(link) or is_pharmacy(title):
+        if not title or not link or SKIP.search(title) or SKIP.search(link) or is_pharmacy(title) or is_noise(title):
             continue
         if feed.get("ko_only") and not re.search(r"[가-힣]", title):
             continue  # 국내 매체의 영문판 기사는 국문 기사와 겹치므로 뺀다
@@ -237,7 +249,8 @@ def main():
     items, ok, fail = {}, [], []
     for x in old:
         if x.get("t", "") >= since.strftime("%Y-%m-%dT%H:%M") and x.get("src") not in SKIP_SRC \
-                and not is_pharmacy(x.get("title", "")):
+                and not is_pharmacy(x.get("title", "")) and not is_noise(x.get("title", "")):
+            x["cat"] = classify(x.get("title", ""))  # 분류 규칙이 바뀌면 보관분도 다시 분류
             items[x["id"]] = x
     for f in FEEDS:
         got, via, err = None, "직접", None

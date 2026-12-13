@@ -1012,6 +1012,7 @@ img{max-width:100%}
 .newsband .nb-m b{font-family:var(--f-mono);font-weight:500;color:var(--eosin)}
 .newsband .nb-note{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5}
 .newsband.collapsed .nb-row,.newsband.collapsed .nb-note{display:none}
+.newsband.qoff{display:none!important}
 @media (max-width:820px){.newsband{order:4}}
 </style>
 <style id="cls-css">
@@ -2350,6 +2351,7 @@ function render(){
   $("kRatio").innerHTML=`${fmt(KR.length)}<small>건</small>`;$("kKrs").textContent=KR.length?`최근 1년 ${fmt(KR.filter(d=>d.date>d1).length)}건`:" ";
   $("ledgerTitle").textContent=F.compsOnly?`비교 목록 (${fmt(nAll)}건)`:`목록 (${fmt(nAll)}건)`;
   drawYears(); drawBench(); drawList(); drawComps();
+  {const b=$("nbDeals");if(b)b.classList.toggle("qoff",!!(F.q.trim()||F.since||F.compsOnly||MODE||["cls","reg","mod","msub","stage","le","kind","status","ta"].some(g=>F[g].size)))}
 }
 
 function drawYears(){
@@ -4392,7 +4394,7 @@ function fApply(keep){
   if(FMODE&&FMODE.type==='ai'&&!FMODE.loading&&!FMODE.error&&!FF.compsOnly){const by=new Map(FDA.map(a=>[a.id,a]));FVIEW=FMODE.ids.map(id=>by.get(id)).filter(Boolean);fshown=Math.max(fshown,FVIEW.length)}else fSort();
   if(!keep)fshown=60;
   fDrawChips();fDrawActive();fSyncPanel();fDrawKpi();fDrawComps();fDrawList();drawFMode();
-  const n=fFilterN();[$("ffCnt"),$("ffCnt2")].forEach(el=>el.textContent=n?String(n):"");
+  const n=fFilterN();{const b=$("nbFda");if(b)b.classList.toggle("qoff",!!(n||FF.q.trim()||FF.compsOnly))}[$("ffCnt"),$("ffCnt2")].forEach(el=>el.textContent=n?String(n):"");
   $("ffApply").textContent=`${fmt(FVIEW.length)}건 보기`;
   $("fcmpBtn").setAttribute("aria-pressed",String(FF.compsOnly));
 }
@@ -4646,7 +4648,7 @@ function iApply(keep){
   IVIEW=INV.filter(a=>(!IF.compsOnly||ICOMPS.has(a.id))&&(IF.compsOnly||IF.icls.size||terms.length||ICLS(a)!=="신약 외 회사")&&(!IF.since||String(a.date)>=IF.since)&&(!IF.mega||(a.amount_usd||0)>=200)&&IGS.every(g=>iMatch(a,g))&&termsHit(a._hay,terms,a));
   iSort();if(!keep)ishown=40;
   iDrawChips();iDrawActive();iSyncPanel();iDrawKpi();iDrawComps();iDrawList();
-  const n=iFilterN();[$("iCnt"),$("iCnt2")].forEach(el=>el.textContent=n?String(n):"");
+  const n=iFilterN();[$("iCnt"),$("iCnt2")].forEach(el=>el.textContent=n?String(n):"");{const b=$("nbInv");if(b)b.classList.toggle("qoff",!!(n||IF.q.trim()||IF.compsOnly))}
   $("iApply").textContent=`${fmt(IVIEW.length)}건 보기`;$("icmpBtn").setAttribute("aria-pressed",String(IF.compsOnly))}
 function iDrawYears(){
   const svg=$("iyearChart");if(!svg)return;const box=svg.parentElement;
