@@ -1464,6 +1464,10 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
 #sheet .sact .nw-go{background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
 #sheet .sact .nw-go:last-child{background:#3CC5A0!important;border:0!important;color:#0E2A4A!important}
 #sheet .sact .sact-x{flex:0 0 44px;width:44px;padding:0;font-size:18px;font-weight:500;border-radius:50%;border:0;background:var(--surface2);color:var(--muted)}
+
+/* 2026-12-13 상세 칸 승인일 줄바꿈 방지 */
+.terms>div{container-type:inline-size}
+.terms .v.dt{white-space:nowrap;font-size:min(18px,15.5cqi)}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -1523,7 +1527,7 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
         <div class="fgroup"><span class="label">기간</span><div class="years"><select id="ffyFrom" aria-label="시작 연도"></select><span class="hint">~</span><select id="ffyTo" aria-label="끝 연도"></select></div></div>
         <div class="fgroup"><span class="label">기술거래 연결</span><div class="opts" data-fg="link"></div></div>
         <div class="fgroup"><span class="label">승인 부서</span><div class="opts" data-fg="ct"></div></div>
-        <div class="fgroup"><span class="label">신속 심사·지정</span><div class="opts" data-fg="des"></div><p class="fnote">CBER 승인은 지정 정보가 대부분 비어 있습니다.</p></div>
+        <div class="fgroup"><span class="label">신속 심사, 지정</span><div class="opts" data-fg="des"></div><p class="fnote">CBER 승인은 지정 정보가 대부분 비어 있습니다.</p></div>
         <div class="fgroup"><span class="label">치료영역</span><div class="opts" data-fg="ta"></div></div>
         <div class="fgroup"><span class="label">모달리티</span><div class="opts" data-fg="mod"></div></div>
         <div class="fgroup"><span class="label">확보 경로</span><div class="opts" data-fg="org"></div><p class="fnote">허가 보유사가 약을 확보한 경로입니다. 공개 정보로 확인된 경우만 표시했습니다.</p></div>
@@ -1552,7 +1556,7 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
         <form class="sbox" id="qform" role="search" action="#" autocomplete="off">
           <svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <div class="active" id="active"></div>
-          <input id="q" class="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="회사·물질·표적·문장 검색" aria-label="거래 검색">
+          <input id="q" class="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="회사, 물질, 표적, 문장 검색" aria-label="거래 검색">
           <button class="sclear" id="qx" type="button" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
           <button class="saibtn" id="sMode" type="button" aria-pressed="false" aria-label="AI 검색 켜기" title="AI 검색 (Claude)" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg></button>
           <button class="fbtn sfbtn" id="fBtn" type="button" aria-expanded="false" aria-controls="fpanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="lbl">필터</span><span class="cnt" id="fCnt"></span></button>
@@ -1597,8 +1601,8 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
         <div class="ktrack" id="ktrack">
           <div class="kslide" role="group" aria-roledescription="slide" aria-label="1 / 3 · 요약"><section class="summary" id="secKpi" data-pg="deals" aria-label="선택 조건 요약">
         <div><span class="label">라이선스 거래</span><span class="v num" id="kN">–</span><span class="s" id="kNs">&nbsp;</span></div>
-        <div><span class="label" title="플랫폼 계약 제외">총액 중앙값 · 개별 자산</span><span class="v num" id="kMedT">–</span><span class="s" id="kSum">&nbsp;</span></div>
-        <div><span class="label">Upfront 중앙값 · 개별 자산</span><span class="v num gold" id="kMedU">–</span><span class="s" id="kMedUs">&nbsp;</span></div>
+        <div><span class="label" title="플랫폼 계약 제외">총액 중앙값(개별 자산)</span><span class="v num" id="kMedT">–</span><span class="s" id="kSum">&nbsp;</span></div>
+        <div><span class="label">Upfront 중앙값(개별 자산)</span><span class="v num gold" id="kMedU">–</span><span class="s" id="kMedUs">&nbsp;</span></div>
         <div><span class="label">한국 기술수출</span><span class="v num" id="kRatio">–</span><span class="s" id="kKrs">&nbsp;</span></div>
       </section></div>
           <div class="kslide" role="group" aria-roledescription="slide" aria-label="2 / 3 · 연도별 거래"><div class="panel">
@@ -1666,7 +1670,7 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
         <form class="sbox" id="fqform" role="search" action="#" autocomplete="off">
           <svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <div class="active" id="factive"></div>
-          <input id="fq" class="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="제품·성분·회사·적응증 검색" aria-label="FDA 승인 검색">
+          <input id="fq" class="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="제품, 성분, 회사, 적응증 검색" aria-label="FDA 승인 검색">
           <button class="sclear" id="fqx" type="button" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <button class="saibtn" id="fsMode" type="button" aria-pressed="false" aria-label="AI 검색 켜기" title="AI 검색 (Claude)" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg></button>
           <button class="fbtn sfbtn" id="ffBtn" type="button" aria-expanded="false" aria-controls="ffpanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="lbl">필터</span><span class="cnt" id="ffCnt"></span></button>
@@ -1687,7 +1691,7 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
           <div class="kslide" role="group" aria-roledescription="slide" aria-label="1 / 3 · 요약"><section class="summary" id="fKpi" data-pg="fda" aria-label="FDA 승인 요약">
         <div><span class="label" id="fkNl">최근 연도 승인</span><span class="v num" id="fkN">–</span><span class="s" id="fkNs">&nbsp;</span></div>
         <div><span class="label" title="기술도입·인수·공동개발로 확보한 약의 비중">외부 도입 비중</span><span class="v num" id="fkL">–</span><span class="s" id="fkLs">&nbsp;</span></div>
-        <div><span class="label" title="혁신치료제(BTD) 지정 또는 가속승인">가속·혁신 지정</span><span class="v num" id="fkO">–</span><span class="s" id="fkOs">&nbsp;</span></div>
+        <div><span class="label" title="혁신치료제(BTD) 지정 또는 가속승인">가속, 혁신 지정</span><span class="v num" id="fkO">–</span><span class="s" id="fkOs">&nbsp;</span></div>
         <div><span class="label">희귀의약품 지정</span><span class="v num" id="fkM">–</span><span class="s" id="fkMs">&nbsp;</span></div>
       </section></div>
           <div class="kslide" role="group" aria-roledescription="slide" aria-label="2 / 3 · 연도별 승인"><div class="panel">
@@ -1749,7 +1753,7 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
         <form class="sbox" id="iqform" role="search" action="#" autocomplete="off">
           <svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <div class="active" id="iactive"></div>
-          <input id="iq" class="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="회사·투자자·파이프라인 검색" aria-label="투자 사례 검색">
+          <input id="iq" class="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="회사, 투자자, 파이프라인 검색" aria-label="투자 사례 검색">
           <button class="sclear" id="iqx" type="button" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <button class="fbtn sfbtn" id="iBtn" type="button" aria-expanded="false" aria-controls="ipanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="lbl">필터</span><span class="cnt" id="iCnt"></span></button>
         </form>
@@ -1828,7 +1832,7 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
             <header><h2>FDA 승인 데이터</h2><span class="stamp" id="fstamp">불러오는 중</span></header>
             <div class="pbody"><div class="basis">
               <p>2015년 1월 이후 FDA가 처음 승인한 신약을 모았습니다. CDER 신약(신규 성분, Novel Drug Approvals)과 CBER 신규 바이오(세포·유전자치료, 백신 등)가 대상이고, 적응증 추가·바이오시밀러·혈장 유래 제품·진단키트는 제외했습니다.</p>
-              <p>승인일·제품명·적응증은 FDA 목록 기준입니다. 허가 보유사와 신속 심사·지정은 FDA 연례 보고서와 2차 자료로 보완했고, CBER 2021~2022년은 FDA 공식 목록을 열지 못해 일부 빠졌을 수 있습니다. 2015~2020년 CDER 승인의 허가 보유사와 지정은 FDA의 신약 승인 집계 자료(Compilation of CDER NME and New Biologic Approvals) 기준이고, 라벨 상세는 최초 승인 라벨 또는 현행 라벨에서 정리했습니다.</p>
+              <p>승인일, 제품명, 적응증은 FDA 목록 기준입니다. 허가 보유사와 신속 심사, 지정은 FDA 연례 보고서와 2차 자료로 보완했고, CBER 2021~2022년은 FDA 공식 목록을 열지 못해 일부 빠졌을 수 있습니다. 2015~2020년 CDER 승인의 허가 보유사와 지정은 FDA의 신약 승인 집계 자료(Compilation of CDER NME and New Biologic Approvals) 기준이고, 라벨 상세는 최초 승인 라벨 또는 현행 라벨에서 정리했습니다.</p>
               <p>기술거래 연결은 약물명·코드명이 같은 수록 거래를 이은 것입니다. 수록 범위(2021년 이후, 총액 $100M 이상) 밖의 계약은 나타나지 않습니다.</p>
             </div></div>
           </div>
@@ -1950,7 +1954,7 @@ const only=(set,v)=>set.size===1&&set.has(v);
 const CHIPS=[
   {id:"lic",label:"라이선스",on:()=>only(F.cls,"라이선스"),set:on=>{F.cls=on?new Set(["라이선스"]):new Set()},disabled:()=>!ALL.some(d=>!isLic(d))},
   {id:"ma",label:"M&A",on:()=>only(F.cls,"M&A"),set:on=>{F.cls=on?new Set(["M&A"]):new Set()},disabled:()=>!ALL.some(d=>DCLS(d)==="M&A")},
-  {id:"roy",label:"로열티·판권",on:()=>F.cls.size===2&&F.cls.has("로열티 매각")&&F.cls.has("판권 이전"),set:on=>{F.cls=on?new Set(["로열티 매각","판권 이전"]):new Set()},disabled:()=>!ALL.some(d=>/로열티|판권/.test(DCLS(d)))},
+  {id:"roy",label:"로열티, 판권",on:()=>F.cls.size===2&&F.cls.has("로열티 매각")&&F.cls.has("판권 이전"),set:on=>{F.cls=on?new Set(["로열티 매각","판권 이전"]):new Set()},disabled:()=>!ALL.some(d=>/로열티|판권/.test(DCLS(d)))},
   {id:"kr",label:"한국 기술수출",on:()=>only(F.reg,"한국"),set:on=>{F.reg=on?new Set(["한국"]):new Set()}},
   {id:"3m",label:"최근 3개월",on:()=>!!F.since,set:on=>{F.since=on?sinceISO():null}},
   {id:"cn",label:"중국 원천",on:()=>only(F.reg,"중국"),set:on=>{F.reg=on?new Set(["중국"]):new Set()}},
@@ -1993,9 +1997,10 @@ function apply(keepShown){
   const qRaw=F.q.trim(), q=qRaw.toLowerCase(), qNS=q.replace(/\s+/g,""), qPH=HG.test(qRaw)?PH(qRaw):"";
   const y0=Math.min(F.yFrom,F.yTo), y1=Math.max(F.yFrom,F.yTo);
   NLP=null;
-  if(MODE){
+  if(F.compsOnly){VIEW=ALL.filter(d=>COMPS.has(d.id))}
+  else if(MODE){
     const byId=new Map(ALL.map(d=>[d.id,d]));VIEW=MODE.ids.map(id=>byId.get(id)).filter(Boolean);
-  }else if(F.compsOnly){VIEW=ALL.filter(d=>COMPS.has(d.id))}
+  }
   else{
     if(qRaw){const P=parseNL(qRaw);const direct=ALL.some(d=>d.hay.includes(q)||d.hayNS.includes(qNS)||(qPH&&d.hayPH.includes(qPH)));
       if(P.structured||(!direct&&P.groups.length))NLP=P}
@@ -2045,7 +2050,7 @@ function drawNL(){
 function drawMode(){
   const el=$("modeBar");
   if(typeof SMODE!=="undefined")$("aiHint").hidden=!(SMODE==="ai"&&!(MODE&&MODE.type==="ai"));
-  if(!MODE){el.hidden=true;el.innerHTML="";return}
+  if(!MODE||F.compsOnly){el.hidden=true;el.innerHTML="";return}
   el.classList.toggle("err",!!MODE.error);
   const ai=MODE.type==="ai",rich=ai&&!MODE.loading&&!MODE.error&&(MODE.summary||MODE.bench);
   el.innerHTML=`<span class="t${MODE.loading?" dots":""}">${ai?'<span style="color:var(--accent)">✦</span> ':""}${esc(MODE.label)}</span><span class="acts">${MODE.loading?'<button class="btn sm" id="modeStop" type="button">중지</button>':(ai&&MODE.ids.length?'<button class="btn sm star" id="modeStar" type="button">☆ 모두 비교에 담기</button>':"")+'<button class="btn sm" id="modeOff" type="button">전체 목록으로</button>'}</span>${rich?`<div class="aisum">${MODE.summary?`<p>${esc(MODE.summary)}</p>`:""}${MODE.bench?`<div class="askbench"><span class="label">조건 범위</span>${esc(MODE.bench)}</div>`:""}</div>`:""}`;
@@ -2684,8 +2689,8 @@ const FCHIPS=[
   {id:"bt",label:"혁신치료제",on:()=>fOnly(FF.des,"Breakthrough"),set:fset("des","Breakthrough")},
   {id:"orph",label:"희귀의약품",on:()=>fOnly(FF.des,"Orphan"),set:fset("des","Orphan")},
   {id:"aa",label:"가속승인",on:()=>fOnly(FF.des,"Accelerated"),set:fset("des","Accelerated")},
-  {id:"cber",label:"세포·유전자·백신",on:()=>fOnly(FF.ct,"CBER"),set:fset("ct","CBER")},
-  {id:"lic",label:"기술도입 약",on:()=>fOnly(FF.org,"기술도입"),set:fset("org","기술도입")}];
+  {id:"cber",label:"세포, 유전자, 백신",on:()=>fOnly(FF.ct,"CBER"),set:fset("ct","CBER")},
+  {id:"lic",label:"기술도입 약물",on:()=>fOnly(FF.org,"기술도입"),set:fset("org","기술도입")}];
 function fDrawChips(){
   const box=$("fchips");
   if(!box.dataset.built){box.innerHTML=[{id:"all",label:"전체"},...FCHIPS].map(c=>`<button type="button" class="chip" data-c="${c.id}" aria-pressed="false">${c.label}</button>`).join("");box.dataset.built="1"}
@@ -2727,7 +2732,7 @@ function drawFYears(){
 function fApply(keep){
   const terms=FF.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   FVIEW=FDA.filter(a=>(!FF.compsOnly||FCOMPS.has(a.id))&&(!FF.since||String(a.date)>=FF.since)&&FGS.every(g=>fMatch(a,g))&&terms.every(t=>a._hay.includes(t)||(HG.test(t)&&phOf(a).includes(PH(t)))));
-  if(FMODE&&FMODE.type==='ai'&&!FMODE.loading&&!FMODE.error){const by=new Map(FDA.map(a=>[a.id,a]));FVIEW=FMODE.ids.map(id=>by.get(id)).filter(Boolean);fshown=Math.max(fshown,FVIEW.length)}else fSort();
+  if(FMODE&&FMODE.type==='ai'&&!FMODE.loading&&!FMODE.error&&!FF.compsOnly){const by=new Map(FDA.map(a=>[a.id,a]));FVIEW=FMODE.ids.map(id=>by.get(id)).filter(Boolean);fshown=Math.max(fshown,FVIEW.length)}else fSort();
   if(!keep)fshown=60;
   fDrawChips();fDrawActive();fSyncPanel();fDrawKpi();fDrawComps();fDrawList();drawFMode();
   const n=fFilterN();[$("ffCnt"),$("ffCnt2")].forEach(el=>el.textContent=n?String(n):"");
@@ -3194,12 +3199,12 @@ function paneOv(a){
   const p=FDAPI[a.id]||{},ls=fDeals(a),org=a.origin&&a.origin!=="불명"?a.origin:"확인 안 됨";
   const moa=a.moa||p.moa_s;
   return `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm sstar" id="fsStar" data-id="${esc(a.id)}" type="button">${FCOMPS.has(a.id)?"★ 비교 승인에서 빼기":"☆ 비교 승인에 담기"}</button></div>
-   <div class="terms"><div><span class="label">승인일</span><span class="v">${esc(a.date)}</span></div><div><span class="label">승인 구분</span><span class="v sm">${esc(a.center||"–")}${a.type?` · ${esc(a.type)}`:""}</span></div><div><span class="label">모달리티</span><span class="v sm">${modTag(a._mod||modL1(a.modality),a._msub)}</span></div><div><span class="label">확보 경로</span><span class="v sm">${esc(org)}</span></div></div>
+   <div class="terms"><div><span class="label">승인일</span><span class="v dt">${esc(a.date)}</span></div><div><span class="label">승인 구분</span><span class="v sm">${esc(a.center||"–")}${a.type?` · ${esc(a.type)}`:""}</span></div><div><span class="label">모달리티</span><span class="v sm">${modTag(a._mod||modL1(a.modality),a._msub)}</span></div><div><span class="label">확보 경로</span><span class="v sm">${esc(org)}</span></div></div>
    ${moa||p.moa_l?`<div class="mcard"><span class="label">작용기전 (MoA)</span><div class="mt">${esc(moa||"")}</div>${p.moa_l?`<div class="md">${esc(p.moa_l)}</div>`:""}</div>`:""}
    ${chemCard(a)}
    <div class="tsec"><div class="label">적응증</div><div class="tsum">${esc(a.indication||"–")}</div></div>
    ${p.basis?`<div class="tsec"><div class="label">승인 근거</div><div class="tsum">${esc(p.basis)}</div>${(p.trials||[]).length?`<button type="button" class="btn sm ptabgo" data-go="tr" style="justify-self:start">임상 결과 자세히 ›</button>`:""}</div>`:""}
-   <div class="tsec"><div class="label">신속 심사·지정</div><div class="ftags">${desTags(a)||'<span class="hint">확인된 지정 없음</span>'}</div></div>
+   <div class="tsec"><div class="label">신속 심사, 지정</div><div class="ftags">${desTags(a)||'<span class="hint">확인된 지정 없음</span>'}</div></div>
    <div class="fsec"><div class="label">연결된 기술거래 <span class="tag fda">${ls.length}건</span></div>${ls.length?ls.map(({l,d})=>{const m=fdaMonths(a,d);
      return `<button type="button" class="fdeal" data-deal="${esc(d.id)}"><span><b>${esc(NM(d,"lr"))} → ${esc(NM(d,"le"))}</b></span>
        <span class="hint"><span class="num">${esc(d.date)}</span> 계약${m!=null?(m>=0?` · 승인까지 ${fmt(m)}개월`:" · 승인 후 계약"):""}</span>
@@ -3295,7 +3300,7 @@ async function runFdaAi(q){
     if(ctl!==faiCtl||FSMODE!=="ai")return;
     const by=new Map(FDA.map(a=>[a.id,a]));
     const items=(Array.isArray(out?.items)?out.items:[]).filter(it=>it&&by.has(String(it.id))).slice(0,12);
-    if(!items.length){FMODE={type:"ai",error:true,q,ids:[],label:"맞는 승인 사례를 찾지 못했습니다. 약·적응증·모달리티를 넣어 조금 더 구체적으로 적어 보세요."};fApply(true);return}
+    if(!items.length){FMODE={type:"ai",error:true,q,ids:[],label:"맞는 승인 사례를 찾지 못했습니다. 약, 적응증, 모달리티를 넣어 조금 더 구체적으로 적어 보세요."};fApply(true);return}
     FMODE={type:"ai",q,ids:items.map(it=>String(it.id)),label:`Claude가 고른 승인 ${items.length}건 · “${short}”`,
       why:Object.fromEntries(items.map(it=>[String(it.id),[it.why,it.takeaway&&("참고: "+it.takeaway)].filter(Boolean).join(" — ")])),
       summary:String(out.summary||""),bench:String(out.benchmark||"")};
@@ -3676,7 +3681,7 @@ async function runAiSearch(q){
     if(ctl!==aiCtl||SMODE!=="ai")return;
     const byId=new Map(ALL.map(d=>[d.id,d]));
     const items=(Array.isArray(out?.items)?out.items:[]).filter(it=>it&&byId.has(String(it.id))).slice(0,12);
-    if(!items.length){MODE={type:"ai",error:true,q,ids:[],label:"비슷한 거래를 찾지 못했습니다. 표적·적응증·단계를 넣어 조금 더 구체적으로 적어 보세요."};apply();return}
+    if(!items.length){MODE={type:"ai",error:true,q,ids:[],label:"비슷한 거래를 찾지 못했습니다. 표적, 적응증, 단계를 넣어 조금 더 구체적으로 적어 보세요."};apply();return}
     MODE={type:"ai",q,ids:items.map(it=>String(it.id)),label:`Claude가 고른 거래 ${items.length}건 · “${short}”`,
       why:Object.fromEntries(items.map(it=>[String(it.id),[it.why,it.takeaway&&("참고: "+it.takeaway)].filter(Boolean).join(" — ")])),
       summary:String(out.summary||""),bench:String(out.benchmark||"")};
