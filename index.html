@@ -5374,7 +5374,7 @@ function setPageNow(p,top,vt){const prev=curPage;if(prev)PAGE_Y[prev]=scrollY;
   if(prev&&prev!==p){if(isPhone()){closePanel();closeFPanel();closeIPanel()}if(ddOpenNow)ddClose(ddOpenNow)}
   curPage=p;document.documentElement.dataset.page=p;$("pgTitle").textContent=PAGE_NAME[p];document.title=(p==="deals"?"":PAGE_NAME[p]+" · ")+"신약 딜북";
   setActiveSec(PAGE_TAB[p]);
-  if(window.top===window)try{history.replaceState(history.state,"",p==="deals"?location.pathname+location.search:"#"+p)}catch(e){}
+  if(window.top===window)try{history.replaceState(history.state,"","#"+p)}catch(e){}
   if(false&&!vt&&prev&&prev!==p&&!reduceMotion()){const c=document.querySelector(".content");c.classList.remove("pgin");void c.offsetWidth;c.classList.add("pgin");setTimeout(()=>c.classList.remove("pgin"),400)}
   if(top!==false)scrollTo({top:prev===p?0:(PAGE_Y[p]||0),behavior:prev===p&&!reduceMotion()?"smooth":"auto"});
   measure();layoutInd();requestAnimationFrame(()=>{layoutInd();fadeAll();edges()})}
