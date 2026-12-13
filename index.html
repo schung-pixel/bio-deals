@@ -5606,7 +5606,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
 (function(){
   const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   try{PAGE_OF.secNews="news";PAGE_TAB.news="secNews";PAGE_NAME.news="뉴스"}catch(e){return}
-  let FEED=[],FUPD=null,SRCS=[],RG="all",CATS=new Set(),PEND=null,STARV=false,Q="",LIM=60,OPEN=null,MSG="",LOADED=0,BUSY=false,SEL=null,SHOWN=[],TREND=[],TALL=false,TOPEN=null,TSRC=null,TIDX=0,MODS=new Set(),TAS=new Set(),PM=null,PT=null,NMM=false,NTM=false;
+  let FEED=[],FUPD=null,SRCS=[],RG="kr",CATS=new Set(),PEND=null,STARV=false,Q="",LIM=60,OPEN=null,MSG="",LOADED=0,BUSY=false,SEL=null,SHOWN=[],TREND=[],TALL=false,TOPEN=null,TSRC=null,TIDX=0,MODS=new Set(),TAS=new Set(),PM=null,PT=null,NMM=false,NTM=false;
   const DESK=()=>matchMedia("(min-width:821px)").matches;
   const CAN_RF=!(window.claude&&typeof claude.use==="function");
   const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
@@ -5637,9 +5637,9 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     const sec=$("secNews");if(!sec)return;
     if(!FEED.length&&!STAR.length){sec.innerHTML=`<div class="ns-list"><div class="nw-empty">뉴스를 불러오는 중입니다.</div></div>`;return}
     const src=STARV?STAR:vis();
-    const base=src.filter(inQ).filter(x=>inCat(x,CATS)&&ntPass(ntx(x),MODS,TAS)),list=base.filter(x=>RG==="all"||x.rg===RG);
+    const base=src.filter(inQ).filter(x=>inCat(x,CATS)&&ntPass(ntx(x),MODS,TAS)),list=base.filter(x=>STARV||x.rg===RG);
     const nKr=base.filter(x=>x.rg==="kr").length;
-    const nc=$("nchips");if(nc){nc.innerHTML=[["all","전체",base.length],["kr","국내",nKr],["us","해외",base.length-nKr]].map(([k,t,n])=>`<button type="button" class="chip" data-rg="${k}" aria-pressed="${RG===k}">${t} ${n}</button>`).join("");
+    const nc=$("nchips");if(nc){nc.innerHTML=[["kr","국내",nKr],["us","해외",base.length-nKr]].map(([k,t,n])=>`<button type="button" class="chip" data-rg="${k}" aria-pressed="${RG===k}">${t} ${n}</button>`).join("");
       nc.querySelectorAll("[data-rg]").forEach(b=>b.onclick=()=>{RG=b.dataset.rg;LIM=60;OPEN=null;draw();if(PEND)nOpts()});requestAnimationFrame(nInd)}
     const sbn=$("nStarBtn");if(sbn)sbn.setAttribute("aria-pressed",String(STARV));
     const fc=$("nfCnt");if(fc)fc.textContent=(CATS.size+MODS.size+TAS.size)?String(CATS.size+MODS.size+TAS.size):"";
@@ -5668,7 +5668,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   function bindPane(sec){const p=sec.querySelector("#nsPane");if(!p)return;
     const sb=p.querySelector("[data-pstar]");if(sb)sb.onclick=()=>{const it=FEED.find(y=>y.id===SEL)||STAR.find(y=>y.id===SEL);if(!it)return;
       if(isStar(SEL))STAR=STAR.filter(y=>y.id!==SEL);else STAR.unshift({id:it.id,rg:it.rg,src:it.src,t:it.t,cat:it.cat,title:it.title,url:it.url,d:it.d||""});saveStar();draw()};
-    p.querySelectorAll("[data-psel]").forEach(b=>b.onclick=()=>{const id=b.dataset.psel;if(!SHOWN.some(y=>y.id===id)){RG="all";CATS=new Set();MODS=new Set();TAS=new Set();STARV=false;Q="";const q=$("nsQ");if(q)q.value=""}pick(id,true)})}
+    p.querySelectorAll("[data-psel]").forEach(b=>b.onclick=()=>{const id=b.dataset.psel;if(!SHOWN.some(y=>y.id===id)){RG=(FEED.find(y=>y.id===id)||{}).rg||RG;CATS=new Set();MODS=new Set();TAS=new Set();STARV=false;Q="";const q=$("nsQ");if(q)q.value=""}pick(id,true)})}
   document.addEventListener("keydown",e=>{if(!DESK()||document.documentElement.dataset.page!=="news"||(e.key!=="ArrowDown"&&e.key!=="ArrowUp"&&e.key!=="j"&&e.key!=="k"))return;
     const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;if(!$("sheet").hidden)return;const p=$("npanel");if(p&&!p.hidden)return;
     const i=SHOWN.findIndex(y=>y.id===SEL),d=(e.key==="ArrowDown"||e.key==="j")?1:-1,n=SHOWN[i+d];if(!n)return;e.preventDefault();pick(n.id,true)});
@@ -5679,7 +5679,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   function trendBox(){
     if(STARV||Q||!TREND.length)return "";
     const byId={};FEED.forEach(x=>byId[x.id]=x);
-    const gs=TREND.map(g=>({...g,xs:(g.ids||[]).map(i=>byId[i]).filter(Boolean)})).filter(g=>g.xs.length&&(RG==="all"||g.xs.some(x=>x.rg===RG))&&(!CATS.size||g.xs.some(x=>inCat(x,CATS)))&&(!MODS.size&&!TAS.size||g.xs.some(x=>ntPass(ntx(x),MODS,TAS))));
+    const gs=TREND.map(g=>({...g,xs:(g.ids||[]).map(i=>byId[i]).filter(Boolean)})).filter(g=>g.xs.length&&(STARV||g.xs.some(x=>x.rg===RG))&&(!CATS.size||g.xs.some(x=>inCat(x,CATS)))&&(!MODS.size&&!TAS.size||g.xs.some(x=>ntPass(ntx(x),MODS,TAS))));
     if(!gs.length)return "";
     const show=TALL?gs:gs.slice(0,4);
     const rep=g=>[...g.xs].sort((a,b)=>tpri(a.src)-tpri(b.src)||String(b.t).localeCompare(String(a.t)))[0];
@@ -5702,7 +5702,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     sec.querySelectorAll("[data-tstar]").forEach(b=>b.onclick=()=>{const id=b.dataset.tstar,it=FEED.find(y=>y.id===id)||STAR.find(y=>y.id===id);if(!it)return;
       if(isStar(id))STAR=STAR.filter(y=>y.id!==id);else STAR.unshift({id:it.id,rg:it.rg,src:it.src,t:it.t,cat:it.cat,title:it.title,url:it.url,d:it.d||""});saveStar();draw()});
     {const ch=sec.querySelector(".ntr-ch"),on=ch&&ch.querySelector('[aria-selected="true"]');if(on)ch.scrollLeft=Math.max(0,on.offsetLeft-ch.offsetLeft-14)}
-    sec.querySelectorAll("[data-tsel]").forEach(b=>b.onclick=()=>{const id=b.dataset.tsel,x=FEED.find(y=>y.id===id);if(x&&((RG!=="all"&&x.rg!==RG)||(CATS.size&&!inCat(x,CATS))||!ntPass(ntx(x),MODS,TAS))){RG="all";CATS=new Set();MODS=new Set();TAS=new Set()}pick(id,true)});
+    sec.querySelectorAll("[data-tsel]").forEach(b=>b.onclick=()=>{const id=b.dataset.tsel,x=FEED.find(y=>y.id===id);if(x&&((x.rg!==RG)||(CATS.size&&!inCat(x,CATS))||!ntPass(ntx(x),MODS,TAS))){RG=x.rg||RG;CATS=new Set();MODS=new Set();TAS=new Set()}pick(id,true)});
   }
   function bind(sec,list){bindTrend(sec);
     const m=$("nsMore");if(m)m.onclick=()=>{LIM+=60;draw()};
@@ -5724,7 +5724,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     if(x)x.onclick=()=>{q.value="";x.hidden=true;Q="";draw();q.focus()};
     const sb=$("nStarBtn");if(sb)sb.onclick=()=>{STARV=!STARV;LIM=60;OPEN=null;draw();scrollTo({top:0})};}
   const PN=[["deal","딜"],["trial","임상"],["reg","허가, 규제"],["fund","투자, 상장"],["etc","업계"]];
-  function nOpts(){const o=$("nOpts");if(!o||!PEND)return;const src=(STARV?STAR:vis()).filter(inQ).filter(x=>RG==="all"||x.rg===RG);
+  function nOpts(){const o=$("nOpts");if(!o||!PEND)return;const src=(STARV?STAR:vis()).filter(inQ).filter(x=>STARV||x.rg===RG);
     const sC=src.filter(x=>ntPass(ntx(x),PM,PT)),sT=src.filter(x=>inCat(x,PEND)&&ntPass(ntx(x),PM,new Set())),sM=src.filter(x=>inCat(x,PEND)&&ntPass(ntx(x),new Set(),PT));
     o.innerHTML=PN.map(([k,t])=>`<button type="button" class="opt" data-k="${k}" aria-pressed="${PEND.has(k)}"><span>${t}</span><small>${sC.filter(x=>GRP[k].includes(x.cat)).length}</small></button>`).join("");
     ntChips($("nTa"),TA_ORDER.filter(k=>k!=="기타"),ntCount(sT,ntx,"ta"),PT,NTM,v=>{PT.has(v)?PT.delete(v):PT.add(v);nOpts()},m=>{NTM=m;nOpts()});
