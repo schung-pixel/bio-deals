@@ -1504,6 +1504,27 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
 .terms>div{container-type:inline-size}
 .terms .v.dt{white-space:nowrap;font-size:min(18px,15.5cqi)}
 #sheet .terms .tbn{display:block;font-size:11px;line-height:1.35;margin-top:2px;font-weight:500}
+
+/* 기준일, 통계 정의 하단 시트(G1 시안 C, 12/13) */
+.upd.conf .ul{display:none}
+.summary>div{position:relative}
+.summary .kdi{position:absolute;right:6px;top:6px;width:26px;height:26px;display:grid;place-items:center;border:0;background:none;color:var(--muted);font-size:14px;line-height:1;opacity:.75;cursor:pointer;border-radius:50%;padding:0}
+.summary .kdi:hover,.summary .kdi:focus-visible{opacity:1;background:var(--line)}
+#kdSheet{position:fixed;inset:0;z-index:300;display:none}
+#kdSheet.on{display:block}
+#kdSheet .dim{position:absolute;inset:0;background:#0006;opacity:0;transition:opacity .2s}
+#kdSheet.on.in .dim{opacity:1}
+#kdSheet .bs{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:82vh;overflow:auto;background:var(--surface);color:var(--ink);border-radius:18px 18px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));font-size:13px;line-height:1.55;transform:translateY(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 -8px 30px #0003}
+#kdSheet.on.in .bs{transform:none}
+#kdSheet .grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+#kdSheet .hd{font-weight:700;font-size:15px;margin:0 0 4px}
+#kdSheet dl{margin:0}
+#kdSheet dt{font-weight:600;margin-top:10px}
+#kdSheet dd{margin:2px 0 0;color:var(--muted)}
+#kdSheet .hit dt{color:var(--eosin,#3CC5A0)}
+#kdSheet .hit{background:color-mix(in srgb,var(--eosin,#3CC5A0) 10%,transparent);border-radius:10px;margin:6px -8px 0;padding:2px 8px 6px}
+#kdSheet .x{display:block;width:100%;margin-top:14px;text-align:center;border:1px solid var(--line);background:none;color:var(--ink);border-radius:22px;padding:10px;font:inherit;cursor:pointer}
+.invnote .kdl{border:0;background:none;padding:0;color:var(--eosin,#3CC5A0);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -5794,6 +5815,59 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   ["cards","fcards","icards"].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>requestAnimationFrame(()=>{mark();if(on()&&!(IN&&s.parentNode===PG[pg()].h))show()})).observe(el,{childList:true})});
   matchMedia("(min-width:821px)").addEventListener("change",()=>{closeP();if(!DK()){if(IN)toModal()}else requestAnimationFrame(show)});
   requestAnimationFrame(show);
+})();
+</script>
+<script>
+/* 기준일 「확정본」 표기와 KPI 정의 하단 시트(G1 시안 C, 12/13) */
+(function(){
+  const $=id=>document.getElementById(id),pg=()=>document.documentElement.dataset.page;
+  const PG={deals:"deals",fda:"fda",inv:"inv"};
+  const conf=a=>{let m="";(a||[]).forEach(x=>{const r=/^(\d{4}-\d{2}-\d{2}) 주간/.exec(x&&x.added||"");if(r&&r[1]>m)m=r[1]});return m};
+  const src=p=>{try{return p==="fda"?FDA:p==="inv"?INV:ALL}catch(e){return[]}};
+  const cdate=p=>conf(src(p))||conf(src("deals"));
+  let runDay="";
+  function stamp(){const u=$("updDate"),s=$("updStamp");if(!u||!s)return;const p=pg();
+    if(!PG[p]){s.classList.remove("conf");return}
+    const d=cdate(p);if(!d){s.classList.remove("conf");return}
+    if(!s.classList.contains("conf")&&/^\d{4}-\d{2}-\d{2}$/.test(u.textContent))runDay=u.textContent;
+    const t=d.slice(5)+" 확정본";if(u.textContent!==t)u.textContent=t;s.classList.add("conf");s.hidden=false}
+  const INVNOTE="수집 진행 중인 자료입니다. 신약 회사의 비상장 투자와 IPO가 중심이며, 상장 후 조달(후속공모, 유상증자, PIPE)과 신약 외 헬스케어 회사는 범위를 넓히며 채우는 중이라 건수와 합계가 실제보다 적을 수 있습니다.";
+  const DEF={
+    deals:[["라이선스 거래","거래 유형이 라이선스인 건입니다. 옵션 행사, M&A, 로열티 매각, 공동개발 등 다른 유형은 세지 않습니다. 지금 걸린 검색과 필터를 반영하고, 아래 줄은 최근 1년 건수와 그 전 1년 대비 증감입니다."],
+      ["총액 중앙값(개별 자산)","라이선스 거래 중 플랫폼 계약을 뺀 개별 자산 계약의 총액 중앙값입니다. 총액은 선급금과 마일스톤의 합이며 로열티 추정과 지분투자는 넣지 않습니다. 로열티 등이 섞인 헤드라인 금액만 공개된 건은 빠집니다. 아래 줄은 총액 공개 건수와 플랫폼 계약의 총액 중앙값입니다."],
+      ["Upfront 중앙값(개별 자산)","같은 대상의 선급금 중앙값입니다. 선급금이 근시일 마일스톤과 합산으로만 공개된 건은 빠집니다. 거래별 비중 중앙값은 거래마다 선급금을 총액으로 나눈 값의 중앙값입니다."],
+      ["한국 기술수출","라이선서(기술을 내준 쪽)가 국내 회사인 라이선스 거래 건수입니다."]],
+    fda:[["최근 연도 승인","수록된 FDA 신약 승인(CDER, CBER) 중 가장 최근 연도의 건수입니다. 해가 끝나지 않았으면 「연중」으로 표시하고, 아래 줄은 전년 건수입니다."],
+      ["외부 도입 비중","승인된 약 중 기술도입, 인수, 공동개발로 확보한 약의 비율입니다."],
+      ["가속, 혁신 지정","혁신치료제(BTD) 지정 또는 가속승인을 받은 약의 비율입니다."],
+      ["희귀의약품 지정","희귀의약품 지정을 받은 약의 비율입니다."]],
+    inv:[["조달 건수","가장 최근 연도의 신약 회사 비상장 라운드와 IPO 건수입니다. 상장 후 조달(후속공모, 유상증자, PIPE)과 신약 외 회사는 세지 않습니다."],
+      ["조달 합계 (USD)","같은 대상의 조달 금액 합계입니다. 원화 등은 달러로 환산했고 금액 비공개 건은 더하지 않습니다."],
+      ["라운드 규모 중앙값","같은 대상 중 금액이 공개된 건의 중앙값입니다."],
+      ["최대 라운드","같은 대상 중 금액이 가장 큰 건입니다."],
+      ["수록 범위",INVNOTE]]};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  let sh=null,last=null;
+  function open(p,i,from){last=from||null;
+    if(!sh){sh=document.createElement("div");sh.id="kdSheet";sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");sh.setAttribute("aria-label","통계 기준");document.body.appendChild(sh);
+      sh.addEventListener("click",e=>{if(e.target.classList.contains("dim")||e.target.closest(".x"))close()});
+      document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sh.classList.contains("on"))close()})}
+    const d=cdate(p),rows=DEF[p]||[];
+    sh.innerHTML=`<div class="dim"></div><div class="bs"><div class="grab"></div><p class="hd">이 숫자의 기준</p><dl>${rows.map((r,k)=>`<div class="${k===i?"hit":""}"><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}
+      <div><dt>데이터 기준일</dt><dd>${d?`확정본 ${d}. 주간 업데이트에서 원문을 확인한 자료입니다.`:"확정본 날짜를 읽지 못했습니다."}${p==="deals"?" 이후 매일 자동 수집한 거래 후보는 「새 소식」에 미확인으로만 보이고 통계와 비교에는 들어가지 않습니다.":""}${runDay?` 마지막 수집 실행 ${runDay}.`:""}</dd></div></dl><button type="button" class="x">닫기</button></div>`;
+    sh.classList.add("on");requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add("in")));
+    const h=sh.querySelector(".hit");if(h)setTimeout(()=>h.scrollIntoView({block:"nearest"}),260);sh.querySelector(".x").focus({preventScroll:true})}
+  function close(){if(!sh)return;sh.classList.remove("in");setTimeout(()=>sh.classList.remove("on"),220);if(last)try{last.focus({preventScroll:true})}catch(e){}}
+  [["secKpi","deals"],["fKpi","fda"],["iKpi","inv"]].forEach(([id,p])=>{const k=$(id);if(!k)return;
+    [...k.children].forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.className="kdi";b.textContent="ⓘ";
+      const l=c.querySelector(".label");b.setAttribute("aria-label",(l?l.textContent:"")+" 기준 보기");
+      b.addEventListener("click",e=>{e.stopPropagation();open(p,i,b)});c.appendChild(b)})});
+  document.querySelectorAll(".invnote").forEach(n=>{n.innerHTML='수집 진행 중인 자료라 건수와 합계가 실제보다 적을 수 있습니다. <button type="button" class="kdl">통계 기준</button>';
+    n.querySelector(".kdl").addEventListener("click",e=>open("inv",4,e.currentTarget))});
+  new MutationObserver(stamp).observe(document.documentElement,{attributes:true,attributeFilter:["data-page"]});
+  const u=$("updDate");if(u)new MutationObserver(()=>{const s=$("updStamp");if(s&&!PG[pg()])return;if(/^\d{4}-\d{2}-\d{2}$/.test(u.textContent)){runDay=u.textContent;stamp()}}).observe(u,{childList:true,characterData:true,subtree:true});
+  ["kN","fkN","ikN"].forEach(id=>{const e=$(id);if(e)new MutationObserver(stamp).observe(e,{childList:true,characterData:true,subtree:true})});
+  stamp();
 })();
 </script>
 </body>
