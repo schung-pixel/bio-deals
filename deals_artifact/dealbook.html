@@ -1686,7 +1686,7 @@ html.st-deals :is(.lsplit,.ledger,.comps,.newsband)[data-pg=deals],html.st-inv :
     <div class="shade" id="nShade" hidden></div>
     <aside class="fpanel" id="npanel" hidden aria-label="뉴스 필터" role="region">
       <div class="fpanel-head"><h2>필터 <span class="cnt" id="nfCnt2"></span></h2><span style="display:flex;gap:6px;align-items:center"><button class="linkbtn" id="nResetTop" type="button">초기화</button><button class="xbtn glass" id="nClose" type="button" aria-label="필터 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
-      <div class="fgrid"><div class="fgroup" id="nHidG" hidden><span class="label">숨긴 주제</span><div class="opts" id="nHid"></div><p class="fnote">같은 주제에 관심 없음을 세 번 누르면 주제째 숨깁니다. 누르면 다시 보입니다. 신약 관련 기사(딜, 임상, 허가, 투자)는 주제로 숨기지 않습니다.</p></div><div class="fgroup"><span class="label">분류</span><div class="opts" id="nOpts"></div></div><div class="fgroup"><span class="label">치료 영역</span><div class="opts" id="nTa"></div></div><div class="fgroup"><span class="label">모달리티</span><div class="opts" id="nMod"></div><p class="fnote">분류, 치료 영역, 모달리티는 기사 제목과 요약의 키워드, 거래와 승인 데이터의 물질명으로 자동으로 나눈 것이라 틀릴 수 있습니다.</p></div></div>
+      <div class="fgrid"><div class="fgroup" id="nHidG" hidden><span class="label">숨긴 주제</span><div class="opts" id="nHid"></div><p class="fnote">같은 주제에 관심 없음이 좋아요보다 세 번 더 많으면 주제째 숨깁니다. 누르면 다시 보입니다. 신약 관련 기사(딜, 임상, 허가, 투자)는 주제로 숨기지 않습니다.</p></div><div class="fgroup"><span class="label">분류</span><div class="opts" id="nOpts"></div></div><div class="fgroup"><span class="label">치료 영역</span><div class="opts" id="nTa"></div></div><div class="fgroup"><span class="label">모달리티</span><div class="opts" id="nMod"></div><p class="fnote">분류, 치료 영역, 모달리티는 기사 제목과 요약의 키워드, 거래와 승인 데이터의 물질명으로 자동으로 나눈 것이라 틀릴 수 있습니다.</p></div></div>
       <div class="fpanel-foot"><button class="btn" id="nReset" type="button">초기화</button><button class="btn primary" id="nApply" type="button">결과 보기</button></div>
     </aside>
     <aside class="fpanel" id="fpanel" hidden aria-label="필터" role="region">
@@ -5708,7 +5708,10 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   /* 오탐을 줄이려 같은 주제에 관심 없음이 FB_N 번 쌓여야 주제 전체를 숨김(12/13). 그 전에는 그 기사만 숨김 */
   const FB_N=3;
   const fbNeg=k=>Object.values(FB.v).filter(o=>o.s<0&&(o.q||(o.f||[]).filter(f=>f.startsWith("t:")).map(f=>f.slice(2))).includes(k)).length;
-  function fbMig(){if(FB.m>=2)return false;Object.entries(FB.v).forEach(([i,o])=>{if(o.s<0&&!FB.hi.includes(i))FB.hi.push(i)});FB.ht=FB.ht.filter(k=>fbNeg(k)>=FB_N);FB.m=2;return true}
+  /* 좋아요 보호(12/13): 주제의 좋아요(+1)와 별표(+0.5)를 관심 없음에서 빼서, 순수 관심 없음(fbNet)이 FB_N 이상일 때만 주제째 숨김 */
+  const fbPos=k=>Object.values(FB.v).filter(o=>o.s>0&&(o.f||[]).includes("t:"+k)).length+.5*STAR.filter(y=>topicsOf(y).some(t=>t.k===k)).length;
+  const fbNet=k=>fbNeg(k)-fbPos(k);
+  function fbMig(){if(FB.m>=2)return false;Object.entries(FB.v).forEach(([i,o])=>{if(o.s<0&&!FB.hi.includes(i))FB.hi.push(i)});FB.ht=FB.ht.filter(k=>fbNet(k)>=FB_N);FB.m=2;return true}
   function fbSave(){FBW=null;const ks=Object.keys(FB.v);if(ks.length>600)ks.slice(0,ks.length-600).forEach(k=>delete FB.v[k]);if(FB.hi.length>500)FB.hi=FB.hi.slice(-500);SV(FBK,FB);if(FBDB)FBDB.set({v:FB.v,ht:FB.ht,hi:FB.hi,m:FB.m||0,updated:new Date().toISOString()}).catch(()=>{})}
   if(window.claude&&typeof claude.use==="function"){Promise.all([claude.use("db"),claude.use("user")]).then(async([db,u])=>{const uid=u?await u.id():null;if(!db||!uid)return;FBDB=db.doc("data/users/"+uid+"/newsfb");const s=await FBDB.get();
     if(s.exists){const d=s.data()||{};FB={v:d.v||{},ht:d.ht||[],hi:d.hi||[],m:d.m||0};FBW=null;if(fbMig())fbSave();else SV(FBK,FB);draw()}else if(Object.keys(FB.v).length||FB.ht.length||FB.hi.length)fbSave()}).catch(()=>{})}
@@ -5724,10 +5727,10 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     if(prev&&prev.s<0&&fbHid(x))return;
     const core=isCore(x),q=topicsOf(x).filter(t=>t.strong||!core).map(t=>t.k);FB.v[id]={s:-1,f:fbF(x),q};
     const hadHi=FB.hi.includes(id);if(!hadHi)FB.hi.push(id);
-    const tp=topicsOf(x).find(t=>q.includes(t.k)&&!FB.ht.includes(t.k)),n=tp?fbNeg(tp.k):0;let msg,undo;
+    const tp=topicsOf(x).find(t=>q.includes(t.k)&&!FB.ht.includes(t.k)),n=tp?fbNet(tp.k):0,lk=tp?fbPos(tp.k)>0:false;let msg,undo;
     const back=()=>{if(prev)FB.v[id]=prev;else delete FB.v[id];if(!hadHi)FB.hi=FB.hi.filter(k=>k!==id)};
-    if(tp&&n>=FB_N){FB.ht.push(tp.k);const c=vis().filter(y=>hidBy(y,tp.k)).length;msg=`관심 없음 ${FB_N}번째라 「${tp.t}」 주제 기사 ${c}건을 숨겼습니다`;undo=()=>{FB.ht=FB.ht.filter(k=>k!==tp.k);back();fbSave();draw()}}
-    else{msg=tp?`이 기사를 숨겼습니다. 「${tp.t}」 관심 없음 ${n}/${FB_N}`:core?"이 기사를 숨겼습니다. 신약 관련 기사는 주제로 숨기지 않습니다":"이 기사를 숨겼습니다";undo=()=>{back();fbSave();draw()}}
+    if(tp&&n>=FB_N){FB.ht.push(tp.k);const c=vis().filter(y=>hidBy(y,tp.k)).length;msg=`관심 없음이 쌓여 「${tp.t}」 주제 기사 ${c}건을 숨겼습니다`;undo=()=>{FB.ht=FB.ht.filter(k=>k!==tp.k);back();fbSave();draw()}}
+    else{msg=tp?`이 기사를 숨겼습니다. 「${tp.t}」 관심 없음 ${Math.max(0,Math.floor(n))}/${FB_N}${lk?" (좋아요 반영)":""}`:core?"이 기사를 숨겼습니다. 신약 관련 기사는 주제로 숨기지 않습니다":"이 기사를 숨겼습니다";undo=()=>{back();fbSave();draw()}}
     if(OPEN===id)OPEN=null;fbSave();draw();fbToast(msg,undo)}
   function hidG(){const g=$("nHidG"),o=$("nHid");if(!g||!o)return;const all=vis();
     const it=FB.ht.map(k=>{const T=TOPIC.find(t=>t[0]===k);return{k,t:T?T[1]:k,n:all.filter(y=>hidBy(y,k)).length}});
