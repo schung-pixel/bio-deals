@@ -69,9 +69,27 @@ SPONSOR = re.compile(r", Free\b|studioID|\bwebinar\b|\bwhite ?paper\b|\be-?book\
                      r"|How to build a successful launch|\[(?:AD|광고|후원)\]", re.I)
 
 
+# 신약 개발, 거래와 무관한 국내 기사(12/13): 부고, 수상, 시상, 표창, 인사(취임, 선임), 동문회, 송년회 같은 행사,
+# 일반 건강정보, 병원 시술 건수, 약사 단체 기사. 주가, 임상, 허가, 거래, 투자, 상장 낱말이 있으면 남긴다(부고, 행사는 무조건 거름)
+MISC = re.compile(
+    r"모친상|부친상|빙부상|빙모상|장인상|장모상|별세|부음|부고|화촉|결혼식"
+    r"|수상|시상식?|표창|포상(?!금)|우수상|최우수상|학술상|공로상|감사패|공모전|경진대회|수출의 ?탑|어워드"
+    r"|취임(?!\s?\d)|선임|연임|당선|위촉|임명|신임 (?:회장|원장|병원장|이사장)"
+    r"|송년회|신년회|동문회|총동문|동창회|체육대회|봉사활동|기념식|발대식|정기총회|창립 ?\d+주년|헌혈"
+    r"|의심해야 할|아닐 수도|예방법|건강 ?(?:정보|상식|칼럼|관리법)|증상(?:은|과|이라면)|(?:\d+만?\d*\s?건|\d+례)\s?(?:돌파|달성|넘어)"
+    r"|실천약|(?<![가-힣])건약(?![가-힣])|약준모|(?<=[가-힣])구약\s|약사회")
+MISC_HARD = re.compile(r"모친상|부친상|빙부상|빙모상|장인상|장모상|별세|부음|부고|화촉|결혼식|송년회|신년회|동문회|총동문|동창회|체육대회")
+MISC_KEEP = re.compile(r"\[주식\]|주가|사임|급락|급등|임상|[123]상|허가|승인|\bFDA\b|기술이전|기술수출|라이선스|(?<!장)인수|합병"
+                       r"|투자 ?유치|상장|코스닥|IPO|신약|파이프라인|\bphase\b|trial|licens|acqui", re.I)
+
+
+def is_misc(title):
+    return bool(MISC_HARD.search(title)) or (bool(MISC.search(title)) and not MISC_KEEP.search(title))
+
+
 def is_noise(title):
     """기사가 아닌 항목: 후원 글, 회사명이나 학회명만 있는 영문 제목(태그 면)"""
-    if SPONSOR.search(title):
+    if SPONSOR.search(title) or is_misc(title):
         return True
     return not re.search(r"[가-힣]", title) and len(title.split()) <= 2
 
