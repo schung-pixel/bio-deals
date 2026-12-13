@@ -1455,6 +1455,15 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
 .dlhost{container-type:inline-size}
 @container (max-width:500px){#sheet.inpane .terms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 }
+
+/* 상세 시트 하단 버튼(시안 B, 12/13): 알약형, 주 버튼 민트 채움, 보조 버튼 흰 바탕, 닫기는 ✕ 원형 */
+#sheet .sact{align-items:center}
+#sheet .sact .btn,#sheet .sact .nw-go{border-radius:999px;height:44px;font-size:13.5px;font-weight:700;letter-spacing:-.2px;box-shadow:none}
+#sheet .sact .sstar,#sheet .sact .nw-go{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+#sheet .sact #sSim,#sheet .sact .nw-go:last-child{background:#3CC5A0;border:0;color:#0E2A4A}
+#sheet .sact .nw-go{background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+#sheet .sact .nw-go:last-child{background:#3CC5A0!important;border:0!important;color:#0E2A4A!important}
+#sheet .sact .sact-x{flex:0 0 44px;width:44px;padding:0;font-size:18px;font-weight:500;border-radius:50%;border:0;background:var(--surface2);color:var(--muted)}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -4065,7 +4074,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   const dock=()=>{if(!mq.matches||s.hidden||s.querySelector(".sact"))return;
     const st=s.querySelector(".sstar"),nb=s.querySelector(".nw-btns"),r=st?st.parentElement:nb;if(!r)return;
     const bar=document.createElement("div");bar.className="sact";bar.appendChild(r);
-    const x=document.createElement("button");x.type="button";x.className="btn sact-x";x.textContent="닫기";x.onclick=()=>closeSheet();
+    const x=document.createElement("button");x.type="button";x.className="btn sact-x";x.textContent="✕";x.setAttribute("aria-label","닫기");x.onclick=()=>closeSheet();
     bar.appendChild(x);s.appendChild(bar)};
   new MutationObserver(dock).observe(s,{childList:true,attributes:true,attributeFilter:["hidden"]});
 })();
