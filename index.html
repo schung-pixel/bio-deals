@@ -1067,7 +1067,7 @@ body::before,.edge-t,.edge-b{display:none!important}
 #secList .cards .card>.money>span:first-child b{font-size:17px;font-weight:600;color:var(--ink)}
 #secList .cards .card>.money .up{font-size:11.5px;color:var(--muted)}
 #secList .cards .card>.money .up b{font-size:12px;font-weight:500}
-#secList .cards .card>.money .up::before{content:"선급 ";color:var(--faint)}
+#secList .cards .card>.money .up::before{content:"Upfront ";color:var(--faint)}
 #secList .cards .card>.money .hint{display:none}
 #secList .cards .card>.drug{grid-area:drug;background:none;padding:0;border-radius:0;margin-top:2px}
 #secList .cards .card>.tags{grid-area:tags}
@@ -1525,6 +1525,49 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
 #kdSheet .hit{background:color-mix(in srgb,var(--eosin,#3CC5A0) 10%,transparent);border-radius:10px;margin:6px -8px 0;padding:2px 8px 6px}
 #kdSheet .x{display:block;width:100%;margin-top:14px;text-align:center;border:1px solid var(--line);background:none;color:var(--ink);border-radius:22px;padding:10px;font:inherit;cursor:pointer}
 .invnote .kdl{border:0;background:none;padding:0;color:var(--eosin,#3CC5A0);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+
+/* 데스크탑 첫 화면: KPI 한 줄 띠 + 차트 접기(G2 시안 A, 12/13), 바로가기 칩 묶음 구분선(UX-13) */
+.chips .cgsep{display:inline-block;flex:none;width:1px;height:18px;background:var(--line);margin:0 4px;align-self:center}
+.kfold{display:none}
+@media (min-width:821px){
+  .kcar .ktrack{flex-wrap:wrap;overflow:visible;scroll-snap-type:none;row-gap:12px}
+  .kcar .ktrack::after{display:none}
+  .kcar .kslide:first-child{flex:0 0 100%;aspect-ratio:auto}
+  .kcar .kslide:first-child>.summary{position:static!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:auto}
+  .kcar .kslide:first-child>.summary>div{padding:12px 40px 12px 16px!important;border-top:0!important;border-left:1px solid var(--line2)!important;justify-content:flex-start}
+  .kcar .kslide:first-child>.summary>div:first-child{border-left:0!important}
+  .kcar .kslide:not(:first-child){display:none}
+  .kcar.kopen .kslide:not(:first-child){display:block;flex:0 0 calc(50% - 6px)}
+  .kcar .kdots{display:none!important}
+  .kfold{display:flex;align-items:center;gap:6px;width:100%;margin:8px 0 12px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+  .kfold:hover{color:var(--ink)}
+  .kfold .ar{display:inline-block;transition:transform .2s}
+  .kfold[aria-expanded=true] .ar{transform:rotate(90deg)}
+}
+
+/* 거래 상세 핵심 조건 6칸(G3 시안 A), 결측 두 가지(비공개, 미확인), 관리 정보 접기, 12/13 */
+#sheet .terms.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0;background:var(--surface)}
+#sheet .terms.six>div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0;background:none}
+#sheet .terms.six>div:nth-child(3n){border-right:0}
+#sheet .terms.six>div:nth-child(n+4){border-bottom:0}
+#sheet .terms.six .v{font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+#sheet .terms.six .v.sm{font-size:13px;font-weight:600}
+#sheet .v.na{font-size:13px!important;font-weight:500;color:var(--muted)}
+#sheet .v.na.nd::before{content:"🔒 ";font-size:11px}
+#sheet .v.na.nq{font-style:italic}
+#sheet .terms2{margin:6px 2px 0;font-size:12.5px;color:var(--muted)}
+#sheet .terms2 b{color:var(--ink);font-weight:600}
+#sheet details.admin{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted);margin-top:4px}
+#sheet details.admin>summary{cursor:pointer;font-weight:600}
+#sheet details.admin .kv{margin-top:8px}
+#sheet details.admin .notes{margin-top:8px}
+
+/* 휴대폰 떠 있는 버튼: 내릴 때 숨김, 올릴 때 표시(G4 시안 D), 뉴스 지역 탭을 목록 위에(UX-06), 12/13 */
+@media (max-width:820px){
+  #sfab,#ffab{transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s}
+  html.fabhide:not(.sopen) #sfab,html.fabhide:not(.sopen) #ffab{transform:translateX(90px)!important;opacity:0!important;pointer-events:none}
+  .bar[data-pg=news] .crow .pglass:has(#nchipsWrap){display:block!important}
+}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -1639,7 +1682,7 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
         <option value="_score:-1" id="relOpt" hidden>관련도순</option>
         <option value="date:-1">최신순</option>
         <option value="date:1">오래된순</option>
-        <option value="total:-1">총액 큰 순</option>
+        <option value="total:-1">Total 큰 순</option>
         <option value="upfront:-1">Upfront 큰 순</option>
         <option value="ratio:-1">Upfront 비중 높은 순</option>
         <option value="licensor:1">라이선서 이름순</option>
@@ -1658,14 +1701,14 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
         <div class="ktrack" id="ktrack">
           <div class="kslide" role="group" aria-roledescription="slide" aria-label="1 / 3 · 요약"><section class="summary" id="secKpi" data-pg="deals" aria-label="선택 조건 요약">
         <div><span class="label">라이선스 거래</span><span class="v num" id="kN">–</span><span class="s" id="kNs">&nbsp;</span></div>
-        <div><span class="label" title="플랫폼 계약 제외">총액 중앙값(개별 자산)</span><span class="v num" id="kMedT">–</span><span class="s" id="kSum">&nbsp;</span></div>
+        <div><span class="label" title="플랫폼 계약 제외">Total 중앙값(개별 자산)</span><span class="v num" id="kMedT">–</span><span class="s" id="kSum">&nbsp;</span></div>
         <div><span class="label">Upfront 중앙값(개별 자산)</span><span class="v num gold" id="kMedU">–</span><span class="s" id="kMedUs">&nbsp;</span></div>
         <div><span class="label">한국 기술수출</span><span class="v num" id="kRatio">–</span><span class="s" id="kKrs">&nbsp;</span></div>
       </section></div>
           <div class="kslide" role="group" aria-roledescription="slide" aria-label="2 / 3 · 연도별 거래"><div class="panel">
-          <header><h2>연도별 거래</h2><span class="legend"><span><i style="background:var(--c1)"></i>총계약규모($B)</span><span><i class="dot" style="background:var(--eosin)"></i>거래 건수</span></span></header>
+          <header><h2>연도별 거래</h2><span class="legend"><span><i style="background:var(--c1)"></i>Total($B)</span><span><i class="dot" style="background:var(--eosin)"></i>거래 건수</span></span></header>
           <div class="pbody">
-            <div class="scroll"><svg id="yearChart" viewBox="0 0 460 150" width="100%" role="img" aria-label="연도별 총계약규모와 거래 건수"></svg></div>
+            <div class="scroll"><svg id="yearChart" viewBox="0 0 460 150" width="100%" role="img" aria-label="연도별 Total과 거래 건수"></svg></div>
             <details class="more-t"><summary>결과 표</summary><div class="scroll"><table class="ytab" id="yTable"></table></div></details>
           </div>
         </div></div>
@@ -1705,7 +1748,7 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
               <th data-k="asset" aria-sort="none"><span>물질 · 표적 · 적응증</span></th>
               <th data-k="modality" aria-sort="none"><span>모달리티</span></th>
               <th data-k="stageOrd" aria-sort="none"><span>단계</span></th>
-              <th class="n" data-k="total" aria-sort="none"><span>총액</span></th>
+              <th class="n" data-k="total" aria-sort="none"><span>Total</span></th>
               <th class="n" data-k="upfront" aria-sort="none"><span>Upfront</span></th>
               <th class="n" data-k="ratio" aria-sort="none"><span>비중</span></th>
             </tr></thead>
@@ -1878,12 +1921,12 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
           <div class="panel">
             <header><h2>수록 기준과 업데이트</h2><span class="stamp" id="stamp" title="최근 업데이트">불러오는 중</span></header>
             <div class="pbody">
-              <div class="basis"><p>2021년 이후 발표된 글로벌 신약 라이선스와 플랫폼 계약(총액 $100M 이상, 2026년 11월 이전 수집분은 $200M 이상)을 중심으로 모았고, M&A, 로열티 매각, 판권 이전, 지분투자, 옵션 행사, 제네릭과 바이오시밀러, 진단과 기기 거래도 단계적으로 추가하고 있습니다. 요약 통계와 벤치마크는 라이선스 거래만 기준으로 계산합니다. 금액 단위는 USD 백만입니다. 매주 월요일 새벽 직전 주의 신규 거래·FDA 승인·투자 사례와 권리반환·허가 소식을 반영합니다.</p></div>
+              <div class="basis"><p>2021년 이후 발표된 글로벌 신약 라이선스와 플랫폼 계약(Total $100M 이상, 2026년 11월 이전 수집분은 $200M 이상)을 중심으로 모았고, M&A, 로열티 매각, 판권 이전, 지분투자, 옵션 행사, 제네릭과 바이오시밀러, 진단과 기기 거래도 단계적으로 추가하고 있습니다. 요약 통계와 벤치마크는 라이선스 거래만 기준으로 계산합니다. 금액 단위는 USD 백만입니다. 매주 월요일 새벽 직전 주의 신규 거래·FDA 승인·투자 사례와 권리반환·허가 소식을 반영합니다.</p></div>
               <div class="runs" id="runs"><p class="hint" style="margin:0">아직 자동 업데이트 기록이 없습니다.</p></div>
               <details class="more-t"><summary>유의사항</summary><div class="notes-d">
                 <p>총 계약규모는 발표된 최대치(biobucks)로 실제 지급액이 아닙니다.</p>
                 <p>"확인 필요"는 일자 추정, 합산·하한값 입력, 출처 간 수치 차이 등으로 원문 재확인을 권하는 거래입니다.</p>
-                <p>출처는 각 거래의 상세 화면에 있습니다. ★를 눌러 비교 거래를 모으면 upfront·총액 범위를 바로 보고 CSV로 받을 수 있습니다.</p>
+                <p>출처는 각 거래의 상세 화면에 있습니다. ★를 눌러 비교 거래를 모으면 Upfront, Total 범위를 바로 보고 CSV로 받을 수 있습니다.</p>
                 <p>상태 배지: <span class="st bad">권리반환·중단</span> <span class="st warn">일부 반환·우선순위 하향</span> <span class="st good">허가·옵션 행사·확장</span> <span class="st info">임상 진전</span> <span class="st purple">인수</span></p>
               </div></details>
             </div>
@@ -1893,7 +1936,7 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
             <div class="pbody"><div class="basis">
               <p>2015년 1월 이후 FDA가 처음 승인한 신약을 모았습니다. CDER 신약(신규 성분, Novel Drug Approvals)과 CBER 신규 바이오(세포·유전자치료, 백신 등)가 대상이고, 적응증 추가·바이오시밀러·혈장 유래 제품·진단키트는 제외했습니다.</p>
               <p>승인일, 제품명, 적응증은 FDA 목록 기준입니다. 허가 보유사와 신속 심사, 지정은 FDA 연례 보고서와 2차 자료로 보완했고, CBER 2021~2022년은 FDA 공식 목록을 열지 못해 일부 빠졌을 수 있습니다. 2015~2020년 CDER 승인의 허가 보유사와 지정은 FDA의 신약 승인 집계 자료(Compilation of CDER NME and New Biologic Approvals) 기준이고, 라벨 상세는 최초 승인 라벨 또는 현행 라벨에서 정리했습니다.</p>
-              <p>기술거래 연결은 약물명·코드명이 같은 수록 거래를 이은 것입니다. 수록 범위(2021년 이후, 총액 $100M 이상) 밖의 계약은 나타나지 않습니다.</p>
+              <p>기술거래 연결은 약물명·코드명이 같은 수록 거래를 이은 것입니다. 수록 범위(2021년 이후, Total $100M 이상) 밖의 계약은 나타나지 않습니다.</p>
             </div></div>
           </div>
           <div class="panel" id="setPanel">
@@ -2213,7 +2256,7 @@ function parseNL(raw){
     const v=money(m[2],m[3],m[4]||(m[2].includes("$")?"$":""));if(v==null)continue;
     const isUp=/(upfront|업프론트|계약금|선급금|선수금)/.test(m[1]||"");const isMin=/(이상|넘는|넘은|넘게|초과|over|above|\+)/.test(m[5]);
     const key=(isUp?"Up":"Total");P[(isMin?"min":"max")+key]=v;
-    P.labels.push(`${isUp?"Upfront":"총액"} ${isMin?"≥":"≤"} $${Math.round(v).toLocaleString()}M`);cut(m[0]);
+    P.labels.push(`${isUp?"Upfront":"Total"} ${isMin?"≥":"≤"} $${Math.round(v).toLocaleString()}M`);cut(m[0]);
   }
   // time
   let m;
@@ -2336,7 +2379,7 @@ function askPrompt(q){
 할 일: 질문에 가장 잘 맞거나 가장 비슷한 거래를 관련도 순으로 3~10건 고르세요. 표적·적응증·모달리티·계약 시점 단계·원천과 도입사의 성격·계약 구조가 비슷한 거래를 우선합니다. 목록에 있는 거래만 고르고, 없는 거래나 사실을 만들지 마세요. 고른 거래의 금액으로 upfront와 총액의 범위를 요약하세요(비공개는 제외).
 
 반드시 아래 JSON 하나로만 답하세요.
-{"summary":"질문의 핵심을 한두 문장으로","benchmark":"고른 거래 기준 upfront·총액 범위와 특징 한두 문장","items":[{"id":"거래 ID(예: d202409-003)","why":"왜 비슷한지 한 문장","takeaway":"이 거래에서 참고할 점(조건 구조, 단계 대비 금액 수준 등) 한 문장"}]}
+{"summary":"질문의 핵심을 한두 문장으로","benchmark":"고른 거래 기준 Upfront, Total 범위와 특징 한두 문장","items":[{"id":"거래 ID(예: d202409-003)","why":"왜 비슷한지 한 문장","takeaway":"이 거래에서 참고할 점(조건 구조, 단계 대비 금액 수준 등) 한 문장"}]}
 문체는 '~함', '~필요'처럼 짧은 개조식으로 씁니다.
 
 [상세 후보 거래]
@@ -2349,7 +2392,7 @@ function miniCard(d){
     <div class="who">${party(d,"lr",true)}${party(d,"le",true)}</div>
     <div class="an">${esc(d.asset||"물질 비공개")}</div>${drugLine(d)}
     <div class="tags">${stageTag(d)}${modPill(d.modality,d.mod_sub,"",d.mod_multi)}${d.platform==="Y"?'<span class="tag plat">플랫폼</span>':""}</div>
-    <div class="money"><span><span class="lab">총액</span><b>${d.total==null?"–":"$"+fmtM(d.total)+(d.total>=10000?"":"M")}</b></span><span class="${d.upfront==null?"":"up"}"><span class="lab">Upfront</span><b>${d.upfront==null?"비공개":"$"+fmt(d.upfront,d.upfront<10?1:0)+"M"}</b></span></div>
+    <div class="money"><span><span class="lab">Total</span><b>${d.total==null?"–":"$"+fmtM(d.total)+(d.total>=10000?"":"M")}</b></span><span class="${d.upfront==null?"":"up"}"><span class="lab">Upfront</span><b>${d.upfront==null?"비공개":"$"+fmt(d.upfront,d.upfront<10?1:0)+"M"}</b></span></div>
   </div>`;
 }
 
@@ -2386,16 +2429,16 @@ function drawYears(){
   const bw=iw/years.length, out=[], pts=[];
   for(let i=0;i<=NT;i++){const y=T+ih-ih*i/NT;out.push(`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${L-6}" y="${y+4}" text-anchor="end">${fmt(niceT*i/NT)}</text><text x="${W-R+6}" y="${y+4}">${fmt(niceN*i/NT)}</text>`)}
   by.forEach((b,i)=>{const x=L+bw*i+bw*.18,w=bw*.64,h=ih*b.t/niceT,y=T+ih-h;
-    out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--c1)" rx="4"><title>${b.y}년 총계약규모 $${fmt(b.t,1)}B</title></rect>`);
+    out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--c1)" rx="4"><title>${b.y}년 Total $${fmt(b.t,1)}B</title></rect>`);
     if(b.t&&h>15)out.push(`<text class="val" x="${x+w/2}" y="${T+ih-5}" text-anchor="middle">${fmt(b.t,b.t>=100?0:1)}</text>`);
     out.push(`<text x="${x+w/2}" y="${H-6}" text-anchor="middle">${String(b.y).slice(2)}${b.y===2026?"*":""}</text>`);
     pts.push([x+w/2,T+ih-ih*b.n/niceN,b.n])});
   if(pts.length>1)out.push(`<polyline points="${pts.map(p=>p[0]+","+p[1]).join(" ")}" fill="none" stroke="var(--eosin)" stroke-width="1.75"/>`);
   pts.forEach(p=>out.push(`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--eosin)" stroke="var(--surface)" stroke-width="1.5"><title>거래 ${fmt(p[2])}건</title></circle>`));
   pts.forEach(p=>out.push(`<text class="pv" x="${p[0]}" y="${p[1]-8}" text-anchor="middle">${fmt(p[2])}</text>`));
-  out.push(`<text x="${L}" y="11">총계약규모($B)</text><text x="${W-2}" y="11" text-anchor="end" style="fill:var(--eosin)">건수</text>`);
+  out.push(`<text x="${L}" y="11">Total($B)</text><text x="${W-2}" y="11" text-anchor="end" style="fill:var(--eosin)">건수</text>`);
   svg.innerHTML=out.join("");
-  $("yTable").innerHTML=`<thead><tr><th>연도</th><th>거래 건수</th><th>총계약규모($B)</th></tr></thead><tbody>${by.map(b=>`<tr><td class="num">${b.y}${b.y===2026?"*":""}</td><td class="num">${fmt(b.n)}</td><td class="num">${fmt(b.t,1)}</td></tr>`).join("")}<tr><td colspan="3" class="hint" style="text-align:left;border-bottom:0">* 올해는 연중 집계입니다. 총계약규모는 거래별 총액(공개분)의 합입니다.</td></tr></tbody>`;
+  $("yTable").innerHTML=`<thead><tr><th>연도</th><th>거래 건수</th><th>Total($B)</th></tr></thead><tbody>${by.map(b=>`<tr><td class="num">${b.y}${b.y===2026?"*":""}</td><td class="num">${fmt(b.n)}</td><td class="num">${fmt(b.t,1)}</td></tr>`).join("")}<tr><td colspan="3" class="hint" style="text-align:left;border-bottom:0">* 올해는 연중 집계입니다. Total은 거래별 Total(공개분)의 합입니다.</td></tr></tbody>`;
 }
 
 function drawBench(){
@@ -2404,7 +2447,7 @@ function drawBench(){
     return{s,n:g.length,un:u.length,u25:pct(u,.25),u50:pct(u,.5),u75:pct(u,.75),t50:median(t),r:median(g.map(d=>d.ratio))}});
   const maxU=Math.max(1,...rows.map(r=>r.u75||0));
   const bar=r=>r.u25==null?"":`<div class="range" title="P25 ${fmt(r.u25)} · 중앙값 ${fmt(r.u50)} · P75 ${fmt(r.u75)}"><i style="left:${r.u25/maxU*100}%;width:${Math.max(1,(r.u75-r.u25)/maxU*100)}%"></i><b style="left:calc(${r.u50/maxU*100}% - 1.5px)"></b></div>`;
-  $("bench").innerHTML=`<thead><tr><th>단계</th><th>건수</th><th>Upfront P25</th><th>중앙값</th><th>P75</th><th style="text-align:left">분포</th><th>총액 중앙값</th><th>비중</th></tr></thead><tbody>`+
+  $("bench").innerHTML=`<thead><tr><th>단계</th><th>건수</th><th>Upfront P25</th><th>중앙값</th><th>P75</th><th style="text-align:left">분포</th><th>Total 중앙값</th><th>비중</th></tr></thead><tbody>`+
     rows.map(r=>`<tr><td>${r.s}</td><td class="num">${r.n}<span class="hint"> (${r.un})</span></td><td class="num">${fmt(r.u25)}</td><td class="num med">${fmt(r.u50)}</td><td class="num">${fmt(r.u75)}</td><td style="width:28%">${bar(r)}</td><td class="num">${fmt(r.t50)}</td><td class="num">${r.r==null?"–":fmt(r.r*100,1)+"%"}</td></tr>`).join("")+
     `</tbody>`;
 }
@@ -4066,7 +4109,7 @@ function drawList(){
       <div class="drug"><span class="an">${esc(d.asset||"물질 비공개")}</span>${cardDrug(d)}</div>
       ${MODE&&MODE.why&&MODE.why[d.id]?`<div class="why">↳ ${esc(MODE.why[d.id])}</div>`:""}${!MODE&&d._near?`<div class="why near">≈ ${esc(d._near)}만 다름</div>`:""}
       <div class="tags">${stageTag(d)}${modPill(d.modality,d.mod_sub,"",d.mod_multi)}${d.platform==="Y"?'<span class="tag plat">플랫폼</span>':""}${fdaTag(d)}</div>
-      <div class="money"><span><span class="lab">총액</span><b>${d.total==null?"–":"$"+fmtM(d.total)+(d.total>=10000?"":"M")}</b></span><span class="up"><span class="lab">Upfront</span><b>${d.upfront==null?"비공개":"$"+fmt(d.upfront,d.upfront<10?1:0)+"M"}</b>${d.ratio==null?"":` <span class="hint">(${fmt(d.ratio*100,1)}%)</span>`}</span>${qaTag(d)}</div>
+      <div class="money"><span><span class="lab">Total</span><b>${d.total==null?"–":"$"+fmtM(d.total)+(d.total>=10000?"":"M")}</b></span><span class="up"><span class="lab">Upfront</span><b>${d.upfront==null?"비공개":"$"+fmt(d.upfront,d.upfront<10?1:0)+"M"}</b>${d.ratio==null?"":` <span class="hint">(${fmt(d.ratio*100,1)}%)</span>`}</span>${qaTag(d)}</div>
     </article>`).join("");
   }else{
     $("rows").innerHTML=list.map((d,i)=>`<tr data-i="${i}" tabindex="0">
@@ -4092,7 +4135,7 @@ function drawComps(){
   $("cN").textContent=COMPS.size;
   const rng=a=>!a.length?"비공개":a.length===1?`$${fmt(a[0])}M`:`$${fmt(Math.min(...a))}~${fmt(Math.max(...a))}M (중앙값 ${fmt(median(a))}, ${a.length}건)`;
   const byC=CLS_ORDER.map(c=>[c,sel.filter(d=>DCLS(d)===c)]).filter(x=>x[1].length);
-  $("cStats").textContent=byC.map(([c,g])=>{const u=g.map(d=>d.upfront).filter(v=>v!=null),t=g.map(d=>d.total).filter(v=>v!=null);return `${c} ${g.length}건: 선급금 ${rng(u)}, 총액 ${rng(t)}`}).join(" / ");
+  $("cStats").textContent=byC.map(([c,g])=>{const u=g.map(d=>d.upfront).filter(v=>v!=null),t=g.map(d=>d.total).filter(v=>v!=null);return `${c} ${g.length}건: Upfront ${rng(u)}, Total ${rng(t)}`}).join(" / ");
   $("cView").textContent=F.compsOnly?"전체 보기":"모아 보기";
 }
 async function toggleStar(id){
@@ -4286,7 +4329,7 @@ function ntTags(id,text){
   NT.cache.set(id,r);return r}
 let lastFocus=null;
 function termsBlock(d){
-  const rows=[["선급금",d.t_upfront],["마일스톤",d.t_miles],["총 계약규모",d.t_total],["지분투자",d.t_equity],["로열티",d.t_royalty],["계약 범위",d.t_scope]].filter(r=>r[1]);
+  const rows=[["Upfront",d.t_upfront],["마일스톤",d.t_miles],["Total",d.t_total],["지분투자",d.t_equity],["Royalty",d.t_royalty],["계약 범위",d.t_scope]].filter(r=>r[1]);
   if(!rows.length&&!d.t_sum)return"";
   const weak=d.t_basis&&d.t_basis!=="원문 확인";
   return `<div class="tsec"><div class="label">계약 조건${d.t_basis?`<span class="basis${weak?" weak":""}">${esc(d.t_basis)}</span>`:""}</div>
@@ -4316,7 +4359,7 @@ function setFda(arr){
   try{setFdaInner(arr)}catch(e){fdaFailed("FDA 승인 화면을 그리지 못했습니다: "+(e&&e.message||e))}
 }
 function setFdaInner(arr){
-  FDA=(arr||[]).map(fnorm);FDA_BY_DEAL={};
+  FDA=(arr||[]).map(fnorm);FDA_BY_DEAL={};FDA.forEach(a=>{if(/^\(?(확인 중|미상)\)?$/.test(String(a.sponsor||"").trim()))a.sponsor="미확인"});
   FDA.forEach(a=>(a.deals||[]).forEach(l=>{(FDA_BY_DEAL[l.id]=FDA_BY_DEAL[l.id]||[]).push(a)}));
   const last=FDA.map(a=>a.date).sort().pop();if($("fstamp"))$("fstamp").innerHTML=last?`${fmt(FDA.length)}건 · 최근 승인 <b>${esc(last)}</b>`:"–";
   fBuildPanel();fApply();if(ALL.length)drawList();
@@ -4729,13 +4772,13 @@ function openInv(a){
   const row=(k,v)=>v==null||v===""||(Array.isArray(v)&&!v.length)?"":`<div class="irow"><span class="label">${k}</span><span>${Array.isArray(v)?v.map(esc).join(", "):v}</span></div>`;
   const val=a.valuation_post!=null||a.valuation_pre!=null?[a.valuation_pre!=null?`프리 $${fmt(a.valuation_pre)}M`:"",a.valuation_post!=null?`포스트 $${fmt(a.valuation_post)}M`:""].filter(Boolean).join(" · "):"";
   s.innerHTML=`<div class="sheet-head"><div><div class="label">${esc(a.date)}${a.date_approx?" (대략)":""} · ${esc(a.type)}</div><h2 id="sTitle">${esc(a.company)}</h2><div class="sub">${esc(a.country||"")} · ${esc(a.round||"")}</div></div><button class="xbtn glass" id="sClose" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="sbody"><div class="iamt big num">${iAmt(a)}</div>${isKR(a)&&a.amount_usd!=null?`<p class="hint">환산 약 $${fmt(a.amount_usd,1)}M (월평균 환율 추정)</p>`:""}
+  <div class="sbody"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm sstar" id="isStar" type="button">${ICOMPS.has(a.id)?"★ 관심 사례에서 빼기":"☆ 관심 사례에 담기"}</button>${(a.sources||[])[0]?`<a class="btn sm nw-go" href="${esc(a.sources[0])}" target="_blank" rel="noopener noreferrer">원문 보기</a>`:""}</div><div class="iamt big num">${iAmt(a)}</div>${isKR(a)&&a.amount_usd!=null?`<p class="hint">환산 약 $${fmt(a.amount_usd,1)}M (월평균 환율 추정)</p>`:""}
   <div class="tags" style="margin:8px 0 12px">${iTags(a)}</div>${a.about?`<p class="iabout big">${esc(a.about)}</p>`:""}
   ${(a.pipeline||[]).length?`<div class="fsec"><div class="label">주요 파이프라인${a.as_of?` <span class="hint">(${esc(a.as_of)} 기준)</span>`:""}</div>${a.pipeline.map(x=>`<div class="ipr"><b>${esc(x.name||"")}</b><span>${[x.target,x.indication].filter(Boolean).map(esc).join(" · ")}</span>${x.stage?`<span class="tag">${esc(iStageShort(x.stage))}</span>`:""}</div>`).join("")}${(a.co_src||[]).map(u=>`<a class="src" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/,"").slice(0,60))}</a>`).join("<br>")}</div>`:""}
   ${row(a.type==="IPO"?"주관사":"리드 투자자",a.lead)}${row(a.type==="IPO"?"참여 투자자·기관":"참여 투자자",a.investors)}${row("밸류에이션",val)}${row("밸류 비고",a.valuation_note?esc(a.valuation_note):"")}${row("상장",[a.exchange,a.ticker].filter(Boolean).join(" · "))}${(a.pipeline||[]).length?"":row("리드 파이프라인",a.lead_asset?esc(a.lead_asset):"")}${row("자금 용도",a.use_of_proceeds?esc(a.use_of_proceeds):"")}${row("이후 경과",a.outcome?esc(a.outcome):"")}${a.note?row("메모",esc(a.note)):""}
   <div class="fsec"><div class="label">출처</div>${(a.sources||[]).map(u=>`<a class="src" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/,"").slice(0,60))}</a>`).join("<br>")}</div></div>`;
   $("sheetBg").hidden=false;s.hidden=false;lockSync();if(!wasOpen)pushLayer("sheet");s._fda=null;
-  $("sClose").onclick=closeSheet;$("sClose").focus();const sb=s.querySelector(".sbody");if(sb){sb.scrollTop=0;fadeMask(sb)}}
+  $("sClose").onclick=closeSheet;{const ib=$("isStar");if(ib)ib.onclick=async()=>{await toggleIStar(a.id);ib.textContent=ICOMPS.has(a.id)?"★ 관심 사례에서 빼기":"☆ 관심 사례에 담기"}}$("sClose").focus();const sb=s.querySelector(".sbody");if(sb){sb.scrollTop=0;fadeMask(sb)}}
 const istar=a=>`<button type="button" class="starbtn" data-istar="${esc(a.id)}" aria-pressed="${ICOMPS.has(a.id)}" aria-label="${ICOMPS.has(a.id)?"관심 사례에서 빼기":"관심 사례에 담기"}">★</button>`;
 function iDrawComps(){
   $("icmpCnt").textContent=ICOMPS.size?String(ICOMPS.size):"";$("icomps").hidden=!ICOMPS.size;if(!ICOMPS.size)return;
@@ -4877,9 +4920,9 @@ function piFoot(p){
   return `<p class="pi-note">${p.label&&p.label.rev?`라벨 개정 ${esc(p.label.rev)} · `:""}현재 게시된 미국 처방정보(PI)를 한국어로 요약한 것으로, 수치는 원문 표 기준입니다. ${ls?`원문: ${ls}. `:""}진료·투약 판단에는 원문을 확인하세요.</p>`;
 }
 function paneOv(a){
-  const p=FDAPI[a.id]||{},ls=fDeals(a),org=a.origin&&a.origin!=="불명"?a.origin:"확인 안 됨";
+  const p=FDAPI[a.id]||{},ls=fDeals(a),org=a.origin&&a.origin!=="불명"?a.origin:"미확인";
   const moa=a.moa||p.moa_s;
-  return `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm sstar" id="fsStar" data-id="${esc(a.id)}" type="button">${FCOMPS.has(a.id)?"★ 비교 승인에서 빼기":"☆ 비교 승인에 담기"}</button></div>
+  return `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm sstar" id="fsStar" data-id="${esc(a.id)}" type="button">${FCOMPS.has(a.id)?"★ 비교 승인에서 빼기":"☆ 비교 승인에 담기"}</button>${a.src?`<a class="btn sm nw-go" href="${esc(a.src)}" target="_blank" rel="noopener noreferrer">승인 원문</a>`:""}</div>
    <div class="terms"><div><span class="label">승인일</span><span class="v dt">${esc(a.date)}</span></div><div><span class="label">승인 구분</span><span class="v sm">${esc(a.center||"–")}${a.type?` · ${esc(a.type)}`:""}</span></div><div><span class="label">모달리티</span><span class="v sm">${modTag(a._mod||modL1(a.modality),a._msub)}</span></div><div><span class="label">확보 경로</span><span class="v sm">${esc(org)}</span></div></div>
    ${moa||p.moa_l?`<div class="mcard"><span class="label">작용기전 (MoA)</span><div class="mt">${esc(moa||"")}</div>${p.moa_l?`<div class="md">${esc(p.moa_l)}</div>`:""}</div>`:""}
    ${chemCard(a)}
@@ -4889,8 +4932,8 @@ function paneOv(a){
    <div class="fsec"><div class="label">연결된 기술거래 <span class="tag fda">${ls.length}건</span></div>${ls.length?ls.map(({l,d})=>{const m=fdaMonths(a,d);
      return `<button type="button" class="fdeal" data-deal="${esc(d.id)}"><span><b>${esc(NM(d,"lr"))} → ${esc(NM(d,"le"))}</b></span>
        <span class="hint"><span class="num">${esc(d.date)}</span> 계약${m!=null?(m>=0?` · 승인까지 ${fmt(m)}개월`:" · 승인 후 계약"):""}</span>
-       <span class="hint">${d.total!=null?`총액 $${fmtM(d.total)}${d.total>=10000?"":"M"}`:"총액 비공개"}${d.upfront!=null?` · Upfront $${fmt(d.upfront,d.upfront<10?1:0)}M`:""}${l.confidence&&l.confidence!=="high"?` · 연결 신뢰도 ${esc(l.confidence)}`:""}</span>
-       ${l.note?`<span class="hint">${esc(l.note)}</span>`:""}</button>`}).join(""):'<p class="hint" style="margin:0">수록된 기술거래(2021년 이후, 총액 $100M 이상)와 연결된 계약이 없습니다.</p>'}</div>
+       <span class="hint">${d.total!=null?`Total $${fmtM(d.total)}${d.total>=10000?"":"M"}`:"Total 비공개"}${d.upfront!=null?` · Upfront $${fmt(d.upfront,d.upfront<10?1:0)}M`:""}${l.confidence&&l.confidence!=="high"?` · 연결 신뢰도 ${esc(l.confidence)}`:""}</span>
+       ${l.note?`<span class="hint">${esc(l.note)}</span>`:""}</button>`}).join(""):'<p class="hint" style="margin:0">수록된 기술거래(2021년 이후, Total $100M 이상)와 연결된 계약이 없습니다.</p>'}</div>
    <dl class="kv"><dt>허가 보유사</dt><dd>${esc(a.sponsor||"–")}</dd><dt>성분명</dt><dd>${esc(a.generic||"–")}</dd><dt>출처</dt><dd>${link(a.src)||"–"}</dd></dl>
    <p class="hint" style="margin:0">허가 보유사·지정·확보 경로는 FDA 목록 외 공개 자료로 보완한 값입니다.</p>`;
 }
@@ -4951,7 +4994,7 @@ function fCandidates(q){
 function fAskPrompt(q){
   const cand=fCandidates(q),cs=new Set(cand.map(a=>a.id));
   const rest=FDA.filter(a=>!cs.has(a.id)).map(fBrief).join("\n");
-  return `당신은 바이오·헬스케어 IB 담당자입니다. 아래는 2015년 이후 FDA가 승인한 신약(CDER 신약 NME/BLA, CBER 세포·유전자치료·백신 등) 데이터베이스입니다. '연결 거래'는 같은 약의 기술거래(총액 $100M 이상)입니다.
+  return `당신은 바이오·헬스케어 IB 담당자입니다. 아래는 2015년 이후 FDA가 승인한 신약(CDER 신약 NME/BLA, CBER 세포·유전자치료·백신 등) 데이터베이스입니다. '연결 거래'는 같은 약의 기술거래(Total $100M 이상)입니다.
 
 사용자 질문:
 """${q}"""
@@ -5029,21 +5072,24 @@ function drawChem(root){[...(root||document).querySelectorAll(".chemsvg[data-smi
   if(cid&&CHEM_SVG[cid]){put(CHEM_SVG[cid]);return}
   (cid?fetch("chem/"+encodeURIComponent(cid)+".svg").then(r=>r.ok?r.text():Promise.reject()):Promise.reject())
     .then(t=>{if(!/^\s*<svg/.test(t))throw 0;CHEM_SVG[cid]=t;if(el.isConnected)put(t)}).catch(()=>sdDraw(el))})}
-const TB={hr:"로열티 등 포함이라 통계 제외",mo:"마일스톤만, 선급 비공개",amb:"원문상 구성 불명확",opt:"옵션 행사료만"};
-const TB_NOTE=d=>(d.total_basis||d.total_headline!=null)?`<span class="hint tbn">${[d.total_headline!=null?`헤드라인 $${fmt(d.total_headline)}M`+(d.total_basis?"":"(로열티 추정 포함)"):"",TB[d.total_basis]||""].filter(Boolean).join(", ")}</span>`:"";
+const NA_U=`<span class="v na nd">비공개</span>`,NA_Q=`<span class="v na nq">미확인</span>`;
+const NA=v=>{const s=v==null?"":String(v).trim();if(!s||/^(미상|확인 중|미확인|unknown|n\/?a|none|-|–)$/i.test(s))return NA_Q;if(/^(비공개|undisclosed|not disclosed)$/i.test(s)||/^\S*\s*\((undisclosed|비공개)\)$/i.test(s))return NA_U;return `<span class="v sm">${esc(s)}</span>`};
+const TB={hr:"Royalty 등 포함이라 통계 제외",mo:"마일스톤만, 선급 비공개",amb:"원문상 구성 불명확",opt:"옵션 행사료만"};
+const TB_NOTE=d=>(d.total_basis||d.total_headline!=null)?`<span class="hint tbn">${[d.total_headline!=null?`헤드라인 $${fmt(d.total_headline)}M`+(d.total_basis?"":"(Royalty 추정 포함)"):"",TB[d.total_basis]||""].filter(Boolean).join(", ")}</span>`:"";
 function openSheet(d){
   lastFocus=document.activeElement;
-  const kv=[["기술수출(라이선서)",`${esc(NM(d,"lr"))} <span class="hint">(${esc(d.lr_country||"국가 미상")})</span>`],["기술도입(라이선시)",`${esc(NM(d,"le"))} <span class="hint">(${esc(d.le_country||"국가 미상")} · ${esc(d.le_type)})</span>`],
+  const kv=[["기술수출(라이선서)",`${esc(NM(d,"lr"))} <span class="hint">(${esc(d.lr_country||"국가 미확인")})</span>`],["기술도입(라이선시)",`${esc(NM(d,"le"))} <span class="hint">(${esc(d.le_country||"국가 미확인")}, ${esc(d.le_type||"유형 미확인")})</span>`],
     ["물질·플랫폼",esc(d.asset)],["모달리티",`${modTag(d.modality,d.mod_sub)}${d.modality_detail&&!/^(small molecule|antibody|adc|peptide|tpd|bispecific\/multispecific|gene therapy|gene editing|cell therapy|sirna|aso|mrna|vaccine|radiopharmaceutical|other ?\(undisclosed\))$/i.test(d.modality_detail)&&d.modality_detail!==d.mod_sub?` <span class="hint">(${esc(d.modality_detail)})</span>`:""}`],["타깃·MoA",esc(d.target)],["적응증",esc(d.indication)],["치료영역",esc(d.area)],
-    ["계약시점 단계",esc(d.stage)],["계약 형태",`${esc(d.deal_type)}${d.platform==="Y"?' <span class="tag plat">플랫폼</span>':""}`],["권리지역",esc(d.territory)],["로열티",esc(d.royalty)],["통화·환산",esc(d.currency_note)],
-    ["데이터 상태",esc(d.qa)],["출처",link(d.src1)],["추가 출처",link(d.src2)],["수록",esc(d.added)]].filter(x=>x[1]);
+    ["계약 형태",`${esc(d.deal_type)}${d.platform==="Y"?' <span class="tag plat">플랫폼</span>':""}`],["출처",link(d.src1)],["추가 출처",link(d.src2)]].filter(x=>x[1]);
+  const adm=[["통화, 환산",esc(d.currency_note)],["데이터 상태",esc(d.qa)],["수록",esc(d.added)]].filter(x=>x[1]);
   const s=$("sheet");
   s.innerHTML=`<div class="sheet-head"><div><div class="label">${esc(d.date)}</div><h2 id="sTitle">${esc(NM(d,"lr"))} → ${esc(NM(d,"le"))}</h2><div class="sub">${esc(d.asset||"")}</div></div><button class="xbtn glass" id="sClose" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
    <div class="sbody"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm sstar" id="sStar" data-id="${esc(d.id)}" type="button">${COMPS.has(d.id)?"★ 비교 거래에서 빼기":"☆ 비교 거래에 담기"}</button><button class="btn sm acc" id="sSim" type="button">비슷한 거래 보기</button></div>
-   <div class="terms"><div><span class="label">총액</span><span class="v">${d.total==null?"–":"$"+fmt(d.total,d.total%1?1:0)+"M"}</span>${TB_NOTE(d)}</div><div><span class="label">Upfront</span><span class="v gold">${d.upfront==null?"비공개":"$"+fmt(d.upfront,d.upfront%1?1:0)+"M"}</span>${d.upfront==null&&d.upfront_near!=null?`<span class="hint tbn">근시일 합산 $${fmt(d.upfront_near,d.upfront_near%1?1:0)}M</span>`:""}</div><div><span class="label">근시일(선급 제외)</span><span class="v">${d.near_term==null?"–":"$"+fmt(d.near_term,d.near_term%1?1:0)+"M"}</span></div><div><span class="label">지분투자</span><span class="v">${d.equity==null?"–":"$"+fmt(d.equity)+"M"}</span></div></div>
+   <div class="terms six"><div><span class="label">Total</span>${d.total!=null?`<span class="v">$${fmt(d.total,d.total%1?1:0)}M</span>`:d.total_headline!=null?`<span class="v">–</span>`:NA_U}${TB_NOTE(d)}</div><div><span class="label">Upfront</span>${d.upfront!=null?`<span class="v gold">$${fmt(d.upfront,d.upfront%1?1:0)}M</span>`:NA_U}${d.upfront==null&&d.upfront_near!=null?`<span class="hint tbn">Near-term 합산 $${fmt(d.upfront_near,d.upfront_near%1?1:0)}M</span>`:""}</div><div><span class="label">Upfront 비중</span><span class="v">${d.upfront!=null&&d.total?fmt(d.upfront/d.total*100,1)+"%":"–"}</span></div><div><span class="label">계약시점 단계</span>${NA(d.stage)}</div><div><span class="label">권리지역</span>${NA(d.territory)}</div><div><span class="label">Royalty</span>${NA(d.royalty||d.t_royalty)}</div></div>
+   ${d.near_term!=null||d.equity!=null?`<p class="terms2">${[d.near_term!=null?`Near-term(Upfront 제외) <b>$${fmt(d.near_term,d.near_term%1?1:0)}M</b>`:"",d.equity!=null?`지분투자 <b>$${fmt(d.equity)}M</b>`:""].filter(Boolean).join("<span> · </span>")}</p>`:""}
    ${qaNote(d)}${termsBlock(d)}${fdaBlock(d)}<div class="evsec"><div class="label" style="margin-bottom:6px">사후 경과${d.status_checked?` <span class="hint">· ${esc(d.status_checked)} 기준</span>`:""}</div>${(d.events&&d.events.length)?`<ol class="tl">${d.events.map(e=>{const t=evType(e);return `<li><span class="num">${esc(e.date||"")}</span><span class="st ${statusClass(t)}">${esc(t)}</span><span class="tx">${esc(e.text||"")}${e.src?` <a href="${esc(e.src)}" target="_blank" rel="noopener">출처</a>`:""}</span></li>`}).join("")}</ol>`:`<p class="hint" style="margin:0">${d.status_checked?"계약 이후 반환·중단·옵션 행사·허가 등 특이사항이 확인되지 않았습니다.":"사후 경과를 아직 확인하지 않은 거래입니다."}</p>`}</div>
    <dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
-   ${d.notes?`<div><div class="label" style="margin-bottom:4px">수집 메모</div><div class="notes">${esc(d.notes)}</div></div>`:""}</div>`;
+   ${d.notes||adm.length?`<details class="admin"><summary>수집 메모, 데이터 상태</summary>${adm.length?`<dl class="kv">${adm.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`:""}${d.notes?`<div class="notes">${esc(d.notes)}</div>`:""}</details>`:""}</div>`;
   const wasOpen=!s.hidden;
   s.hidden=false;$("sheetBg").hidden=false;lockSync();$("sClose").onclick=closeSheet;if(!wasOpen)pushLayer("sheet");$("sStar").onclick=()=>toggleStar(d.id);
   $("sSim").onclick=()=>{const rows=similarTo(d);closeSheet();aiCtl?.abort();
@@ -5106,7 +5152,7 @@ let wasPhone=isPhone(),wasCards=useCards();addEventListener("resize",()=>{const 
   if(c!==wasCards){wasCards=c;drawList()}layoutInd()});
 
 function toCSV(rows){
-  const cols=[["date","발표일"],["licensor","라이선서"],["lr_ko","라이선서(한글)"],["lr_country","라이선서 국가"],["licensee","라이선시"],["le_ko","라이선시(한글)"],["le_country","라이선시 국가"],["le_type","도입사 유형"],["asset","물질·플랫폼"],["modality","모달리티"],["mod_sub","세부 모달리티"],["modality_detail","모달리티 상세"],["platform","플랫폼 계약"],["target","타깃·MoA"],["indication","적응증"],["stage","단계"],["deal_type","계약 형태"],["territory","권리지역"],["total","총액($M)"],["upfront","Upfront($M)"],["near_term","근시일(선급 제외, $M)"],["upfront_near","선급+근시일 합산($M)"],["total_basis","총액 기준"],["total_headline","헤드라인 총액($M)"],["equity","지분투자($M)"],["royalty","로열티"],["currency_note","통화 메모"],["status","사후 경과"],["qa","데이터 상태"],["src1","출처1"],["src2","출처2"],["notes","메모"],["added","수록"]];
+  const cols=[["date","발표일"],["licensor","라이선서"],["lr_ko","라이선서(한글)"],["lr_country","라이선서 국가"],["licensee","라이선시"],["le_ko","라이선시(한글)"],["le_country","라이선시 국가"],["le_type","도입사 유형"],["asset","물질·플랫폼"],["modality","모달리티"],["mod_sub","세부 모달리티"],["modality_detail","모달리티 상세"],["platform","플랫폼 계약"],["target","타깃·MoA"],["indication","적응증"],["stage","단계"],["deal_type","계약 형태"],["territory","권리지역"],["total","Total($M)"],["upfront","Upfront($M)"],["near_term","Near-term(Upfront 제외, $M)"],["upfront_near","Upfront+Near-term 합산($M)"],["total_basis","Total 기준"],["total_headline","헤드라인 Total($M)"],["equity","지분투자($M)"],["royalty","Royalty"],["currency_note","통화 메모"],["status","사후 경과"],["qa","데이터 상태"],["src1","출처1"],["src2","출처2"],["notes","메모"],["added","수록"]];
   cols.splice(cols.findIndex(c=>c[0]==="status")+1,0,["events","사후 경과 이력"],["status_checked","사후 경과 확인"]);
   const q=v=>{if(v==null)return"";if(Array.isArray(v))v=v.map(e=>`[${e.date||""}] ${evType(e)}: ${e.text||""}${e.src?` (${e.src})`:""}`).join(" / ");const s=String(v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
   return "﻿"+[cols.map(c=>c[1]).join(","),...rows.map(d=>cols.map(c=>q(d[c[0]])).join(","))].join("\n");
@@ -5834,8 +5880,8 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   const INVNOTE="수집 진행 중인 자료입니다. 신약 회사의 비상장 투자와 IPO가 중심이며, 상장 후 조달(후속공모, 유상증자, PIPE)과 신약 외 헬스케어 회사는 범위를 넓히며 채우는 중이라 건수와 합계가 실제보다 적을 수 있습니다.";
   const DEF={
     deals:[["라이선스 거래","거래 유형이 라이선스인 건입니다. 옵션 행사, M&A, 로열티 매각, 공동개발 등 다른 유형은 세지 않습니다. 지금 걸린 검색과 필터를 반영하고, 아래 줄은 최근 1년 건수와 그 전 1년 대비 증감입니다."],
-      ["총액 중앙값(개별 자산)","라이선스 거래 중 플랫폼 계약을 뺀 개별 자산 계약의 총액 중앙값입니다. 총액은 선급금과 마일스톤의 합이며 로열티 추정과 지분투자는 넣지 않습니다. 로열티 등이 섞인 헤드라인 금액만 공개된 건은 빠집니다. 아래 줄은 총액 공개 건수와 플랫폼 계약의 총액 중앙값입니다."],
-      ["Upfront 중앙값(개별 자산)","같은 대상의 선급금 중앙값입니다. 선급금이 근시일 마일스톤과 합산으로만 공개된 건은 빠집니다. 거래별 비중 중앙값은 거래마다 선급금을 총액으로 나눈 값의 중앙값입니다."],
+      ["Total 중앙값(개별 자산)","라이선스 거래 중 플랫폼 계약을 뺀 개별 자산 계약의 Total 중앙값입니다. Total은 Upfront와 마일스톤의 합이며 Royalty 추정과 지분투자는 넣지 않습니다. Royalty 등이 섞인 헤드라인 금액만 공개된 건은 빠집니다. 아래 줄은 Total 공개 건수와 플랫폼 계약의 Total 중앙값입니다."],
+      ["Upfront 중앙값(개별 자산)","같은 대상의 Upfront 중앙값입니다. Upfront가 Near-term 마일스톤과 합산으로만 공개된 건은 빠집니다. 거래별 비중 중앙값은 거래마다 Upfront를 Total로 나눈 값의 중앙값입니다."],
       ["한국 기술수출","라이선서(기술을 내준 쪽)가 국내 회사인 라이선스 거래 건수입니다."]],
     fda:[["최근 연도 승인","수록된 FDA 신약 승인(CDER, CBER) 중 가장 최근 연도의 건수입니다. 해가 끝나지 않았으면 「연중」으로 표시하고, 아래 줄은 전년 건수입니다."],
       ["외부 도입 비중","승인된 약 중 기술도입, 인수, 공동개발로 확보한 약의 비율입니다."],
@@ -5869,6 +5915,41 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   ["kN","fkN","ikN"].forEach(id=>{const e=$(id);if(e)new MutationObserver(stamp).observe(e,{childList:true,characterData:true,subtree:true})});
   stamp();
 })();
+</script>
+<script>
+/* 데스크탑 KPI 한 줄 + 차트 접기(G2 시안 A), 칩 묶음 구분선(UX-13), 12/13 */
+(function(){
+  const KEY="dealbook.kfold";let open=false;try{open=localStorage.getItem(KEY)==="1"}catch(e){}
+  document.querySelectorAll(".kcar").forEach(car=>{
+    const names=[...car.querySelectorAll(".kslide:not(:first-child) h2")].map(h=>h.textContent.trim()).filter(Boolean);
+    const b=document.createElement("button");b.type="button";b.className="kfold";b.setAttribute("aria-controls",car.id);
+    const set=()=>{car.classList.toggle("kopen",open);b.setAttribute("aria-expanded",String(open));
+      b.innerHTML=`<span class="ar" aria-hidden="true">▸</span>${names.join(", ")} ${open?"접기":"펼치기"}`;
+      if(open)requestAnimationFrame(()=>car.querySelectorAll(".kslide").forEach(s=>s.removeAttribute("aria-hidden")))};
+    b.addEventListener("click",()=>{open=!open;try{localStorage.setItem(KEY,open?"1":"0")}catch(e){}
+      document.querySelectorAll(".kcar").forEach(c=>c.classList.toggle("kopen",open));document.querySelectorAll(".kfold").forEach(x=>x._set&&x._set())});
+    b._set=set;car.after(b);set()});
+  const ch=document.getElementById("chips");
+  if(ch){const SEP=["한국 기술수출","최근 3개월","개별 자산만"];
+    const mark=()=>{if(ch.querySelector(".cgsep"))return;[...ch.querySelectorAll(".chip")].forEach(c=>{if(SEP.some(t=>c.textContent.trim().startsWith(t)))c.insertAdjacentHTML("beforebegin",'<i class="cgsep" aria-hidden="true"></i>')})};
+    new MutationObserver(mark).observe(ch,{childList:true});mark()}
+})();
+</script>
+<script>
+/* 휴대폰 목록 스크롤: 아래로 내리면 검색, 필터 버튼을 숨기고 위로 올리면 다시 보임(G4 시안 D, 12/13) */
+(function(){const H=document.documentElement,mq=matchMedia("(max-width:820px)");let y=scrollY,acc=0,raf=0;
+  const tick=()=>{raf=0;const n=scrollY,d=n-y;y=n;if(!mq.matches||n<120){H.classList.remove("fabhide");acc=0;return}
+    acc=(d>0)===(acc>0)?acc+d:d;if(acc>24)H.classList.add("fabhide");else if(acc<-16)H.classList.remove("fabhide")};
+  addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+  new MutationObserver(()=>H.classList.remove("fabhide")).observe(H,{attributes:true,attributeFilter:["data-page"]});
+})();
+</script>
+<script>
+/* 상세 시트 내용이 다시 그려지면(승인 탭 처방정보 등) 새 담기 줄을 아래 고정 줄로 옮겨 중복을 없앰(12/13) */
+(function(){const s=document.getElementById("sheet");if(!s)return;
+  new MutationObserver(()=>{const bar=s.querySelector(".sact");if(!bar)return;
+    const st=[...s.querySelectorAll(".sstar")].find(b=>!bar.contains(b));if(!st)return;
+    const row=st.parentElement,old=bar.firstElementChild;if(old&&old!==row&&!old.classList.contains("sact-x"))old.replaceWith(row);else bar.prepend(row)}).observe(s,{childList:true,subtree:true})})();
 </script>
 </body>
 </html>
