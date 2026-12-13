@@ -1616,8 +1616,9 @@ html.st-deals :is(.lsplit,.ledger,.comps,.newsband)[data-pg=deals],html.st-inv :
 .stx-rt .bar{padding-right:6px}.stx-rt .bar i{display:block;height:8px;border-radius:4px;background:var(--c1);opacity:.85;min-width:2px}
 .stx-rt .v{text-align:right;width:44px;font-variant-numeric:tabular-nums;font-weight:700}
 .stx-rt .d{text-align:right;width:52px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--faint)}
-.stx-rt .d.up{color:#16866B;font-weight:700}.stx-rt .d.dn{color:var(--eosin);font-weight:700}
-:root[data-theme=dark] .stx-rt .d.up{color:#9EF0D6}
+.stx-rt .d.up,.stx-kpi .up{color:#16866B;font-weight:700}.stx-rt .d.dn,.stx-kpi .dn{color:#D92D20;font-weight:700}
+:root[data-theme=dark] :is(.stx-rt .d.up,.stx-kpi .up){color:#9EF0D6}:root[data-theme=dark] :is(.stx-rt .d.dn,.stx-kpi .dn){color:#FF7B72}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.stx-rt .d.up,.stx-kpi .up){color:#9EF0D6}:root:not([data-theme="light"]) :is(.stx-rt .d.dn,.stx-kpi .dn){color:#FF7B72}}
 .stx-more{appearance:none;border:0;background:none;font:inherit;font-size:12px;color:var(--accent);padding:6px 0 0;cursor:pointer;font-weight:700}
 .stx-tags{display:flex;flex-wrap:wrap;gap:6px}
 .stx-tags span{font-size:12.5px;padding:4px 9px;border-radius:8px;background:var(--surface2);color:var(--ink)}.stx-tags b{color:var(--c1)}
@@ -6078,7 +6079,7 @@ function bFda(m){const F=(typeof FVIEW!=="undefined"&&FVIEW)||[];const w=winF(m)
       {id:"fdes",t:"신속 심사 지정",s:share(F,w,a=>(a.designations||[]).length?a.designations:["지정 없음"]),note:"한 약물이 여러 지정이면 각각 셈"},
       {id:"forg",t:"자산 원천",s:share(F,w,a=>a.origin&&a.origin!=="불명"?a.origin:null),note:"원천 불명 제외"}],
     cross:{rows:c,ta:taFda},yr:{t:"모달리티 연도별 구성",Y:yrs(F.filter(a=>a.date>="2016"),a=>MS(a.modality),["Small Molecule","Antibody","Protein","Gene Therapy","RNA","Peptide"]),keys:["Small Molecule","Antibody","Protein","Gene Therapy","RNA","Peptide","기타"]}}}
-const dpS=v=>`${v>=0?"+":""}${v.toFixed(1)}%p`;
+const dpS=v=>`${v>=0?"+":"-"}${Math.abs(v).toFixed(1)}%p`;
 function lab(m){return m===12?"최근 12개월":m===36?"최근 3년":m?`최근 ${m}개월`:"전체"}
 
 /* ---------- 그리기 ---------- */
@@ -6090,7 +6091,7 @@ function rank(tab,b,m){const s=ALT[tab+b.id]&&b.alt?b.alt:b.s;const more=!!ALT[t
   const all=rows.length;rows=rows.slice(0,more?15:6);const mx=Math.max(...rows.map(r=>r.sc),1);
   const tog=b.alt?`<span class="stx-tog" role="group">${b.altL.map((l,i)=>`<button type="button" data-alt="${tab+b.id}" data-v="${i}" aria-pressed="${!!ALT[tab+b.id]===!!i}">${l}</button>`).join("")}</span>`:"";
   return `<section class="stx-card"><header><h3>${esc(b.t)} <small>n=${s.n.c}${m?` · 직전 ${s.n.p}`:""}</small></h3>${tog}</header>
-  ${rows.length?`<table class="stx-rt">${rows.map((r,i)=>`<tr><td class="i">${i+1}</td><td class="k" title="${esc(r.k)}">${esc(r.k)}</td><td class="bar"><i style="width:${(r.sc/mx*100).toFixed(0)}%"></i></td><td class="v">${b.cnt?r.nc+"건":r.sc.toFixed(0)+"%"}</td>${m?`<td class="d ${r.dp>=0.05?"up":r.dp<=-0.05?"dn":""}">${r.dp>=0?"+":""}${r.dp.toFixed(1)}p</td>`:""}</tr>`).join("")}</table>`:`<p class="nt">해당 기간 자료가 없습니다.</p>`}
+  ${rows.length?`<table class="stx-rt">${rows.map((r,i)=>`<tr><td class="i">${i+1}</td><td class="k" title="${esc(r.k)}">${esc(r.k)}</td><td class="bar"><i style="width:${(r.sc/mx*100).toFixed(0)}%"></i></td><td class="v">${b.cnt?r.nc+"건":r.sc.toFixed(0)+"%"}</td>${m?`<td class="d ${r.dp>=0.05?"up":r.dp<=-0.05?"dn":""}">${r.dp>=0?"+":"−"}${Math.abs(r.dp).toFixed(1)}p</td>`:""}</tr>`).join("")}</table>`:`<p class="nt">해당 기간 자료가 없습니다.</p>`}
   ${all>6?`<button type="button" class="stx-more" data-more="${tab+b.id}+">${more?"접기":`${all}개 모두 보기`}</button>`:""}${b.note?`<p class="nt">${esc(b.note)}</p>`:""}</section>`}
 function tags(t){const rows=t.s.rows.sort((x,y)=>y.nc-x.nc).filter(r=>r.nc>=2).slice(0,12);
   return `<section class="stx-card"><header><h3>${esc(t.t)}</h3></header>${rows.length?`<div class="stx-tags">${rows.map(r=>`<span>${esc(r.k)} <b>${r.nc}</b></span>`).join("")}</div>`:`<p class="nt">2건 이상인 타겟이 없습니다.</p>`}<p class="nt">${esc(t.note)}</p></section>`}
@@ -6107,7 +6108,7 @@ function draw(tab){const host=document.getElementById("stx-"+tab);if(!host||VW[t
   const b=m?bounds(m):null;
   host.querySelector(".stx-per").innerHTML=[12,36,0].map(v=>`<button type="button" data-per="${v}" aria-pressed="${v===m}">${lab(v)}</button>`).join("")+`<em>현재 검색, 필터 반영</em>`;
   if(!D.n){host.querySelector(".stx-body").innerHTML=`<p class="stx-empty">${esc(D.empty)}</p>`;return}
-  let h=`<div class="stx-kpi">${D.kpi.map(k=>`<div><span class="l">${esc(k[0])}</span><span class="v${k[3]==="g"?" g":""}">${esc(k[1])}</span><span class="s">${esc(k[2])}</span></div>`).join("")}</div>
+  let h=`<div class="stx-kpi">${D.kpi.map(k=>`<div><span class="l">${esc(k[0])}</span><span class="v${k[3]==="g"?" g":""}">${esc(k[1])}</span><span class="s">${esc(k[2]).replace(/(▲\d+%|\+[\d.]+%p)/g,'<span class="up">$1</span>').replace(/(▼\d+%|-[\d.]+%p)/g,m=>`<span class="dn">${m.replace("-","−")}</span>`)}</span></div>`).join("")}</div>
   <p class="stx-cum">${m?`기준: ${lab(m)}(${b.lab}) 대 직전 같은 기간, 증감은 %p · `:""}${esc(D.cum)}</p>`;
   D.blocks.forEach(x=>{h+=rank(tab,x,m)});if(D.tags)h+=tags(D.tags);h+=heat(D.cross,m);h+=stack(D.yr);
   host.querySelector(".stx-body").innerHTML=h;}
