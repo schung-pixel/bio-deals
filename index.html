@@ -1502,6 +1502,7 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
 /* 2026-12-13 상세 칸 승인일 줄바꿈 방지 */
 .terms>div{container-type:inline-size}
 .terms .v.dt{white-space:nowrap;font-size:min(18px,15.5cqi)}
+#sheet .terms .tbn{display:block;font-size:11px;line-height:1.35;margin-top:2px;font-weight:500}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -2032,6 +2033,7 @@ function resetFilters(){
 
 function apply(keepShown){
   const qRaw=F.q.trim(), q=qRaw.toLowerCase(), qNS=q.replace(/\s+/g,""), qPH=HG.test(qRaw)?PH(qRaw):"";
+  const qT=q.split(/\s+/).filter(Boolean),dHit=d=>(qT.length>1&&(d.hay.includes(q)||d.hayNS.includes(qNS)))||(qPH&&d.hayPH.includes(qPH))||termsHit(d.hay,qT,d);
   const y0=Math.min(F.yFrom,F.yTo), y1=Math.max(F.yFrom,F.yTo);
   NLP=null;
   if(F.compsOnly){VIEW=ALL.filter(d=>COMPS.has(d.id))}
@@ -2039,7 +2041,7 @@ function apply(keepShown){
     const byId=new Map(ALL.map(d=>[d.id,d]));VIEW=MODE.ids.map(id=>byId.get(id)).filter(Boolean);
   }
   else{
-    if(qRaw){const P=parseNL(qRaw);const direct=ALL.some(d=>d.hay.includes(q)||d.hayNS.includes(qNS)||(qPH&&d.hayPH.includes(qPH)));
+    if(qRaw){const P=parseNL(qRaw);const direct=ALL.some(dHit);
       if(P.structured||(!direct&&P.groups.length))NLP=P}
     ALL.forEach(d=>{d._score=0;d._near=null});
     const base=d=>{
@@ -2051,7 +2053,7 @@ function apply(keepShown){
       }
       if(F.onlyNew&&d.added!==latestTag)return false;
       return true};
-    if(!NLP){VIEW=ALL.filter(d=>base(d)&&(!qRaw||d.hay.includes(q)||d.hayNS.includes(qNS)||(qPH&&d.hayPH.includes(qPH))))}
+    if(!NLP){VIEW=ALL.filter(d=>base(d)&&(!qRaw||dHit(d)))}
     else{
       const strict=[],near=[];
       for(const d of ALL){
@@ -2277,16 +2279,16 @@ function nlFails(d,P){
 const TGT_STOP=new Set(["inhibitor","inhibitors","agonist","antagonist","antibody","antibodies","targeted","targeting","target","targets","undisclosed","multiple","novel","programs","program","and","the","with","for","dual","receptor","small","molecule","bispecific","adc","oral","selective","degrader","modulator","platform","next","generation","based"]);
 const toks=s=>new Set(String(s||"").toLowerCase().split(/[^a-z0-9\-]+/).filter(t=>t.length>=2&&!TGT_STOP.has(t)));
 function overlap(a,b){for(const x of a)if(b.has(x))return true;return false}
-const SIM_G=[["tgt","같은 표적"],["ind","같은 적응증"],["area","같은 치료영역"],["mod","같은 모달리티"]];
+const SIM_G=[["cls","같은 거래 유형"],["tgt","같은 표적"],["ind","같은 적응증"],["area","같은 치료영역"],["mod","같은 모달리티"]];
 function similarTo(base){
   const bt=toks(base.target),bi=toks(base.indication);
   const T={tgt:d=>bt.size&&overlap(bt,toks(d.target)),ind:d=>bi.size&&overlap(bi,toks(d.indication)),
-    area:d=>base.area&&d.area&&String(d.area).toLowerCase()===String(base.area).toLowerCase(),mod:d=>base.modality&&d.modality===base.modality};
-  return ALL.filter(d=>d.id!==base.id).map(d=>({d,g:SIM_G.map(x=>x[0]).filter(k=>T[k](d))})).filter(r=>r.g.length);
+    area:d=>base.area&&d.area&&String(d.area).toLowerCase()===String(base.area).toLowerCase(),mod:d=>base.modality&&d.modality===base.modality,cls:d=>DCLS(d)===DCLS(base)};
+  return ALL.filter(d=>d.id!==base.id).map(d=>({d,g:SIM_G.map(x=>x[0]).filter(k=>T[k](d))})).filter(r=>r.g.some(k=>k!=="cls"));
 }
 function simSync(){const M=MODE;if(!M||M.type!=="similar")return;
   const rows=M.rows.filter(r=>!M.sel.size||[...M.sel].every(k=>r.g.includes(k))).sort((a,b)=>b.g.length-a.g.length||b.d.date.localeCompare(a.d.date));
-  const nm=Object.fromEntries(SIM_G);M.ids=rows.map(r=>r.d.id);M.why=Object.fromEntries(rows.map(r=>[r.d.id,r.g.map(k=>nm[k]).join(", ")]));M.label=`${M.base}와 비슷한 거래 ${rows.length}건`}
+  const nm=Object.fromEntries(SIM_G);M.ids=rows.map(r=>r.d.id);M.why=Object.fromEntries(rows.map(r=>[r.d.id,r.g.filter(k=>k!=="cls").map(k=>nm[k]).join(", ")]));M.label=`${M.base}와 비슷한 거래 ${rows.length}건`}
 
 /* ---------- Claude에게 묻기 (Claude 딜북 only; SAMPLE is set by the loader when available) ---------- */
 let SAMPLE=null, askCtl=null, aiCtl=null, aiQuery="", ASK_LAST=null;
@@ -2304,7 +2306,7 @@ function askCandidates(q){
 function askPrompt(q){
   const cand=askCandidates(q), cset=new Set(cand.map(d=>d.id));
   const rest=cand.length<20?ALL.filter(d=>!cset.has(d.id)).map(brief).join("\n"):"";
-  return `당신은 바이오·헬스케어 기술거래와 기술특례상장에 밝은 IB 담당자입니다. 아래는 2021년 이후 발표된 글로벌 신약 기술거래(라이선스·옵션·공동개발·플랫폼, 그리고 deal_class가 표시된 M&A 등) 데이터베이스입니다. 금액은 USD 백만, '총액'은 발표된 최대치(마일스톤 포함)입니다.
+  return `당신은 바이오·헬스케어 기술거래와 기술특례상장에 밝은 IB 담당자입니다. 아래는 2021년 이후 발표된 글로벌 신약 기술거래(라이선스·옵션·공동개발·플랫폼, 그리고 deal_class가 표시된 M&A 등) 데이터베이스입니다. 금액은 USD 백만, '총액'은 선급금과 마일스톤의 합(로열티 추정, 지분투자 제외)입니다.
 
 사용자 질문:
 """${q}"""
@@ -2339,10 +2341,10 @@ function render(){
   $("kNs").textContent=n?`최근 1년 ${fmt(r12)}건`+(p12?` ${r12>=p12?"▲":"▼"}${fmt(Math.abs(r12/p12-1)*100,0)}%`:""):" ";
   const mT=median(AS.map(d=>d.total)),mP=median(PF.map(d=>d.total));
   $("kMedT").innerHTML=mT==null?"–":`${fmt(mT)}<small>$M</small>`;
-  $("kSum").textContent=mP==null?" ":`플랫폼 $${fmt(mP)}M`;
+  {const nT=AS.filter(d=>d.total!=null).length;$("kSum").textContent=[nT?`공개 ${fmt(nT)}건`:"",mP==null?"":`플랫폼 $${fmt(mP)}M`].filter(Boolean).join(", ")||" "}
   const aU=AS.map(d=>d.upfront),mU=median(aU),rU=median(AS.map(d=>d.ratio));
   $("kMedU").innerHTML=mU==null?"–":`${fmt(mU,1).replace(/\.0$/,"")}<small>$M</small>`;
-  $("kMedUs").textContent=rU==null?" ":`총액 대비 ${fmt(rU*100,1)}%`;
+  {const nU=aU.filter(v=>v!=null).length;$("kMedUs").textContent=[nU?`공개 ${fmt(nU)}건`:"",rU==null?"":`거래별 비중 중앙값 ${fmt(rU*100,1)}%`].filter(Boolean).join(", ")||" "}
   const KR=LVIEW.filter(d=>d.lr_region==="한국"),mK=median(KR.map(d=>d.total));
   {const kb=$("kBasis");if(kb)kb.textContent=""}
   $("kRatio").innerHTML=`${fmt(KR.length)}<small>건</small>`;$("kKrs").textContent=KR.length?`최근 1년 ${fmt(KR.filter(d=>d.date>d1).length)}건`:" ";
@@ -2396,6 +2398,1624 @@ return s=>{let o="";for(const ch of String(s||"").toLowerCase()){const c=ch.char
   o+=String.fromCharCode(0xAC00+(L*21+V)*28+TM[T])}
  else if(!/[\s\-·.,()&/'"]/.test(ch))o+=ch}return o}})();
 const phOf=a=>a._ph||(a._ph=PH(a._hay));
+/* ===== 검색 표기 정규화, 한영 이름과 동의어 연결 (12/13) ===== */
+const SN=s=>String(s||"").toLowerCase().normalize("NFKC").replace(/α/g,"a").replace(/β/g,"b").replace(/γ/g,"g").replace(/[\s\-‐–—·.,()\[\]&/'"’_:;+]+/g,"");
+const SYN_RAW=`GLP-1|GLP1|GLP-1R|GLP1R|GLP-1RA|glucagon-like peptide-1|글루카곤유사펩타이드|지엘피원
+GIP|GIPR
+TROP2|TROP-2|TACSTD2|트롭2|트롭투
+HER2|ERBB2|허투
+HER3|ERBB3|허쓰리
+PD-1|PD1|PDCD1|피디원
+PD-L1|PDL1|CD274
+B7-H3|B7H3|CD276
+B7-H4|B7H4|VTCN1
+Claudin 18.2|CLDN18.2|CLDN182|클라우딘18.2|클라우딘
+c-Met|cMET
+EGFR|HER1|ERBB1
+KRAS G12C|KRASG12C
+CD3|CD3e
+BCMA|TNFRSF17
+DLL3|델타유사리간드3
+TL1A|TNFSF15
+IL-23|IL23
+IL-4R|IL4R|IL-4Ra
+IL-17|IL17
+TSLP|흉선기질림포포이에틴
+FcRn|FCGRT
+amylin|아밀린|AMYR|CALCR
+PCSK9
+Lp(a)|LPA|lipoprotein(a)|지단백a
+FGF21
+THR-beta|THRB|THR-β
+ADC|antibody-drug conjugate|antibody drug conjugate|항체약물접합체|항체-약물 접합체
+bispecific|이중항체|이중특이항체|bispecifics
+trispecific|삼중항체|삼중특이항체
+T cell engager|TCE|T세포 인게이저
+CAR-T|CART|CAR T|카티|car-t세포
+siRNA|RNAi|small interfering RNA
+ASO|antisense|안티센스
+mRNA|메신저RNA
+protein degrader|PROTAC|TPD|degrader|분해제|단백질분해
+molecular glue|분자접착제|분자 접착제
+radiopharmaceutical|radioligand|RLT|방사성의약품|방사성리간드
+gene therapy|유전자치료|유전자치료제
+gene editing|유전자편집|유전자가위|CRISPR
+cell therapy|세포치료|세포치료제
+vaccine|백신
+obesity|obese|비만|체중감량|weight loss|weight management
+diabetes|T2D|당뇨|당뇨병
+MASH|NASH|지방간염|비알코올성지방간염
+Alzheimer|알츠하이머
+Parkinson|파킨슨
+ALS|루게릭|근위축성측삭경화증
+autoimmune|자가면역
+atopic dermatitis|아토피|아토피피부염
+psoriasis|건선
+IBD|inflammatory bowel disease|염증성장질환|크론병|궤양성대장염|ulcerative colitis|Crohn
+oncology|cancer|tumor|tumour|항암|암|종양
+NSCLC|non-small cell lung cancer|비소세포폐암
+lung cancer|폐암
+breast cancer|유방암
+gastric cancer|위암
+pancreatic cancer|췌장암
+prostate cancer|전립선암
+colorectal cancer|CRC|대장암
+hepatocellular carcinoma|HCC|간암
+multiple myeloma|다발골수종
+lymphoma|림프종
+leukemia|백혈병
+heart failure|심부전
+hypertension|고혈압
+CKD|chronic kidney disease|만성신장병|만성콩팥병
+rare disease|희귀질환
+ophthalmology|안과|ophthalmic
+wet AMD|nAMD|습성황반변성|황반변성
+schizophrenia|조현병
+depression|MDD|우울증`;
+const CO_RAW=`1ST Biotherapeutics|퍼스트바이오테라퓨틱스|퍼스트바이오|1ST바이오
+2seventy bio|투세븐티 바이오|투세븐티바이오|2세븐티
+35Pharma|35파마|써티파이브파마
+3D Medicines|3D메디슨|쓰리디메디슨|3D메디신
+3SBio|3S바이오|쓰리에스바이오|삼생제약|싼성
+4D Molecular Therapeutics|4D 몰레큘러 테라퓨틱스|4DMT
+7D Surgical|7D 서지컬|세븐디서지컬
+89bio|89바이오|에이티나인바이오
+A*STAR|싱가포르 과학기술연구청|에이스타|A스타|ASTAR
+AB2 Bio|AB2바이오|에이비투바이오
+ABL Bio|에이비엘바이오|ABL바이오|에이비엘
+AC Immune|AC이뮨|에이씨이뮨
+ADARx Pharmaceuticals|아다알엑스 파마슈티컬스|아다알엑스|ADARx
+ADC Therapeutics|ADC 테라퓨틱스|에이디씨테라퓨틱스
+ADEL|아델|아델바이오
+AI Proteins|AI프로틴스|에이아이프로틴스
+AM-Pharma|AM파마|에이엠파마
+AMF Medical|AMF 메디컬|에이엠에프메디컬
+APEIRON Biologics|아페이론 바이오로직스|아페이론
+ARCHIMED|아르키메드|아키메드
+ASK Pharm|아오사이캉 제약|ASK파마|장쑤아오사이캉
+ASKA Pharmaceutical|아스카 제약|아스카|ASKA
+AVEO Pharmaceuticals|아베오 파마슈티컬스|아베오
+AbCellera|앱셀레라|압셀레라
+AbbVie|애브비|앱비
+Abbisko Therapeutics|애비스코 테라퓨틱스|애비스코|허위의약
+Abbott|애보트|애벗
+Abceutics|앱슈틱스
+AbelZeta Pharma|아벨제타 파마|아벨제타|애벨제타
+Abingworth|아빙워스|애빙워스
+Abiomed|아비오메드|애비오메드
+Abion|에이비온
+Abogen|아보젠
+Abpro|앱프로
+Absci|앱사이|압사이
+Acadia Pharmaceuticals|아카디아 파마슈티컬스|아카디아
+Acceleron Pharma|액셀러론 파마|액셀러론
+Acclarent (Ethicon, J&J MedTech)|어클라런트|애클라런트|에티콘
+Accure Therapeutics|아큐어 테라퓨틱스|아큐어
+Acelyrin|아셀리린
+Acera Surgical|아세라 서지컬|아세라
+Aclaris Therapeutics|아클라리스 테라퓨틱스|아클라리스
+Acorda Therapeutics|아코다 테라퓨틱스|아코다
+Acotec Scientific Holdings|아코텍 사이언티픽 홀딩스|아코텍|선진의료
+Actinium Pharmaceuticals|악티늄 파마슈티컬스|악티늄
+Actio Biosciences|액티오 바이오사이언스|액티오
+AcuraStem|아큐라스템
+Adagene|아다진|아다젠|천연약업
+Adagene (天演药业)|아다진|아다젠|천연약업
+Adamas Pharmaceuticals|아다마스 파마슈티컬스|아다마스
+Adaptimmune|어댑티뮨|아답티뮨
+Adaptimmune Therapeutics|어댑티뮨 테라퓨틱스|아답티뮨
+Adaptive Biotechnologies|어댑티브 바이오테크놀로지스|어댑티브
+Adcendo|애드센도|아드센도
+Adlai Nortye|아들라이 노타이|아들라이
+Advanz Pharma|어드밴즈 파마|애드반츠|어드밴츠
+Adverum Biotechnologies|애드베룸 바이오테크놀로지스|애드버럼|애드베룸
+Aeglea BioTherapeutics|이글리아 바이오테라퓨틱스|에글리아|이글레아
+Aelis Farma|에리스 파르마|아엘리스파마|엘리스
+Aerie Pharmaceuticals|에어리 파마슈티컬스|에어리
+Affibody|어피바디|아피바디
+Affinivax|어피니백스|애피니백스
+Agenus|아제너스|아게누스
+Agilent Technologies|애질런트 테크놀로지스|애질런트|어질런트
+Agios Pharmaceuticals|아지오스 파마슈티컬스|아지오스
+AiCuris|아이큐리스|아이쿠리스
+Ailux (XtalPi subsidiary)|에이럭스 (크리스탈파이 자회사)|에이럭스|징타이
+AimedBio|에임드바이오|에임드
+Aiolos Bio|아이올로스 바이오|아이올로스
+AirNexis Therapeutics|에어넥시스 테라퓨틱스|에어넥시스
+Ajax Therapeutics|에이잭스 테라퓨틱스|에이잭스
+Akebia Therapeutics|아케비아 테라퓨틱스|아케비아
+Akero Therapeutics|아케로 테라퓨틱스|아케로
+Akeso|아케소|캉팡바이오|강방생물|캉팡
+Akouos|아쿠오스|아쿠어스
+Aktis Oncology|액티스 온콜로지|액티스|악티스
+Albireo Pharma|알비레오 파마|알비레오
+Alchemab Therapeutics|알케맙 테라퓨틱스|알케맙
+Alchemedicine|알케메디신
+Alcon|알콘
+Aldeyra Therapeutics|알데이라 테라퓨틱스|알데이라
+Alector|알렉터|알렉토르
+Alectos Therapeutics|알렉토스 테라퓨틱스|알렉토스
+Alentis Therapeutics|알렌티스 테라퓨틱스|알렌티스
+Alesta Therapeutics|알레스타 테라퓨틱스|알레스타
+Alexion|알렉시온
+Alexion (AstraZeneca)|알렉시온
+Alfasigma|알파시그마
+Algen Biotechnologies|알젠 바이오테크놀로지스|알젠
+Aliada Therapeutics|알리아다 테라퓨틱스|알리아다
+Aligos Therapeutics|알리고스 테라퓨틱스|알리고스
+Alivexis|알리벡시스
+Alkermes|알커메스|알케르메스
+Alkeus Pharmaceuticals|알케우스 파마슈티컬스|알케우스
+Allist Pharmaceuticals|알리스트제약|앨리스트|알리스트
+Allorion Therapeutics|알로리온 테라퓨틱스|알로리온
+Alloy Therapeutics|얼로이 테라퓨틱스|알로이|얼로이
+Almirall|알미랄
+Alnylam|앨나일람|알닐람
+Alnylam Pharmaceuticals|앨나일람 파마슈티컬스|알닐람
+Alphamab Oncology|알파맙 온콜로지|알파맙|강녕제약
+Alphamab Oncology (Jiangsu Alphamab)|알파맙 온콜로지 (장쑤 알파맙)|알파맙|알파맵|강소알파맙
+Alpine Immune Sciences|알파인 이뮨 사이언스|알파인
+Alteogen|알테오젠
+Alumis|알루미스
+Alvotech|알보텍|알보테크
+AlzeCure Pharma|알제큐어 파마|알제큐어
+AmMax Bio|암맥스바이오|앰맥스
+Amathus Therapeutics|아마투스 테라퓨틱스|아마투스
+Amberstone Biosciences|앰버스톤 바이오사이언스|앰버스톤
+Ambrx Biopharma|암브룩스 바이오파마|암브룩스
+Ambry Genetics|앰브리 제네틱스|앰브리|앰브리제네틱스
+Amgen|암젠
+Amicus Therapeutics|아미커스 테라퓨틱스|아미쿠스|아미커스
+Amneal Pharmaceuticals|암니얼 파마슈티컬스|암니얼|아므니얼
+Amolyt Pharma|아몰릿 파마|아몰리트
+Amphista Therapeutics|암피스타 테라퓨틱스|암피스타
+Amplyx Pharmaceuticals (Pfizer)|앰플릭스 파마슈티컬스|앰플릭스
+Amryt Pharma|암리트 파마|암릿
+Amunix Pharmaceuticals|아무닉스 파마슈티컬스|아무닉스
+Angelini Pharma|안젤리니 파마|안젤리니
+AngioDynamics|앤지오다이나믹스|안지오다이나믹스
+Anima Biotech|아니마 바이오텍|아니마
+Antares Pharma|안타레스 파마|안타레스
+Antares Therapeutics|안타레스 테라퓨틱스|안타레스
+Antengene|안텐진|덕기의약
+Anthos Therapeutics|앤소스 테라퓨틱스|안토스|앤소스
+Apellis Pharmaceuticals|아펠리스 파마슈티컬스|아펠리스
+Apogee Therapeutics|아포지 테라퓨틱스|아포지
+Apollo Endosurgery|아폴로 엔도서저리|아폴로
+Apollo Therapeutics|아폴로 테라퓨틱스|아폴로
+Apotex|아포텍스|아포텍
+Appia Bio|아피아바이오|아피아
+AprilBio|에이프릴바이오
+Aptose Biosciences|압토즈 바이오사이언스|압토즈|앱토즈
+Aqemia|아케미아|아크미아
+Aqilion|아킬리온
+Araris Biotech|아라리스 바이오텍|아라리스|타이호
+Arbor Biotechnologies|아버 바이오테크놀로지스|아버바이오
+Arbutus Biopharma|아뷰투스 바이오파마|아뷰투스|알부투스
+Arcellx|아셀엑스|아셀렉스
+Arcera (ADQ)|아르세라 (ADQ)|아르세라|아세라|ADQ
+Arcera Life Sciences|아르세라 라이프사이언시스|아르세라
+Arcturus Therapeutics|아크투루스 테라퓨틱스|아크투루스
+Arcus Biosciences|아커스 바이오사이언스|아커스|아르커스
+Arcutis Biotherapeutics|아커티스 바이오테라퓨틱스|아큐티스|아커티스
+Arena Pharmaceuticals|아레나 파마슈티컬스|아레나
+Argo Biopharmaceutical|아르고 바이오파마슈티컬|아르고바이오|아르고
+AriBio|아리바이오
+Armed Cell Therapeutics|암드셀 테라퓨틱스|암드셀
+Arrakis Therapeutics|아라키스 테라퓨틱스|아라키스
+ArriVent BioPharma|아리벤트 바이오파마|아리벤트
+ArriVent Biopharma|어라이벤트 바이오파마|어라이벤트|아리벤트
+Arrowhead Pharmaceuticals|애로우헤드 파마슈티컬스|애로우헤드|애로헤드
+Arthrosi Therapeutics|아스로시 테라퓨틱스|아스로시|아르트로시
+Artios Pharma|아르티오스 파마|아르티오스
+Arvelle Therapeutics|아벨 테라퓨틱스|아르벨|아벨
+Arvinas|아비나스
+Arvinas; Pfizer|아비나스 / 화이자
+Asahi Kasei|아사히카세이|아사히화성
+Asahi Kasei Pharma|아사히카세이파마
+Ascendant Health Sciences|어센던트 헬스사이언스|어센던트
+Ascendis Pharma|아센디스 파마|아센디스
+Ascentage Pharma|어센테이지 파마|어센테이지|야성의약
+Ascidian Therapeutics|아시디안 테라퓨틱스|아시디안
+Asieris Pharmaceuticals|아시에리스 제약|아시에리스
+Aspect Biosystems|아스펙트 바이오시스템즈|아스펙트
+Aspen Neuroscience|애스펀 뉴로사이언스
+Aspen Pharmacare (Asia-Pacific ex-China business)|아스펜 파마케어|아스펜
+Assertio Holdings|어서티오 홀딩스|어서티오|어설티오
+Asset management company controlled by CEO Kazuhide Nakatomi|CEO 나카토미 가즈히데 지배 자산운용사|나카토미|가즈히데
+Astellas|아스텔라스|아스텔라스제약
+Astellas (Xyphos)|아스텔라스 (자이포스)|아스텔라스제약|자이포스
+Astellas Pharma|아스텔라스|아스텔라스제약
+Astellas Pharma (Xyphos Biosciences)|아스텔라스제약 (자이포스 바이오사이언스)|자이포스
+Astex Pharmaceuticals (Otsuka)|아스텍스 파마슈티컬스|아스텍스|오츠카
+AstraZeneca|아스트라제네카|아제
+AstraZeneca (MedImmune UK & US)|아스트라제네카 (메드이뮨)|메드이뮨|메디뮨
+Astria Therapeutics|아스트리아 테라퓨틱스|아스트리아
+Asuragen|아슈라젠|아수라젠
+AtaiBeckley|아타이벡클리|아타이
+Atara Biotherapeutics|아타라 바이오테라퓨틱스|아타라
+Atavistik Bio|아타비스틱 바이오|아타비스틱
+Athenex|애서넥스|아테넥스
+Athira Pharma|아티라 파마|아티라
+Atomwise|아톰와이즈
+Atos Medical|아토스 메디컬|아토스
+Attune Medical|어튠 메디컬|어튠
+Audax Biosciences|오닥스 바이오사이언스
+Autifony Therapeutics|오티포니 테라퓨틱스|오티포니
+Autolus Therapeutics|오토러스 테라퓨틱스|오토러스|오톨루스
+Avadel Pharmaceuticals|아바델 파마슈티컬스|아바델
+Avenzo Therapeutics|아벤조 테라퓨틱스|아벤조
+Avere Therapeutics|아베레 테라퓨틱스|아베레
+AviadoBio|아비아도바이오
+Avidity Biosciences|어비디티 바이오사이언스|어비디티|아비디티
+Avista Therapeutics|아비스타 테라퓨틱스|아비스타
+Avixgen (Dx&Vx subsidiary)|아빅스젠|디엑스앤브이엑스|DXVX
+Axonics|액소닉스|악소닉스
+Azurity Pharmaceuticals|아주리티 파마슈티컬스|아주리티
+BCM Europe AG|BCM 유럽|비씨엠유럽
+BELKIN Vision|벨킨 비전|벨킨
+BELLUS Health|벨루스 헬스|벨러스|벨루스
+BGH Capital|BGH 캐피털|비지에이치캐피탈
+BK Medical (Altaris Capital Partners)|BK 메디컬|비케이메디컬|알타리스
+BRAIN Biotech|브레인 바이오텍|브레인바이오텍
+BWXT Medical (incl. Kinectrics stable isotopes business)|BWXT 메디컬|비더블유엑스티메디컬|키네트릭스
+Bain Capital|베인캐피탈|베인|베인캐피털
+Bambusa Therapeutics|밤부사 테라퓨틱스
+Basilea Pharmaceutica|바실리아 파마슈티카|바실리아|바질레아
+Bavarian Nordic|바바리안 노르딕|바바리안노딕
+Baxter International|백스터 인터내셔널|백스터
+Baxter International (Vantive Kidney Care segment)|백스터 인터내셔널|백스터|밴티브|반티브
+Bayer|바이엘
+Baylis Medical|베일리스 메디컬|베일리스
+BeOne Medicines|비원메디슨|백제신주|비원
+Beam Therapeutics|빔 테라퓨틱스
+Becton Dickinson (BD)|벡턴디킨슨|비디|벡톤디킨슨
+Becton Dickinson (Biosciences & Diagnostic Solutions business)|벡턴디킨슨|비디|벡톤디킨슨
+BeiGene|베이진|BeOne|백제신주
+Beijing Tide Pharmaceutical (Sino Biopharmaceutical)|베이징 타이드 제약 (시노바이오팜)|베이징타이드|타이드|시노바이오팜|중국생물제약
+Belenos Biosciences|벨레노스 바이오사이언스|벨레노스
+Belharra Therapeutics|벨하라 테라퓨틱스|벨하라
+BenevolentAI|베네볼런트AI|베네볼런트
+Beren Therapeutics|베렌 테라퓨틱스
+Betta Pharmaceuticals|베타제약|베타파마|패달제약
+BeyondSpring|비욘드스프링
+BiOrchestra|바이오오케스트라
+Bicycle Therapeutics|바이시클 테라퓨틱스|바이시클|바이사이클
+Bio Usawa|바이오 우사와|우사와
+Bio-Techne|바이오테크니|바이오테크네
+Bio-Thera Solutions|바이오써라 솔루션즈|바이오테라|바이오시라|보테라
+BioAge Labs|바이오에이지 랩스|바이오에이지
+BioArctic|바이오아틱|바이오악틱
+BioAtla|바이오아틀라
+BioCryst Pharmaceuticals|바이오크리스트 파마슈티컬스|바이오크리스트
+BioDelivery Sciences International|바이오딜리버리 사이언시스 인터내셔널|바이오딜리버리|BDSI
+BioLineRx|바이오라인알엑스|바이오라인RX
+BioMap|바이오맵|바이투즈수
+BioMarin Pharmaceutical|바이오마린
+BioNTech|바이오엔텍|바이온텍
+BioNova Pharmaceuticals|바이오노바 파마슈티컬스|바이오노바
+BioProtect|바이오프로텍트
+BioReference Health (select diagnostics assets)|바이오레퍼런스 헬스|바이오레퍼런스
+BioVersys|바이오버시스
+BioXcel Therapeutics|바이오엑셀 테라퓨틱스|바이오엑셀
+Biocare Medical|바이오케어 메디컬|바이오케어
+Biocodex|바이오코덱스
+Biocon Biologics|바이오콘 바이오로직스|바이오콘
+Biocorp|바이오코프|바이오코르프
+Biocytogen|바이오사이토젠|백오시도
+Biogen|바이오젠
+Biohaven|바이오헤이븐
+Biohaven Pharmaceutical|바이오헤이븐 파마슈티컬
+Biolojic Design|바이올로직 디자인|바이오로직디자인
+Biomunex Pharmaceuticals|바이오뮤넥스 파마슈티컬스|바이오뮤넥스
+Biond Biologics|바이온드 바이올로직스|바이온드
+Bionyra Pharma|바이오니라 파마|바이오니라
+Biosion|바이오시온|박오신바이오
+Biosion (博奥信生物)|바이오시온|박오신바이오
+Biotest|바이오테스트|비오테스트
+Biotheranostics|바이오테라노스틱스
+Biotheus|바이오테우스
+Bioventus|바이오벤터스|바이오벤투스
+Black Diamond Therapeutics|블랙다이아몬드 테라퓨틱스|블랙다이아몬드
+Blacksmith Medicines|블랙스미스 메디슨|블랙스미스
+Blackstone Life Sciences|블랙스톤 라이프사이언스|블랙스톤
+Blackstone and TPG|블랙스톤 및 TPG|블랙스톤|티피지
+Bliss Biopharmaceutical (Hangzhou)|블리스 바이오파마슈티컬 (항저우)|블리스바이오|블리스
+Bluejay Therapeutics|블루제이 테라퓨틱스|블루제이
+Blueprint Medicines|블루프린트 메디슨|블루프린트
+Boehringer Ingelheim|베링거인겔하임|베링거
+Bolder Surgical|볼더 서지컬|볼더
+Bolt Medical|볼트 메디컬|볼트
+BoomRay|붐레이
+Borealis Biosciences|보레알리스 바이오사이언스|보레알리스
+Boston Pharmaceuticals|보스턴 파마슈티컬스
+Boston Scientific|보스턴 사이언티픽|보스톤사이언티픽|보스턴사이언티픽
+Boulevard Bio (Deerfield)|불러바드 바이오 (디어필드)|불러바드|디어필드
+Braintree Laboratories (Sebela Pharmaceuticals)|브레인트리 래보라토리스 (세벨라 파마슈티컬스)|브레인트리|세벨라
+Braveheart Bio|브레이브하트 바이오|브레이브하트
+Brickell Biotech|브리켈 바이오텍|브리켈
+BridGene Biosciences|브리진 바이오사이언스|브리진
+BridgeBio Pharma|브리지바이오 파마|브릿지바이오|브리지바이오
+BridgeBio Pharma (Navire)|브리지바이오 파마 (나비르)|브릿지바이오|브리지바이오|나비르
+Brii Biosciences|브리 바이오사이언스|브리바이오|텅성화창
+Bristol Myers Squibb|브리스톨마이어스스퀴브|BMS|브리스톨마이어스
+Bristol Myers Squibb (Juno)|브리스톨마이어스스퀴브 (주노)|BMS|브리스톨마이어스|주노|주노테라퓨틱스
+Bruker|브루커
+C4 Therapeutics|C4 테라퓨틱스|씨포
+C4X Discovery|C4X 디스커버리|씨포엑스
+CANbridge Pharmaceuticals|캔브리지 파마슈티컬스|캔브리지
+CARGO Therapeutics|카고 테라퓨틱스|카고
+CARsgen Therapeutics|카스젠 테라퓨틱스|카스젠|카르스젠|커스젠
+CB Biotechnology (Future Pak affiliate)|CB 바이오테크놀로지|씨비바이오테크놀로지|퓨처팩
+CBC Group; Mubadala Investment Company|CBC 그룹, 무바달라 인베스트먼트|CBC그룹|무바달라
+CDR-Life|CDR라이프|씨디알라이프
+COUR Pharmaceuticals|코어 파마슈티컬스|쿠르|코어
+CRISPR Therapeutics|크리스퍼 테라퓨틱스|크리스퍼
+CS Pharmaceuticals|CS 파마슈티컬스|씨에스파마
+CSL|씨에스엘|CSL베링
+CSL Seqirus|CSL 세퀴러스|시퀴러스|세퀴러스
+CSPC Megalith Biopharmaceutical|CSPC 메가리스 바이오파마|메가리스|석약그룹|CSPC
+CSPC Megalith Biopharmaceutical (CSPC)|CSPC 메갈리스 바이오파마 (CSPC)|석약그룹|석약집단|스야오|메갈리스|CSPC
+CSPC NBP Pharmaceutical|CSPC NBP 파마슈티컬|CSPC|스자좡|중국제약|NBP
+CSPC Pharmaceutical|CSPC제약|석약그룹|석약집단|스야오|CSPC
+CSPC Pharmaceutical Group|CSPC 제약그룹|석약그룹|CSPC|스야오
+CSPC Pharmaceutical Group (CSPC Zhongqi)|CSPC제약그룹 (CSPC 중치)|석약그룹|석약집단|스야오|중치|CSPC
+CTI BioPharma|CTI 바이오파마|씨티아이바이오파마
+Caelum Biosciences|캘럼 바이오사이언스|캘럼
+Caldera Therapeutics (NewCo)|칼데라 테라퓨틱스 (뉴코)|칼데라
+Calico Life Sciences|칼리코 라이프사이언스|칼리코|구글
+Calliditas Therapeutics|칼리디타스 테라퓨틱스|칼리디타스
+Calypso Biotech|칼립소 바이오텍|칼립소
+Calytrix Bio|칼리트릭스 바이오|칼리트릭스
+Camurus|카무러스|카무루스
+Candid Therapeutics|캔디드 테라퓨틱스|캔디드
+Capricor Therapeutics|카프리코어 테라퓨틱스|카프리코
+Capsida Biotherapeutics|캡시다 바이오테라퓨틱스|캡시다
+Capsigen|캡시젠
+Capstan Therapeutics|캡스탄 테라퓨틱스|캡스탄
+Caraway Therapeutics|캐러웨이 테라퓨틱스|캐러웨이
+Cardinal Health (Cordis business)|카디널 헬스|카디널헬스
+Cardior Pharmaceuticals|카디오르 파마슈티컬스|카디오르
+Cardiovascular Systems|카디오배스큘러 시스템즈|CSI|카디오바스큘러시스템스
+Caris Life Sciences|캐리스 라이프사이언스|캐리스|카리스
+Caris Life Sciences (Caris Discovery)|캐리스 라이프사이언스 (캐리스 디스커버리)|캐리스|카리스
+Carisma Therapeutics|카리스마 테라퓨틱스
+Carl Zeiss Meditec|칼 자이스 메디텍|자이스|칼자이스메디텍
+Carmot Therapeutics|카모트 테라퓨틱스|카모트
+CartiHeal|카티힐|카르티힐
+Catalyst Pharmaceuticals|카탈리스트 파마슈티컬스|카탈리스트
+Celcuity|셀퀴티|셀큐이티
+CellPoint|셀포인트
+Cellarity|셀래리티|셀라리티
+Cellectis|셀렉티스
+Cellenkos|셀렌코스
+Celltrion|셀트리온
+Cellular Biomedicine Group (AbelZeta)|셀룰러 바이오메디슨 그룹 (아벨제타)|CBMG|아벨제타
+Celsius Therapeutics|셀시우스 테라퓨틱스|셀시우스
+Centessa Pharmaceuticals|센테사 파마슈티컬스|센테사
+Century Therapeutics|센추리 테라퓨틱스|센추리
+Cerevance|세레반스
+Cerevel Therapeutics|세레벨 테라퓨틱스|세레벨
+Chance Pharmaceuticals|챈스 파마슈티컬스|챈스
+Channel Biosciences (Knopp Biosciences)|채널 바이오사이언스|채널바이오|크놉바이오사이언스
+Checkmate Pharmaceuticals|체크메이트 파마슈티컬스|체크메이트
+Checkpoint Therapeutics|체크포인트 테라퓨틱스|체크포인트
+ChemoCentryx|케모센트릭스
+Chengdu Antejin|청두 안테진|안테진
+Chengdu Antejin Biotech|청두 안테진 바이오텍|안테진
+Chengdu Baiyu Pharmaceutical|청두 바이위 제약|바이위제약|백유제약
+Chia Tai Tianqing (Sino Biopharm)|치아타이톈칭|CTTQ|정대천청|시노바이오팜|중국생물제약
+Chia Tai Tianqing Pharmaceutical Group (Sino Biopharm)|정다톈칭 제약그룹|정다천청|CTTQ|차이타이티엔칭|시노바이오팜
+Chiasma|키아스마|카이아스마
+Chiesi|키에시|치에시
+Chiesi Group|키에시 그룹|치에시
+Chimagen Biosciences|키마젠 바이오사이언스|키마젠|치마젠
+Chimerix|카이메릭스|키메릭스
+Chinook Therapeutics|치눅 테라퓨틱스|치누크|치눅
+Chong Kun Dang|종근당|CKD|종근당홀딩스
+Chugai Pharmaceutical|주가이제약|추가이|쥬가이|중외제약
+Cidara Therapeutics|시다라 테라퓨틱스|시다라
+Cilcare|실케어
+CinCor Pharma|신코르 파마|신코
+Circle Pharma|서클 파마|서클파마
+City Therapeutics|시티 테라퓨틱스|시티
+Clavis Bio|클라비스 바이오
+Cochlear|코클리어
+Code Biotherapeutics|코드 바이오테라퓨틱스|코드바이오
+Coherus BioSciences|코히러스 바이오사이언스|코히러스|코헤러스
+Collegium Pharmaceutical|콜레지움 파마슈티컬|콜리지움
+Coloplast|콜로플라스트
+CombiGene|콤비진|콤비젠
+Compugen|컴퓨젠
+Concentra Biosciences|콘센트라 바이오사이언스|콘센트라
+Concert Pharmaceuticals|콘서트 파마슈티컬스|콘서트
+Conjugatebio|컨쥬게이트바이오|컨주게이트바이오
+Consortium led by Nordic Capital and Permira|노르딕 캐피털 및 퍼미라 주도 컨소시엄|퍼미라
+Constellation Pharmaceuticals|컨스텔레이션 파마슈티컬스|컨스텔레이션
+Context Therapeutics|콘텍스트 테라퓨틱스|콘텍스트
+Cook Medical|쿡 메디컬|쿡메디칼
+Cook Medical (Reproductive Health business)|쿡 메디컬|쿡메디칼
+CooperCompanies (CooperSurgical)|쿠퍼컴퍼니스|쿠퍼서지컬|쿠퍼|CooperSurgical
+CorMedix|코르메딕스|코메딕스
+Corbus Pharmaceuticals|코버스 파마슈티컬스|코버스
+Cordis|코디스|코르디스
+Corium Therapeutics Holdings|코리움 테라퓨틱스 홀딩스|코리움
+Corlieve Therapeutics|코를리브 테라퓨틱스|코리브|코를리브
+Cornerstone Robotics|코너스톤 로보틱스|코너스톤
+Corstasis Therapeutics|코르스타시스 테라퓨틱스|코스타시스
+Cosette Pharmaceuticals|코세트 파마슈티컬스|코셋
+Covant Therapeutics|코반트 테라퓨틱스|코반트
+Covis Pharma|코비스 파마|코비스
+Coya Therapeutics|코야 테라퓨틱스|코야
+Crescendo Biologics|크레센도 바이올로직스|크레센도
+Crescent Biopharma|크레센트 바이오파마|크레센트
+Creyon Bio|크레이온바이오|크레이온
+Crinetics Pharmaceuticals|크리네틱스 파마슈티컬스|크리네틱스
+CrossBridge Bio|크로스브리지 바이오|크로스브릿지바이오
+Crown Laboratories|크라운 래버러토리즈|크라운랩
+Cue Biopharma|큐바이오파마|바이오파마
+Cullgen|컬젠
+Cullinan Oncology|컬리넌 온콜로지|컬리넌
+Cullinan Pearl (Cullinan Oncology)|컬리넌 펄|컬리넌
+Cullinan Therapeutics|컬리넌 테라퓨틱스|컬리넌
+Cumberland Pharmaceuticals|컴벌랜드 파마슈티컬스|컴벌랜드
+Curacle|큐라클
+Curacle; Mabtics|큐라클 / 맵틱스|맵틱스
+CureVac|큐어백
+Curevo|큐레보
+Curium (CapVest-backed)|큐리움|큐리엄|캡베스트
+Curon Biopharmaceutical|큐론 바이오파마슈티컬|큐론
+Curve Therapeutics|커브 테라퓨틱스|커브
+Cybrexa Therapeutics|사이브렉사 테라퓨틱스|사이브렉사
+CymaBay Therapeutics|시마베이 테라퓨틱스|시마베이
+Cyprumed|사이프루메드
+Cyrex Bio|사이렉스 바이오|사이렉스
+Cyron Therapeutics|사이런테라퓨틱스|사이론테라퓨틱스|사이런
+Cytokinetics|사이토키네틱스
+CytomX Therapeutics|사이톰엑스 테라퓨틱스|사이톰엑스|싸이톰엑스
+Cytovia Therapeutics|사이토비아 테라퓨틱스|사이토비아
+D&D Pharmatech|디앤디파마텍|D&D파마텍|디앤디
+D.O.R.C. (Dutch Ophthalmic Research Center)|도르크|DORC|네덜란드안과연구센터
+DICE Therapeutics|다이스 테라퓨틱스|다이스
+DISCO Pharmaceuticals|디스코 파마슈티컬스|디스코
+DJS Antibodies|DJS 안티바디즈|디제이에스항체
+DRI Healthcare Trust|DRI 헬스케어 트러스트|디알아이헬스케어
+DTx Pharma|DTx 파마|디티엑스파마
+Daewoong Pharmaceutical|대웅제약|대웅
+Daiichi Sankyo|다이이찌산쿄|다이이치산쿄|제일삼공
+Danaher|다나허
+Dark Blue Therapeutics|다크블루 테라퓨틱스|다크블루
+Day One Biopharmaceuticals|데이원 바이오파마슈티컬스|데이원
+Debiopharm|데비오팜
+Decibel Therapeutics|데시벨 테라퓨틱스|데시벨
+Decipher Biosciences|디사이퍼 바이오사이언스|디사이퍼
+Deciphera Pharmaceuticals|디사이페라 파마슈티컬스|디사이페라
+Deep Apple Therapeutics|딥애플 테라퓨틱스|딥애플
+Defand|디펀드
+Degron Therapeutics|데그론 테라퓨틱스|데그론
+Delix Therapeutics|델릭스 테라퓨틱스|델릭스
+Denali Therapeutics|데날리 테라퓨틱스|데날리
+Dermavant Sciences (Roivant)|더마반트 사이언시스|더마반트|로이반트
+Devoro Medical|데보로 메디컬|데보로
+Dewpoint Therapeutics|듀포인트 테라퓨틱스|듀포인트
+DiaSorin|디아소린|다이아소린
+Dianthus Therapeutics|디안투스 테라퓨틱스|디안투스|다이앤서스
+Dicerna Pharmaceuticals|다이서나 파마슈티컬스|다이서나
+Dimerix|다이머릭스
+Disc Medicine|디스크 메디슨|디스크메디신
+Dizal Pharmaceutical|디잘제약|디잘|적리제약
+Dong-A ST|동아에스티|동아ST|동아쏘시오|동아제약
+DoveTree Medicines|도브트리 메디슨|도브트리
+Dr. Falk Pharma|닥터 팔크 파마|팔크파마|닥터팔크
+Dr. Reddy's Laboratories|닥터레디스 래보러토리스|닥터레디스|닥터|레디스
+Dragonfly Therapeutics|드래곤플라이 테라퓨틱스|드래곤플라이
+Dren Bio|드렌바이오
+Dualitas Therapeutics|듀얼리타스 테라퓨틱스|듀얼리타스
+Duality Biologics|듀얼리티바이오|듀얼리티|듀얼리티바이오로직스|영은생물
+DualityBio|듀얼리티바이오|듀얼리티|듀얼리티바이오로직스|영은생물
+Ducentis BioTherapeutics|두센티스 바이오테라퓨틱스|두센티스
+Dunad Therapeutics|듀나드 테라퓨틱스|듀나드
+Dynavax Technologies|다이나백스 테크놀로지스|다이나백스
+Dyno Therapeutics|다이노 테라퓨틱스|다이노
+EA Pharma|EA 파마|이에이파마
+ELITechGroup|엘리텍그룹|엘리텍
+EOFlow|이오플로우
+EQRx|이큐알엑스
+EUSA Pharma|EUSA 파마|유사파마
+Earendil Labs|에어렌딜 랩스|에렌딜|이렌딜
+Eccogene|에코진
+Edgewise Therapeutics (muscular dystrophy business)|엣지와이즈 테라퓨틱스|엣지와이즈|Edgewise
+Editas Medicine|에디타스 메디슨|에디타스
+Edwards Lifesciences|에드워즈라이프사이언시스|에드워즈|에드워즈라이프
+Edwards Lifesciences (Critical Care product group)|에드워즈라이프사이언시스|에드워즈|에드워즈라이프
+EirGenix|아이젠익스|에이어젠익스|에이르젠익스
+Eirion Therapeutics|에이리온 테라퓨틱스|에이리온
+Eisai|에자이
+Elektrofi|엘렉트로파이|일렉트로파이
+Elevar Therapeutics (HLB)|엘레바 테라퓨틱스 (에이치엘비)|엘레바|HLB|에이치엘비
+Elevation Oncology|엘리베이션 온콜로지|엘리베이션
+Eli Lilly|일라이 릴리|릴리|일라이릴리
+Eli Lilly (Loxo Oncology)|일라이 릴리|릴리|일라이릴리|록소온콜로지|록소
+Elpiscience|엘피사이언스
+Eluminex Biosciences|엘루미넥스 바이오사이언시스|엘루미넥스
+Emalex Biosciences|이말렉스 바이오사이언시스|이말렉스
+Embark Biotech|엠바크 바이오텍|엠바크
+Embecta|엠벡타|엠베타
+Embody|엠바디
+Emergent BioSolutions|에머전트 바이오솔루션스|에머전트
+Empirico|엠피리코
+Enanta Pharmaceuticals|에난타 파마슈티컬스|에난타
+Enara Bio|에나라 바이오|에나라
+Endeavor BioMedicines|엔데버 바이오메디슨|엔데버
+Endo|엔도|엔도파마슈티컬스|엔도인터내셔널
+EndoGastric Solutions|엔도개스트릭 솔루션스|엔도가스트릭
+Endomagnetics (Endomag)|엔도마그네틱스|엔도맥|Endomag
+Engage Bio|인게이지 바이오|인게이지바이오
+Engitix Therapeutics|엔지틱스 테라퓨틱스|엔지틱스
+Enlaza Therapeutics|엔라자 테라퓨틱스|엔라자
+Enodia Therapeutics|에노디아 테라퓨틱스|에노디아
+Enovis|에노비스
+Ensem Therapeutics|엔셈 테라퓨틱스|엔셈
+Ensoma|엔소마
+Entos Pharmaceuticals|엔토스 파마슈티컬스|엔토스
+Entrada Therapeutics|엔트라다 테라퓨틱스|엔트라다
+Envisagenics|엔비사제닉스
+EpimAb Biotherapeutics|에피맙 바이오테라퓨틱스|에피맙
+Epitopea|에피토피아
+Epizyme|에피자임
+Epygenix Therapeutics|에피제닉스 테라퓨틱스|에피제닉스
+EraCal Therapeutics|에라칼 테라퓨틱스|에라칼
+Erasca|이라스카|에라스카
+Escient Pharmaceuticals|에시언트 파마슈티컬스|에시언트
+EsoBiotec|에소바이오텍
+Esperion Therapeutics|에스페리온 테라퓨틱스|에스페리온
+Esteve Healthcare|에스테베 헬스케어|에스테베
+Evaxion Biotech|에박시온
+Everest Medicines|에버레스트 메디슨|에버레스트|에베레스트
+Evergreen Theragnostics|에버그린 테라그노스틱스|에버그린
+Evgen Pharma|에브젠 파마|에브젠
+EvolveImmune Therapeutics|이볼브이뮨 테라퓨틱스|이볼브이뮨|에볼브이뮨
+Evommune|에보뮨
+Evopoint Biosciences|에보포인트 바이오사이언스|에보포인트
+Evoq Therapeutics|에보크 테라퓨틱스|에보크
+Evotec|에보텍
+Exact Sciences|이그잭트사이언스|이그젝트사이언스|엑색트사이언스
+Excalipoint Therapeutics (NewCo)|엑스칼리포인트 테라퓨틱스 (뉴코)|엑스칼리포인트
+Excellergy|엑셀러지
+Exelixis|엑셀리시스
+Exicure|엑시큐어
+Expedition Therapeutics (NewCo)|익스페디션 테라퓨틱스 (뉴코)|익스페디션
+Exscientia|엑사이언티아|익스사이언티아
+EyeBio|아이바이오
+F-star Therapeutics|F스타 테라퓨틱스|에프스타
+F2G|에프투지
+Farapulse|파라펄스
+Fauna Bio|파우나 바이오
+Fennec Pharmaceuticals|페넥 파마슈티컬스|페넥
+Ferrer|페레르|페러
+Ferring|페링|페링파마슈티컬스
+FibroGen|파이브로젠
+FibroGen (China subsidiary)|피브로젠|피브로젠차이나
+Firefly Bio|파이어플라이 바이오|파이어플라이
+Five Prime Therapeutics|파이브프라임 테라퓨틱스|파이브프라임
+Flagship Pioneering (Pioneering Medicines)|플래그십 파이어니어링 (파이어니어링 메디슨스)|플래그십|플래그쉽
+Flagship Pioneering (bioplatform companies)|플래그십 파이어니어링 (바이오플랫폼 기업)|플래그십|플래그쉽
+Flame Biosciences|플레임 바이오사이언스
+Flare Therapeutics|플레어 테라퓨틱스
+Flexion Therapeutics|플렉시온 테라퓨틱스|플렉시온
+Foghorn Therapeutics|포그혼 테라퓨틱스
+Forendo Pharma|포렌도 파마|포렌도
+Foresee Pharmaceuticals|포어시 파마슈티컬스|일달생기|逸達
+Foreseen Biotechnology|포어신 바이오테크놀로지
+Forma Therapeutics|포마 테라퓨틱스|포마
+Formation Bio (Bleecker Bio)|포메이션 바이오 (블리커 바이오)|포메이션바이오|블리커바이오
+Formation Bio (Kenmare Bio)|포메이션 바이오 (켄메어 바이오)|포메이션바이오|켄메어바이오
+Forte Biosciences|포르테 바이오사이언시스|포르테
+Fosun Pharma|푸싱제약|복성제약|상하이푸싱|푸싱|포순제약
+Fresenius Kabi|프레제니우스카비|프레시니우스카비|프레세니우스카비
+Frontier Biotechnologies|프론티어 바이오테크놀로지스|프런티어|전연생물
+Fulcrum Therapeutics|풀크럼 테라퓨틱스
+Full-Life Technologies|풀라이프 테크놀로지스|풀라이프
+Fusion Pharmaceuticals|퓨전 파마슈티컬스|퓨전
+FutureGen Biopharmaceutical|퓨처젠 바이오파마슈티컬|퓨처젠
+G1 Therapeutics|G1 테라퓨틱스|지원테라퓨틱스
+GC Biopharma|GC녹십자
+GC Biopharma / Hanmi Pharmaceutical|GC녹십자 / 한미약품
+GC LabCell (GC Cell) / Artiva Biotherapeutics|지씨셀 / 아티바 바이오테라퓨틱스|GC셀|녹십자랩셀|녹십자셀|GC랩셀|아티바
+GE HealthCare|GE헬스케어|지이헬스케어
+GENFIT|젠핏
+GI Innovation|지아이이노베이션|GI이노베이션
+GO Therapeutics|GO 테라퓨틱스|고테라퓨틱스
+GRIN Therapeutics|그린 테라퓨틱스
+GSK|글락소스미스클라인|지에스케이
+GTCR|지티씨알
+GW Pharmaceuticals|GW 파마슈티컬스|지더블유파마
+Galapagos|갈라파고스
+Gameto|게메토|가메토
+Gan & Lee Pharmaceuticals|간앤리 제약|간리제약|간리약업|감리약업
+Garda Therapeutics|가르다 테라퓨틱스|가르다
+Gate Bioscience|게이트 바이오사이언스
+GenEdit|젠에딧
+GenFleet Therapeutics|젠플리트 테라퓨틱스|젠플리트|경방의약
+GenMark Diagnostics|젠마크 다이애그노스틱스|젠마크
+GenSci (Changchun GeneScience)|젠사이 (창춘 진사이언스)|진사이언스|장춘진사이언스|금새약업|젠사이
+GeneQuantum Healthcare|진퀀텀 헬스케어|진퀀텀
+Genentech (Roche)|제넨텍|제넨테크
+Generate Biomedicines|제너레이트 바이오메디슨스|제너레이트
+Generate:Biomedicines|제너레이트 바이오메디슨스|제너레이트
+Generation Bio|제너레이션 바이오
+Genesis Therapeutics|제네시스 테라퓨틱스
+Genetic Leap|제네틱 리프
+Genevant Sciences|제네반트 사이언스|제네반트
+Genexine|제넥신
+Genhouse Bio|젠하우스 바이오
+Genmab|젠맙
+Genome & Company|지놈앤컴퍼니|지놈앤코
+Genor Biopharma|제노 바이오파마|가화생물
+Genosity|제노시티
+Genrix Bio|젠릭스바이오|젠릭스
+Gensaic|젠세익
+GentiBio|젠티바이오
+Georgiamune|조지아뮨
+Gero|게로
+Geron|제론
+Gilead|길리어드 사이언스|길리어드
+Gilead (Immunomedics)|길리어드 사이언스 (이뮤노메딕스)|길리어드|이뮤노메딕스
+Gilead Sciences|길리어드 사이언스|길리어드
+Gilgamesh Pharmaceuticals|길가메시 파마슈티컬스
+Ginkgo Bioworks|징코 바이오웍스|깅코|징코
+GlaxoSmithKline|GSK|글락소스미스클라인|지에스케이
+Glenmark Pharmaceuticals|글렌마크 제약|글렌마크
+Global Blood Therapeutics|글로벌 블러드 테라퓨틱스|GBT
+Global Cord Blood Corporation|글로벌 코드 블러드|글로벌코드블러드|GCBC
+Globus Medical|글로버스 메디컬|글로버스메디칼
+Goldfinch Bio|골드핀치 바이오
+Goldman Sachs Alternatives|골드만삭스 얼터너티브스|골드만삭스
+Good Therapeutics|굿 테라퓨틱스|굿테라퓨틱스
+Gossamer Bio|고사머 바이오
+Gracell Biotechnologies|그레이셀 바이오테크놀로지스|그레이셀
+Grand Pharmaceutical|그랜드 파마슈티컬|원다의약|원대의약|위안다
+Graviton Bioscience|그래비톤 바이오사이언스
+Grifols|그리폴스
+Gritstone bio|그릿스톤 바이오
+Grunenthal|그뤼넨탈|그루넨탈|그루네탈
+Grünenthal|그뤼넨탈|그루넨탈
+Guangzhou Gloria Biosciences|광저우 글로리아 바이오사이언스|글로리아|예형
+Gubra|구브라
+Guide Therapeutics|가이드 테라퓨틱스|가이드테라퓨틱스
+Gurnet Point Capital / Patient Square Capital|거넷포인트캐피털 및 페이션트스퀘어캐피털|거넷포인트|페이션트스퀘어
+Gurnet Point Capital and Novo Holdings|거넷포인트캐피털 및 노보홀딩스|거넷포인트|노보홀딩스
+Gynesonics|자이네소닉스
+Gyre Therapeutics|가이어 테라퓨틱스|가이어
+Gyroscope Therapeutics|자이로스코프 테라퓨틱스|자이로스코프
+H. Lundbeck|룬드벡|H룬드벡|룬드베크
+H.I.G. Capital|HIG 캐피털|에이치아이지캐피털|HIG
+HAYA Therapeutics|하야 테라퓨틱스
+HK inno.N|HK이노엔|에이치케이이노엔|이노엔|CJ헬스케어
+HK inno.N / Y-Biologics / IMBiologics|HK이노엔 / 와이바이오로직스 / 아이엠바이오로직스|에이치케이이노엔|이노엔|CJ헬스케어|와이바이오|아이엠바이오
+HUTCHMED|허치메드|허치슨메드|화황의약
+HUYABIO|후야바이오
+Haemonetics|해모네틱스|헤모네틱스
+Haisco Pharmaceutical|하이스코 제약|하이스코|해사과
+Halda Therapeutics|할다 테라퓨틱스
+HalioDx|할리오디엑스
+Halozyme Therapeutics|할로자임 테라퓨틱스|할로자임
+HanAll Biopharma|한올바이오파마|한올
+HanchorBio|한커바이오|한코어바이오
+Hangzhou Sciwind Biosciences|항저우 싸이윈드 바이오사이언스|싸이윈드|사이윈드|선위달
+Hanmi Pharmaceutical|한미약품|한미
+Hansa Biopharma|한사 바이오파마|한사바이오파마
+Hansoh Pharma|한소제약|한서제약|장쑤한소|한소
+Hansoh Pharmaceutical|한소제약|한서제약|장쑤한소|한소
+Harbour BioMed|하버바이오메드|하버바이오|HBM
+Harbour BioMed (Nona Biosciences)|하버바이오메드 (노나 바이오사이언스)|노나바이오
+Harmony Biosciences|하모니 바이오사이언시스|하모니바이오
+Harpoon Therapeutics|하푼 테라퓨틱스|하푼
+Hasten Biopharmaceutic|헤이스턴 바이오파마슈틱
+Haystack Oncology|헤이스택 온콜로지|헤이스택
+HealthCare Royalty|헬스케어 로열티|HCR|헬스케어로열티파트너스
+HealthCare Royalty (HCRx)|헬스케어 로열티|HCRx|HCR|헬스케어로열티파트너스
+HealthCare Royalty (HCRx) and Blue Owl Capital|헬스케어 로열티 및 블루올 캐피털|HCRx|블루올
+HealthCare Royalty and Sagard Healthcare Partners|헬스케어 로열티 및 사가드 헬스케어 파트너스|HCR|사가드
+Heartseed|하트시드
+Heidelberg Pharma|하이델베르크 파마
+Hellman & Friedman|헬먼앤프리드먼|헬먼|프리드먼
+Helsinn|헬신
+Hepalys Pharma|헤파리스 파마
+Hercules CM NewCo (Kailera)|허큘리스 CM 뉴코 (카일레라)|카일레라|허큘리스
+HiFiBiO Therapeutics|하이파이바이오 테라퓨틱스|하이파이바이오
+Highlightll Pharmaceutical|하이라이틀 제약|고광제약
+Hillrom (Hill-Rom Holdings)|힐롬|힐롬홀딩스|박스터
+Hinova Pharmaceuticals|히노바 제약|히노바|Hinova
+Hisamitsu Pharmaceutical|히사미쓰제약|히사미츠|히사미쓰
+HistoSonics|히스토소닉스
+Hologen AI|홀로젠 AI
+Hologic|홀로직
+Hookipa Pharma|후키파 파마
+Horizon Therapeutics|호라이즌 테라퓨틱스|호라이즌
+HotSpot Therapeutics|핫스팟 테라퓨틱스
+Huadong Medicine|화동제약|화둥의약|화동의약
+Huahui Health|화후이 헬스
+Huaota Biopharm|화오타 바이오팜
+Humacyte|휴머사이트|휴마사이트
+Human Immunology Biosciences (HI-Bio)|HI-바이오|하이바이오
+Hummingbird Bioscience|허밍버드 바이오사이언스
+Hybridize Therapeutics|하이브리다이즈 테라퓨틱스|하이브리다이즈
+I-Mab|아이맙|천경생물
+IDEAYA Biosciences|이데아야 바이오사이언스|이데아야|아이디아야
+IDRx|아이디알엑스
+IFM Due|IFM 듀|아이에프엠듀
+IGM Biosciences|IGM 바이오사이언스
+IMPACT Therapeutics|임팩트 테라퓨틱스|영파약업
+IN Therapeutics (Daewoong subsidiary)|아이엔테라퓨틱스|아이엔|대웅
+IRLAB Therapeutics|IRLAB 테라퓨틱스|아이알랩
+ITM Isotope Technologies Munich|ITM 아이소토프 테크놀로지스 뮌헨|ITM
+Iambic Therapeutics|이앰빅 테라퓨틱스
+Ichnos Glenmark Innovation (IGI)|이크노스 글렌마크 이노베이션|IGI|이크노스|글렌마크
+Ichnos Sciences|이크노스 사이언스|이크노스
+Icosavax|이코사백스|아이코사백스
+Idorsia|이도르시아
+Iksuda Therapeutics|익수다 테라퓨틱스|익수다
+Iktos|익토스
+ImCheck Therapeutics|임체크 테라퓨틱스|이므체크|ImCheck
+Imago BioSciences|이마고 바이오사이언시스|이마고
+Imcyse|임사이즈
+Immatics|이매틱스
+Immedica Pharma|이메디카 파마
+ImmuNext|이뮤넥스트
+Immucor|이뮤코
+ImmuneOncia (Yuhan/Sorrento JV)|이뮨온시아|유한양행|소렌토
+ImmuneOnco Biopharmaceuticals|이뮨온코 바이오파마슈티컬스|이뮨온코|의명앙과
+Immunitas Therapeutics|이뮤니타스 테라퓨틱스
+ImmunityBio|이뮤니티바이오
+ImmunoGen|이뮤노젠
+Immunodiagnostic Systems Holdings|이뮤노다이애그노스틱 시스템즈 홀딩스|IDS
+Immunome|이뮤놈
+Immusoft|이뮤소프트
+Immutep|이뮤텝
+Imugene|이뮤진
+Inari Medical|이나리 메디컬|이나리메디칼
+Inceptive Nucleics|인셉티브 뉴클릭스
+Incyte|인사이트
+Indivior|인디비어|인디비올
+InduPro|인듀프로
+Infinimmune|인피니뮨
+Inhibrx|인히브릭스
+Inivata|이니바타
+Innate Pharma|이네이트 파마|이네이트
+InnoCare Pharma|이노케어 파마|이노케어|낙성건강
+InnoCare Pharma; KeyMed Biosciences|이노케어 파마 / 키메드 바이오사이언스|이노케어|낙성건화|키메드|강낙아
+Innogen Pharmaceuticals|이노젠 파마슈티컬스|이노젠
+Innovalve Bio Medical|이노밸브 바이오메디컬|이노밸브
+Innovative Cellular Therapeutics (ICT)|이노베이티브 셀룰러 테라퓨틱스|ICT
+Innovent Biologics|이노벤트 바이오로직스|이노벤트|신달생물
+Innovent Biologics; IASO Bio|이노벤트 바이오로직스 / 이아소 바이오|이노벤트|신달생물|이아소
+Innoviva|이노비바
+Innovo Therapeutics|이노보테라퓨틱스|이노보
+Inovio Pharmaceuticals, Inc.|이노비오
+Inozyme Pharma|이노자임 파마|이노자임
+Insilico Medicine|인실리코 메디슨|인실리코
+Insmed|인스메드
+Instil Bio|인스틸 바이오
+Intas Pharmaceuticals (Accord BioPharma)|인타스 파마슈티컬스|인타스|어코드바이오파마
+Integra LifeSciences|인테그라 라이프사이언시스|인테그라
+Integrity Orthopaedics|인테그리티 오소피딕스|인테그리티
+Intercept Pharmaceuticals|인터셉트 파마슈티컬스|인터셉트
+Interius BioTherapeutics|인테리어스 바이오테라퓨틱스|인테리어스
+Intersect ENT|인터섹트 ENT|인터섹트
+Intersurgical|인터서지컬
+Intra-Cellular Therapies|인트라셀룰러 테라피스|인트라셀룰러|ITCI
+IntraBio|인트라바이오
+Inventiva|인벤티바
+Inversago Pharma|인버사고 파마|인버사고
+Investor consortium (K5 Global, Bezos Expeditions, Wellington Management and others)|투자 컨소시엄|K5글로벌|베조스익스페디션스|웰링턴매니지먼트
+Invitae|인비테이|인비태
+Iolyx Therapeutics|아이올릭스 테라퓨틱스
+Ionis Pharmaceuticals|아이오니스 파마슈티컬스|아이오니스
+Ipsen|입센
+Ironwood Pharmaceuticals|아이언우드 파마슈티컬스|아이언우드
+Isomorphic Labs|아이소모픽 랩스|아이소모픽
+Itamar Medical|이타마 메디컬|이타마
+Ivantis|아이반티스
+Ivenix|아이베닉스
+Iveric Bio|아이베릭 바이오|아이베릭
+J.B. Chemicals & Pharmaceuticals|JB 케미컬스 앤드 파마슈티컬스|제이비케미칼스
+JCR Pharmaceuticals|JCR파마|JCR|제이씨알
+JMT-Bio Technology (CSPC)|JMT바이오 (CSPC)|CSPC|석약그룹|스야오
+Jacobio Pharma|자코바이오 파마|자코바이오|가과사
+Janssen (J&J)|얀센|존슨앤존슨
+Janssen (Johnson & Johnson)|얀센|존슨앤존슨
+Janssen Biotech|얀센 바이오텍
+Janssen Pharmaceutica (J&J)|얀센 파마슈티카
+Janux Therapeutics|재넉스 테라퓨틱스|재누스
+Japan Tobacco (pharmaceutical business, Torii Pharmaceutical, Akros Pharma)|일본담배산업|재팬토바코|토리이제약|아크로스파마
+Jazz Pharmaceuticals|재즈 파마슈티컬스|재즈
+JenaValve Technology|예나밸브 테크놀로지|예나밸브
+Ji Xing Pharmaceuticals|지싱 제약
+Jiangsu Chia Tai Fenghai (CTFH)|장쑤 치아타이펑하이|정대풍해|CTFH|치아타이
+Jiangsu Hengrui|항서제약|헝루이|장쑤헝루이|항서|강소항서
+Jiangsu Hengrui Pharmaceuticals|항서제약|헝루이|장쑤헝루이|항서|강소항서
+Jiangsu Nhwa Pharmaceutical|장쑤 엔화 제약|은화약업|엔화
+Jnana Therapeutics|즈나나 테라퓨틱스|나나
+Johnson & Johnson|존슨앤드존슨|존슨앤존슨
+Jumpcan Pharmaceutical|점프캔 제약|제천약업
+Juniper Biologics|주니퍼 바이오로직스
+Junshi Biosciences|준시 바이오사이언스|준시|준스|군실생물
+Juri Biosciences|주리 바이오사이언스
+Juvena Therapeutics|주베나 테라퓨틱스
+K2 Therapeutics (MPM BioImpact)|K2 테라퓨틱스 (MPM 바이오임팩트)|MPM
+KBP Biosciences|KBP 바이오사이언스
+KG Bio (Kalbe Farma affiliate)|KG바이오 (칼베파르마 계열)|칼베파르마|칼베
+KSQ Therapeutics|KSQ 테라퓨틱스
+KYM Biosciences (CSPC/Keymed JV)|KYM 바이오사이언스|CSPC|석약그룹|키메드
+Kadmon Holdings|카드몬 홀딩스|카드몬
+Kaerus Bioscience|케어러스 바이오사이언스
+Kaigene|카이진
+Kaken Pharmaceutical|가켄제약|카켄
+KalVista Pharmaceuticals|칼비스타 파마슈티컬스|칼비스타
+Kalexo Bio (NewCo with Aditum Bio)|칼렉소 바이오|애디텀바이오
+Kali Therapeutics|칼리 테라퓨틱스
+Kartos Therapeutics|카르토스 테라퓨틱스|카르토스
+Karuna Therapeutics|카루나 테라퓨틱스|카루나|BMS
+Karyopharm Therapeutics|카리오팜 테라퓨틱스|카리오팜
+Kashiv BioSciences|카시브 바이오사이언시스|카시브
+Kate Therapeutics|케이트 테라퓨틱스|케이트
+Kazia Therapeutics|카지아 테라퓨틱스|카지아
+Kelonia Therapeutics|켈로니아 테라퓨틱스
+Kelun-Biotech|켈룬바이오텍|켈룬|쓰촨켈룬|과륜
+Kelun-Biotech; Harbour BioMed|켈룬바이오텍 / 하버바이오메드|커룬|과륜|쓰촨커룬
+Kerecis|케레시스
+Keros Therapeutics|케로스 테라퓨틱스
+Kestrel Therapeutics|케스트럴 테라퓨틱스
+KeyMed Biosciences|키메드 바이오사이언스|강낙아|키메드
+Keymed Biosciences|키메드 바이오사이언스|강낙아|키메드
+Kezar Life Sciences|케자 라이프사이언시스|케자
+Kiniksa Pharmaceuticals|키닉사 파마슈티컬스|키닉사
+Kinnate Biopharma|키네이트 바이오파마|키네이트
+Kinoxis Therapeutics|키녹시스 테라퓨틱스|키녹시스
+Kiora Pharmaceuticals|키오라 파마슈티컬스
+Kissei Pharmaceutical|킷세이약품|깃세이|킷세이
+Kite (Gilead)|카이트|카이트파마|길리어드
+Kite Pharma (Gilead)|카이트|카이트파마|길리어드
+Knight Therapeutics|나이트 테라퓨틱스|나이트
+Kolon Life Science|코오롱생명과학|코오롱
+Kolon TissueGene|코오롱티슈진|티슈진
+Korro Bio|코로 바이오
+Kronos Bio|크로노스 바이오
+Kumquat Biosciences|쿰쿼트 바이오사이언스|쿰쿼트
+Kura Oncology|쿠라 온콜로지
+Kuur Therapeutics|쿠르 테라퓨틱스|쿠르
+Kymab|카이맵
+Kymera Therapeutics|카이메라 테라퓨틱스|카이메라|키메라
+Kyorin Pharmaceutical|교린제약|쿄린
+Kyowa Kirin|쿄와기린|교와기린|협화기린
+LAVA Therapeutics|라바 테라퓨틱스
+LENSAR|렌사
+LENZ Therapeutics|렌즈 테라퓨틱스|렌즈
+LEO Pharma|레오파마|레오
+LG Chem|LG화학|엘지화학|LG생명과학
+LIB Therapeutics|LIB 테라퓨틱스
+La Jolla Pharmaceutical|라호야 파마슈티컬|라호야
+LaNova Medicines|라노바 메디슨|라노바
+Labcorp|랩코프
+Laboratoires Thea|떼아|테아|라보라토아
+Laboratoires Thea (Thea Open Innovation)|떼아 (떼아 오픈 이노베이션)|테아
+Laborie Medical Technologies|라보리 메디컬 테크놀로지스|라보리
+Laekna|레크나|라에크나
+Lakefront Biotherapeutics (formerly Galapagos)|레이크프런트 바이오테라퓨틱스
+Landos Biopharma|랜도스 바이오파마
+Lantheus|랜티우스
+Leads Biolabs|리즈 바이오랩스|유립지박
+Lee's Pharmaceutical|리스 파마슈티컬|리스제약|리스파마
+Legend Biotech|레전드 바이오텍|레전드
+LegoChem Biosciences|리가켐바이오사이언스|레고켐바이오|레고켐|리가켐|리가켐바이오
+Lengo Therapeutics|렝고 테라퓨틱스|렝고
+Lepu Biopharma|레푸바이오파마|레푸|러푸|낙보생물
+Lexicon Pharmaceuticals|렉시콘 파마슈티컬스|렉시콘
+LianBio|리안바이오
+Libertas Bio (Formation Bio)|리베르타스 바이오 (포메이션 바이오)|포메이션바이오
+Life Edit Therapeutics (ElevateBio)|라이프 에딧 테라퓨틱스 (엘리베이트바이오)|엘리베이트바이오
+Life Molecular Imaging|라이프 몰레큘러 이미징|라이프몰레큘러
+LifeLabs|라이프랩스
+LigaChem Biosciences|리가켐바이오사이언스|레고켐바이오|레고켐|리가켐|레고켐바이오사이언스
+Ligand Pharmaceuticals|리간드 파마슈티컬스|리간드
+LimFlow|림플로
+LimaCorporate|리마코퍼레이트|리마
+LimmaTech Biologics|림마텍 바이오로직스|림마텍
+Lindy Biosciences|린디 바이오사이언스
+Lineage Cell Therapeutics|리니지 셀 테라퓨틱스
+Livzon Pharmaceutical Group|리브존 제약 그룹|리브존|리바이오|리바이존
+LoQus23 Therapeutics|로쿠스23 테라퓨틱스|로쿠스23
+LogicBio Therapeutics|로직바이오 테라퓨틱스
+Longboard Pharmaceuticals|롱보드 파마슈티컬스|롱보드
+Lonza|론자
+Lotus Pharmaceutical|로터스 파마슈티컬|로터스
+Lumenis (surgical business)|루메니스|루메니스서지컬
+Luminex|루미넥스
+LumiraDx (Point of Care technology business)|루미라DX|루미라디엑스
+Lupin|루핀
+Lycia Therapeutics|라이시아 테라퓨틱스
+Lyell Immunopharma|라이엘 이뮤노파마
+Lynk Pharmaceuticals|링크 파마슈티컬스|능과약업
+M.I.Tech|엠아이텍
+METiS TechBio|메티스 테크바이오
+METiS Therapeutics|메티스 테라퓨틱스
+MOMA Therapeutics|모마 테라퓨틱스
+MabCare Therapeutics|맙케어 테라퓨틱스
+Mabwell Bioscience|맵웰 바이오사이언스|맵웰
+MacroGenics|마크로제닉스|매크로제닉스
+Madrigal Pharmaceuticals|마드리갈 파마슈티컬스|마드리갈
+Magnet Biomedicine|마그넷 바이오메디슨
+Mallinckrodt|맬린크로트|말린크로트
+Mammoth Biosciences|매머드 바이오사이언스|매머드|맘모스
+Manifold Bio|매니폴드 바이오
+MannKind|맨카인드
+Marengo Therapeutics|마렝고 테라퓨틱스|마렝고
+Mariana Oncology|마리아나 온콜로지|마리아나
+Marinus Pharmaceuticals|마리너스 파마슈티컬스|마리너스
+Maruho|마루호
+Masimo|마시모
+Matchpoint Therapeutics|매치포인트 테라퓨틱스
+Maverick Therapeutics|매버릭 테라퓨틱스|매버릭
+Mayne Pharma|메인 파마|메인파마
+Maze Therapeutics|메이즈 테라퓨틱스
+MedAlliance|메드얼라이언스
+MediLink Therapeutics|메디링크 테라퓨틱스|메디링크
+Mediar Therapeutics|메디아 테라퓨틱스
+Medicus Pharma|메디쿠스 파마
+Medincell|메드인셀
+Medtronic|메드트로닉
+MeiraGTx|메이라GTx|메이라지티엑스|메이라
+Melinta Therapeutics|멜린타 테라퓨틱스|멜린타
+Melodia Therapeutics|멜로디아 테라퓨틱스
+Memento Medicines|메멘토 메디슨스
+Memo Therapeutics|메모 테라퓨틱스
+Menarini|메나리니
+Menarini Group (Stemline Therapeutics)|메나리니 (스템라인 테라퓨틱스)|스템라인
+Merck & Co|머크|MSD|미국머크|엠에스디
+Merck & Co (MSD)|머크|MSD|미국머크|엠에스디
+Merck & Co.|머크|MSD|미국머크|엠에스디
+Merck & Co. (MSD)|머크|MSD|미국머크|엠에스디
+Merck (MSD)|머크|MSD|미국머크|엠에스디
+Merck KGaA|머크|독일머크|머크KGaA|이엠디세로노
+Mereo BioPharma|메레오 바이오파마
+Merida Biosciences|메리다 바이오사이언시스|메리다
+Merit Medical Systems|메리트 메디컬 시스템즈|메리트메디칼
+Mersana Therapeutics|머사나 테라퓨틱스|머사나
+Merus|메루스|머러스
+Merz Therapeutics|메르츠 테라퓨틱스|메르츠
+Mesa Biotech|메사 바이오텍|메사
+Mestag Therapeutics|메스택 테라퓨틱스
+Metagenomi|메타게노미
+Metaphore Biotechnologies (Flagship Pioneering)|메타포어 바이오테크놀로지스 (플래그십 파이어니어링)|플래그십
+Metsera|멧세라|메트세라
+MiMedx Group|미메드엑스 그룹|미메드엑스
+Mina Therapeutics|미나 테라퓨틱스|미나
+MindRank AI|마인드랭크 AI
+Minerva Neurosciences|미네르바 뉴로사이언시스|미네르바
+Minghui Pharmaceutical|밍후이 제약|밍후이|Minghui
+Minoryx Therapeutics|미노릭스 테라퓨틱스|미노릭스
+Mirati Therapeutics|미라티 테라퓨틱스|미라티
+MiroBio|미로바이오
+Mirum Pharmaceuticals|미룸 파마슈티컬스|미룸
+Misonix|미소닉스
+Mission Therapeutics|미션 테라퓨틱스
+Mitokinin|미토키닌
+Mitsubishi Tanabe Pharma|미쓰비시다나베파마|다나베미쓰비시|미쓰비시다나베|다나베
+Mobidiag|모비디악
+ModeX Therapeutics (OPKO)|모덱스 테라퓨틱스|모덱스|옵코
+Moderna|모더나
+Modifi Biosciences|모디파이 바이오사이언시스|모디파이
+Molecular Partners|몰레큘러 파트너스
+Molecular Templates|몰레큘러 템플릿
+Monogram Technologies|모노그램 테크놀로지스|모노그램
+Montagu / Kohlberg|몬태규 및 콜버그|몬태규|콜버그
+Monte Rosa Therapeutics|몬테로사 테라퓨틱스|몬테로사
+Morphic Holding|모픽 홀딩|모픽
+MorphoSys|모포시스
+Multitude Therapeutics|멀티튜드 테라퓨틱스
+Muna Therapeutics|무나 테라퓨틱스|무나
+MustBio (머스트바이오)|머스트바이오
+Myovant Sciences|마이오반트 사이언시스|마이오반트
+Myriad Genetics|미리어드 제네틱스|미리아드
+Myricx Bio|미릭스 바이오|미릭스
+NGM Biopharmaceuticals|NGM 바이오파마슈티컬스|엔지엠바이오
+Nabla Bio|나블라 바이오
+Nalu Medical|날루 메디컬|날루
+Nanchang Jemincare|난창 지민케어|제민커신|제민가신
+Nanexa|나넥사
+Nanjing Leads Biolabs|난징 리즈 바이오랩스|유립지박
+NanoVation Therapeutics|나노베이션 테라퓨틱스
+Nanobiotix|나노바이오틱스
+Nanoly Bioscience|나놀리 바이오사이언스
+Natus Medical|나투스 메디컬|나투스
+Navigator Medicine|내비게이터 메디슨
+NeoGenomics|네오지노믹스
+NeoImmuneTech|네오이뮨텍
+Neogene Therapeutics|네오진 테라퓨틱스|네오진
+Neomorph|네오모프
+Neopharmed Gentili|네오파메드 젠틸리
+Neovasc|네오배스크
+Nerio Therapeutics|네리오 테라퓨틱스|네리오
+Nestle Health Science|네슬레 헬스사이언스|네슬레
+NeuExcell Therapeutics|뉴엑셀 테라퓨틱스|뉴엑셀
+Neuraxpharm|뉴락스팜
+Neuren Pharmaceuticals|뉴렌 파마슈티컬스|뉴렌
+Neurimmune|뉴리뮨
+NeuroBiogen|뉴로바이오젠
+NeuroBo Pharmaceuticals|뉴로보 파마슈티컬스|뉴로보
+Neurocrine Biosciences|뉴로크라인 바이오사이언스|뉴로크라인|뉴로크린
+Neurogastrx|뉴로가스트릭스
+Neurona Therapeutics|뉴로나 테라퓨틱스|뉴로나
+Neurosterix|뉴로스터릭스|뉴로스테릭스
+Neurotech Pharmaceuticals|뉴로텍 파마슈티컬스|뉴로텍
+Nevro|네브로
+NewAmsterdam Pharma|뉴암스테르담 파마
+NewCo (Intellia / Cellex allogeneic CAR-T company, unnamed at announcement)|뉴코 (인텔리아 셀렉스 동종 CAR-T 신설사)|인텔리아|셀렉스|뉴코
+Newron Pharmaceuticals|뉴론 파마슈티컬스|뉴론
+NextCure|넥스트큐어
+NextRNA Therapeutics|넥스트RNA 테라퓨틱스
+NiKang Therapeutics|니캉 테라퓨틱스
+Nibec|나이벡
+Nimble Therapeutics|님블 테라퓨틱스|님블
+Nimbus Therapeutics|님버스 테라퓨틱스
+Nippon Shinyaku|니폰신야쿠|일본신약
+Niroda Therapeutics|니로다 테라퓨틱스
+Nona Biosciences|노나 바이오사이언스
+Nona Biosciences (Harbour BioMed)|노나 바이오사이언스|노나
+Nordic Capital|노르딕 캐피탈|노르딕캐피털
+Norgine|노르진
+Nouscom|누스콤
+NovaRock Biotherapeutics (CSPC)|노바록 바이오테라퓨틱스 (CSPC)|CSPC|석약그룹
+Novanta|노반타
+Novartis|노바티스
+Novatim|노바팀
+Novavax|노바백스
+Novelty Nobility|노벨티노빌리티|노벨티
+Novo|노보|노보노디스크|노디스크|Nordisk
+Novo Nordisk|노보|노보노디스크|노디스크
+Novome Biotechnologies|노봄 바이오테크놀로지스|노봄
+NuVasive|누배이시브|뉴베이시브
+Nuance Pharma|뉘앙스파마|뉘앙스|누앙스파마
+Numab Therapeutics|누맙 테라퓨틱스|누맙
+Nurix Therapeutics|뉴릭스 테라퓨틱스|뉴릭스|누릭스
+Nuvalent|뉴발런트
+Nuvation Bio|누베이션바이오|누베이션
+Nuvectis Pharma|누벡티스파마|누벡티스
+Nxera Pharma|넥세라파마|넥세라|소세이
+Nykode Therapeutics (Vaccibody)|나이코드 테라퓨틱스 (백시바디)|나이코드|백시바디
+OBI Pharma|OBI파마|오비아이파마|OBI
+OMERS Capital Markets|오머스 캐피탈 마켓츠|오머스
+OMERS Life Sciences|오머스 라이프사이언시스|오머스
+OMass Therapeutics|오매스 테라퓨틱스|오매스|OMass
+OPKO Health|옵코 헬스|옵코
+OSE Immunotherapeutics|OSE 이뮤노테라퓨틱스|OSE|오에스이
+OSR Holdings (Vaximm AG)|OSR홀딩스 (백심)|오에스알홀딩스|백심|Vaximm
+OTR Therapeutics|OTR 테라퓨틱스|오티알테라퓨틱스
+Oberland Capital|오버랜드 캐피탈|오버랜드캐피털
+Oblenio Bio (Aditum Bio)|오블레니오바이오 (아디툼바이오)|오블레니오|아디툼
+Obsidian Therapeutics|옵시디언 테라퓨틱스|옵시디언
+Ochre Bio|오커바이오|오커
+Oculis|오큘리스
+Odeon Therapeutics|오데온 테라퓨틱스|오데온
+Olix|올릭스
+Ollin Biosciences|올린 바이오사이언스|올린
+Olympus|올림푸스
+Omega Therapeutics|오메가 테라퓨틱스|오메가
+Omeros|오메로스
+OmniAb|옴니에이비|옴니AB|옴니아브
+OncoC4|온코C4|온코씨포
+Oncoceutics|온코슈틱스
+Onconic Therapeutics|온코닉테라퓨틱스
+One Bio|원바이오
+Ono Pharmaceutical|오노약품공업|오노약품|오노제약|오노
+Opiant Pharmaceuticals|오피언트 파마슈티컬스|오피언트
+Optinose|옵티노즈
+Orano Med|오라노 메드|오라노메드
+Orbis Medicines|오르비스 메디신|오르비스
+Orbital Therapeutics|오비탈 테라퓨틱스|오비탈
+Orchard Therapeutics|오차드 테라퓨틱스|오차드
+Organon & Co.|오가논|오가논앤코
+Orion Corporation|오리온|오리온코퍼레이션|오리온파마
+Orionis Biosciences|오리오니스 바이오사이언스|오리오니스
+Orna Therapeutics|오르나 테라퓨틱스|오르나
+Ortho Clinical Diagnostics|오르토 클리니컬 다이애그노스틱스|오르토
+Orum Therapeutics|오름테라퓨틱|오름|오름테라퓨틱스
+Oscotec|오스코텍
+Oticon Medical (Demant)|오티콘 메디컬|오티콘|데만트
+Otsuka|오츠카제약|오츠카|대총제약
+Otsuka Pharmaceutical|오츠카제약|오츠카|대총제약
+Ouro Medicines|우로 메디슨스
+Ovid Therapeutics|오비드 테라퓨틱스|오비드
+Owen Mumford|오웬 멈포드
+Owkin|오킨|아우킨
+Oxford BioTherapeutics|옥스포드 바이오테라퓨틱스|옥스퍼드바이오테라퓨틱스|OBT
+Oxford Immunotec Global|옥스퍼드 이뮤노텍 글로벌|옥스퍼드이뮤노텍
+Oyster Point Pharma (with Famy Life Sciences)|오이스터포인트 파마|오이스터포인트|패미라이프사이언시스
+POINT Biopharma|포인트 바이오파마|포인트바이오파마|릴리
+PTC Therapeutics|PTC 테라퓨틱스|피티씨테라퓨틱스
+Pacira BioSciences|파시라 바이오사이언시스|파시라
+Palatin Technologies|팔라틴 테크놀로지스|팔라틴
+Palette Life Sciences|팔레트 라이프사이언시스|팔레트
+Palleon Pharmaceuticals|팔레온 파마슈티컬스|팔레온
+Pandion Therapeutics|판디온 테라퓨틱스|판디온
+Parabilis Medicines|파라빌리스 메디슨|파라빌리스|포그파마|FogPharma
+Paratek Pharmaceuticals|파라텍 파마슈티컬스|파라텍
+PathAI|패스AI|패스에이아이
+Pathos AI|파토스AI|파토스|페이토스
+Pearl Bio|펄바이오
+Penumbra|페넘브라
+PepStar Therapeutics|펩스타 테라퓨틱스|펩스타
+PeptiDream|펩티드림
+Peptron|펩트론
+Percheron Therapeutics|퍼셰론 테라퓨틱스|퍼셰론
+Perfuse Therapeutics|퍼퓨즈 테라퓨틱스|퍼퓨즈
+PerkinElmer|퍼킨엘머
+Perrigo (HRA Pharma Rare Diseases)|페리고|HRA파마
+Personal Genome Diagnostics|퍼스널 지놈 다이애그노스틱스|PGDx
+Personalis|퍼스널리스
+Pfizer|화이자
+Pfizer (China)|화이자 (중국)|화이자차이나|중국화이자
+Pharmacosmos|파마코스모스
+Pharmanovia|파마노비아
+Phathom Pharmaceuticals|파톰 파마슈티컬스|파톰
+Phenomic AI|페노믹AI|페노믹
+Philochem|필로켐|필로젠|Philogen
+Photys Therapeutics|포티스 테라퓨틱스|포티스
+Pieris Pharmaceuticals|피에리스 파마슈티컬스|피에리스
+Pierre Fabre|피에르파브르|피에르|파브르
+Pinetree Therapeutics|파인트리테라퓨틱스|파인트리
+Pinotbio|피노바이오
+Pipeline Therapeutics|파이프라인 테라퓨틱스
+Platina Medicines|플래티나 메디신|플래티나
+Plexium|플렉시움
+PolyPid|폴리피드
+Poseida Therapeutics|포세이다 테라퓨틱스|포세이다
+PostEra|포스테라
+Praxis Precision Medicines|프락시스 프리시전 메디슨|프락시스
+Precision BioSciences|프리시전 바이오사이언스|프리시전
+Pregene Biopharma|프리진 바이오파마|프리진|푸루이진
+Prelude Therapeutics|프렐류드 테라퓨틱스|프렐루드
+Prevail Therapeutics (Eli Lilly)|프리베일 테라퓨틱스|프리베일|릴리
+Preventice Solutions|프리벤티스 솔루션스|프리벤티스
+Prilenia Therapeutics|프릴레니아 테라퓨틱스|프릴레니아
+Prime Medicine|프라임메디슨|프라임|메디신
+Primevera|프라임베라
+Primevera Therapeutics|프라임베라
+Prism BioLab|프리즘바이오랩|프리즘
+ProFound Therapeutics|프로파운드 테라퓨틱스|프로파운드
+ProQR Therapeutics|프로QR 테라퓨틱스|프로큐알
+Profluent|프로플루언트
+ProfoundBio|프로파운드바이오
+Prolium Bioscience|프롤리움 바이오사이언스|프롤리움
+Prometheus Biosciences|프로메테우스 바이오사이언시스|프로메테우스
+Propella Therapeutics|프로펠라 테라퓨틱스|프로펠라
+Protagonist Therapeutics|프로타고니스트 테라퓨틱스|프로타고니스트
+Proteologix|프로테올로직스
+Prothena|프로테나|프로시나
+Protillion Biosciences|프로틸리온 바이오사이언스|프로틸리온
+Protomer Technologies|프로토머 테크놀로지스|프로토머
+Provention Bio|프로벤션 바이오|프로벤션
+Providence Therapeutics|프로비던스 테라퓨틱스|프로비던스
+Proxygen|프록시젠
+PureTech Health|퓨어텍 헬스|퓨어텍
+Pyramid Biosciences|피라미드 바이오사이언스|피라미드
+Pyxis Oncology|픽시스 온콜로지|픽시스
+Q32 Bio|Q32바이오|큐32바이오
+QED Therapeutics (BridgeBio)|QED 테라퓨틱스 (브릿지바이오)|큐이디|브릿지바이오
+QSAM Biosciences|큐샘 바이오사이언시스|큐샘
+Qilu Pharmaceutical|치루제약|치루|제로제약
+Qpex Biopharma|큐펙스 바이오파마|큐펙스
+QuantumCell|퀀텀셀
+Quell Therapeutics|퀠 테라퓨틱스|쿠엘
+Quest Diagnostics|퀘스트 다이애그노스틱스|퀘스트
+Quidel|퀴델
+Quotient Therapeutics|쿼션트 테라퓨틱스|쿼션트
+QurAlis|큐랄리스|쿠랄리스
+QurCan Therapeutics|큐어캔 테라퓨틱스|큐어캔|쿠르캔
+Qyuns Therapeutics|큐윈스 테라퓨틱스|큐윈스|전신생물
+RAPT Therapeutics|랩트 테라퓨틱스|랩트|RAPT
+REGENXBIO|리젠엑스바이오
+RQ Biotechnology (RQ Bio)|RQ 바이오테크놀로지|RQ바이오|알큐바이오
+Radiance Biopharma|래디언스 바이오파마|래디언스
+RadioMedix; Orano Med|라디오메딕스 / 오라노메드|라디오메딕스|오라노
+Radius Health|래디어스 헬스|래디어스
+Rani Therapeutics|라니 테라퓨틱스|라니
+Rapport Therapeutics|래포트 테라퓨틱스|래포트|라포르
+Ratio Therapeutics|레이시오 테라퓨틱스|레이시오
+RayThera|레이테라
+RayzeBio|레이즈바이오
+RayzeBio (Bristol Myers Squibb)|레이즈바이오 (브리스톨마이어스스퀴브)|BMS|브리스톨마이어스
+Re-Vana Therapeutics|리바나 테라퓨틱스|리바나
+ReViral|리바이럴
+Reata Pharmaceuticals|리아타 파마슈티컬스|리아타
+Recludix Pharma|레클루딕스 파마|레클루딕스
+Recordati|레코르다티
+Rectify Pharma|렉티파이 파마|렉티파이
+Recursion|리커전|리커젼
+Recursion Pharmaceuticals|리커전 파마슈티컬스|리커젼
+Redx Pharma|레드엑스 파마|레드엑스
+Regeneron|리제네론
+Regor Pharmaceuticals|레고르 제약|레고르|치루레고르
+Regor Therapeutics (Qilu Regor)|레고르 테라퓨틱스 (치루레고르)|레고르|치루|치루레고르
+Regulus Therapeutics|레귤러스 테라퓨틱스|레귤러스
+Relation Therapeutics|릴레이션 테라퓨틱스|릴레이션
+Relievant Medsystems|릴리번트 메드시스템스|릴리번트
+RemeGen|레메젠|레미젠|영창생물
+Remix Therapeutics|리믹스 테라퓨틱스|리믹스
+Renalys Pharma|레날리스 파마|레날리스
+Repair Biotechnologies|리페어 바이오테크놀로지스|리페어
+Repare Therapeutics|리페어 테라퓨틱스|리페어
+Repertoire Immune Medicines|레퍼토리 이뮨 메디슨|레퍼토리
+Replicate Bioscience|레플리케이트 바이오사이언스|레플리케이트
+Resolution Bioscience|레졸루션 바이오사이언스|레졸루션
+Revance Therapeutics|리반스 테라퓨틱스|리반스
+Revolution Medicines|레볼루션 메디슨스|레볼루션메디슨
+Rgenta Therapeutics|알젠타 테라퓨틱스|알젠타
+Rhythm Pharmaceuticals|리듬 파마슈티컬스|리듬파마
+Ribometrix|리보메트릭스
+Ribon Therapeutics|리본 테라퓨틱스|리본
+Rigel Pharmaceuticals|라이젤 파마슈티컬스|라이젤|리겔
+Riverpoint Medical|리버포인트 메디컬|리버포인트
+Roche|로슈|로쉬
+Roche (Genentech)|로슈|로쉬
+Roche/Genentech|로슈 / 제넨텍|로쉬|제넨테크
+Rodeo Therapeutics|로데오 테라퓨틱스|로데오
+Roivant Sciences|로이반트 사이언시스|로이반트
+Rona Therapeutics|로나 테라퓨틱스|로나
+Royalty Pharma|로열티 파마|로열티파마
+Rznomics|알지노믹스
+SBP Group (LaNova Medicines / Beijing Tide Pharmaceutical)|SBP 그룹 (라노바·베이징 타이드)|SBP|시노바이오팜|중국생물제약|라노바|베이징타이드
+SCV GmbH / Medianezia GmbH (Prof. Frank Roesch, Univ. Mainz)|SCV GmbH 및 메디아네지아 GmbH|마인츠대|프랑크|뢰슈
+SCYNEXIS|사이넥시스|싸이넥시스
+SEED Therapeutics|시드 테라퓨틱스|시드
+SERB Pharmaceuticals|서브 파마슈티컬스|서브
+SK Biopharmaceuticals|SK바이오팜|에스케이바이오팜
+SOFIE Biosciences|소피 바이오사이언시스|소피
+SOTIO Biotech|소티오 바이오텍|소티오
+STAAR Surgical|스타 서지컬|스타서지컬
+STADA Arzneimittel|슈타다 아르츠나이미텔|슈타다|스타다
+STALICLA|스탈리클라
+STERIS|스테리스
+Sagard Healthcare Partners|사가드 헬스케어 파트너스|사가드
+Sagard Healthcare Partners, NovaQuest Capital Management, Hercules Capital|사가드 헬스케어 파트너스, 노바퀘스트 캐피탈 매니지먼트, 허큘리스 캐피탈|사가드|노바퀘스트|허큘리스
+Sagard Healthcare Royalty Partners|사가드 헬스케어 로열티 파트너스|사가드
+Sage Therapeutics|세이지 테라퓨틱스|세이지
+Sail Biomedicines|세일 바이오메디슨|세일
+Sairopa|사이로파
+Samsung Bioepis|삼성바이오에피스
+Samsung Biologics|삼성바이오로직스
+Sana Biotechnology|사나 바이오테크놀로지|사나
+Sanara MedTech|사나라 메드텍|사나라
+Sandoz|산도즈
+SanegeneBio|세인진바이오|세인젠바이오
+Sangamo Therapeutics|상가모 테라퓨틱스|상가모
+Sanifit Therapeutics|사니핏 테라퓨틱스|사니핏
+Saniona|사니오나
+Sanofi|사노피
+Sanofi (Amunix Pharmaceuticals)|사노피 (아뮤닉스 파마슈티컬스)|아뮤닉스
+Santhera Pharmaceuticals|산테라 파마슈티컬스|산테라
+Sarepta Therapeutics|사렙타 테라퓨틱스|사렙타
+Satsuma Pharmaceuticals|사쓰마 파마슈티컬스|사쓰마
+Scancell|스캔셀
+Schrodinger|슈뢰딩거|슈로딩거
+SciBrunch Therapeutics|사이브런치 테라퓨틱스|사이브런치
+SciNeuro Pharmaceuticals|사이뉴로 파마슈티컬스|사이뉴로
+Sciwind Biosciences|사이윈드 바이오사이언스|사이윈드
+Scorpion Therapeutics|스콜피온 테라퓨틱스|스콜피온
+Scribe Therapeutics|스크라이브 테라퓨틱스|스크라이브
+SeaSpine|시스파인
+Seagen|시젠|씨젠|시애틀제네틱스
+Seamless Therapeutics|심리스 테라퓨틱스|심리스
+Selecta Biosciences|셀렉타 바이오사이언스|셀렉타|카르테시안
+Senti Biosciences|센티 바이오사이언스|센티바이오
+Sentivera|센티베라
+Sentynl Therapeutics (Zydus)|센티닐 테라퓨틱스 (자이더스)|센티닐|자이더스|자이더스카딜라
+Septerna|셉터나
+Serapha Bio|세라파 바이오|세라파|바운드리스바이오
+Seres Therapeutics|세레스 테라퓨틱스|세레스
+Sermonix Pharmaceuticals|서모닉스 파마슈티컬스|서모닉스
+Servier|세르비에
+Shanghai Argo Biopharmaceutical|상하이 아르고 바이오파마슈티컬|아르고바이오|아르고
+Shanghai Fosun Pharmaceutical|푸싱제약|복성제약|상하이푸싱|푸싱|포순제약
+Shanghai Haini Pharmaceutical (Yangtze River Pharmaceutical Group)|상하이 하이니 제약 (양쯔강제약그룹)|하이니|양쯔강|양자강약업|양쯔강의약
+Shanghai Haohai Biological Technology|상하이 하오하이 바이오테크놀로지|하오하이|상하이하오하이
+Shanghai Henlius Biotech|상하이 헨리우스 바이오텍|헨리우스|복굉한림
+Shanghai Jemincare Pharmaceutical (Jiangxi Jemincare Group)|상하이 제민케어 제약 (장시 제민케어그룹)|제민케어|지민커
+Shanghai Junshi Biosciences|상하이 준시 바이오사이언스|준시|준시바이오|쥔스
+Shanghai Pharmaceuticals|상하이제약|상하이의약|상해의약|SPH
+Shape Therapeutics|셰이프 테라퓨틱스|쉐이프|셰이프테라퓨틱스
+Shattuck Labs|섀턱랩스|샤턱랩스
+Shin Nippon Biomedical Laboratories (SNBL)|신닛폰 바이오메디컬 래보래터리즈|SNBL|신일본바이오메디칼
+Shionogi|시오노기|시오노기제약
+Shockwave Medical|쇼크웨이브 메디컬|쇼크웨이브
+Shoreline Biosciences|쇼어라인 바이오사이언스|쇼어라인
+Sierra Oncology|시에라 온콜로지|시에라
+Sigilon Therapeutics|시길론 테라퓨틱스|시길론
+Silence Therapeutics|사일런스 테라퓨틱스|사일런스
+Silicon Therapeutics|실리콘 테라퓨틱스|실리콘
+Silk Road Medical|실크로드 메디컬|실크로드
+SillaJen|신라젠
+Simcere Pharmaceutical|심시어제약|심시어|선성제약
+Simcere Zaiming|심시어 자이밍|심시어|선성제약
+Simplify Medical|심플리파이 메디컬|심플리파이
+Sino Biopharm (Chia Tai Tianqing)|시노바이오팜 (정대천청)|중국생물제약|CTTQ|정대천청
+Sino Biopharmaceutical|시노 바이오파마슈티컬|중국생물제약|시노바이오파마
+Sinovent / SinoMab|시노벤트 / 시노맙|시노벤트|시노맙
+SiranBio|시란바이오
+Sironax|시로낙스
+Sitala Bio|시탈라바이오
+SiteOne Therapeutics|사이트원 테라퓨틱스|사이트원
+Sitryx Therapeutics|시트릭스 테라퓨틱스|시트릭스
+Skyhawk Therapeutics|스카이호크 테라퓨틱스|스카이호크
+Smith+Nephew|스미스앤드네퓨|스미스앤네퓨
+Sobi|소비|스웨디시오펀바이오비트럼
+Soleno Therapeutics|솔레노 테라퓨틱스|솔레노
+Solstice Oncology|솔스티스 온콜로지|솔스티스
+Solventum|솔벤텀
+Somnivera|솜니베라
+SoniVie|소니비
+Sosei Heptares|소세이 헵타레스|소세이|넥세라|Nxera
+Sosei Heptares (Nxera)|소세이헵타레스 (넥세라)|소세이|헵타레스|넥세라
+Sovargen|소바젠
+Spark Therapeutics (Roche)|스파크 테라퓨틱스 (로슈)|스파크
+Spectrum Pharmaceuticals|스펙트럼 파마슈티컬스|스펙트럼
+Spero Therapeutics|스페로 테라퓨틱스|스페로
+Sperogenix Therapeutics|스페로제닉스 테라퓨틱스|스페로제닉스
+SpinChip Diagnostics|스핀칩 다이애그노스틱스|스핀칩
+SpringWorks Therapeutics|스프링웍스 테라퓨틱스|스프링웍스
+Sprint Bioscience|스프린트 바이오사이언스|스프린트
+Standard Bariatrics|스탠더드 배리애트릭스
+Star Therapeutics|스타 테라퓨틱스
+Starna Therapeutics|스타나 테라퓨틱스|스타나
+Starpharma|스타파마
+Stoke Therapeutics|스토크 테라퓨틱스|스토크
+Stryker|스트라이커
+Sumitomo Pharma|스미토모파마|스미토모제약|스미토모다이닛폰|대일본스미토모
+Summit Therapeutics|서밋 테라퓨틱스|서밋
+Sun Pharmaceutical Industries|선 파마슈티컬 인더스트리스|선파마
+Sunovion (Sumitomo Dainippon)|선오비온 (스미토모다이닛폰)|선오비온|대일본스미토모
+Sunshine Lake Pharma (HEC)|선샤인레이크 제약 (HEC)|HEC|동양광|둥양광
+Superluminal Medicines|슈퍼루미널 메디슨|슈퍼루미널
+Supernus Pharmaceuticals|슈퍼너스 파마슈티컬스|슈퍼너스
+Surf Bio|서프 바이오|서프
+Surgical Innovation Associates|서지컬 이노베이션 어소시에이츠
+Surmodics|서모딕스
+Surrozen|수로젠|서로젠
+Sutro Biopharma|수트로바이오파마|수트로
+Suzhou Ribo Life Science / Ribocure|쑤저우 리보 생명과학 / 리보큐어|리보|리보바이오|리보큐어
+Suzhou Ribo Life Science / Ribocure Pharmaceuticals|쑤저우 리보 생명과학 / 리보큐어 파마슈티컬스|리보|리보바이오|리보큐어
+Synaffix|시나픽스
+Synaffix (Lonza)|시나픽스 (론자)
+Syndax Pharmaceuticals|신닥스 파마슈티컬스|신댁스
+Syndesi Therapeutics|신데시 테라퓨틱스|신데시
+Syndicate of institutional investors (undisclosed)|기관투자자 신디케이트 (비공개)
+Syndivia|신디비아
+Syneron Bio|시네론바이오
+Synnovation Therapeutics (Pikavation Therapeutics subsidiary)|시노베이션 테라퓨틱스|시노베이션|피카베이션
+SyntheX|신세엑스|신서엑스
+Synthekine|신테카인
+Synthon|신톤
+SystImmune (Sichuan Biokin)|시스트이뮨 (쓰촨 바이오킨)|시스트이뮨|바이오킨|바이리톈헝|백리천항
+T-Therapeutics|티 테라퓨틱스
+T3 Pharmaceuticals|T3 파마슈티컬스|티쓰리파마
+TG Therapeutics|TG 테라퓨틱스|티지테라퓨틱스
+THX Pharma (Theranexus)|THX 파마|테라넥서스|THX파마
+TJ Biopharma|TJ바이오파마|티제이바이오파마|아이맵
+TMS Co.|TMS|티엠에스
+TRC 2004, Inc. (Two River / Third Rock Ventures NewCo)|TRC 2004 (투리버 / 서드록벤처스 뉴코)|투리버|서드록|서드록벤처스
+TRIANA Biomedicines|트리아나 바이오메디슨|트리아나
+TRIGR Therapeutics|트리거 테라퓨틱스|트리거
+TRexBio|티렉스바이오
+TScan Therapeutics|티스캔 테라퓨틱스|티스캔
+TYK Medicines|TYK 메디슨|티와이케이
+Taewoong Medical|태웅메디칼
+Taiho Pharmaceutical|다이호 제약|다이호|다이호파마
+Taisho Pharmaceutical|다이쇼제약|타이쇼제약|다이쇼
+Takeda|다케다|다케다제약|타케다
+Tanabe Pharma|다나베제약|미쓰비시다나베|미쓰비시다나베제약|다나베|타나베
+Tandem Diabetes Care|탠덤 다이어비티스 케어|탠덤
+Tarsus Pharmaceuticals|타르서스 파마슈티컬스|타르서스
+Tavros Therapeutics|타브로스 테라퓨틱스|타브로스
+Teijin Pharma|데이진 파마|테이진
+Telavant Holdings|텔라반트 홀딩스|텔라반트
+Teleflex|텔레플렉스
+Teleflex (Acute Care and Interventional Urology businesses)|텔레플렉스
+Teleflex (OEM business)|텔레플렉스
+Telix Pharmaceuticals|텔릭스 파마슈티컬스|텔릭스
+Tempus AI|템퍼스 AI|템퍼스
+Tenacia Biotechnology|테나시아 바이오테크놀로지|테나시아
+Tenaya Therapeutics|테나야 테라퓨틱스|테나야
+TeneoTwo|테네오투
+Teneobio|테네오바이오
+Terns Pharmaceuticals|턴스 파마슈티컬스|턴스
+Tesaro (GSK)|테사로 (GSK)|테사로|글락소스미스클라인
+Tessellate Bio|테셀레이트바이오
+Tessera Therapeutics|테세라 테라퓨틱스|테세라
+Teva|테바|테바제약|테바파마슈티컬
+The Binding Site Group|바인딩 사이트 그룹|바인딩사이트
+The Carlyle Group|칼라일 그룹|칼라일
+The Column Group|칼럼 그룹|칼럼그룹
+The United Laboratories (United Biotechnology)|유나이티드 래버러토리즈 (유나이티드 바이오테크놀로지)|연방제약|TUL
+Theramex|테라멕스
+Theratechnologies|테라테크놀로지스|테라테크
+Theravance Biopharma|테라밴스 바이오파마|테라밴스
+Theravance Biopharma / Innoviva|테라밴스 바이오파마 및 이노비바|테라밴스
+Thermo Fisher Scientific|써모피셔 사이언티픽|써모피셔|서모피셔
+Third Arc Bio|서드아크바이오|써드아크
+Thymmune Therapeutics|타이뮨 테라퓨틱스|타이뮨
+Théa Open Innovation|테아 오픈 이노베이션|테아
+Tidal Therapeutics|타이달 테라퓨틱스|타이달
+Timberlyne Therapeutics|팀버라인 테라퓨틱스|팀버라인
+Tiumbio|티움바이오
+Tolerance Bio|톨러런스바이오|톨러런스
+Tome Biosciences|톰 바이오사이언시스|톰바이오
+Torrent Pharmaceuticals|토렌트 파마슈티컬스|토렌트
+Tourmaline Bio|투어말린 바이오|투어말린
+Transcend Therapeutics|트랜센드 테라퓨틱스|트랜센드
+Transition Bio|트랜지션바이오
+Translate Bio|트랜슬레이트 바이오|트랜슬레이트
+Transthera Sciences|트랜스테라 사이언스|트랜스테라
+Travere Therapeutics|트래비어 테라퓨틱스|트래비어|레트로핀
+TreeFrog Therapeutics|트리프로그 테라퓨틱스|트리프로그
+Treeline Biosciences|트리라인 바이오사이언스|트리라인
+Triastek|트라이아스텍|삼디프린팅
+Trillium Therapeutics|트릴리움 테라퓨틱스|트릴리움
+TrueLab Biopharmaceutical|트루랩 바이오파마슈티컬|트루랩
+Tubulis|투불리스|튜불리스
+Turn Biotechnologies|턴 바이오테크놀로지스|턴바이오
+Turning Point Therapeutics|터닝포인트 테라퓨틱스|터닝포인트|BMS
+UCB|유씨비|유시비
+UNION therapeutics|유니온 테라퓨틱스|유니온
+UgeneX Therapeutics|유진엑스 테라퓨틱스|유진엑스
+Ultragenyx Pharmaceutical|울트라제닉스 파마슈티컬|울트라제닉스
+Umoja Biopharma|우모자 바이오파마|우모자
+Undisclosed|비공개|미공개
+Undisclosed Chinese pharma|비공개 중국 제약사
+Undisclosed US biotech|비공개 미국 바이오텍|미공개|미국바이오텍
+Undisclosed US company|비공개 미국 기업
+Undisclosed global pharmaceutical company|비공개 글로벌 제약사
+United Therapeutics|유나이티드 테라퓨틱스|유나이티드
+Unnatural Products|언내추럴 프로덕츠
+Urotronic|유로트로닉
+V-Wave|브이웨이브
+VBI Vaccines|VBI 백신|브이비아이백신
+VISUfarma|비수파르마|비주파마
+Vaccine Company|백신 컴퍼니
+ValenzaBio|발렌자바이오
+Valinor Pharma|발리노어 파마|발리노어
+Valo Health|발로 헬스|발로헬스
+Vanqua Bio|반쿠아바이오
+VantAI|반트AI|밴트AI|반트에이아이
+Variant Bio|배리언트바이오
+VarmX|바름엑스
+Vasque Bio|바스크바이오
+Vaxart|백사트|백스아트
+VectivBio Holding|벡티브바이오 홀딩|벡티브바이오
+VectorY Therapeutics|벡터와이 테라퓨틱스|벡터와이
+Vega Therapeutics (Star Therapeutics)|베가 테라퓨틱스|베가
+VelaVigo Bio|벨라비고 바이오|벨라비고
+Ventus Therapeutics|벤투스 테라퓨틱스|벤투스
+Ventyx Biosciences|벤틱스 바이오사이언시스|벤틱스
+VerImmune|버이뮨
+Veracyte|베라사이트
+Verastem Oncology|베라스템 온콜로지|베라스템
+Verdiva Bio|버디바바이오
+Verge Genomics|버지 지노믹스|버지제노믹스|버지
+Verona Pharma|베로나 파마|베로나
+Versanis|버사니스
+Vertex|버텍스
+Vertex Pharmaceuticals|버텍스 파마슈티컬스
+Verve Therapeutics|버브 테라퓨틱스|버브|릴리
+Vesalius Therapeutics|베살리우스 테라퓨틱스|베살리우스
+Viatris|비아트리스|마일란|업존
+Viatris (global biosimilars business)|비아트리스
+Vicebio|바이스바이오
+Vicore Pharma|비코어 파마|비코어
+Viela Bio|비엘라 바이오|비엘라
+Vifor Pharma|비포 파마|비포
+Vigil Neuroscience|비질 뉴로사이언스|비질
+Vignette Bio|비네트바이오
+ViiV Healthcare|비브 헬스케어|비브헬스케어
+Villaris Therapeutics|빌라리스 테라퓨틱스|빌라리스
+Vir Biotechnology|비르 바이오테크놀로지|비르
+Viridian Therapeutics|비리디안 테라퓨틱스|비리디안
+Visirna Therapeutics (Arrowhead subsidiary)|비시르나 테라퓨틱스 (애로우헤드 자회사)|비시르나|애로우헤드
+Visus Therapeutics|비서스 테라퓨틱스|비서스
+Vitalli Bio|비탈리바이오
+Vivasure Medical|비바슈어 메디컬|비바슈어
+Vividion Therapeutics|비비디온 테라퓨틱스|비비디온
+Vividion Therapeutics (Bayer)|비비디온 테라퓨틱스 (바이엘)|비비디온
+Vivoryon Therapeutics|비보리온 테라퓨틱스|비보리온
+Vivtex|비브텍스
+Volastra Therapeutics|볼라스트라 테라퓨틱스|볼라스트라
+Vor Bio|보르바이오|보어바이오
+Voronoi|보로노이
+Voyager Therapeutics|보이저 테라퓨틱스|보이저
+Waters|워터스
+Wave Life Sciences|웨이브 라이프사이언스|웨이브
+Werewolf Therapeutics|웨어울프 테라퓨틱스|웨어울프
+Werfen|베르펜
+Windtree Therapeutics|윈드트리 테라퓨틱스|윈드트리
+Windward Bio|윈드워드바이오
+Windward Bio (LE2025 Therapeutics)|윈드워드바이오 (LE2025 테라퓨틱스)|윈드워드
+WuXi Biologics|우시바이오로직스|우시|우시바이오|우시앱텍
+WuXi XDC|우시XDC|우시
+Wuhan YZY Biopharma|우한 YZY 바이오파마|우한YZY
+X4 Pharmaceuticals|X4 파마슈티컬스|엑스포
+XOMA|조마|엑스오엠에이
+XOMA Royalty Corporation|조마 로열티
+Xencor|젠코어
+Xiamen Amoytop Biotech|샤먼 아모이탑 바이오텍|아모이탑|특보생물
+Xilio Therapeutics|질리오 테라퓨틱스|질리오
+XtalPi|크리스탈파이|징타이|엑스탈파이
+Y-mAbs Therapeutics|와이맙스 테라퓨틱스|와이맙스
+YaoPharma (Fosun Pharma)|야오파마 (푸싱제약)|야오파마|푸싱|포순제약|복성제약|포선파마
+Yarrow Bioscience (RTW)|야로우 바이오사이언스 (RTW)|야로우|RTW
+Yellow Jersey Therapeutics|옐로저지 테라퓨틱스|옐로저지
+YolTech Therapeutics|욜텍 테라퓨틱스|욜텍
+ZOLL Medical (Asahi Kasei)|졸 메디컬|졸메디칼
+Zai Lab|자이랩|재랩
+Zealand Pharma|질랜드 파마|질랜드
+Zelgen Biopharmaceuticals|젤겐 바이오파마슈티컬스|젤겐|쩌징
+Zenas BioPharma|제나스 바이오파마|제나스
+Zentiva|젠티바
+Zhaoke Ophthalmology|자오커 안과|자오커|짜오커
+ZimVie (spine business)|짐비에
+Zimmer Biomet|짐머 바이오메트|짐머바이오메트
+Zion Pharma|자이언파마|시온파마
+Zogenix|조제닉스
+Zydus Worldwide DMCC (Zydus Lifesciences)|자이더스 월드와이드 DMCC|자이더스|자이더스라이프사이언시스
+Zymeworks|자임웍스
+Zynerba Pharmaceuticals|지너바 파마슈티컬스|지너바
+argenx|아젠엑스|아르젠엑스
+bioMerieux|바이오메리외|비오메리유|바이오메리욱스
+etherna|이써나|에테르나
+iRenix Medical|아이레닉스 메디컬|아이레닉스
+iSTAR Medical|아이스타 메디컬|아이스타
+iTeos Therapeutics|아이테오스 테라퓨틱스|아이테오스
+insitro|인시트로
+miRecule|마이레큘|미레큘
+scPharmaceuticals|SC파마슈티컬스|에스씨파마
+uniQure|유니큐어
+Seawolf Therapeutics|시울프 테라퓨틱스|시울프|Trident
+Ritzey Therapeutics|리츠이 테라퓨틱스|리지|Ritzey
+Marrow Therapeutics|매로우 테라퓨틱스|마로우`;
+let SYNM=null;
+function synMap(){if(SYNM)return SYNM;SYNM=new Map();
+  const add=line=>{const m=[...new Set(line.split("|").map(SN).filter(x=>x.length>=2))];if(m.length<2)return;m.forEach(k=>{let s=SYNM.get(k);if(!s)SYNM.set(k,s=new Set());m.forEach(x=>s.add(x))})};
+  SYN_RAW.split("\n").forEach(add);CO_RAW.split("\n").forEach(add);return SYNM}
+const QALT={};
+function qAlts(t){if(QALT[t])return QALT[t];const n=SN(t),out=new Set(n?[n]:[]),M=synMap(),h=n&&M.get(n);if(h)h.forEach(x=>out.add(x));
+  else if(n&&n.length>=(HG.test(n)?3:5))M.forEach((v,k)=>{if(k.startsWith(n))v.forEach(x=>out.add(x))});return QALT[t]=[...out]}
+const ACR=/^[a-z]{2,4}$/;
+/* hay: 소문자 원문, o: 정규화 캐시(_hayN, _hayP)를 둘 객체 */
+function termsHit(hay,terms,o){o=o||{};const hn=o._hayN||(o._hayN=SN(hay));
+  return terms.every(t=>{const n=SN(t);if(!n)return true;
+    if(qAlts(t).some(a=>a===n&&ACR.test(a)?new RegExp("(^|[^a-z])"+a).test(hay):hn.includes(a)))return true;
+    if(HG.test(t)){const p=o._hayP||(o._hayP=PH(hay));return p.includes(PH(t))}
+    return false})}
+
 const KRC=/^(south korea|korea|republic of korea|kr|한국|대한민국)$/i;
 const isKRco=(d,side)=>side==="lr"?(d.lr_region==="한국"||KRC.test(d.lr_country||"")):KRC.test(d.le_country||"");
 const NM=(d,side)=>{const en=side==="lr"?d.licensor:d.licensee, ko=side==="lr"?d.lr_ko:d.le_ko;return isKRco(d,side)&&ko?ko:en};
@@ -2447,9 +4067,9 @@ function drawComps(){
   $("comps").hidden=!COMPS.size;
   if(!COMPS.size)return;
   $("cN").textContent=COMPS.size;
-  const u=sel.map(d=>d.upfront).filter(v=>v!=null), t=sel.map(d=>d.total).filter(v=>v!=null);
-  const rng=a=>!a.length?"비공개":a.length===1?`$${fmt(a[0])}M`:`$${fmt(Math.min(...a))}~${fmt(Math.max(...a))}M (중앙값 ${fmt(median(a))})`;
-  $("cStats").textContent=`Upfront ${rng(u)} · 총액 ${rng(t)}`;
+  const rng=a=>!a.length?"비공개":a.length===1?`$${fmt(a[0])}M`:`$${fmt(Math.min(...a))}~${fmt(Math.max(...a))}M (중앙값 ${fmt(median(a))}, ${a.length}건)`;
+  const byC=CLS_ORDER.map(c=>[c,sel.filter(d=>DCLS(d)===c)]).filter(x=>x[1].length);
+  $("cStats").textContent=byC.map(([c,g])=>{const u=g.map(d=>d.upfront).filter(v=>v!=null),t=g.map(d=>d.total).filter(v=>v!=null);return `${c} ${g.length}건: 선급금 ${rng(u)}, 총액 ${rng(t)}`}).join(" / ");
   $("cView").textContent=F.compsOnly?"전체 보기":"모아 보기";
 }
 async function toggleStar(id){
@@ -2768,7 +4388,7 @@ function drawFYears(){
 }
 function fApply(keep){
   const terms=FF.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  FVIEW=FDA.filter(a=>(!FF.compsOnly||FCOMPS.has(a.id))&&(!FF.since||String(a.date)>=FF.since)&&FGS.every(g=>fMatch(a,g))&&terms.every(t=>a._hay.includes(t)||(HG.test(t)&&phOf(a).includes(PH(t)))));
+  FVIEW=FDA.filter(a=>(!FF.compsOnly||FCOMPS.has(a.id))&&(!FF.since||String(a.date)>=FF.since)&&FGS.every(g=>fMatch(a,g))&&termsHit(a._hay,terms,a));
   if(FMODE&&FMODE.type==='ai'&&!FMODE.loading&&!FMODE.error&&!FF.compsOnly){const by=new Map(FDA.map(a=>[a.id,a]));FVIEW=FMODE.ids.map(id=>by.get(id)).filter(Boolean);fshown=Math.max(fshown,FVIEW.length)}else fSort();
   if(!keep)fshown=60;
   fDrawChips();fDrawActive();fSyncPanel();fDrawKpi();fDrawComps();fDrawList();drawFMode();
@@ -2960,7 +4580,8 @@ const EUR=new Set(["영국","독일","프랑스","네덜란드","스위스","이
 function iRegion(c){const k=String(c||"").split("/")[0].trim();return k==="한국"?"한국":k==="미국"?"미국":k==="중국"?"중국":EUR.has(k)?"유럽":"기타"}
 const isKR=r=>r.country==="한국";
 const iAmt=r=>isKR(r)&&r.amount_krw!=null?`${fmt(r.amount_krw)}<small>억 원</small>`:(r.amount_usd!=null?`$${fmt(r.amount_usd)}<small>M</small>`:"–");
-function inorm(src){const a={...src};a._yr=String(a.date||"").slice(0,4);a._reg=iRegion(a.country);a._mod=modL1(a.modality);a._msub=modSub(a._mod,a.mod_sub);a._stage=a.stage||"미상";a._ta=taInv(a);
+const INV_SEC={"i4ef73101":"AI 플랫폼","i5b63178a":"AI 플랫폼","i409c1345":"AI 플랫폼","i6d3e04b8":"AI 플랫폼","i83c052f4":"AI 플랫폼","ia8811e00":"AI 플랫폼","i1d28425c":"AI 플랫폼","i9ffd5bf5":"디지털헬스"};
+function inorm(src){const a={...src};if(!a.sector)a.sector=INV_SEC[a.id]||"신약";if(/^허가신청[,\s]*승인$/.test(a.stage||""))a.stage="허가신청·승인";a._yr=String(a.date||"").slice(0,4);a._reg=iRegion(a.country);a._mod=modL1(a.modality);a._msub=modSub(a._mod,a.mod_sub);a._stage=a.stage||"미상";a._ta=taInv(a);
   a._hay=[a.company,a.country,a.round,a.type,modHay(a._mod,a._msub,a.mod_multi),a.area,(a._ta||[]).join(" "),a.lead_asset,a.about,(a.pipeline||[]).map(p=>[p.name,p.target,p.indication].join(" ")).join(" "),(a.lead||[]).join(" "),(a.investors||[]).join(" "),a.exchange,a.ticker,a.use_of_proceeds].join(" ").toLowerCase();return a}
 function invFailed(msg){INV_ERR=msg;if(INV.length)return;$("icards").innerHTML=`<div class="empty">${esc(msg)}</div>`;$("iTitle").textContent="목록"}
 function setInv(arr){try{INV=(arr||[]).map(inorm);const last=INV.map(a=>a.date).sort().pop();
@@ -3005,7 +4626,7 @@ const ICHIPS=[
   {id:"nondrug",label:"신약 외 회사",on:()=>iOnly(IF.icls,"신약 외 회사"),set:iset("icls","신약 외 회사"),disabled:()=>!INV.some(a=>ICLS(a)==="신약 외 회사")}];
 function iDrawChips(){
   const box=$("ichips");
-  if(!box.dataset.built){box.innerHTML=[{id:"all",label:"전체"},...ICHIPS].map(c=>`<button type="button" class="chip" data-c="${c.id}" aria-pressed="false">${c.label}</button>`).join("");box.dataset.built="1"}
+  if(!box.dataset.built){box.innerHTML=[{id:"all",label:"신약 전체"},...ICHIPS].map(c=>`<button type="button" class="chip" data-c="${c.id}" aria-pressed="false">${c.label}</button>`).join("");box.dataset.built="1"}
   const any=ICHIPS.some(c=>c.on());
   box.querySelectorAll(".chip").forEach(b=>{const id=b.dataset.c,c=ICHIPS.find(x=>x.id===id);b.setAttribute("aria-pressed",String(id==="all"?!any:c.on()));if(c&&c.disabled){const dz=c.disabled()&&!c.on();b.disabled=dz;b.hidden=dz}});
   iChipInd(true)}
@@ -3022,7 +4643,7 @@ function iSort(){const k=isortK,dir=isortDir;
 function iMatch(a,g){const s=IF[g];if(!s.size)return true;if(IGROUPS[g].test)return IGROUPS[g].test(a);const v=IGROUPS[g].get(a);return IGROUPS[g].multi?v.some(x=>s.has(x)):s.has(v)}
 function iApply(keep){
   const terms=IF.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  IVIEW=INV.filter(a=>(!IF.compsOnly||ICOMPS.has(a.id))&&(!IF.since||String(a.date)>=IF.since)&&(!IF.mega||(a.amount_usd||0)>=200)&&IGS.every(g=>iMatch(a,g))&&terms.every(t=>a._hay.includes(t)||(HG.test(t)&&phOf(a).includes(PH(t)))));
+  IVIEW=INV.filter(a=>(!IF.compsOnly||ICOMPS.has(a.id))&&(IF.compsOnly||IF.icls.size||terms.length||ICLS(a)!=="신약 외 회사")&&(!IF.since||String(a.date)>=IF.since)&&(!IF.mega||(a.amount_usd||0)>=200)&&IGS.every(g=>iMatch(a,g))&&termsHit(a._hay,terms,a));
   iSort();if(!keep)ishown=40;
   iDrawChips();iDrawActive();iSyncPanel();iDrawKpi();iDrawComps();iDrawList();
   const n=iFilterN();[$("iCnt"),$("iCnt2")].forEach(el=>el.textContent=n?String(n):"");
@@ -3385,6 +5006,8 @@ function drawChem(root){[...(root||document).querySelectorAll(".chemsvg[data-smi
   if(cid&&CHEM_SVG[cid]){put(CHEM_SVG[cid]);return}
   (cid?fetch("chem/"+encodeURIComponent(cid)+".svg").then(r=>r.ok?r.text():Promise.reject()):Promise.reject())
     .then(t=>{if(!/^\s*<svg/.test(t))throw 0;CHEM_SVG[cid]=t;if(el.isConnected)put(t)}).catch(()=>sdDraw(el))})}
+const TB={hr:"로열티 등 포함이라 통계 제외",mo:"마일스톤만, 선급 비공개",amb:"원문상 구성 불명확",opt:"옵션 행사료만"};
+const TB_NOTE=d=>(d.total_basis||d.total_headline!=null)?`<span class="hint tbn">${[d.total_headline!=null?`헤드라인 $${fmt(d.total_headline)}M`+(d.total_basis?"":"(로열티 추정 포함)"):"",TB[d.total_basis]||""].filter(Boolean).join(", ")}</span>`:"";
 function openSheet(d){
   lastFocus=document.activeElement;
   const kv=[["기술수출(라이선서)",`${esc(NM(d,"lr"))} <span class="hint">(${esc(d.lr_country||"국가 미상")})</span>`],["기술도입(라이선시)",`${esc(NM(d,"le"))} <span class="hint">(${esc(d.le_country||"국가 미상")} · ${esc(d.le_type)})</span>`],
@@ -3394,15 +5017,15 @@ function openSheet(d){
   const s=$("sheet");
   s.innerHTML=`<div class="sheet-head"><div><div class="label">${esc(d.date)}</div><h2 id="sTitle">${esc(NM(d,"lr"))} → ${esc(NM(d,"le"))}</h2><div class="sub">${esc(d.asset||"")}</div></div><button class="xbtn glass" id="sClose" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
    <div class="sbody"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm sstar" id="sStar" data-id="${esc(d.id)}" type="button">${COMPS.has(d.id)?"★ 비교 거래에서 빼기":"☆ 비교 거래에 담기"}</button><button class="btn sm acc" id="sSim" type="button">비슷한 거래 보기</button></div>
-   <div class="terms"><div><span class="label">총액</span><span class="v">${d.total==null?"–":"$"+fmt(d.total,d.total%1?1:0)+"M"}</span></div><div><span class="label">Upfront</span><span class="v gold">${d.upfront==null?"비공개":"$"+fmt(d.upfront,d.upfront%1?1:0)+"M"}</span></div><div><span class="label">Near-term</span><span class="v">${d.near_term==null?"–":"$"+fmt(d.near_term)+"M"}</span></div><div><span class="label">지분투자</span><span class="v">${d.equity==null?"–":"$"+fmt(d.equity)+"M"}</span></div></div>
+   <div class="terms"><div><span class="label">총액</span><span class="v">${d.total==null?"–":"$"+fmt(d.total,d.total%1?1:0)+"M"}</span>${TB_NOTE(d)}</div><div><span class="label">Upfront</span><span class="v gold">${d.upfront==null?"비공개":"$"+fmt(d.upfront,d.upfront%1?1:0)+"M"}</span>${d.upfront==null&&d.upfront_near!=null?`<span class="hint tbn">근시일 합산 $${fmt(d.upfront_near,d.upfront_near%1?1:0)}M</span>`:""}</div><div><span class="label">근시일(선급 제외)</span><span class="v">${d.near_term==null?"–":"$"+fmt(d.near_term,d.near_term%1?1:0)+"M"}</span></div><div><span class="label">지분투자</span><span class="v">${d.equity==null?"–":"$"+fmt(d.equity)+"M"}</span></div></div>
    ${qaNote(d)}${termsBlock(d)}${fdaBlock(d)}<div class="evsec"><div class="label" style="margin-bottom:6px">사후 경과${d.status_checked?` <span class="hint">· ${esc(d.status_checked)} 기준</span>`:""}</div>${(d.events&&d.events.length)?`<ol class="tl">${d.events.map(e=>{const t=evType(e);return `<li><span class="num">${esc(e.date||"")}</span><span class="st ${statusClass(t)}">${esc(t)}</span><span class="tx">${esc(e.text||"")}${e.src?` <a href="${esc(e.src)}" target="_blank" rel="noopener">출처</a>`:""}</span></li>`}).join("")}</ol>`:`<p class="hint" style="margin:0">${d.status_checked?"계약 이후 반환·중단·옵션 행사·허가 등 특이사항이 확인되지 않았습니다.":"사후 경과를 아직 확인하지 않은 거래입니다."}</p>`}</div>
    <dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
    ${d.notes?`<div><div class="label" style="margin-bottom:4px">수집 메모</div><div class="notes">${esc(d.notes)}</div></div>`:""}</div>`;
   const wasOpen=!s.hidden;
   s.hidden=false;$("sheetBg").hidden=false;lockSync();$("sClose").onclick=closeSheet;if(!wasOpen)pushLayer("sheet");$("sStar").onclick=()=>toggleStar(d.id);
   $("sSim").onclick=()=>{const rows=similarTo(d);closeSheet();aiCtl?.abort();
-    const first=SIM_G.find(([k])=>rows.some(r=>r.g.includes(k)));
-    MODE={type:"similar",base:`${NM(d,"lr")} → ${NM(d,"le")} (${d.asset||d.date})`,rows,sel:new Set(first?[first[0]]:[]),ids:[],why:{},label:""};simSync();
+    const first=SIM_G.find(([k])=>k!=="cls"&&rows.some(r=>r.g.includes(k)));
+    MODE={type:"similar",base:`${NM(d,"lr")} → ${NM(d,"le")} (${d.asset||d.date})`,rows,sel:new Set(["cls",...(first?[first[0]]:[])]),ids:[],why:{},label:""};simSync();
     apply();setPage("deals",false);document.querySelector(".summary").scrollIntoView({behavior:"smooth",block:"start"})};$("sClose").focus();
   const sb=s.querySelector(".sbody");if(sb)sb.scrollTop=0;
 }
@@ -3460,7 +5083,7 @@ let wasPhone=isPhone(),wasCards=useCards();addEventListener("resize",()=>{const 
   if(c!==wasCards){wasCards=c;drawList()}layoutInd()});
 
 function toCSV(rows){
-  const cols=[["date","발표일"],["licensor","라이선서"],["lr_ko","라이선서(한글)"],["lr_country","라이선서 국가"],["licensee","라이선시"],["le_ko","라이선시(한글)"],["le_country","라이선시 국가"],["le_type","도입사 유형"],["asset","물질·플랫폼"],["modality","모달리티"],["mod_sub","세부 모달리티"],["modality_detail","모달리티 상세"],["platform","플랫폼 계약"],["target","타깃·MoA"],["indication","적응증"],["stage","단계"],["deal_type","계약 형태"],["territory","권리지역"],["total","총액($M)"],["upfront","Upfront($M)"],["near_term","Near-term($M)"],["equity","지분투자($M)"],["royalty","로열티"],["currency_note","통화 메모"],["status","사후 경과"],["qa","데이터 상태"],["src1","출처1"],["src2","출처2"],["notes","메모"],["added","수록"]];
+  const cols=[["date","발표일"],["licensor","라이선서"],["lr_ko","라이선서(한글)"],["lr_country","라이선서 국가"],["licensee","라이선시"],["le_ko","라이선시(한글)"],["le_country","라이선시 국가"],["le_type","도입사 유형"],["asset","물질·플랫폼"],["modality","모달리티"],["mod_sub","세부 모달리티"],["modality_detail","모달리티 상세"],["platform","플랫폼 계약"],["target","타깃·MoA"],["indication","적응증"],["stage","단계"],["deal_type","계약 형태"],["territory","권리지역"],["total","총액($M)"],["upfront","Upfront($M)"],["near_term","근시일(선급 제외, $M)"],["upfront_near","선급+근시일 합산($M)"],["total_basis","총액 기준"],["total_headline","헤드라인 총액($M)"],["equity","지분투자($M)"],["royalty","로열티"],["currency_note","통화 메모"],["status","사후 경과"],["qa","데이터 상태"],["src1","출처1"],["src2","출처2"],["notes","메모"],["added","수록"]];
   cols.splice(cols.findIndex(c=>c[0]==="status")+1,0,["events","사후 경과 이력"],["status_checked","사후 경과 확인"]);
   const q=v=>{if(v==null)return"";if(Array.isArray(v))v=v.map(e=>`[${e.date||""}] ${evType(e)}: ${e.text||""}${e.src?` (${e.src})`:""}`).join(" / ");const s=String(v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
   return "﻿"+[cols.map(c=>c[1]).join(","),...rows.map(d=>cols.map(c=>q(d[c[0]])).join(","))].join("\n");
@@ -3819,7 +5442,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     const hot=NEWS.filter(x=>x.hot).sort((a,b)=>a.hot-b.hot).slice(0,5);
     const nT=NEWS.filter(x=>x.cat==="trial").length,nW=NEWS.length-nT;
     const toks=IQ.split(/\s+/).filter(Boolean),itx=x=>ntTags("i:"+x.id,[x.title,x.asset,x.area,x.why].filter(Boolean).join(" ")),hay=x=>[x.title,x.why,x.co,x.asset,x.area,x.phase,x.kind,x.news_src,x.src,itx(x).hay].filter(Boolean).join(" ").toLowerCase();
-    const list=NEWS.filter(x=>(NF==="all"||x.cat===NF)&&ntPass(itx(x),IMOD,ITA)&&toks.every(t=>hay(x).includes(t)));
+    const list=NEWS.filter(x=>(NF==="all"||x.cat===NF)&&ntPass(itx(x),IMOD,ITA)&&(!toks.length||termsHit(hay(x),toks)));
     sec.innerHTML=`${hot.length&&!IQ?`<h3 class="nw-h">이번 주 핫 이슈</h3><div class="nw-hot">${hot.map((x,i)=>`<button type="button" class="nw-hc" data-nid="${E(x.id)}"><span class="nw-rank">${i+1}</span><span>${badge(x)}</span><b class="nw-t">${E(x.title)}</b><p class="nw-why">${E(x.why)}</p><span class="nw-d">${md(x.date)}</span></button>`).join("")}</div>`:""}
     <div class="nw-chips" role="group" aria-label="이슈 분류">${[["all","전체",NEWS.length],["trial","임상 결과",nT],["news","업계 뉴스",nW]].map(([k,t,n])=>`<button type="button" data-nf="${k}" aria-pressed="${NF===k}">${t}<span class="nw-n">${n}</span></button>`).join("")}</div>
     ${NF!=="all"?`<div class="sumbar"><button type="button" data-nfx="1" aria-label="선택 해제">${NF==="trial"?"임상 결과":"업계 뉴스"} ✕</button></div>`:""}
@@ -3917,7 +5540,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   function rel(t){const m=Math.round((Date.now()-kst(t))/6e4);if(!(m>=0))return String(t).slice(11,16);return m<1?"방금":m<60?`${m}분 전`:m<1440?`${Math.floor(m/60)}시간 전`:String(t).slice(11,16)}
   function dayLabel(k){const t=new Date(),y=new Date(Date.now()-864e5),p=k.split("-"),md=`${+p[1]}월 ${+p[2]}일`;return k===ymd(t)?`오늘 ${md}`:k===ymd(y)?`어제 ${md}`:md}
   const ntx=x=>ntTags("n:"+x.id,x.title+" "+(x.d||""));
-  const inQ=x=>!Q||(x.title+" "+x.src+" "+(x.d||"")+" "+ntx(x).hay).toLowerCase().includes(Q);
+  const inQ=x=>!Q||termsHit((x.title+" "+x.src+" "+(x.d||"")+" "+ntx(x).hay).toLowerCase(),Q.split(/\s+/).filter(Boolean));
   function row(x){const op=!DESK()&&OPEN===x.id,st=isStar(x.id);
     return `<article class="ns-row${op?" op":""}${DESK()&&SEL===x.id?" dsel":""}" tabindex="0" data-nid="${E(x.id)}" aria-expanded="${op}"><div class="ns-t">${E(x.title)}</div><div class="ns-mt"><span class="nw-b nw-b-${CB[x.cat]||"neutral"}">${E(x.cat)}</span><span class="ns-src">${E(x.src)}</span><span class="ns-tm" title="${E(String(x.t).replace("T"," "))}">${E(rel(x.t))}</span>${st&&!op?`<span class="ns-star" aria-label="별표">${SVGS(true)}</span>`:""}</div>`+
       (op?`<div class="ns-ex${x.d?"":" none"}">${x.d?E(x.d)+(/[.!?다”"’)\]]$/.test(x.d.trim())?"":"…"):"이 매체는 요약을 제공하지 않습니다. 원문에서 확인해 주세요."}</div><div class="ns-ac"><a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-go>원문 보기 ›</a><button type="button" data-star aria-pressed="${st}">${SVGS(st)}${st?"별표 해제":"별표"}</button></div>`:"")+`</article>`}
