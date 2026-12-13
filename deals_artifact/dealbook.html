@@ -1553,6 +1553,18 @@ html[data-page="deals"] .main,html[data-page="fda"] .main,html[data-page="inv"] 
 #sheet .ptabs{background:var(--surface)}
 /* 핫 이슈 카드 순위 숫자는 배지 줄에 있어 제목 오른쪽 여백이 필요 없음(12/13) */
 .nw-hc .nw-t{padding-right:0!important}
+
+/* 당겨서 새로고침 표시(12/13) */
+html[data-page="news"]{overscroll-behavior-y:contain}
+#ptr{position:fixed;left:0;right:0;z-index:35;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;opacity:0;transform:translateY(calc(var(--d,0px) - 44px));transition:opacity .15s}
+#ptr.on{opacity:1}
+#ptr:not(.on){transition:opacity .15s,transform .25s}
+#ptr .ptr-c{width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--line);box-shadow:0 4px 14px rgba(20,27,74,.18);display:grid;place-items:center;color:#3CC5A0}
+#ptr svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transform:rotate(var(--r,0deg));transition:transform .1s}
+#ptr .ptr-t{font-size:11.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:1px 8px;border-radius:999px}
+#ptr.busy svg{animation:ptrspin .8s linear infinite}
+#ptr.busy svg path{d:path("M12 4a8 8 0 1 0 8 8")}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -5605,7 +5617,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     const sbn=$("nStarBtn");if(sbn)sbn.setAttribute("aria-pressed",String(STARV));
     const fc=$("nfCnt");if(fc)fc.textContent=(CATS.size+MODS.size+TAS.size)?String(CATS.size+MODS.size+TAS.size):"";
     let h=trendBox();
-    if(MSG||STARV||CAN_RF)h+=`<div class="ns-cnt"><span role="status">${MSG?E(MSG):STARV?`별표한 기사 <b>${list.length}</b>건`:""}</span><span class="ns-cb">${CAN_RF?`<button type="button" id="nsRf"${BUSY?" disabled":""}>${BUSY?"불러오는 중":"새로고침"}</button>`:""}</span></div>`;
+    if(MSG||STARV)h+=`<div class="ns-cnt"><span role="status">${MSG?E(MSG):STARV?`별표한 기사 <b>${list.length}</b>건`:""}</span><span class="ns-cb"></span></div>`;
     if(!list.length)h+=`<div class="ns-list"><div class="nw-empty">${STARV?"별표한 기사가 없습니다. 기사를 펼쳐 별표를 눌러 두면 여기 모입니다.":"조건에 맞는 뉴스가 없습니다."}</div></div>`;
     if(DESK()&&SEL){const si=list.findIndex(x=>x.id===SEL);if(si>=LIM)LIM=Math.ceil((si+1)/60)*60}
     const shown=list.slice(0,LIM);SHOWN=shown;if(DESK()&&!shown.some(x=>x.id===SEL))SEL=shown.length?shown[0].id:null;let day="",buf="";
@@ -5667,7 +5679,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   }
   function bind(sec,list){bindTrend(sec);
     const m=$("nsMore");if(m)m.onclick=()=>{LIM+=60;draw()};
-    const rf=$("nsRf");if(rf)rf.onclick=()=>refresh(true);
+    
     sec.querySelectorAll(".ns-row").forEach(el=>{
       const id=el.dataset.nid;
       const tog=()=>{if(DESK()){pick(id,true);return}OPEN=OPEN===id?null:id;draw();const n=sec.querySelector(`.ns-row[data-nid="${CSS.escape(id)}"]`);if(n&&OPEN){n.focus({preventScroll:true});const r=n.getBoundingClientRect();if(r.bottom>innerHeight-70)n.scrollIntoView({block:"nearest",behavior:"smooth"})}};
@@ -5709,6 +5721,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   let mt=0;const say=m=>{MSG=m;draw();clearTimeout(mt);mt=setTimeout(()=>{MSG="";draw()},4000)};
   function refresh(show){if(BUSY||!CAN_RF)return;BUSY=true;if(show)draw();const before=new Set(FEED.map(x=>x.id));
     fetch("data/feed.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{BUSY=false;setFeed(j);const n=FEED.filter(x=>!before.has(x.id)).length;if(show||n)say(n?`새 기사 ${n}건을 불러왔습니다`:`새 기사 없음, 마지막 수집 ${String(FUPD||"").slice(11,16)}`)}).catch(()=>{BUSY=false;if(show)say("불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.");else draw()})}
+  window.__nsRF={go:()=>refresh(true),busy:()=>BUSY,ok:CAN_RF};
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LOADED&&Date.now()-LOADED>6e5)refresh(false)});
   const viaFile=()=>fetch("data/feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(setFeed).catch(()=>{const sec=$("secNews");if(sec&&!FEED.length)sec.innerHTML=`<div class="ns-list"><div class="nw-empty">뉴스를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div></div>`});
   if(window.claude&&typeof claude.use==="function"){claude.use("db").then(db=>{if(!db)return viaFile();
@@ -5931,5 +5944,22 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   new MutationObserver(()=>{const bar=s.querySelector(".sact");if(!bar)return;
     const st=[...s.querySelectorAll(".sstar")].find(b=>!bar.contains(b));if(!st)return;
     const row=st.parentElement,old=bar.firstElementChild;if(old&&old!==row&&!old.classList.contains("sact-x"))old.replaceWith(row);else bar.prepend(row)}).observe(s,{childList:true,subtree:true})})();
+</script>
+<script>
+/* 뉴스 탭 당겨서 새로고침(12/13, 휴대폰 터치 전용, PWA 에서만 동작. 아티팩트는 데이터가 게시 시점 고정이라 꺼 둠) */
+(function(){const H=document.documentElement,TH=64,MAX=96;let y0=null,dy=0,on=false,el=null;
+  const ok=()=>window.__nsRF&&window.__nsRF.ok&&H.dataset.page==="news"&&!H.classList.contains("sopen")&&!document.querySelector(".sheet.open,#npanel.open");
+  const mk=()=>{if(el)return el;el=document.createElement("div");el.id="ptr";el.setAttribute("aria-hidden","true");el.innerHTML='<span class="ptr-c"><svg viewBox="0 0 24 24"><path d="M12 5v12M6 11l6 6 6-6"/></svg></span><span class="ptr-t"></span>';document.body.appendChild(el);return el};
+  const topY=()=>{const t=document.getElementById("top");return t?Math.max(0,t.getBoundingClientRect().bottom):0};
+  const show=(d,txt)=>{const e=mk();e.style.top=topY()+"px";e.style.setProperty("--d",d+"px");e.style.setProperty("--r",Math.min(1,d/TH)*180+"deg");e.querySelector(".ptr-t").textContent=txt;e.classList.add("on")};
+  const hide=()=>{if(el){el.classList.remove("on","busy");el.style.setProperty("--d","0px")}};
+  addEventListener("touchstart",e=>{if(e.touches.length!==1||scrollY>0||!ok()){y0=null;return}y0=e.touches[0].clientY;dy=0;on=false},{passive:true});
+  addEventListener("touchmove",e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;if(d<=0||scrollY>0){if(on){hide();on=false}return}
+    on=true;dy=Math.min(MAX,d*.5);show(dy,dy>=TH?"놓으면 새로고침":"당겨서 새로고침");if(e.cancelable)e.preventDefault()},{passive:false});
+  addEventListener("touchend",()=>{if(y0==null)return;y0=null;if(!on)return;on=false;
+    if(dy<TH||window.__nsRF.busy()){hide();return}
+    show(48,"불러오는 중");el.classList.add("busy");window.__nsRF.go();
+    const t0=Date.now(),w=setInterval(()=>{if(!window.__nsRF.busy()&&Date.now()-t0>500||Date.now()-t0>15000){clearInterval(w);hide()}},120)},{passive:true});
+})();
 </script>
 </body></html>
