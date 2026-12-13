@@ -69,7 +69,7 @@ SPONSOR = re.compile(r", Free\b|studioID|\bwebinar\b|\bwhite ?paper\b|\be-?book\
                      r"|How to build a successful launch|\[(?:AD|광고|후원)\]", re.I)
 
 
-# 신약 개발, 거래와 무관한 국내 기사(12/13): 부고, 수상, 시상, 표창, 인사(취임, 선임), 동문회, 송년회 같은 행사,
+# 참고용(수집에서는 쓰지 않음, 12/13 복원). 신약 개발, 거래와 무관한 국내 기사(12/13): 부고, 수상, 시상, 표창, 인사(취임, 선임), 동문회, 송년회 같은 행사,
 # 일반 건강정보, 병원 시술 건수, 약사 단체 기사. 주가, 임상, 허가, 거래, 투자, 상장 낱말이 있으면 남긴다(부고, 행사는 무조건 거름)
 MISC = re.compile(
     r"모친상|부친상|빙부상|빙모상|장인상|장모상|별세|부음|부고|화촉|결혼식"
@@ -89,7 +89,7 @@ def is_misc(title):
 
 def is_noise(title):
     """기사가 아닌 항목: 후원 글, 회사명이나 학회명만 있는 영문 제목(태그 면)"""
-    if SPONSOR.search(title) or is_misc(title):
+    if SPONSOR.search(title):  # MISC 는 12/13 사용자 결정으로 수집에서 거르지 않고 앱의 주제 숨김, 모델 분류로 처리
         return True
     return not re.search(r"[가-힣]", title) and len(title.split()) <= 2
 
