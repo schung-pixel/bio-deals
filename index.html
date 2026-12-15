@@ -1753,6 +1753,11 @@ html.st-deals :is(.lsplit,.ledger,.comps,.newsband)[data-pg=deals],html.st-inv :
 #nsWhy{position:fixed;z-index:350;max-width:260px;background:#1E2A78;color:#fff;font-size:13px;line-height:1.5;padding:9px 12px;border-radius:11px;box-shadow:0 8px 22px rgba(10,14,40,.3)}
 #nsWhy b{color:#9EF0D6;font-weight:700;margin-right:4px}
 #nsWhy[hidden]{display:none}
+.sbadge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:11px;font-weight:700;background:#FFF1E0;color:#B54708;margin-left:6px;vertical-align:middle;white-space:nowrap}
+[data-theme="dark"] .sbadge{background:var(--warn-soft);color:var(--warn)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sbadge{background:var(--warn-soft);color:var(--warn)}}
+.sbadge.lab.lab{background:var(--surface2);color:var(--muted)}
+.sfirst{font-size:12px;color:var(--muted);margin:2px 0 4px}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -1816,6 +1821,7 @@ html.st-deals :is(.lsplit,.ledger,.comps,.newsband)[data-pg=deals],html.st-inv :
       <div class="fgrid">
         <div class="fgroup"><span class="label">기간</span><div class="years"><select id="ffyFrom" aria-label="시작 연도"></select><span class="hint">~</span><select id="ffyTo" aria-label="끝 연도"></select></div></div>
         <div class="fgroup"><span class="label">기술거래 연결</span><div class="opts" data-fg="link"></div></div>
+        <div class="fgroup"><span class="label">승인 종류</span><div class="opts" data-fg="kind"></div><p class="fnote">적응증 추가, 라벨 변경은 이미 승인된 약물의 효능 보완 승인(sNDA, sBLA, 2015년 이후 CDER)입니다. 승인 서신 문장으로 새 적응증, 대상 확대는 적응증 추가로, 제형, 용법, 임상 자료 반영 같은 변경은 라벨 변경으로 나눕니다(자동 분류라 일부 오분류 가능). 통계는 신규 승인만 집계합니다.</p></div>
         <div class="fgroup"><span class="label">승인 부서</span><div class="opts" data-fg="ct"></div></div>
         <div class="fgroup"><span class="label">신속 심사, 지정</span><div class="opts" data-fg="des"></div><p class="fnote">CBER 승인은 지정 정보가 대부분 비어 있습니다.</p></div>
         <div class="fgroup"><span class="label">치료영역</span><div class="opts" data-fg="ta"></div></div>
@@ -4529,8 +4535,8 @@ function termsBlock(d){
 /* ---------- FDA approvals page: search, quick chips, filter rail/sheet, compare, list, detail sheet ---------- */
 let FMODE=null,FSMODE="kw",faiCtl=null;
 let FDA=[],FVIEW=[],FDA_BY_DEAL={},fshown=60,fsortK="date",fsortDir=-1;
-const FF={q:"",since:null,link:new Set(),yr:new Set(),ct:new Set(),des:new Set(),mod:new Set(),msub:new Set(),org:new Set(),ta:new Set(),compsOnly:false};
-const FGS=["link","yr","ta","ct","des","mod","msub","org"];
+const FF={q:"",since:null,kind:new Set(),link:new Set(),yr:new Set(),ct:new Set(),des:new Set(),mod:new Set(),msub:new Set(),org:new Set(),ta:new Set(),compsOnly:false};
+const FGS=["kind","link","yr","ta","ct","des","mod","msub","org"];
 let FCOMPS=new Set();
 let fdaCompsStore={load:async()=>{try{return JSON.parse(localStorage.getItem("dealbook-fda-comps")||"[]")}catch(e){return[]}},save:async ids=>{try{localStorage.setItem("dealbook-fda-comps",JSON.stringify(ids))}catch(e){}}};
 async function initFdaComps(){try{FCOMPS=new Set(await fdaCompsStore.load())}catch(e){FCOMPS=new Set()}if(FDA.length)fApply(true)}
@@ -4540,9 +4546,13 @@ const SHEET_STACK=[];
 const fdaMonths=(a,d)=>{const x=String(a.date||"").slice(0,7).split("-"),y=String(d.date||"").slice(0,7).split("-");if(x.length<2||y.length<2)return null;return (+x[0]-+y[0])*12+(+x[1]-+y[1])};
 const fDeals=a=>(a.deals||[]).map(l=>({l,d:ALL.find(x=>x.id===l.id)})).filter(x=>x.d).sort((p,q)=>String(p.d.date).localeCompare(String(q.d.date)));
 function fLead(a){let best=null;fDeals(a).forEach(({d})=>{const m=fdaMonths(a,d);if(m!=null&&m>=0&&(best==null||m>best))best=m});return best}
+const F_IND=/indication/i,F_LAB=/^(?:the following changes|revisions?|updates?|changes to|modifications?|proposed modifications|the addition of (?:a )?new (?:strength|presentation|formulation|dosage)|a new (?:tablet|capsule|strength|formulation|presentation|dosage form|single-dose|pre-filled)|an? (?:\d|new) [^ ]* ?(?:strength|presentation|syringe|vial|formulation)|the addition of long-term|labeling|the new dosing regimen|a new dosing|an alternative dos)|REMS|risk evaluation and mitigation|section \d|clinical studies section|single-dose pre-filled|prefilled pen|autoinjector/i;
+/* 효능 보완 승인 중 새 적응증, 대상 확대(S)와 라벨 변경(L: 제형, 용법, 임상 자료 반영, REMS 등)을 서신 문장으로 가름 */
+const fSk=a=>{if(a.indication&&!/^\(원문\)|^보완 내용/.test(a.indication))return"S";const t=a.ind_en||"";if(!t||F_IND.test(t))return"S";return F_LAB.test(t)?"L":"S"};
 function fnorm(src){const a={...src};  /* snapshots from the artifact db are frozen: never mutate them */
+  a._kind=a.supp?fSk(a):"N";if(a.supp&&!a.indication)a.indication=a.ind_en?"(원문) "+a.ind_en:"보완 내용 확인 중";
   a._yr=String(a.date||"").slice(0,4);a._links=(a.deals||[]).length;a._mod=modL1(a.modality);a._msub=modSub(a._mod,a.mod_sub);a._org=a.origin||"불명";a._des=Array.isArray(a.designations)?a.designations:[];a._ta=taFda(a);
-  a._hay=[a.brand,a.generic,a.sponsor,a.indication,modHay(a._mod,a._msub,a.mod_multi),a.moa,a.hl,a.center,a._des.map(x=>DES_KO[x]||x).join(" "),a._ta.join(" ")].join(" ").toLowerCase();return a}
+  a._hay=[a.brand,a.generic,a.sponsor,a.indication,modHay(a._mod,a._msub,a.mod_multi),a.moa,a.hl,a.center,a._des.map(x=>DES_KO[x]||x).join(" "),a.supp?"적응증 추가 "+(a.trial||""):"신규 승인",a._ta.join(" ")].join(" ").toLowerCase();return a}
 function fdaFailed(msg){FDA_ERR=msg;if(FDA.length)return;$("frows").innerHTML=`<tr><td colspan="7" class="empty">${esc(msg)}</td></tr>`;$("fcards").innerHTML=`<div class="empty">${esc(msg)}</div>`;$("fTitle").textContent="목록"}
 let FDA_ERR="";
 function setFda(arr){
@@ -4551,7 +4561,7 @@ function setFda(arr){
 function setFdaInner(arr){
   FDA=(arr||[]).map(fnorm);FDA_BY_DEAL={};FDA.forEach(a=>{if(/^\(?(확인 중|미상)\)?$/.test(String(a.sponsor||"").trim()))a.sponsor="미확인"});
   FDA.forEach(a=>(a.deals||[]).forEach(l=>{(FDA_BY_DEAL[l.id]=FDA_BY_DEAL[l.id]||[]).push(a)}));
-  const last=FDA.map(a=>a.date).sort().pop();if($("fstamp"))$("fstamp").innerHTML=last?`${fmt(FDA.length)}건 · 최근 승인 <b>${esc(last)}</b>`:"–";
+  const FN=FDA.filter(a=>!a.supp),last=FN.map(a=>a.date).sort().pop();if($("fstamp"))$("fstamp").innerHTML=last?`${fmt(FN.length)}건 · 최근 승인 <b>${esc(last)}</b>`+(FN.length<FDA.length?` · 적응증 추가 ${fmt(FDA.length-FN.length)}건`:""):"–";
   fBuildPanel();fApply();if(ALL.length)drawList();
 }
 
@@ -4568,6 +4578,7 @@ function fdaBlock(d){
 /* filter groups */
 const fCount=(fn)=>{const m={};FDA.forEach(a=>{const v=fn(a);m[v]=(m[v]||0)+1});return Object.keys(m).sort((x,y)=>m[y]-m[x])};
 const FGROUPS={
+  kind:{vals:()=>["N","S","L"],label:v=>({N:"신규 승인",S:"적응증 추가",L:"라벨 변경"})[v],get:a=>a._kind},
   link:{vals:()=>["Y","N"],label:v=>v==="Y"?"연결된 거래 있음":"연결 없음",get:a=>a._links?"Y":"N"},
   yr:{vals:()=>[...new Set(FDA.map(a=>a._yr))].sort().reverse(),label:v=>v+"년",get:a=>a._yr},
   ct:{vals:()=>["CDER","CBER"],label:v=>v==="CDER"?"CDER · 신약":"CBER · 세포·유전자·백신",get:a=>a.center},
@@ -4631,7 +4642,7 @@ function drawFYears(){
   const W=Math.max(260,Math.round(box.clientWidth||460)),H=Math.max(100,Math.round(box.clientHeight||150)),L=34,R=14,T=24,B=22,iw=W-L-R,ih=H-T-B,NT=ih<120?2:4;
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
   const src=FDA.length?FDA:[],years=[...new Set(src.map(a=>a._yr).filter(Boolean))].sort();if(!years.length){svg.innerHTML="";return}
-  const by=years.map(y=>{const g=FVIEW.filter(a=>a._yr===y),cb=g.filter(a=>a.center==="CBER").length;return{y,n:g.length,cb,cd:g.length-cb}});
+  const by=years.map(y=>{const g=FVIEW.filter(a=>a._yr===y&&!a.supp),cb=g.filter(a=>a.center==="CBER").length;return{y,n:g.length,cb,cd:g.length-cb}});
   const mx=Math.max(1,...by.map(b=>b.n)),st=mx>100?50:mx>40?20:mx>10?5:1,nice=Math.ceil(mx*1.1/st/NT)*st*NT||NT;
   const bw=iw/years.length,out=[];
   for(let i=0;i<=NT;i++){const y=T+ih-ih*i/NT;out.push(`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${L-6}" y="${y+4}" text-anchor="end">${fmt(nice*i/NT)}</text>`)}
@@ -4656,7 +4667,7 @@ const FMOD_COL=["var(--c1)","var(--c3)","var(--eosin)","var(--star)","var(--purp
 function drawFMod(){
   const svg=$("fmodChart");if(!svg)return;
   const ys=[...new Set(FDA.map(a=>a._yr).filter(Boolean))].sort(),Y=ys[ys.length-1];
-  const g=FVIEW.filter(a=>a._yr===Y),n=g.length,cnt={};g.forEach(a=>{const m=a._mod==="Microbiome/Other"?"기타":a._mod;cnt[m]=(cnt[m]||0)+1});
+  const g=FVIEW.filter(a=>a._yr===Y&&!a.supp),n=g.length,cnt={};g.forEach(a=>{const m=a._mod==="Microbiome/Other"?"기타":a._mod;cnt[m]=(cnt[m]||0)+1});
   let rows=Object.entries(cnt).filter(([k])=>k!=="기타").sort((a,b)=>b[1]-a[1]);let other=cnt["기타"]||0;
   let otherK=cnt["기타"]?[`미상·기타 ${cnt["기타"]}`]:[];
   if(rows.length>6){rows.slice(5).forEach(r=>otherK.unshift(`${r[0]} ${r[1]}`));other+=rows.slice(5).reduce((s,r)=>s+r[1],0);rows=rows.slice(0,5)}
@@ -4675,7 +4686,7 @@ function fDrawKpi(){
   try{drawFYears()}catch(e){}
   try{drawFMod()}catch(e){}
   const ys=[...new Set(FDA.map(a=>a._yr).filter(Boolean))].sort(),Y=ys[ys.length-1],P=String(+Y-1);
-  const cur=FVIEW.filter(a=>a._yr===Y),prv=FVIEW.filter(a=>a._yr===P);
+  const cur=FVIEW.filter(a=>a._yr===Y&&!a.supp),prv=FVIEW.filter(a=>a._yr===P&&!a.supp);
   const EXT=new Set(["기술도입","인수","공동개발"]),pct=(g,f)=>g.length?g.filter(f).length/g.length*100:null;
   const ext=a=>EXT.has(a._org),fast=a=>a._des.includes("Breakthrough")||a._des.includes("Accelerated"),orph=a=>a._des.includes("Orphan");
   const P0=v=>v==null?"–":`${fmt(v,0)}<small>%</small>`,P1=v=>v==null?"–":fmt(v,0)+"%";
@@ -4709,9 +4720,9 @@ function fDrawList(){
   const list=FVIEW.slice(0,fshown);
   if(useCards()){
     $("fcards").innerHTML=list.map((a,i)=>`<article class="card fcard" data-fi="${i}" tabindex="0">
-      <div class="meta"><span class="num">${esc(a.date)}</span>${ctTag(a)}${fNew(a)}</div>
+      <div class="meta"><span class="num">${esc(a.date)}</span>${ctTag(a)}${a.supp?fSB(a):""}${fNew(a)}</div>
       <div>${fstar(a)}</div>
-      <div class="who"><span class="fbn">${esc(a.brand||a.generic)}</span>${a.brand&&a.generic?`<span class="fgn">${esc(a.generic)}</span>`:""}<span class="fsp">${esc(a.sponsor||"허가 보유사 미상")}</span></div>
+      <div class="who"><span class="fbn">${esc(a.brand||a.generic)}</span>${a.brand&&a.generic?`<span class="fgn">${esc(a.generic)}</span>`:""}<span class="fsp">${esc(a.sponsor||"허가 보유사 미상")}</span></div>${a.supp?`<div class="sfirst">${a.first?`최초 승인 ${esc(a.first)}`:"최초 승인일 미확인"}${a.trial?`, 근거 임상 ${esc(a.trial)}`:""}</div>`:""}
       <div class="drug"><span class="ti">${esc(a.indication||"–")}</span></div>
       <div class="tags">${modPill(a._mod,a._msub,"",a.mod_multi)}${desTags(a)}</div>
       ${a.moa?`<div class="fmoa"><b>MoA</b><span>${esc(a.moa)}</span></div>`:""}
@@ -4722,7 +4733,7 @@ function fDrawList(){
     $("frows").innerHTML=list.map((a,i)=>{const ls=fDeals(a),d=ls[0]&&ls[0].d;return `<tr data-fi="${i}" tabindex="0">
       <td style="width:34px">${fstar(a)}</td>
       <td class="num" style="white-space:nowrap">${esc(a.date)}${fNew(a)?`<div style="margin-top:5px">${fNew(a).replace('class="new"','class="new" style="margin:0"')}</div>`:""}</td>
-      <td><div class="fbn">${esc(a.brand||a.generic)}</div>${a.brand&&a.generic?`<div class="asset-sub">${esc(a.generic)}</div>`:""}${fWhy(a)}</td>
+      <td><div class="fbn">${esc(a.brand||a.generic)}${a.supp?" "+fSB(a):""}</div>${a.brand&&a.generic?`<div class="asset-sub">${esc(a.generic)}</div>`:""}${fWhy(a)}</td>
       <td style="max-width:180px">${esc(a.sponsor||"–")}</td>
       <td><div class="ind-c">${esc(a.indication||"–")}</div></td>
       <td><div class="ftags">${ctTag(a)}${modPill(a._mod,a._msub,"",a.mod_multi)}${desTags(a)}</div>${a.moa?`<div class="fmoa"><b>MoA</b><span>${esc(a.moa)}</span></div>`:""}</td>
@@ -5109,15 +5120,22 @@ function piFoot(p){
   const ls=(p.label&&p.label.url)?link(p.label.url):"";
   return `<p class="pi-note">${p.label&&p.label.rev?`라벨 개정 ${esc(p.label.rev)} · `:""}현재 게시된 미국 처방정보(PI)를 한국어로 요약한 것으로, 수치는 원문 표 기준입니다. ${ls?`원문: ${ls}. `:""}진료·투약 판단에는 원문을 확인하세요.</p>`;
 }
+const fSB=a=>a._kind==="L"?'<span class="sbadge lab">라벨 변경</span>':'<span class="sbadge">적응증 추가</span>';
+function fSuppBox(a){
+  if(a.supp){const par=a.parent&&FDA.find(x=>x.id===a.parent);
+    return `<div class="tsec"><div class="label">${a._kind==="L"?"라벨 변경 승인":"적응증 추가 승인"} <span class="sbadge">${esc(a.type||"")}</span></div><div class="tsum">${a.hl?esc(a.hl)+"<br>":""}<span class="hint">${a.appl?`${esc(a.appl)} 보완 ${esc(a.subno||"")}`:""}${a.first?` · 최초 승인 ${esc(a.first)}`:""}</span></div>${par?`<button type="button" class="fapp" data-fda="${esc(par.id)}"><span><b>최초 승인 보기</b> <span class="hint">${esc(par.brand||par.generic)}</span></span><span class="hint"><span class="num">${esc(par.date)}</span> ${esc(par.center||"")} ${esc(par.type||"")}</span></button>`:""}${a.label?`<a class="btn sm" href="${esc(a.label)}" target="_blank" rel="noopener noreferrer" style="justify-self:start">당시 라벨</a>`:""}</div>`}
+  const ch=FDA.filter(x=>x.supp&&x.parent===a.id).sort((p,q)=>String(q.date).localeCompare(p.date));if(!ch.length)return"";
+  return `<div class="fsec"><div class="label">적응증 추가 이력 <span class="sbadge">${ch.length}건</span></div>${ch.map(x=>`<button type="button" class="fapp" data-fda="${esc(x.id)}"><span><b class="num">${esc(x.date)}</b> <span class="hint">${esc(x.type||"")}${x.trial?" · "+esc(x.trial):""}</span></span><span>${esc(x.indication||"")}</span></button>`).join("")}</div>`;
+}
 function paneOv(a){
-  const p=FDAPI[a.id]||{},ls=fDeals(a),org=a.origin&&a.origin!=="불명"?a.origin:"미확인";
+  const p=FDAPI[a.id]||(a.parent&&FDAPI[a.parent])||{},ls=fDeals(a),org=a.origin&&a.origin!=="불명"?a.origin:"미확인";
   const moa=a.moa||p.moa_s;
   return `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm sstar" id="fsStar" data-id="${esc(a.id)}" type="button">${FCOMPS.has(a.id)?"★ 비교 승인에서 빼기":"☆ 비교 승인에 담기"}</button>${a.src?`<a class="btn sm nw-go" href="${esc(a.src)}" target="_blank" rel="noopener noreferrer">승인 원문</a>`:""}</div>
    <div class="terms"><div><span class="label">승인일</span><span class="v dt">${esc(a.date)}</span></div><div><span class="label">승인 구분</span><span class="v sm">${esc(a.center||"–")}${a.type?` · ${esc(a.type)}`:""}</span></div><div><span class="label">모달리티</span><span class="v sm">${modTag(a._mod||modL1(a.modality),a._msub)}</span></div><div><span class="label">확보 경로</span><span class="v sm">${esc(org)}</span></div></div>
-   ${moa||p.moa_l?`<div class="mcard"><span class="label">작용기전 (MoA)</span><div class="mt">${esc(moa||"")}</div>${p.moa_l?`<div class="md">${esc(p.moa_l)}</div>`:""}</div>`:""}
+   ${fSuppBox(a)}${moa||p.moa_l?`<div class="mcard"><span class="label">작용기전 (MoA)</span><div class="mt">${esc(moa||"")}</div>${p.moa_l?`<div class="md">${esc(p.moa_l)}</div>`:""}</div>`:""}
    ${chemCard(a)}
-   <div class="tsec"><div class="label">적응증</div><div class="tsum">${esc(a.indication||"–")}</div></div>
-   ${p.basis?`<div class="tsec"><div class="label">승인 근거</div><div class="tsum">${esc(p.basis)}</div>${(p.trials||[]).length?`<button type="button" class="btn sm ptabgo" data-go="tr" style="justify-self:start">임상 결과 자세히 ›</button>`:""}</div>`:""}
+   <div class="tsec"><div class="label">${a.supp?(a._kind==="L"?"변경 내용":"추가된 적응증"):"적응증"}</div><div class="tsum">${esc(a.indication||"–")}</div></div>
+   ${p.basis&&!a.supp?`<div class="tsec"><div class="label">승인 근거</div><div class="tsum">${esc(p.basis)}</div>${(p.trials||[]).length?`<button type="button" class="btn sm ptabgo" data-go="tr" style="justify-self:start">임상 결과 자세히 ›</button>`:""}</div>`:""}
    <div class="tsec"><div class="label">신속 심사, 지정</div><div class="ftags">${desTags(a)||'<span class="hint">확인된 지정 없음</span>'}</div></div>
    <div class="fsec"><div class="label">연결된 기술거래 <span class="tag fda">${ls.length}건</span></div>${ls.length?ls.map(({l,d})=>{const m=fdaMonths(a,d);
      return `<button type="button" class="fdeal" data-deal="${esc(d.id)}"><span><b>${esc(NM(d,"lr"))} → ${esc(NM(d,"le"))}</b></span>
@@ -5659,7 +5677,7 @@ useHistory=true;
     setRuns(runs);
     fetch("data/candidates.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>j&&drawNews(j.items||[],runs)).catch(()=>{});
     setData(d.deals||[]);
-    try{if(fRes&&fRes.ok)setFda((await fRes.json()).items||[]);else fdaFailed("FDA 승인 데이터를 불러오지 못했습니다 ("+(fRes?fRes.status:"네트워크")+").")}catch(e){fdaFailed("FDA 승인 데이터를 읽지 못했습니다: "+(e&&e.message||e))}
+    try{if(fRes&&fRes.ok){const fi=(await fRes.json()).items||[];let si=[];try{const r=await fetch("data/fda_suppl.json");if(r.ok)si=(await r.json()).items||[]}catch(e){}setFda(fi.concat(si))}else fdaFailed("FDA 승인 데이터를 불러오지 못했습니다 ("+(fRes?fRes.status:"네트워크")+").")}catch(e){fdaFailed("FDA 승인 데이터를 읽지 못했습니다: "+(e&&e.message||e))}
     if(!navigator.onLine)$("stamp").insertAdjacentHTML("beforeend",'<span class="offline">오프라인 · 저장된 데이터</span>');
   }catch(e){loadFailed("거래 데이터를 불러오지 못했습니다. 인터넷에 연결한 뒤 앱을 다시 열어 주세요.")}
 })();
@@ -6339,7 +6357,7 @@ function bInv(m){const I=(typeof IVIEW!=="undefined"&&IVIEW)||[];const w=winF(m)
       {id:"iinv",t:"활발한 투자자(비상장 라운드)",s:share(S(I),w,a=>[...(a.lead||[]),...(a.investors||[])].map(invNm)),cnt:true,note:"참여 건수 기준(비율은 라운드 중 참여 비중)"},
       {id:"icty",t:"회사 국가",s:share(I,w,a=>a.country)}],
     cross:{rows:c,ta:taInv},yr:{t:"조달 유형 연도별 비중",Y:yrs(I,a=>a.type,["시리즈/비공개","IPO","후속공모","PIPE","유상증자"]),keys:["시리즈/비공개","IPO","후속공모","PIPE","유상증자","기타"]}}}
-function bFda(m){const F=(typeof FVIEW!=="undefined"&&FVIEW)||[];const w=winF(m);
+function bFda(m){const F=((typeof FVIEW!=="undefined"&&FVIEW)||[]).filter(a=>!a.supp);const w=winF(m);
   const c=F.filter(a=>w(a.date)==="c"),p=F.filter(a=>w(a.date)==="p");
   const has=(a,k)=>(a.designations||[]).includes(k),r=(a,k)=>pct(a.filter(x=>has(x,k)).length,a.length);
   const kn=a=>a.filter(x=>x.origin&&x.origin!=="불명"),ex=a=>pct(kn(a).filter(x=>x.origin==="기술도입"||x.origin==="인수").length,kn(a).length);
