@@ -11,6 +11,7 @@
 </style>
 </head><body>
 <title>신약 딜북</title>
+<meta name="claude:search" content="신약 기술거래, FDA 승인, 바이오 투자, 업계 뉴스와 이슈를 모아 검색하고 필터로 걸러 보는 딜북 앱. 남색 머리와 민트 강조의 카드 목록, 상세 시트, 통계 탭으로 구성됨. FDA 승인 탭은 신규 승인과 적응증 추가, 라벨 변경 승인을 함께 보여 줌. 라이선스 거래 데이터베이스, 딜 트래커와 비슷함.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5636,7 +5637,8 @@ drawChips();
     setData(out);
   },e=>loadFailed(`데이터를 불러오지 못했습니다 (${e.code}). 잠시 후 새로고침해 주세요.`));
   db.collection("runs").orderBy("run_at","desc").limit(12).onSnapshot(snap=>setRuns(snap.docs.map(d=>d.data())),()=>{});
-  db.collection("fda").onSnapshot(snap=>{const o=[];snap.docs.forEach(x=>{(x.data()?.items||[]).forEach(a=>o.push(a))});if(o.length)setFda(o);else fdaFailed("FDA 승인 데이터가 비어 있습니다 (문서 "+snap.docs.length+"개).")},e=>fdaFailed(`FDA 승인 데이터를 불러오지 못했습니다 (${e&&e.code||e}).`));
+  fetch("data/fda_suppl.json").then(r=>r.ok?r.json():{items:[]}).then(j=>{window.__FSUP=j.items||[];if(window.__FBASE)setFda(window.__FBASE.concat(window.__FSUP))}).catch(()=>{});
+  db.collection("fda").onSnapshot(snap=>{const o=[];snap.docs.forEach(x=>{(x.data()?.items||[]).forEach(a=>o.push(a))});if(o.length){window.__FBASE=o;setFda(o.concat(window.__FSUP||[]))}else fdaFailed("FDA 승인 데이터가 비어 있습니다 (문서 "+snap.docs.length+"개).")},e=>fdaFailed(`FDA 승인 데이터를 불러오지 못했습니다 (${e&&e.code||e}).`));
   db.collection("invest").onSnapshot(snap=>{const o=[];snap.docs.forEach(x=>{(x.data()?.items||[]).forEach(a=>o.push(a))});if(o.length)setInv(o);else invFailed("투자 사례 데이터가 비어 있습니다.")},e=>invFailed(`투자 사례를 불러오지 못했습니다 (${e&&e.code||e}).`));
   FDAPI_LOADER=async()=>{const s=await db.collection("fdapi").get();const o=[];s.docs.forEach(x=>{(x.data()?.items||[]).forEach(p=>o.push(p))});return o};
   setTimeout(()=>{if(!FDA.length&&!FDA_ERR)fdaFailed("FDA 승인 데이터 응답이 없습니다. 새로고침해 주세요.")},15000);
