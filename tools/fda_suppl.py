@@ -63,6 +63,9 @@ def apps_between(a, b):
 def letter_sentence(url):
     """승인 서신 PDF 에서 보완 내용 문장(provides for ...)을 뽑는다."""
     from pypdf import PdfReader
+    url = url.split(';')[0].split(',')[0].strip()
+    if not url.lower().endswith('.pdf'): url += 'ltr.pdf'
+    url = url.replace(' ', '%20')
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; bio-deals-dealbook/1.0)'})
     with urllib.request.urlopen(req, timeout=60) as r:
         pdf = PdfReader(io.BytesIO(r.read()))
@@ -149,6 +152,16 @@ def main():
                         'added': f'{today} 자동 수집'})
             by_id[sid] = rec
             n_new += 1
+    # 수동으로 먼저 넣은 행(id 끝 -m)은 openFDA 에 같은 신청, 같은 날 건이 들어오면 사람이 쓴 필드를 옮기고 지움
+    for mid in [k for k in by_id if k.endswith('-m')]:
+        m = by_id[mid]
+        twin = next((x for x in by_id.values() if not x['id'].endswith('-m') and x['date'] == m['date']
+                     and (x.get('appl') == m.get('appl') or norm(x.get('brand')) == norm(m.get('brand')))), None)
+        if twin:
+            for k in MANUAL | {'indication'}:
+                if m.get(k): twin[k] = m[k]
+            twin.pop('ind_todo', None)
+            del by_id[mid]
     lim = int(os.environ.get('SUPPL_LETTERS') or 200)
     todo = [i for i in sorted(by_id.values(), key=lambda r: r['date'], reverse=True)
             if i.get('letter') and 'ind_en' not in i and not i.get('indication')]
