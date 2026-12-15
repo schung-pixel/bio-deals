@@ -8,9 +8,10 @@ data/fda_suppl.json 에 쓴다. 앱은 fda.json(신규 승인)과 합쳐 승인 
   (기본: 이미 받은 파일이 있으면 최근 120일만 다시 확인).
 - CDER 소관(NDA, 치료용 BLA)만. CBER(백신, 세포, 유전자) 보완 승인은 openFDA 에 없음.
 - 사람이 채운 필드(indication, hl, trial, change, moa 등)는 다시 받아도 덮어쓰지 않음(MANUAL).
-- 적응증 문구는 openFDA 에 없어 비워 두고(ind_todo), Claude 작업이나 수동으로 채운다.
+- 적응증 문구는 openFDA 에 없어 승인 서신(PDF)의 "provides for ..." 문장을 ind_en 으로 뽑는다(한 번에 SUPPL_LETTERS 건,
+  기본 200). 한국어 indication 은 Claude 작업이나 수동으로 채운다(앱은 indication 이 없으면 ind_en 을 보여 줌).
 """
-import datetime as dt, json, os, re, sys, time, urllib.parse, urllib.request
+import datetime as dt, io, json, os, re, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -57,6 +58,20 @@ def apps_between(a, b):
         if not res or skip >= total or skip >= 25000: break
         time.sleep(0.4)
     return out
+
+
+def letter_sentence(url):
+    """승인 서신 PDF 에서 보완 내용 문장(provides for ...)을 뽑는다."""
+    from pypdf import PdfReader
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; bio-deals-dealbook/1.0)'})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        pdf = PdfReader(io.BytesIO(r.read()))
+    t = ' '.join((pg.extract_text() or '') for pg in pdf.pages[:3])
+    t = re.sub(r'\s+', ' ', t)
+    m = re.search(r'(?:supplemental|supplement)[^.]{0,200}?provides? for (.{20,900}?)(?<!\b[A-Z])(?<!\be\.g)(?<!\bi\.e)\.(?=\s+[A-Z(]|\s*$)', t, re.I)
+    if not m:
+        m = re.search(r'provides? for (.{20,900}?)\.(?=\s+[A-Z(])', t, re.I)
+    return m.group(1).strip()[:600] if m else ''
 
 
 def title(s):
@@ -134,6 +149,19 @@ def main():
                         'added': f'{today} 자동 수집'})
             by_id[sid] = rec
             n_new += 1
+    lim = int(os.environ.get('SUPPL_LETTERS') or 200)
+    todo = [i for i in sorted(by_id.values(), key=lambda r: r['date'], reverse=True)
+            if i.get('letter') and 'ind_en' not in i and not i.get('indication')]
+    n_l = 0
+    for i in todo[:lim]:
+        try:
+            i['ind_en'] = letter_sentence(i['letter'])
+        except Exception as e:
+            log('서신 실패', i['id'], e); i['ind_en'] = ''
+        n_l += 1
+        time.sleep(0.3)
+    log('서신 문장', n_l, '남은 건', max(0, len(todo) - lim),
+        '추출 성공', sum(1 for i in by_id.values() if i.get('ind_en')))
     items = sorted(by_id.values(), key=lambda r: (r['date'], r['id']), reverse=True)
     cls = {}
     for i in items: cls[i.get('cls', '')] = cls.get(i.get('cls', ''), 0) + 1
