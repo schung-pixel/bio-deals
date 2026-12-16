@@ -5738,8 +5738,8 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   }
   function stamp(){const u=$("updDate");if(!u)return;if(document.documentElement.dataset.page==="issue"){if(!u.dataset.deal)u.dataset.deal=u.textContent;if(NUPD)u.textContent=String(NUPD).slice(0,10)}else if(u.dataset.deal){u.textContent=u.dataset.deal;delete u.dataset.deal}}
   function setNews(items,upd){
-    const cut=new Date(Date.now()-62*864e5).toISOString().slice(0,10);
-    NEWS=(items||[]).filter(x=>x&&x.id&&x.title&&(!x.date||x.date>=cut)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    const cut=new Date(Date.now()-92*864e5).toISOString().slice(0,10),seen=new Set();
+    NEWS=(items||[]).filter(x=>x&&x.id&&x.title&&(!x.date||x.date>=cut)&&!seen.has(x.id)&&seen.add(x.id)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
     NUPD=upd||null;draw();stamp()}
   const viaFile=()=>fetch("data/news.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>setNews(j.items,j.updated)).catch(()=>{const sec=$("secIssue");if(sec&&!NEWS.length)sec.innerHTML=`<div class="nw-list"><div class="nw-empty">이슈를 불러오지 못했습니다. 인터넷에 연결한 뒤 다시 열어 주세요.</div></div>`});
   if(window.claude&&typeof claude.use==="function"){claude.use("db").then(db=>{if(!db)return viaFile();

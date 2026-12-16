@@ -14,10 +14,10 @@
 | 아티팩트 뉴스 데이터 | 아티팩트에 같이 올린 `data/feed.json` 파일(게시할 때의 스냅샷). ArtifactData collection `feed`, doc `current` 가 있으면 그쪽을 우선 읽음. feed.json 전체(약 470KB)는 저장 한도 262KB 를 넘어 실패하므로, 이슈 갱신 예약 작업이 매일 아침 최근 48시간 항목만 잘라(240KB 이하) 올림(12/5 프롬프트 반영) |
 | 매일 수집 스크립트 | `tools/daily_collect.py` (GitHub Actions) |
 | 승인 탭 적응증 추가 수집 | `tools/fda_suppl.py` (GitHub Actions `fda-suppl.yml`, 매일 06:30 KST, 최근 120일 다시 확인. 수동 실행 입력 `since`, `letters`). openFDA drugsfda 의 SUPPL + EFFICACY + AP(2015년 이후, CDER만) → `data/fda_suppl.json`. 승인 서신 PDF 의 "provides for ..." 문장을 `ind_en` 으로 뽑음(한 번에 `letters` 건, 기본 200). 사람이 쓴 필드(indication, hl, trial 등)는 덮어쓰지 않음. openFDA 반영 전에 손으로 넣는 행은 id 끝을 `-m` 으로 하면 같은 날 같은 약 건이 들어올 때 옮겨 붙이고 지움. 아티팩트는 게시할 때 같이 올린 `data/fda_suppl.json` 파일(스냅샷)을 읽어 DB `fda` 컬렉션(신규 승인, 연도별 문서)과 합침. 아티팩트가 public 이라 파일로 DB 에 쓰는 도구가 막혀 있어 이 방식을 씀. 아티팩트를 다시 게시할 때 이 파일도 함께 올려야 최신이 됨 |
-| 이슈 탭 매일 갱신 예약 작업 | trigger `trig_01LMuvsA678W6sYvwnMtMNd5`(12/5 bio-deals 기준으로 새로 만듦, 옛 `trig_01QYWjkd2Zakss3jZ42ykEU4` 는 삭제), 매일 05:47 KST, 프롬프트 사본 `deals_artifact/issue_task_prompt.md`. 12/5 이전 kosdaq-cases 에 쓰던 딜북 파일은 모두 이 저장소로 옮기고 그쪽에서는 삭제함. 12/1~12/3 실행은 아티팩트에만 쓰고 저장소 push 를 못 함(무인 실행의 저장소 연결 거절로 추정). 12/3 수동 동기화. 앱 news.json 이 아티팩트보다 뒤처지면 db news/current 를 data/news.json 으로 복사 |
+| 이슈 탭 매일 갱신 예약 작업 | trigger `trig_01LMuvsA678W6sYvwnMtMNd5`(12/5 bio-deals 기준으로 새로 만듦, 옛 `trig_01QYWjkd2Zakss3jZ42ykEU4` 는 삭제), 매일 05:47 KST, 프롬프트 사본 `deals_artifact/issue_task_prompt.md`. 12/5 이전 kosdaq-cases 에 쓰던 딜북 파일은 모두 이 저장소로 옮기고 그쪽에서는 삭제함. 12/1~12/3 실행은 아티팩트에만 쓰고 저장소 push 를 못 함(무인 실행의 저장소 연결 거절로 추정). 12/3 수동 동기화. 앱 news.json 이 아티팩트보다 뒤처지면 db news 컬렉션의 문서들을 합쳐 data/news.json 으로 만듦 |
 | 뉴스 주제 모델 분류 예약 작업 | trigger `trig_012GqoiyDMFNHigVTXajeUXx`(12/14 개인화 추가로 새로 만듦, 옛 `trig_014pCuzLdTW44LHEztrJrH6u` 는 꺼 둠, 새 스레드 방식 예약 작업은 프롬프트를 고칠 수 없어 새로 만들어야 함), 12/13 사용자 결정. 하루 3회(06:49, 11:49, 17:49 KST) 새 세션에서 feed.json 미분류 기사에 [주제 키, 관련도 0~3] 을 붙여 `data/news_tags.json` 과 아티팩트 DB `feed/tags` 에 씀. 프롬프트 사본 `deals_artifact/news_tag_task_prompt.md`. 앱은 이 태그가 있으면 사전보다 우선(`etc` 는 주제 없음), 관련도 2 이상이면 주제째 숨기지 않음. 12/14부터 하루 1회 `data/feedback.json`(앱 동기화 파일)과 아티팩트 DB `data/users/<uid>/newsfb` 의 `log` 로 관심사 프로필 `data/news_profile.md` 를 쓰고 tags 에 [주제, 관련도, 개인화 점수 0~100, 추천 이유] 를 붙임 |
 | GitHub 예약 실행 | 이 저장소에서 수 시간~하루씩 밀리거나 누락됨(12/3 확인). 외부 스케줄러(cron-job.org)로 workflow_dispatch 호출 설정 중 |
-| 아티팩트 이슈 데이터 | ArtifactData collection `news`, doc `current` (get 으로 version 확인 후 if_version 으로 set) |
+| 아티팩트 이슈 데이터 | ArtifactData collection `news`, 보름 단위 문서 `2026-12a`(1~15일), `2026-12b`(16일~말일). 90일 보관이 문서당 한도 262KB 를 넘어 12/17 나눔(`current` 는 폐지, 다시 쓰지 말 것). 화면은 컬렉션의 모든 문서를 합치고 id 중복을 거름. list 로 받아 `tools/news_split.py` 실행 후 출력된 set, delete 를 batch 로 씀. 앱(PWA)의 data/news.json 은 한 파일 그대로. 조사 기간은 직전 72시간, 보관은 90일(화면은 92일 넘으면 숨김) |
 
 ## 두 파일의 차이
 - 아티팩트 쪽은 머리말이 압축 스켈레톤이고, `claude.use("db")`(이슈와 별표), `claude.use("sample")`(AI 검색 버튼), `claude.use("user")` 를 씁니다. PWA 에는 AI 버튼이 나오지 않습니다.
@@ -41,7 +41,7 @@ Playwright `devices['iPhone 13']` 로 `http://localhost:8765/` 를 열어 확인
 2. `git add ... && git commit` → `(git pull -q --rebase || true) && git push -q` (매일 자동 수집 커밋과 겹치면 rebase 로 풀림. sw.js 충돌이면 새 VERSION 을 남김)
 3. 아티팩트: Artifact publish, `file_path` = `deals_artifact/dealbook.html`, `url` = 위 주소. 승인 분류기 때문에 첫 호출이 거절되면 같은 호출을 한 번 더 보내면 됩니다. icon 은 넘기지 않습니다.
 4. 아티팩트 원본을 고쳤으면 `deals_artifact/dealbook.html` 도 커밋해 둡니다.
-5. news.json 을 고쳤으면 ArtifactData `news/current` 도 같은 파일로 set 합니다.
+5. news.json 을 고쳤으면 `tools/news_split.py` 로 나눠 ArtifactData `news` 컬렉션에도 반영합니다.
 
 ## 지금까지 정한 것 (바꾸지 말 것)
 - 색: 남색 앱바 `--appbar:#1E2A78`(다크 `#141B4A`), 민트 강조 `#3CC5A0`/`#9EF0D6`. 리퀴드 글래스 없음. 앱 아이콘은 흰 바탕, 남색 BIO, 민트 점.

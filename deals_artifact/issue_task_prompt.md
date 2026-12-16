@@ -8,7 +8,7 @@ NH투자증권 IB 바이오헬스케어 담당자(약학 박사)입니다. 기�
 - add_repo 가 거절되면 같은 호출을 한 번 더 보냅니다. 그래도 거절되면 저장소 없이 계속하되, 읽을 파일은 공개 주소(https://raw.githubusercontent.com/schung-pixel/bio-deals/main/data/파일명)에서 WebFetch 로 받고, 6단계의 앱 반영은 건너뛰고 아티팩트 반영만 합니다. 이 경우 7단계 보고 첫머리에 "앱 저장소 반영 실패: 저장소 연결 거절"을 반드시 적습니다.
 - 읽을 파일: data/news.json(현재 이슈 목록), data/candidates.json(매일 자동 수집된 기사 후보), data/deals.json(딜북 거래, 관련 거래 연결용).
 
-## 2. 조사(대상: 직전 48시간, 월요일 실행이면 직전 72시간)
+## 2. 조사(대상: 요일과 관계없이 직전 72시간)
 - 먼저 현재 날짜(Asia/Seoul)를 확인합니다.
 - WebSearch는 최대 12회, 기사 본문 확인 WebFetch는 필요한 만큼만 씁니다. candidates.json 의 기사도 후보로 봅니다.
 - 찾을 것
@@ -20,6 +20,7 @@ NH투자증권 IB 바이오헬스케어 담당자(약학 박사)입니다. 기�
 ## 3. 선별
 - 하루 3~8건을 새로 추가합니다. 중요한 소식이 적은 날은 그만큼만 추가하고, 없으면 0건도 괜찮습니다.
 - 선별 기준(높을수록 우선): 3상이나 허가 직결 결과, 퍼스트인클래스나 새 모달리티의 첫 인체 데이터, 대형 제약사 관련, 여러 매체가 다룬 건, 주가가 크게 움직인 건, 국내 기업 관련 건.
+- 직전 48시간보다 오래된 소식은, 전날까지의 실행에서 빠진 중요한 건이 있는지 확인해 넣습니다. 하루 최대 8건은 그대로입니다.
 - 중복 금지: 기존 news.json 에 같은 사건(같은 회사와 같은 약물, 같은 발표)이 있으면 새로 넣지 않습니다. 같은 사건에 새 진전이 있으면 기존 항목을 고칩니다(날짜는 새 진전일로).
 
 ## 4. 항목 형식(news.json items 배열의 원소)
@@ -40,14 +41,19 @@ NH투자증권 IB 바이오헬스케어 담당자(약학 박사)입니다. 기�
 
 ## 5. 핫 이슈 다시 매기기와 정리
 - 최근 7일 안의 항목 중 가장 중요한 5건에 hot 1~5를 매기고, 나머지 항목의 hot 은 null 로 바꿉니다.
-- 발표일이 60일보다 오래된 항목은 지웁니다. items 는 날짜 내림차순으로 정렬합니다.
+- 발표일이 90일보다 오래된 항목은 지웁니다. items 는 날짜 내림차순으로 정렬합니다.
 - updated 는 오늘 날짜(YYYY-MM-DD, Asia/Seoul)로 씁니다.
 - 결과를 data/news.json 에 {"updated":"...","items":[...]} 형태로 저장합니다(공백 없는 압축 JSON, ensure_ascii=False). python 으로 JSON이 올바른지, 필수 필드(id, date, cat, title, why, figs, points, next)가 모두 있고 url 과 news_url 중 하나 이상이 있는지, id 중복이 없는지 확인합니다.
 
 ## 6. 반영
 - 앱(PWA): data/news.json 만 git add 하여 "딜북 이슈 갱신 YYYY-MM-DD (신규 N건)" 으로 커밋하고 `(git pull -q --rebase || true) && git push -q` 로 푸시합니다. 푸시가 거절되면 한 번 더 pull --rebase 후 재시도합니다. 다른 파일은 고치지 않습니다. 푸시가 끝내 실패하면 7단계 보고 첫머리에 "앱 저장소 반영 실패"와 이유를 반드시 적습니다.
-- 아티팩트: ToolSearch로 ArtifactData 를 불러옵니다. url "https://claude.ai/artifact/K7Svxrqbpm3rsr7wvSDYgb", collection "news", doc_id "current" 를 get 으로 읽어 version 을 확인하고, action "set" 으로 file_path 에 방금 저장한 news.json 을 넣고 if_version 을 붙여 씁니다. 버전 충돌이면 다시 읽고 한 번 더 씁니다. 다른 컬렉션은 건드리지 않습니다(아래 feed 제외).
-- 아티팩트 뉴스 탭(feed): data/feed.json 전체(약 470KB)는 ArtifactData 저장 한도(262KB)를 넘으므로 그대로 올리지 않습니다. 아래 python 으로 최근 48시간 항목만 남긴 /tmp/feed_artifact.json 을 만들고(trend, sources, updated 는 그대로, 240KB 를 넘으면 최신순으로 더 자름), 그 파일을 collection "feed", doc_id "current" 에 news 와 같은 방법(get 으로 version 확인, set, if_version)으로 씁니다. 저장소 없이 진행했거나 feed.json 이 없으면 이 단계는 생략합니다. 크기 때문에 거절되면 같은 코드의 LIMIT 를 150000 으로 낮춰 한 번만 다시 시도하고, 그래도 실패하면 보고에 적고 넘어갑니다.
+- 아티팩트: 문서 하나의 저장 한도(262KB) 때문에 이슈는 collection "news" 에 보름 단위 문서(2026-12a 는 1~15일, 2026-12b 는 16일~말일)로 나눠 저장합니다. 화면은 이 컬렉션의 문서를 모두 합쳐 읽습니다. 문서 "current" 는 더 이상 쓰지 않습니다.
+  1) ToolSearch로 ArtifactData 를 불러와 url "https://claude.ai/artifact/K7Svxrqbpm3rsr7wvSDYgb", action "list", collection "news", out_dir "/tmp/issue_db" 로 받습니다. 결과에 나온 문서별 version 을 적어 둡니다.
+  2) `python3 /home/claude/bio-deals/tools/news_split.py /tmp/issue_db/news /tmp/issue_split` 를 실행합니다. 바뀐 문서(set), 그대로인 문서(keep), 지울 문서(delete)가 출력됩니다.
+  3) action "batch" 한 번에 set 문서(doc_id 는 문서 이름, file_path 는 출력된 경로)와 delete 문서를 모두 넣어 씁니다. 이미 있는 문서에는 1)의 version 을 if_version 으로 붙이고, 새 문서에는 붙이지 않습니다. 버전 충돌이면 1)부터 한 번 더 합니다.
+  4) 저장소 없이 진행했으면 https://raw.githubusercontent.com/schung-pixel/bio-deals/main/tools/news_split.py 와 같은 규칙(날짜 1~15일은 a, 16일 이후는 b, {"updated","items"} 형식)으로 직접 나눠 씁니다.
+  다른 컬렉션은 건드리지 않습니다(아래 feed 제외).
+- 아티팩트 뉴스 탭(feed): data/feed.json 전체(약 470KB)는 ArtifactData 저장 한도(262KB)를 넘으므로 그대로 올리지 않습니다. 아래 python 으로 최근 48시간 항목만 남긴 /tmp/feed_artifact.json 을 만들고(trend, sources, updated 는 그대로, 240KB 를 넘으면 최신순으로 더 자름), 그 파일을 collection "feed", doc_id "current" 에 get 으로 version 을 확인한 뒤 action "set", file_path, if_version 으로 씁니다. 저장소 없이 진행했거나 feed.json 이 없으면 이 단계는 생략합니다. 크기 때문에 거절되면 같은 코드의 LIMIT 를 150000 으로 낮춰 한 번만 다시 시도하고, 그래도 실패하면 보고에 적고 넘어갑니다.
 ```
 python3 - <<'EOF'
 import json
