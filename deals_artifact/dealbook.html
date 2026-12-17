@@ -6032,7 +6032,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
           (op?(DESK()?`<div class="ntr-sub">${g.xs.map(x=>DESK()?`<button type="button" data-tsel="${E(x.id)}"><em>${E(x.src)}</em>${E(x.title)}<span class="ns-tm">${E(rel(x.t))}</span></button>`:`<a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" data-tgo="${E(x.id)}"><em>${E(x.src)}</em>${E(x.title)}<span class="ns-tm">${E(rel(x.t))}</span></a>`).join("")}</div>`:view(g)):"")+`</div>`}).join("")+(gs.length>4?`<button type="button" class="ntr-f" id="ntrAll" aria-expanded="${TALL}">${TALL?"접기 ▴":`전체 ${gs.length}건 펼치기 ▾`}</button>`:"")+`</section>`}
   function bindTrend(sec){
     const all=sec.querySelector("#ntrAll");if(all)all.onclick=()=>{const was=TALL;TALL=!TALL;draw();if(was){const s=document.querySelector(".ntr");if(s&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:"start"})}};
-    sec.querySelectorAll(".ntr-r").forEach(el=>{const tog=()=>{TOPEN=TOPEN===el.dataset.tk?null:el.dataset.tk;TSRC=null;TIDX=0;draw()};
+    sec.querySelectorAll(".ntr-r").forEach(el=>{const tog=()=>{const tk=el.dataset.tk,y0=el.getBoundingClientRect().top;TOPEN=TOPEN===tk?null:tk;TSRC=null;TIDX=0;draw();const n=sec.querySelector(`.ntr-r[data-tk="${CSS.escape(tk)}"]`);if(n){const dy=n.getBoundingClientRect().top-y0;if(Math.abs(dy)>.5)scrollTo({top:scrollY+dy,behavior:"instant"})}};
       el.onclick=e=>{if(e.target.closest("[data-tgo],[data-tsel],.ntr-v"))return;tog()};
       el.onkeydown=e=>{if(e.target!==el)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}}});
     sec.querySelectorAll("[data-tsrc]").forEach(b=>b.onclick=()=>{TSRC=b.dataset.tsrc;TIDX=0;draw()});
@@ -6049,7 +6049,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     
     sec.querySelectorAll(".ns-row[data-nid]").forEach(el=>{
       const id=el.dataset.nid;
-      const tog=()=>{if(DESK()){pick(id,true);return}OPEN=OPEN===id?null:id;draw();const n=sec.querySelector(`.ns-row[data-nid="${CSS.escape(id)}"]`);if(n&&OPEN){n.focus({preventScroll:true});const r=n.getBoundingClientRect();if(r.bottom>innerHeight-70)n.scrollIntoView({block:"nearest",behavior:"smooth"})}};
+      const tog=()=>{if(DESK()){pick(id,true);return}const y0=el.getBoundingClientRect().top;OPEN=OPEN===id?null:id;draw();const n=sec.querySelector(`.ns-row[data-nid="${CSS.escape(id)}"]`);if(n){const dy=n.getBoundingClientRect().top-y0;if(Math.abs(dy)>.5)scrollTo({top:scrollY+dy,behavior:"instant"});if(OPEN)n.focus({preventScroll:true})}};
       el.onclick=e=>{if(e.target.closest("[data-go],[data-star],[data-fb]"))return;tog()};
       el.querySelectorAll("[data-fb]").forEach(b=>b.onclick=e=>{e.stopPropagation();vote(id,+b.dataset.fb)});
       el.onkeydown=e=>{if(e.target!==el)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}};
