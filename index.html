@@ -5285,7 +5285,7 @@ function drawChem(root){[...(root||document).querySelectorAll(".chemsvg[data-smi
 const NA_U=`<span class="v na nd">비공개</span>`,NA_Q=`<span class="v na nq">미확인</span>`;
 const NA=v=>{const s=v==null?"":String(v).trim();if(!s||/^(미상|확인 중|미확인|unknown|n\/?a|none|-|–)$/i.test(s))return NA_Q;if(/^(비공개|undisclosed|not disclosed)$/i.test(s)||/^\S*\s*\((undisclosed|비공개)\)$/i.test(s))return NA_U;return `<span class="v sm">${esc(s)}</span>`};
 const TB={hr:"Royalty 등 포함이라 통계 제외",mo:"마일스톤만, 선급 비공개",amb:"원문상 구성 불명확",opt:"옵션 행사료만"};
-const TB_NOTE=d=>(d.total_basis||d.total_headline!=null||d.stat_ex)?`<span class="hint tbn">${[d.total_headline!=null?`헤드라인 $${fmt(d.total_headline)}M`+(d.total_basis?"":"(Royalty 추정 포함)"):"",TB[d.total_basis]||"",d.stat_ex?"국내 기술수출 예외 수록, 통계 제외":""].filter(Boolean).join(", ")}</span>`:"";
+const TB_NOTE=d=>(d.total_basis||d.total_headline!=null||d.stat_ex||d.fx_conv)?`<span class="hint tbn">${[d.total_headline!=null?`헤드라인 $${fmt(d.total_headline)}M`+(d.total_basis?"":"(Royalty 추정 포함)"):"",TB[d.total_basis]||"",d.fx_conv?"환산값(계약일 환율)":"",d.stat_ex?"국내 기술수출 예외 수록, 통계 제외":""].filter(Boolean).join(", ")}</span>`:"";
 function openSheet(d){
   lastFocus=document.activeElement;
   const kv=[["기술수출(라이선서)",`${esc(NM(d,"lr"))} <span class="hint">(${esc(d.lr_country||"국가 미확인")})</span>`],["기술도입(라이선시)",`${esc(NM(d,"le"))} <span class="hint">(${esc(d.le_country||"국가 미확인")}, ${esc(d.le_type||"유형 미확인")})</span>`],
