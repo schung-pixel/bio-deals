@@ -1592,6 +1592,11 @@ html.st-deals :is(.lsplit,.ledger,.comps,.newsband)[data-pg=deals],html.st-inv :
 .stx-per button{appearance:none;font:inherit;font-size:12.5px;padding:6px 12px;min-height:32px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface);cursor:pointer}
 .stx-per button[aria-pressed=true]{background:var(--appbar,#1E2A78);color:#fff;border-color:transparent;font-weight:700}
 .stx-per em{font-style:normal;font-size:11.5px;color:var(--faint);margin-left:auto}
+.stx-yr{position:relative;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;padding:6px 12px;min-height:32px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface);cursor:pointer}
+.stx-yr[aria-pressed=true]{background:var(--appbar,#1E2A78);color:#fff;border-color:transparent;font-weight:700}
+.stx-yr svg{width:10px;height:10px;flex:none}
+.stx-yr select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;appearance:none;border:0}
+.stx-yr:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .stx-kpi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .stx-kpi>div{padding:11px 13px;display:grid;gap:2px;align-content:start;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .stx-kpi>div:nth-child(2n){border-right:0}.stx-kpi>div:nth-child(n+3){border-bottom:0}
@@ -6291,15 +6296,22 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
 /* 거래, 투자, 승인 탭 목록/통계 분리(시안 A, 12/13): 위쪽 밑줄 탭, 통계는 최근 기간 대 직전 기간 점유율 변화 */
 (function(){
 const TABS={deals:{car:"kcar",title:"거래"},inv:{car:"ikcar",title:"투자"},fda:{car:"fkcar",title:"승인"}};
-const VW={deals:"list",inv:"list",fda:"list"},PER={deals:12,inv:12,fda:12},ALT={};
+/* 기간: 12, 36, 0(전체) 또는 연도(2026). 연도는 그 해 1월~마지막 완결 달 대 직전 해 같은 기간(12/17 A안). 1월에는 당해 완결 달이 없어 전년을 기본으로 */
+const isY=m=>m>=1900,Y0=(()=>{const t=new Date();return t.getMonth()?t.getFullYear():t.getFullYear()-1})(),YMIN={deals:2021,inv:2021,fda:2015};
+const VW={deals:"list",inv:"list",fda:"list"},PER={deals:Y0,inv:Y0,fda:Y0},LY={deals:Y0,inv:Y0,fda:Y0},ALT={};
+const wide=m=>isY(m)?m:Math.max(0|m,36);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MS=k=>(typeof MOD_SHORT!=="undefined"&&MOD_SHORT[k])||k;
 const MKO={"Small Molecule":"저분자","Antibody":"항체","Multispecific":"다중항체","Discovery/AI":"AI 플랫폼","Protein":"단백질","RNA":"RNA","Gene Therapy":"유전자 치료","Cell Therapy":"세포 치료","Peptide":"펩타이드","Delivery Platform":"전달 플랫폼","Protein Degrader":"분해제","Radiopharma":"방사성","ADC":"ADC","Vaccine":"백신","Gene Editing":"유전자 편집"};
 const pad=n=>String(n).padStart(2,"0");
-function bounds(m){const t=new Date(),e=new Date(t.getFullYear(),t.getMonth(),1);const s=new Date(e);s.setMonth(s.getMonth()-m);const p=new Date(s);p.setMonth(p.getMonth()-m);
+function bounds(m){const t=new Date(),e=new Date(t.getFullYear(),t.getMonth(),1);
+  if(isY(m)){const s=new Date(m,0,1),ee=new Date(Math.min(+new Date(m+1,0,1),+e)),n=Math.max(1,(ee.getFullYear()-m)*12+ee.getMonth()),p=new Date(m-1,0,1),pe=new Date(m-1,n,1),last=new Date(ee);last.setMonth(last.getMonth()-1);
+    const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-01`,lb=d=>`${String(d.getFullYear()).slice(2)}.${pad(d.getMonth()+1)}`;
+    return{e:iso(ee),s:iso(s),p:iso(p),pe:iso(pe),lab:`${lb(s)}~${lb(last)}`,prev:`${m-1}년 같은 기간`}}
+  const s=new Date(e);s.setMonth(s.getMonth()-m);const p=new Date(s);p.setMonth(p.getMonth()-m);
   const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-01`;const lab=d=>`${String(d.getFullYear()).slice(2)}.${pad(d.getMonth()+1)}`;const last=new Date(e);last.setMonth(last.getMonth()-1);
-  return{e:iso(e),s:iso(s),p:iso(p),lab:`${lab(s)}~${lab(last)}`}}
-function winF(m){if(!m)return d=>d?"c":null;const b=bounds(m);return d=>!d?null:(d>=b.e?null:d>=b.s?"c":d>=b.p?"p":null)}
+  return{e:iso(e),s:iso(s),p:iso(p),pe:iso(s),lab:`${lab(s)}~${lab(last)}`,prev:"직전 같은 기간"}}
+function winF(m){if(!m)return d=>d?"c":null;const b=bounds(m);return d=>!d?null:(d>=b.e?null:d>=b.s?"c":(d>=b.p&&d<b.pe)?"p":null)}
 const pct=(a,b)=>b?100*a/b:0;
 const med=a=>{a=a.filter(x=>x!=null&&!isNaN(x)).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
 const fm=v=>v==null?"–":v>=1000?"$"+(v/1000).toFixed(1)+"B":"$"+Math.round(v)+"M";
@@ -6318,7 +6330,7 @@ function yrs(arr,keyF,keys){const Y={};arr.forEach(x=>{const y=String(x.date||""
 function bDeals(m){const L=(typeof LVIEW!=="undefined"&&LVIEW)||[];const w=winF(m);
   const c=L.filter(d=>w(d.date)==="c"),p=L.filter(d=>w(d.date)==="p"),A=a=>a.filter(d=>d.platform==="N");
   const cn=a=>pct(a.filter(d=>d.lr_region==="중국").length,a.length);
-  const tw=winF(Math.max(m||0,36));const tg=share(L,d=>tw(d)==="c"?"c":null,d=>normT(d.target));
+  const tw=winF(wide(m));const tg=share(L,d=>tw(d)==="c"?"c":null,d=>normT(d.target));
   const k=[[`${lab(m)} 라이선스 거래`,`${c.length}건`,m?`직전 ${p.length}건`+(p.length?`, ${c.length>=p.length?"▲":"▼"}${Math.abs(pct(c.length-p.length,p.length)).toFixed(0)}%`:""):"2021년 이후"],
     ["Upfront 중앙값",fm(med(A(c).map(d=>d.upfront))),(m?`직전 ${fm(med(A(p).map(d=>d.upfront)))}, `:"")+`개별 자산 n=${A(c).filter(d=>d.upfront!=null).length}`,"g"],
     ["Total 중앙값",fm(med(A(c).map(d=>d.total))),(m?`직전 ${fm(med(A(p).map(d=>d.total)))}, `:"")+`n=${A(c).filter(d=>d.total!=null).length}`],
@@ -6331,7 +6343,7 @@ function bDeals(m){const L=(typeof LVIEW!=="undefined"&&LVIEW)||[];const w=winF(
       {id:"dreg",t:"원천 지역",s:share(L,w,d=>d.lr_region)},
       {id:"dle",t:"도입사 유형",s:share(L,w,d=>d.le_type)},
       {id:"dtyp",t:"계약 형태",s:share(L,w,d=>d.deal_type&&d.deal_type.length<=26?d.deal_type:"기타")}],
-    tags:{t:`다빈도 타겟(${lab(Math.max(m||0,36))})`,s:tg,note:"이중 표적은 각각 셈. 표기 정리 전이라 일부 누락 가능"},
+    tags:{t:`다빈도 타겟(${lab(wide(m))})`,s:tg,note:"이중 표적은 각각 셈. 표기 정리 전이라 일부 누락 가능"},
     cross:{rows:c,ta:taDeal},yr:{t:"원천 지역 연도별 비중",Y:yrs(L,d=>d.lr_region,["중국","미국","유럽","한국","일본"]),keys:["중국","미국","유럽","한국","일본","기타"]}}}
 function bInv(m){const I=(typeof IVIEW!=="undefined"&&IVIEW)||[];const w=winF(m);
   const c=I.filter(a=>w(a.date)==="c"),p=I.filter(a=>w(a.date)==="p"),S=a=>a.filter(x=>x.type==="시리즈/비공개");
@@ -6363,7 +6375,7 @@ function bFda(m){const F=((typeof FVIEW!=="undefined"&&FVIEW)||[]).filter(a=>!a.
       {id:"forg",t:"자산 원천",s:share(F,w,a=>a.origin&&a.origin!=="불명"?a.origin:null),note:"원천 불명 제외"}],
     cross:{rows:c,ta:taFda},yr:{t:"모달리티 연도별 구성",Y:yrs(F.filter(a=>a.date>="2016"),a=>MS(a.modality),["Small Molecule","Antibody","Protein","Gene Therapy","RNA","Peptide"]),keys:["Small Molecule","Antibody","Protein","Gene Therapy","RNA","Peptide","기타"]}}}
 const dpS=v=>`${v>=0?"+":"-"}${Math.abs(v).toFixed(1)}%p`;
-function lab(m){return m===12?"최근 12개월":m===36?"최근 3년":m?`최근 ${m}개월`:"전체"}
+function lab(m){return isY(m)?`${m}년`:m===12?"최근 12개월":m===36?"최근 3년":m?`최근 ${m}개월`:"전체"}
 
 /* ---------- 그리기 ---------- */
 const PAL=["var(--c1)","var(--c3)","var(--eosin)","#E0A23A","#7B5CC4","#8A94A6","var(--line)"];
@@ -6402,10 +6414,11 @@ function krCards(tab){try{
 function draw(tab){const host=document.getElementById("stx-"+tab);if(!host||VW[tab]!=="stats")return;
   const m=PER[tab];let D;try{D=tab==="deals"?bDeals(m):tab==="inv"?bInv(m):bFda(m)}catch(e){host.querySelector(".stx-body").innerHTML=`<p class="nt">통계를 만들지 못했습니다.</p>`;return}
   const b=m?bounds(m):null;
-  host.querySelector(".stx-per").innerHTML=[12,36,0].map(v=>`<button type="button" data-per="${v}" aria-pressed="${v===m}">${lab(v)}</button>`).join("");
+  const yo=[];for(let y=new Date().getFullYear();y>=YMIN[tab];y--)if(y<=Y0||new Date().getMonth())yo.push(y);
+  host.querySelector(".stx-per").innerHTML=`<label class="stx-yr" aria-pressed="${isY(m)}"><span>${LY[tab]}년</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><select data-yr aria-label="연도 선택">${isY(m)?"":`<option value="" selected disabled>연도 선택</option>`}${yo.map(y=>`<option value="${y}"${isY(m)&&y===m?" selected":""}>${y}년</option>`).join("")}</select></label>`+[12,36,0].map(v=>`<button type="button" data-per="${v}" aria-pressed="${v===m}">${lab(v)}</button>`).join("");
   if(!D.n){host.querySelector(".stx-body").innerHTML=`<p class="stx-empty">${esc(D.empty)}</p>`;return}
   let h=`<div class="stx-kpi">${D.kpi.map(k=>`<div><span class="l">${esc(k[0])}</span><span class="v${k[3]==="g"?" g":""}">${esc(k[1])}</span><span class="s">${esc(k[2]).replace(/(▲\d+%|\+[\d.]+%p)/g,'<span class="up">$1</span>').replace(/(▼\d+%|-[\d.]+%p)/g,m=>`<span class="dn">${m.replace("-","−")}</span>`)}</span></div>`).join("")}</div>
-  <p class="stx-cum">${m?`기준: ${lab(m)}(${b.lab}) 대 직전 같은 기간, 증감은 %p · `:""}${esc(D.cum)}</p>`;
+  <p class="stx-cum">${m?`기준: ${lab(m)}(${b.lab}) 대 ${b.prev}, 증감은 %p · `:""}${esc(D.cum)}</p>`;
   D.blocks.forEach(x=>{h+=rank(tab,x,m)});if(D.tags)h+=tags(D.tags);h+=heat(D.cross,m);h+=stack(D.yr);h+=krCards(tab);
   host.querySelector(".stx-body").innerHTML=h;}
 function redrawOld(tab){try{if(tab==="deals"){drawYears();drawBench()}else if(tab==="inv"){iDrawYears&&iDrawYears()}else{typeof fDrawKpi==="function"&&fDrawKpi()}}catch(e){}}
@@ -6424,6 +6437,7 @@ for(const tab in TABS){const car=document.getElementById(TABS[tab].car);if(!car)
   st.innerHTML=`<div class="stx-per"></div><div class="stx-body"></div><div class="stx-old"></div>`;
   car.parentNode.insertBefore(st,car);
   const old=st.querySelector(".stx-old");car.querySelectorAll(".kslide:not(:first-child) .panel").forEach(p=>{p.classList.add("stx-card");old.appendChild(p)});
+  st.addEventListener("change",e=>{const s=e.target.closest("select[data-yr]");if(s&&s.value){PER[tab]=LY[tab]=+s.value;draw(tab)}});
   st.addEventListener("click",e=>{const p=e.target.closest("[data-per]");if(p){PER[tab]=+p.dataset.per;draw(tab);return}
     const a=e.target.closest("[data-alt]");if(a){ALT[a.dataset.alt]=a.dataset.v==="1";draw(tab);return}
     const mo=e.target.closest("[data-more]");if(mo){ALT[mo.dataset.more]=!ALT[mo.dataset.more];draw(tab)}})}
