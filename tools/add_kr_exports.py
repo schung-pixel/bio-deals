@@ -52,8 +52,8 @@ def main(paths):
             if not r.get("date") or not r.get("lr_ko"):
                 continue
             dt = datetime.date.fromisoformat(r["date"][:10])
-            dup = False
-            for x in D:
+            dup = False if not r.get("force") else None
+            for x in (D if dup is False else []):
                 if x.get("lr_region") != "한국":
                     continue
                 try:
@@ -92,7 +92,7 @@ def main(paths):
                 "territory": r.get("territory"), "upfront": r.get("upfront"), "total": total,
                 "royalty": r.get("royalty"), "src1": r["src1"], "src2": r.get("src2"),
                 "kw": " ".join(filter(None, [r["lr_ko"], r.get("le_ko"), r["licensor"], r["licensee"]])),
-                "notes": " ".join(note),
+                "notes": ". ".join(note),
                 "qa": "출처 확인(국내 기술수출 소급)" if r.get("verified") == "read" else "검색 결과 요약 기준, 원문 미열람",
             }
             if r.get("total_krw") and total is None:
