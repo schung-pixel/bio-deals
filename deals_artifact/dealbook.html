@@ -2080,7 +2080,7 @@ html.st-deals :is(.lsplit,.ledger,.comps,.newsband)[data-pg=deals],html.st-inv :
           <div class="panel">
             <header><h2>수록 기준과 업데이트</h2><span class="stamp" id="stamp" title="최근 업데이트">불러오는 중</span></header>
             <div class="pbody">
-              <div class="basis"><p>2021년 이후 발표된 글로벌 신약 라이선스와 플랫폼 계약(Total $100M 이상, 2026년 11월 이전 수집분은 $200M 이상)을 중심으로 모았고, M&A, 로열티 매각, 판권 이전, 지분투자, 옵션 행사, 제네릭과 바이오시밀러, 진단과 기기 거래도 단계적으로 추가하고 있습니다. 요약 통계와 벤치마크는 라이선스 거래만 기준으로 계산합니다. 금액 단위는 USD 백만입니다. 매주 월요일 새벽 직전 주의 신규 거래·FDA 승인·투자 사례와 권리반환·허가 소식을 반영합니다.</p></div>
+              <div class="basis"><p>2021년 이후 발표된 글로벌 신약 라이선스와 플랫폼 계약(Total $100M 이상, 2026년 11월 이전 수집분은 $200M 이상)을 중심으로 모았고, M&A, 로열티 매각, 판권 이전, 지분투자, 옵션 행사, 제네릭과 바이오시밀러, 진단과 기기 거래도 단계적으로 추가하고 있습니다. 한국 기업이 해외에 내준 기술수출은 금액이 작거나 비공개여도 모두 수록하되, Total $100M 미만이거나 비공개인 건은 통계와 벤치마크에서 뺍니다. 요약 통계와 벤치마크는 라이선스 거래만 기준으로 계산합니다. 금액 단위는 USD 백만입니다. 매주 월요일 새벽 직전 주의 신규 거래·FDA 승인·투자 사례와 권리반환·허가 소식을 반영합니다.</p></div>
               <div class="runs" id="runs"><p class="hint" style="margin:0">아직 자동 업데이트 기록이 없습니다.</p></div>
               <details class="more-t"><summary>유의사항</summary><div class="notes-d">
                 <p>총 계약규모는 발표된 최대치(biobucks)로 실제 지급액이 아닙니다.</p>
@@ -2163,6 +2163,7 @@ function normalize(d,i){
   const r={...d};
   if(!r.id)r.id="x"+i;
   if(r.kr_dom==null)r.kr_dom=d.lr_region==="한국"&&/^(south korea|korea|republic of korea|대한민국|한국)$/i.test(String(d.le_country||"").trim())?true:null; /* 12/17 국내 기업끼리 맺은 거래 표시(데이터 kr_dom) */
+  if(r.stat_ex==null)r.stat_ex=d.lr_region==="한국"&&!r.kr_dom&&d.total!=null&&d.total<100?true:null; /* 12/17 국내 기술수출 예외 수록분(Total $100M 미만, 비공개)은 통계 제외 */
   r.year=+String(d.date).slice(0,4);r.modality=modL1(d.modality);r.mod_sub=modSub(r.modality,d.mod_sub);
   r.stageOrd=STAGES.indexOf(d.stage||"미상"); if(r.stageOrd<0)r.stageOrd=STAGES.length;
   r.ratio=(d.total>0&&d.upfront!=null)?d.upfront/d.total:null;
@@ -2558,7 +2559,7 @@ function miniCard(d){
 
 /* ---------- render ---------- */
 function render(){
-  LVIEW=VIEW.filter(isLic);const nAll=VIEW.length,nX=nAll-LVIEW.length;
+  LVIEW=VIEW.filter(d=>isLic(d)&&!d.stat_ex);const nAll=VIEW.length,nX=nAll-LVIEW.length;
   const n=LVIEW.length, AS=LVIEW.filter(d=>d.platform==="N"), PF=LVIEW.filter(d=>d.platform!=="N");
   const iso=t=>new Date(t).toISOString().slice(0,10),now=Date.now(),d1=iso(now-365*864e5),d2=iso(now-730*864e5);
   const r12=LVIEW.filter(d=>d.date>d1).length,p12=LVIEW.filter(d=>d.date>d2&&d.date<=d1).length;
@@ -5249,7 +5250,7 @@ const AMT_FIX={"d202611-009":{"near_term":23},"d202611-011":{"near_term":null},"
 const NA_U=`<span class="v na nd">비공개</span>`,NA_Q=`<span class="v na nq">미확인</span>`;
 const NA=v=>{const s=v==null?"":String(v).trim();if(!s||/^(미상|확인 중|미확인|unknown|n\/?a|none|-|–)$/i.test(s))return NA_Q;if(/^(비공개|undisclosed|not disclosed)$/i.test(s)||/^\S*\s*\((undisclosed|비공개)\)$/i.test(s))return NA_U;return `<span class="v sm">${esc(s)}</span>`};
 const TB={hr:"Royalty 등 포함이라 통계 제외",mo:"마일스톤만, 선급 비공개",amb:"원문상 구성 불명확",opt:"옵션 행사료만"};
-const TB_NOTE=d=>(d.total_basis||d.total_headline!=null)?`<span class="hint tbn">${[d.total_headline!=null?`헤드라인 $${fmt(d.total_headline)}M`+(d.total_basis?"":"(Royalty 추정 포함)"):"",TB[d.total_basis]||""].filter(Boolean).join(", ")}</span>`:"";
+const TB_NOTE=d=>(d.total_basis||d.total_headline!=null||d.stat_ex)?`<span class="hint tbn">${[d.total_headline!=null?`헤드라인 $${fmt(d.total_headline)}M`+(d.total_basis?"":"(Royalty 추정 포함)"):"",TB[d.total_basis]||"",d.stat_ex?"국내 기술수출 예외 수록, 통계 제외":""].filter(Boolean).join(", ")}</span>`:"";
 function openSheet(d){
   lastFocus=document.activeElement;
   const kv=[["기술수출(라이선서)",`${esc(NM(d,"lr"))} <span class="hint">(${esc(d.lr_country||"국가 미확인")})</span>`],["기술도입(라이선시)",`${esc(NM(d,"le"))} <span class="hint">(${esc(d.le_country||"국가 미확인")}, ${esc(d.le_type||"유형 미확인")})</span>`],
@@ -5326,7 +5327,7 @@ let wasPhone=isPhone(),wasCards=useCards();addEventListener("resize",()=>{const 
   if(c!==wasCards){wasCards=c;drawList()}layoutInd()});
 
 function toCSV(rows){
-  const cols=[["date","발표일"],["licensor","라이선서"],["lr_ko","라이선서(한글)"],["lr_country","라이선서 국가"],["licensee","라이선시"],["le_ko","라이선시(한글)"],["le_country","라이선시 국가"],["le_type","도입사 유형"],["asset","물질·플랫폼"],["modality","모달리티"],["mod_sub","세부 모달리티"],["modality_detail","모달리티 상세"],["platform","플랫폼 계약"],["target","타깃·MoA"],["indication","적응증"],["stage","단계"],["deal_type","계약 형태"],["territory","권리지역"],["kr_dom","국내사 간 거래"],["total","Total($M)"],["upfront","Upfront($M)"],["near_term","Near-term(Upfront 제외, $M)"],["upfront_near","Upfront+Near-term 합산($M)"],["total_basis","Total 기준"],["total_headline","헤드라인 Total($M)"],["equity","지분투자($M)"],["royalty","Royalty"],["currency_note","통화 메모"],["status","사후 경과"],["qa","데이터 상태"],["src1","출처1"],["src2","출처2"],["notes","메모"],["added","수록"]];
+  const cols=[["date","발표일"],["licensor","라이선서"],["lr_ko","라이선서(한글)"],["lr_country","라이선서 국가"],["licensee","라이선시"],["le_ko","라이선시(한글)"],["le_country","라이선시 국가"],["le_type","도입사 유형"],["asset","물질·플랫폼"],["modality","모달리티"],["mod_sub","세부 모달리티"],["modality_detail","모달리티 상세"],["platform","플랫폼 계약"],["target","타깃·MoA"],["indication","적응증"],["stage","단계"],["deal_type","계약 형태"],["territory","권리지역"],["kr_dom","국내사 간 거래"],["stat_ex","통계 제외(국내 기술수출 예외 수록)"],["total","Total($M)"],["upfront","Upfront($M)"],["near_term","Near-term(Upfront 제외, $M)"],["upfront_near","Upfront+Near-term 합산($M)"],["total_basis","Total 기준"],["total_headline","헤드라인 Total($M)"],["equity","지분투자($M)"],["royalty","Royalty"],["currency_note","통화 메모"],["status","사후 경과"],["qa","데이터 상태"],["src1","출처1"],["src2","출처2"],["notes","메모"],["added","수록"]];
   cols.splice(cols.findIndex(c=>c[0]==="status")+1,0,["events","사후 경과 이력"],["status_checked","사후 경과 확인"]);
   const q=v=>{if(v==null)return"";if(Array.isArray(v))v=v.map(e=>`[${e.date||""}] ${evType(e)}: ${e.text||""}${e.src?` (${e.src})`:""}`).join(" / ");const s=String(v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
   return "﻿"+[cols.map(c=>c[1]).join(","),...rows.map(d=>cols.map(c=>q(d[c[0]])).join(","))].join("\n");

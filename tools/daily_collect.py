@@ -149,6 +149,7 @@ def fda_cder(fda):
 DEAL_RX = re.compile(r'licen[cs]|collaborat|option to|partnership|exclusive rights|co-develop|strategic agreement|worldwide rights|acqui|merger|to buy|royalt|equity investment|strategic investment|commerciali[sz]ation rights', re.I)
 INV_RX = re.compile(r'series [a-f]\b|seed|financing|crossover|private placement|pipe\b|raises?|closes? .* round|initial public offering|\bipo\b|prices? .* offering|public offering|registered direct', re.I)
 EXCL_RX = re.compile(r'market (size|report|analysis)|delveinsight|research and markets|webinar|conference call|to present at|annual meeting|at-the-market|convertible (notes?|senior)', re.I)
+KR_RX = re.compile(r'\b(south )?korea(n)?\b|seoul|incheon|seongnam|pangyo|songdo|\b(hanmi|yuhan|daewoong|chong kun dang|celltrion|samsung bio|sk bio|lg chem|alteogen|abl ?bio|ligachem|legochem|hk inno\.?n|genexine|voronoi|olix|orum|aprilbio|dong-?a|boryung|ildong|jw pharm|gc (biopharma|cell)|green cross|hugel|naibe?c|kaigene|abion|aimed bio|adel\b)', re.I)
 AMT_RX = re.compile(r'(?:US)?\$\s?([\d.,]+)\s*(billion|million|bn|mn|m|b)\b', re.I)
 
 def amounts(s):
@@ -166,6 +167,8 @@ def classify(title, desc):
     if EXCL_RX.search(s): return None
     amt = max(amounts(s) or [0])
     if DEAL_RX.search(s) and amt >= 100: return 'deal', amt
+    # 12/17 국내 기술수출 예외 수록: 한국 기업이 내준 거래는 금액이 작거나 비공개여도 후보로 남긴다(주간 작업이 stat_ex 로 수록)
+    if DEAL_RX.search(s) and KR_RX.search(s): return 'deal_kr', amt or None
     if INV_RX.search(s) and amt >= 100: return ('ipo' if re.search(r'initial public offering|\bipo\b', s, re.I) else 'invest'), amt
     return None
 
