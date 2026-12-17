@@ -1646,7 +1646,12 @@ html.st-deals :is(.lsplit,.ledger,.comps,.newsband)[data-pg=deals],html.st-inv :
 .stx-card .nt{margin:8px 0 0;font-size:11.5px;color:var(--faint)}
 .stx-old .panel{margin:0}
 .stx-old .panel svg{height:180px!important;max-height:180px}
-.stx-tog{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+/* 12/18 옛 차트 카드 여백을 다른 통계 카드(.stx-card)와 맞춤: 패널 자체 머리/본문 여백, 머리 아래 선 제거 */
+.stx-old .panel.stx-card{padding:12px 13px;border:1px solid var(--line);box-shadow:none}
+.stx-old .panel>header{padding:0;margin-bottom:8px;border-bottom:0;align-items:center}
+.stx-old .panel>header h2{font-size:14.5px;font-weight:800;color:var(--ink);margin:0}
+.stx-old .panel>.pbody{padding:0;gap:8px}
+.stx-tog{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none;margin:-4px 0}
 .stx-tog button{appearance:none;border:0;background:none;font:inherit;font-size:11.5px;padding:4px 10px;color:var(--muted);cursor:pointer}
 .stx-tog button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:700}
 .stx-rt{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
