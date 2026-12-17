@@ -1772,7 +1772,7 @@ html.st-deals :is(.lsplit,.ledger,.comps,.newsband)[data-pg=deals],html.st-inv :
 .stx-card.kr .s0{background:var(--k0)}.stx-card.kr .s1{background:var(--k1)}.stx-card.kr .s2{background:var(--k2)}.stx-card.kr .s3{background:var(--k3)}.stx-card.kr .s4{background:var(--k4)}.stx-card.kr .s5{background:var(--kg)}.stx-card.kr .bio{background:#3CC5A0}
 .stx-card.kr .hb{display:grid;grid-template-columns:36px 1fr 30px;gap:6px;align-items:center;font-size:12px;margin:3px 0}
 .stx-card.kr .hb .y{color:var(--muted);font-variant-numeric:tabular-nums}.stx-card.kr .hb .r{text-align:right}
-.stx-card.kr .st{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--surface2)}.stx-card.kr .st i{display:block;height:100%}
+.stx-card.kr .st{display:flex;padding:0;line-height:normal;white-space:normal;height:14px;border-radius:4px;overflow:hidden;background:var(--surface2)}.stx-card.kr .st i{display:block;height:100%}
 .stx-card.kr .lg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted);margin-top:6px}
 .stx-card.kr .lg b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .stx-card.kr .vb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:4px}
@@ -6428,18 +6428,23 @@ function heat(cr,m){const ta={},mo={},g={};let mx=1;
   const T=Object.entries(ta).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]),M=Object.entries(mo).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);
   if(!T.length||!M.length)return "";
   return `<section class="stx-card"><header><h3>질환군 × 모달리티 <small>${lab(m)}, 건수</small></h3></header><div class="stx-sc"><table class="stx-ht"><tr><th></th>${M.map(x=>`<th title="${esc(x)}">${esc(MKO[x]||x)}</th>`).join("")}</tr>${T.map(t=>`<tr><th>${esc(t)}</th>${M.map(x=>{const v=g[t+"|"+x]||0,a=v/mx;return `<td style="background:color-mix(in srgb,var(--c1) ${Math.round(a*85)}%,transparent);color:${a>.55?"#fff":"inherit"}">${v||""}</td>`}).join("")}</tr>`).join("")}</table></div><p class="nt">진할수록 많음. 어느 조합에 몰리는지 보는 용도</p></section>`}
-function stack(yr){const ys=Object.keys(yr.Y).sort();if(!ys.length)return "";
+/* 12/18 연도별 구성은 가로 누적 막대(국내 카드와 같은 모양), 최근 연도가 위 */
+function hbars(Y,keys,col,ys){return ys.map(y=>{const c=Y[y];return `<div class="hb" title="${y}년 ${c._n}건"><span class="y">${y}</span><span class="st">${keys.map((k,i)=>c[k]?`<i style="width:${(c[k]/c._n*100).toFixed(1)}%;background:${col[i]}" title="${esc(k)} ${c[k]}건"></i>`:"").join("")}</span><span class="y r">${c._n}</span></div>`}).join("")+`<div class="lg">${keys.map((k,i)=>`<span><b style="background:${col[i]}"></b>${esc(k)}</span>`).join("")}</div>`}
+function stack(yr){const ys=Object.keys(yr.Y).sort().reverse();if(!ys.length)return "";
+  return `<section class="stx-card kr"><header><h3>${esc(yr.t)} <small>건</small></h3></header>${hbars(yr.Y,yr.keys,PAL,ys)}<p class="src">오른쪽 숫자는 연도별 건수(현재 검색, 필터 조건)</p></section>`}
+function stackOld(yr){const ys=Object.keys(yr.Y).sort();if(!ys.length)return "";
   return `<section class="stx-card"><header><h3>${esc(yr.t)}</h3></header><div class="stx-st">${ys.map(y=>{const o=yr.Y[y];return `<div class="col" title="${y}년 ${o._n}건"><div class="bx">${yr.keys.map((k,i)=>{const v=o[k]||0;return v?`<i style="height:${(v/o._n*100).toFixed(1)}%;background:${PAL[i]}" title="${esc(k)} ${v}건"></i>`:""}).join("")}</div><span>${y.slice(2)}</span><em>${o._n}</em></div>`}).join("")}</div><div class="stx-lg">${yr.keys.map((k,i)=>`<span><i style="background:${PAL[i]}"></i>${esc(k)}</span>`).join("")}</div><p class="nt">아래 숫자는 연도별 건수(현재 조건)</p></section>`}
 
-/* 12/17 국내 지표(A안): 거래 통계 국내 기술수출 임상단계, 투자 통계 특례상장 바이오 비중·국내 VC 바이오·의료(진흥원 2025 바이오헬스산업백서) */
+/* 12/17 국내 지표(A안): 거래 통계 국내 기술수출 개발단계, 투자 통계 특례상장 바이오 비중·국내 VC 바이오·의료(진흥원 2025 바이오헬스산업백서) */
 const KR_WB={y:["2021","2022","2023","2024","2025"],tot:[39,33,41,47,39],bio:[14,10,14,18,17],vc:[34167,19494,17102,18375,23715]};
 const KR_SK=["비임상","1상","2상","3상","허가","기타"];
 function krStage(s){s=String(s||"");if(/^Phase ?3|3상/i.test(s))return "3상";if(/^Phase ?2|2상/i.test(s))return "2상";if(/^Phase ?1|1상/i.test(s))return "1상";if(/Discovery|Preclinical|비임상|전임상/i.test(s))return "비임상";if(/Approved|허가/i.test(s))return "허가";return "기타"}
 function krCards(tab){try{
-  if(tab==="deals"){const now=new Date().getFullYear(),Y={};
-    (typeof ALL!=="undefined"?ALL:[]).forEach(d=>{if(d.lr_region!=="한국"||d.kr_dom)return;const y=+String(d.date||"").slice(0,4);if(!(y>=now-5&&y<now))return;const k=krStage(d.stage);(Y[y]=Y[y]||{_n:0});Y[y][k]=(Y[y][k]||0)+1;Y[y]._n++});
-    const ys=Object.keys(Y).sort();if(!ys.length)return "";
-    return `<section class="stx-card kr"><header><h3>국내 기술수출 임상단계 <small>연도별 구성, 건</small></h3></header>${ys.map(y=>{const c=Y[y];return `<div class="hb" title="${y}년 ${c._n}건"><span class="y">${y}</span><span class="st">${KR_SK.filter(k=>c[k]).map((k,i)=>`<i class="s${KR_SK.indexOf(k)}" style="width:${(c[k]/c._n*100).toFixed(1)}%" title="${k} ${c[k]}건"></i>`).join("")}</span><span class="y r">${c._n}</span></div>`}).join("")}<div class="lg">${KR_SK.map((k,i)=>`<span><b class="s${i}"></b>${k}</span>`).join("")}</div><p class="src">앱 수록 한국 라이선서 거래(국내사 간 제외, 통계 제외 예외 수록 포함). 백서 표 2-1-2와 단계 구분이 달라 직접 비교 불가.</p></section>`}
+  if(tab==="deals"){const now=new Date().getFullYear(),KC=KR_SK.map((k,i)=>`var(--k${i<5?i:"g"})`);
+    const agg=f=>{const Y={};(typeof ALL!=="undefined"?ALL:[]).forEach(d=>{if(!f(d))return;const y=+String(d.date||"").slice(0,4);if(!(y>=now-5&&y<now))return;const k=krStage(d.stage);(Y[y]=Y[y]||{_n:0});Y[y][k]=(Y[y][k]||0)+1;Y[y]._n++});return Y};
+    const G=agg(d=>(typeof isLic!=="function"||isLic(d))&&!d.stat_ex),Y=agg(d=>d.lr_region==="한국"&&!d.kr_dom);
+    const gy=Object.keys(G).sort().reverse(),ys=Object.keys(Y).sort().reverse();
+    return (gy.length?`<section class="stx-card kr"><header><h3>전 세계 기술수출 개발단계 <small>연도별 구성, 건</small></h3></header>${hbars(G,KR_SK,KC,gy)}<p class="src">앱 수록 전체 라이선스 거래(Total $100M 이상, 국내 예외 수록 제외), 최근 5개 완결 연도. 검색, 필터와 무관.</p></section>`:"")+(!ys.length?"":`<section class="stx-card kr"><header><h3>국내 기술수출 개발단계 <small>연도별 구성, 건</small></h3></header>${hbars(Y,KR_SK,KC,ys)}<p class="src">앱 수록 한국 라이선서 거래(국내사 간 제외, 통계 제외 예외 수록 포함). 백서 표 2-1-2와 단계 구분이 달라 직접 비교 불가.</p></section>`)}
   if(tab==="inv"){const W=KR_WB,mt=Math.max(...W.tot),mv=Math.max(...W.vc),L=W.y.length-1,g=((W.vc[L]/W.vc[L-1]-1)*100).toFixed(1);
     return `<section class="stx-card kr"><header><h3>기술특례상장 중 바이오헬스 <small>비중</small></h3></header><div class="vb">${W.y.map((y,i)=>`<div title="${y}년 ${W.tot[i]}개사 중 ${W.bio[i]}개사"><span class="pl"><span class="c" style="height:${(W.tot[i]/mt*80).toFixed(1)}%"><i style="height:${(W.bio[i]/W.tot[i]*100).toFixed(1)}%"></i></span><span class="n" style="bottom:${(W.tot[i]/mt*80).toFixed(1)}%">${(W.bio[i]/W.tot[i]*100).toFixed(1)}%</span></span><span class="yl">${y.slice(2)}</span></div>`).join("")}</div><div class="lg"><span><b class="bio"></b>바이오헬스</span><span><b class="s5"></b>전체 특례상장</span></div><p class="src">${W.y[L]}년 ${W.tot[L]}개사 중 ${W.bio[L]}개사. 출처: 진흥원 2025 바이오헬스산업백서 표 3-2-4(국가생명공학정책연구센터)</p></section>
     <section class="stx-card kr"><header><h3>국내 VC 바이오·의료 투자 <small>조 원</small></h3><span class="tag">${g>0?"+":""}${g}%</span></header><div class="vb">${W.y.map((y,i)=>`<div title="${y}년 ${W.vc[i].toLocaleString()}억 원"><span class="pl"><span class="c v${i===L?" last":""}" style="height:${(W.vc[i]/mv*80).toFixed(1)}%"></span><span class="n" style="bottom:${(W.vc[i]/mv*80).toFixed(1)}%">${(W.vc[i]/10000).toFixed(1)}</span></span><span class="yl">${y.slice(2)}</span></div>`).join("")}</div><p class="src">벤처투자회사·조합, 신기술금융 합계. 앱 수록 라운드와 별개. 출처: 중기부(백서 표 3-2-3)</p></section>`}
