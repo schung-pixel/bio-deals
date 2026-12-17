@@ -2199,6 +2199,7 @@ let compsStore={load:async()=>{try{return JSON.parse(localStorage.getItem("dealb
 function normalize(d,i){
   const r={...d};
   if(!r.id)r.id="x"+i;
+  if(r.kr_dom==null)r.kr_dom=d.lr_region==="한국"&&/^(south korea|korea|republic of korea|대한민국|한국)$/i.test(String(d.le_country||"").trim())?true:null; /* 12/17 국내 기업끼리 맺은 거래 표시(데이터 kr_dom) */
   r.year=+String(d.date).slice(0,4);r.modality=modL1(d.modality);r.mod_sub=modSub(r.modality,d.mod_sub);
   r.stageOrd=STAGES.indexOf(d.stage||"미상"); if(r.stageOrd<0)r.stageOrd=STAGES.length;
   r.ratio=(d.total>0&&d.upfront!=null)?d.upfront/d.total:null;
@@ -5360,7 +5361,7 @@ let wasPhone=isPhone(),wasCards=useCards();addEventListener("resize",()=>{const 
   if(c!==wasCards){wasCards=c;drawList()}layoutInd()});
 
 function toCSV(rows){
-  const cols=[["date","발표일"],["licensor","라이선서"],["lr_ko","라이선서(한글)"],["lr_country","라이선서 국가"],["licensee","라이선시"],["le_ko","라이선시(한글)"],["le_country","라이선시 국가"],["le_type","도입사 유형"],["asset","물질·플랫폼"],["modality","모달리티"],["mod_sub","세부 모달리티"],["modality_detail","모달리티 상세"],["platform","플랫폼 계약"],["target","타깃·MoA"],["indication","적응증"],["stage","단계"],["deal_type","계약 형태"],["territory","권리지역"],["total","Total($M)"],["upfront","Upfront($M)"],["near_term","Near-term(Upfront 제외, $M)"],["upfront_near","Upfront+Near-term 합산($M)"],["total_basis","Total 기준"],["total_headline","헤드라인 Total($M)"],["equity","지분투자($M)"],["royalty","Royalty"],["currency_note","통화 메모"],["status","사후 경과"],["qa","데이터 상태"],["src1","출처1"],["src2","출처2"],["notes","메모"],["added","수록"]];
+  const cols=[["date","발표일"],["licensor","라이선서"],["lr_ko","라이선서(한글)"],["lr_country","라이선서 국가"],["licensee","라이선시"],["le_ko","라이선시(한글)"],["le_country","라이선시 국가"],["le_type","도입사 유형"],["asset","물질·플랫폼"],["modality","모달리티"],["mod_sub","세부 모달리티"],["modality_detail","모달리티 상세"],["platform","플랫폼 계약"],["target","타깃·MoA"],["indication","적응증"],["stage","단계"],["deal_type","계약 형태"],["territory","권리지역"],["kr_dom","국내사 간 거래"],["total","Total($M)"],["upfront","Upfront($M)"],["near_term","Near-term(Upfront 제외, $M)"],["upfront_near","Upfront+Near-term 합산($M)"],["total_basis","Total 기준"],["total_headline","헤드라인 Total($M)"],["equity","지분투자($M)"],["royalty","Royalty"],["currency_note","통화 메모"],["status","사후 경과"],["qa","데이터 상태"],["src1","출처1"],["src2","출처2"],["notes","메모"],["added","수록"]];
   cols.splice(cols.findIndex(c=>c[0]==="status")+1,0,["events","사후 경과 이력"],["status_checked","사후 경과 확인"]);
   const q=v=>{if(v==null)return"";if(Array.isArray(v))v=v.map(e=>`[${e.date||""}] ${evType(e)}: ${e.text||""}${e.src?` (${e.src})`:""}`).join(" / ");const s=String(v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
   return "﻿"+[cols.map(c=>c[1]).join(","),...rows.map(d=>cols.map(c=>q(d[c[0]])).join(","))].join("\n");
