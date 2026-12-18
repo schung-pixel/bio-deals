@@ -1769,6 +1769,24 @@ html.st-deals :is(.lsplit,.ledger,.comps,.newsband)[data-pg=deals],html.st-inv :
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--p0:#6F86F0;--p1:#3CC5A0;--p2:#F5B85A;--p3:#F07A9A;--p4:#A88CF0;--p5:#4CC3E6;--pg:#5A6576}}
 
 .ns-xp{display:flow-root}
+
+/* 12/18 상단 보조 탭 통일(시안 B, 회색 분할 버튼): 뉴스 지역 탭과 목록|통계 탭 */
+:root{--segbg:#E4E8EF;--segon:#fff;--segsh:0 1px 3px rgba(20,30,60,.15)}
+:root[data-theme="dark"]{--segbg:#141B33;--segon:#2A3566;--segsh:0 1px 3px rgba(0,0,0,.4)}
+.vsw{gap:0;border:0;background:var(--segbg);border-radius:11px;padding:3px;margin:0 0 12px}
+@media (max-width:820px){.bar[data-pg=deals]~.vsw[data-pg=deals],.bar[data-pg=inv]~.vsw[data-pg=inv],.bar[data-pg=fda]~.vsw[data-pg=fda]{margin-top:-12px}}
+.vsw button{flex:1;font-size:14px;font-weight:500;color:var(--muted);min-height:34px;padding:0;border-radius:8px}
+.vsw button[aria-selected=true]{background:var(--segon);color:var(--ink);font-weight:700;box-shadow:var(--segsh)}
+.vsw button[aria-selected=true]::after{display:none}
+.bar[data-pg=news] .crow .pglass:has(#nchipsWrap){flex:1 1 auto!important;width:100%}
+#nchipsWrap{background:var(--segbg)!important;border-radius:11px!important;padding:3px!important;height:40px;box-sizing:border-box;width:100%}
+#nchips{display:flex;flex:1;width:100%}
+#nchips .chip{flex:1;font-size:14px;height:34px;font-weight:500;position:relative;z-index:1;background:transparent!important;justify-content:center}
+#nchips .chip[aria-pressed=true]{font-weight:700;color:var(--ink)}
+#nchipsWrap .ind{top:3px!important;height:34px!important;background:var(--segon)!important;border-radius:8px!important;box-shadow:var(--segsh)!important}
+#nchipsWrap .ind::after{display:none!important}
+.pglass:has(#nchipsWrap){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;backdrop-filter:none!important}
+@media (min-width:821px){.vsw{width:360px;max-width:100%}.bar[data-pg=news] .crow .pglass:has(#nchipsWrap){flex:0 1 420px!important;width:auto}}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -6470,7 +6488,7 @@ for(const tab in TABS){const car=document.getElementById(TABS[tab].car);if(!car)
   sw.innerHTML=`<button type="button" role="tab" data-v="list" aria-selected="true">목록</button><button type="button" role="tab" data-v="stats" aria-selected="false" tabindex="-1">통계</button>`;
   sw.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)setView(tab,b.dataset.v)});
   sw.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const v=VW[tab]==="list"?"stats":"list";setView(tab,v);sw.querySelector(`[data-v="${v}"]`).focus();e.preventDefault()}});
-  car.parentNode.insertBefore(sw,car);
+  {const at=document.querySelector(`.invnote[data-pg="${tab}"]`)||car;at.parentNode.insertBefore(sw,at)}
   const st=document.createElement("section");st.className="stx";st.id="stx-"+tab;st.dataset.pg=tab;st.setAttribute("aria-label",TABS[tab].title+" 통계");
   st.innerHTML=`<div class="stx-per"></div><div class="stx-body"></div><div class="stx-old"></div>`;
   car.parentNode.insertBefore(st,car);
