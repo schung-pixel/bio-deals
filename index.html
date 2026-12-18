@@ -6045,7 +6045,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     const i=SHOWN.findIndex(y=>y.id===SEL),d=(e.key==="ArrowDown"||e.key==="j")?1:-1,n=SHOWN[i+d];if(!n)return;e.preventDefault();pick(n.id,true)});
   {let wasD=DESK();addEventListener("resize",()=>{const d=DESK();if(d!==wasD){wasD=d;OPEN=null;draw()}})}
   // 매체 영향력 순서(12/9 사용자 지정 방식): 해외 전문지 → 국내 전문지. 대표 기사와 펼침 칩 순서에 씀
-  const TPRI=["Endpoints","STAT","Fierce Biotech","Fierce Pharma","BioPharma Dive","바이오스펙테이터","데일리팜","히트뉴스","메디파나뉴스","더바이오","팜뉴스","KoreaBiomed","바이오타임즈"];
+  const TPRI=["Endpoints","STAT","Fierce Biotech","Fierce Pharma","BioPharma Dive","바이오스펙테이터","데일리팜","히트뉴스","메디파나뉴스","더바이오","팜뉴스","바이오타임즈"];
   const tpri=s=>{const i=TPRI.indexOf(s);return i<0?99:i};
   function trendBox(){
     if(STARV||Q||!TREND.length)return "";
@@ -6116,9 +6116,9 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   function stamp(){const u=$("updDate");if(!u||document.documentElement.dataset.page!=="news"||!FUPD)return;const t=String(FUPD).slice(0,16).replace("T"," ");if(u.textContent!==t){if(u.textContent)u.dataset.deal=u.textContent;u.textContent=t}}
   function setFeed(j){
     const cut=ymd(new Date(Date.now()-7*864e5));
-    FEED=((j&&j.items)||[]).filter(x=>x&&x.id&&x.title&&x.url&&/^https?:\/\//.test(x.url)&&String(x.t||"")>=cut).sort((a,b)=>String(b.t).localeCompare(String(a.t)));
+    FEED=((j&&j.items)||[]).filter(x=>x&&x.id&&x.title&&x.url&&x.src!=="KoreaBiomed"&&/^https?:\/\//.test(x.url)&&String(x.t||"")>=cut).sort((a,b)=>String(b.t).localeCompare(String(a.t)));
     {const ids=new Set(FEED.map(x=>x.id));DUPS={};HID=new Set();FEED.forEach(x=>{if(x.dup&&ids.has(x.dup)){(DUPS[x.dup]=DUPS[x.dup]||[]).push(x.id);HID.add(x.id)}})}
-    FUPD=(j&&j.updated)||null;SRCS=(j&&j.sources)||[];TREND=Array.isArray(j&&j.trend)?j.trend:[];LOADED=Date.now();draw();stamp()}
+    FUPD=(j&&j.updated)||null;SRCS=((j&&j.sources)||[]).filter(x=>x&&x.src!=="KoreaBiomed");TREND=(Array.isArray(j&&j.trend)?j.trend:[]).map(g=>{const k=(g.srcs||[]).includes("KoreaBiomed");if(!k)return g;const ids=new Set(FEED.map(x=>x.id));return{...g,srcs:g.srcs.filter(x=>x!=="KoreaBiomed"),ids:(g.ids||[]).filter(i=>ids.has(i)),n:(g.n||0)-1}}).filter(g=>(g.ids||[]).length&&(g.n||0)>=3);LOADED=Date.now();draw();stamp()}
   let mt=0;const say=m=>{MSG=m;draw();clearTimeout(mt);mt=setTimeout(()=>{MSG="";draw()},4000)};
   function refresh(show){if(BUSY||!CAN_RF)return;BUSY=true;if(show)draw();const before=new Set(FEED.map(x=>x.id));
     fetch("data/feed.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{BUSY=false;fetch("data/news_tags.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(t=>{if(t&&t.tags){TAG=t.tags;TPC.clear();FFC.clear();FBW=null;draw()}}).catch(()=>{});setFeed(j);const n=FEED.filter(x=>!before.has(x.id)).length;if(show||n)say(n?`새 기사 ${n}건을 불러왔습니다`:`새 기사 없음, 마지막 수집 ${String(FUPD||"").slice(11,16)}`)}).catch(()=>{BUSY=false;if(show)say("불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.");else draw()})}

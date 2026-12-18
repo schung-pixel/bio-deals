@@ -53,7 +53,6 @@ FEEDS = [
     {"src": "Endpoints", "rg": "us", "url": "https://endpoints.news/feed/", "tz": ET_TZ},
     {"src": "STAT", "rg": "us", "url": "https://www.statnews.com/category/biotech/feed/", "tz": ET_TZ},
     {"src": "BioPharma Dive", "rg": "us", "url": "https://www.biopharmadive.com/feeds/news/", "tz": ET_TZ},
-    {"src": "KoreaBiomed", "rg": "us", "url": "https://www.koreabiomed.com/rss/allArticle.xml", "tz": KST},
     # Fierce 공식 RSS 는 GitHub 서버에서는 받아지지만 막힐 때가 있어 Google News 를 예비로 둔다
     {"src": "Fierce Biotech", "rg": "us", "url": "https://www.fiercebiotech.com/rss/xml", "tz": ET_TZ,
      "fallback": GN.format(hl="en-US", gl="US") + "site:fiercebiotech.com+when:3d"},
@@ -95,7 +94,7 @@ def is_noise(title):
 
 
 # Google News 경유 매체 중 기사가 아닌 곳(데일리팜 채용 사이트 등)
-SKIP_SRC = {"팜리쿠르트"}
+SKIP_SRC = {"팜리쿠르트", "KoreaBiomed"}  # KoreaBiomed 는 12/18 사용자 결정으로 수집 중단, 보관분도 지움
 
 # 약국, 약사 단체 기사(약국 경영, 약사회 회무, 한약사 문제, 약대 입시 등)는 거른다.
 # 「제약사」, 「약사법」은 남기고, 상장, 투자, 인수 같은 딜 기사는 약국 업체라도 남긴다
