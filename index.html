@@ -1842,14 +1842,16 @@ html.st-deals :is(.lsplit,.ledger,.comps,.newsband)[data-pg=deals],html.st-inv :
 .stx-card>header{justify-content:flex-start}
 .stx-card>header>:first-child{margin-right:auto}
 .stx-card>header>.stx-ib{flex:none;width:26px;height:26px;margin:-4px -6px -4px auto;display:grid;place-items:center;border:0;background:none;color:var(--muted);font-size:14px;line-height:1;opacity:.75;cursor:pointer;border-radius:50%;padding:0}
-.stx-card>header>.stx-ib:hover,.stx-card>header>.stx-ib:focus-visible{opacity:1;background:var(--line)}
+.stx-card>header>.stx-ib{-webkit-tap-highlight-color:transparent}
+.stx-card>header>.stx-ib:hover,.stx-card>header>.stx-ib:focus{background:none;outline:none}
+.stx-card>header>.stx-ib:focus-visible{outline:2px solid var(--line);outline-offset:1px}
 .stx-note{display:none!important}
 #stxPop{position:fixed;z-index:300;box-sizing:border-box;padding:9px 11px;border-radius:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 20px #0002;font-size:12px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s,transform .15s;visibility:hidden}
 #stxPop.on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
 #stxPop::before{content:"";position:absolute;top:-6px;left:calc(var(--ax,50%) - 6px);width:10px;height:10px;background:inherit;border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
 #stxPop p{position:relative;margin:0;color:var(--muted)}
 #stxPop p+p{margin-top:4px}
-.stx-card>header>.stx-ib[aria-expanded="true"]{opacity:1;background:var(--line);color:var(--ink)}
+.stx-card>header>.stx-ib[aria-expanded="true"]{background:none}
 @media (prefers-reduced-motion:reduce){#stxPop{transition:none}}
 </style>
   <header class="top glass" id="top">
