@@ -5734,7 +5734,7 @@ document.querySelectorAll(".psum").forEach(ps=>{const src=$(ps.dataset.src);if(!
 function drawNews(cands,runs){try{
   const last=(runs||[]).map(r=>String(r.run_at||"").slice(0,10)).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort().pop()||"";
   const recent=(cands||[]).filter(c=>c&&c.title&&String(c.found||c.date||"")>last);
-  const map={deals:["deal","deal_filing"],inv:["invest","ipo"],fda:["fda_cber"]},ids={deals:"nbDeals",inv:"nbInv",fda:"nbFda"};
+  const map={deals:["deal","deal_kr","deal_filing"],inv:["invest","ipo"],fda:["fda_cber"]},ids={deals:"nbDeals",inv:"nbInv",fda:"nbFda"};
   let col=false;try{col=localStorage.getItem("dealbook-news-collapsed")==="1"}catch(e){}
   for(const pg in map){const el=document.getElementById(ids[pg]);if(!el)continue;
     const items=recent.filter(c=>map[pg].includes(c.kind)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));

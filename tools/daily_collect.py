@@ -162,13 +162,25 @@ def amounts(s):
         out.append(x * 1000 if u.lower() in ('billion', 'bn', 'b') else x)
     return out
 
+# 12/20 거래 후보 오탐 정리(사용자 결정): 거래 단어는 제목에서만 찾고(요약에 acquired 가 나온 임상 기사 제외),
+# 공모·증자 문구(Underwriters' Option to Purchase Additional Shares 등)는 투자로 보내고, 제약과 무관한 업종과 번역본은 뺀다.
+DEAL_T_RX = re.compile(r"licen[cs]|collaborat|option to (?!purchase)|partnership|alliance|exclusive rights|co-develop|strategic agreement|worldwide rights|rights to|acqui|merger|to buy|\bbuys?\b|buy ?out|takeover|\bdeal\b|\bpact\b|\bbets?\b.{0,40}\bon\b|royalt|equity investment|strategic investment|commerciali[sz]ation rights", re.I)
+OFFER_RX = re.compile(r"public offering|underwritten|underwriters|over-?allotment|purchase additional shares|private placement|registered direct|financings?\b|series [a-f]\b|\braises?\b|\bipo\b|initial public offering", re.I)
+LIC_T_RX = re.compile(r"licen[cs]|collaborat|alliance|partnership|co-develop", re.I)
+NONDRUG_RX = re.compile(r"cannabis|\bhemp\b|brew(er|ing|ery)|\bbeer\b|beverage|spirits|\bwine\b|tobacco|nicotine|cosmetic|pet food|restaurant", re.I)
+FUND_RX = re.compile(r"\b(credit|venture|growth|royalty|evergreen) fund\b|closes? (of )?(its )?(\w+ )?fund\b|\bfund (i|ii|iii|iv|v|vi|vii)\b", re.I)
+NONEN_RX = re.compile(r"\b(firman|acuerdo|licencia|signent|accord de|umow\w*|podpisuj\w*|licencyj\w*|vereinbarung|unterzeichne\w*|contrato|assinam|accordo|firmano)\b", re.I)
+
 def classify(title, desc):
     s = f'{title} {desc}'
-    if EXCL_RX.search(s): return None
+    if EXCL_RX.search(s) or NONEN_RX.search(title): return None
     amt = max(amounts(s) or [0])
-    if DEAL_RX.search(s) and amt >= 100: return 'deal', amt
+    deal_t = bool(DEAL_T_RX.search(title)) and not NONDRUG_RX.search(s)
+    if OFFER_RX.search(title) and not LIC_T_RX.search(title): deal_t = False  # 공모, 증자, 합병과 함께 발표한 자금 조달은 투자로
+    if deal_t and amt >= 100: return 'deal', amt
     # 12/17 국내 기술수출 예외 수록: 한국 기업이 내준 거래는 금액이 작거나 비공개여도 후보로 남긴다(주간 작업이 stat_ex 로 수록)
-    if DEAL_RX.search(s) and KR_RX.search(s): return 'deal_kr', amt or None
+    if deal_t and KR_RX.search(s): return 'deal_kr', amt or None
+    if FUND_RX.search(title): return None  # 운용사 펀드 결성은 회사 투자 유치가 아님
     if INV_RX.search(s) and amt >= 100: return ('ipo' if re.search(r'initial public offering|\bipo\b', s, re.I) else 'invest'), amt
     return None
 
@@ -243,6 +255,15 @@ def cber(cand):
 def candidates(fda):
     cand = load('candidates.json', {'updated': '', 'items': []})
     cand['items'] = [c for c in cand['items'] if c.get('title')]
+    # 12/20: 바뀐 규칙으로 쌓인 RSS 후보를 다시 판정(공시, CBER 는 그대로)
+    keep = []
+    for c in cand['items']:
+        if c.get('kind') in ('deal', 'deal_kr', 'invest', 'ipo'):
+            k = classify(c['title'], c.get('desc', ''))
+            if not k: continue
+            c['kind'], c['amount_musd'] = k
+        keep.append(c)
+    cand['items'] = keep
     known = {c['url'] + c.get('title', '') for c in cand['items']} | {c['url'] for c in cand['items'] if c.get('kind') != 'fda_cber'}
     fda_names = {norm(i['brand']) for i in fda['items']}
     new = []
