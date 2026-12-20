@@ -1838,23 +1838,19 @@ html.st-deals :is(.lsplit,.ledger,.comps,.newsband)[data-pg=deals],html.st-inv :
 /* 12/18 투자 안내문 삭제, 탭 아래 첫 카드 간격을 뉴스와 같게(grid 간격 하나) */
 .invnote{display:none!important}
 .vsw{margin-bottom:0}
-/* 12/20 통계 카드 하단 주석(집계 기준)은 숨기고 제목 줄 오른쪽 끝 ⓘ 로 하단 팝업 */
+/* 12/20 통계 카드 하단 주석(집계 기준)은 숨기고 제목 줄 오른쪽 끝 ⓘ 아래 작은 말풍선 */
 .stx-card>header{justify-content:flex-start}
 .stx-card>header>:first-child{margin-right:auto}
 .stx-card>header>.stx-ib{flex:none;width:26px;height:26px;margin:-4px -6px -4px auto;display:grid;place-items:center;border:0;background:none;color:var(--muted);font-size:14px;line-height:1;opacity:.75;cursor:pointer;border-radius:50%;padding:0}
 .stx-card>header>.stx-ib:hover,.stx-card>header>.stx-ib:focus-visible{opacity:1;background:var(--line)}
 .stx-note{display:none!important}
-#stxSheet{position:fixed;inset:0;z-index:300;display:none}
-#stxSheet.on{display:block}
-#stxSheet .dim{position:absolute;inset:0;background:#0006;opacity:0;transition:opacity .2s}
-#stxSheet.on.in .dim{opacity:1}
-#stxSheet .bs{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:82vh;overflow:auto;background:var(--surface);color:var(--ink);border-radius:18px 18px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));font-size:13px;line-height:1.55;transform:translateY(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 -8px 30px #0003}
-#stxSheet.on.in .bs{transform:none}
-#stxSheet .grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
-#stxSheet .hd{font-weight:700;font-size:15px;margin:0 0 8px}
-#stxSheet .bd p{margin:0 0 6px;color:var(--muted)}
-#stxSheet .x{display:block;width:100%;margin-top:14px;text-align:center;border:1px solid var(--line);background:none;color:var(--ink);border-radius:22px;padding:10px;font:inherit;cursor:pointer}
-@media (prefers-reduced-motion:reduce){#stxSheet .bs,#stxSheet .dim{transition:none}}
+#stxPop{position:fixed;z-index:300;box-sizing:border-box;padding:9px 11px;border-radius:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 20px #0002;font-size:12px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s,transform .15s;visibility:hidden}
+#stxPop.on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+#stxPop::before{content:"";position:absolute;top:-6px;left:calc(var(--ax,50%) - 6px);width:10px;height:10px;background:inherit;border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+#stxPop p{position:relative;margin:0;color:var(--muted)}
+#stxPop p+p{margin-top:4px}
+.stx-card>header>.stx-ib[aria-expanded="true"]{opacity:1;background:var(--line);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){#stxPop{transition:none}}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -6571,29 +6567,29 @@ wrap("render","deals");wrap("iApply","inv");wrap("fApply","fda");
 </script>
 
 <script>
-/* 12/20 통계 카드 주석: 카드 끝 주석(p.nt, p.src, p.hxl)을 숨긴 .stx-note 로 모으고, 제목 줄 오른쪽 끝 ⓘ 를 누르면 KPI ⓘ 와 같은 모양의 하단 팝업(#stxSheet)으로 보여 줌. 다시 그릴 때마다 MutationObserver 로 적용 */
-(function(){const EMPTY=/없습니다|만들지 못했습니다/;let sh=null,last=null;
+/* 12/20 통계 카드 주석: 카드 끝 주석(p.nt, p.src, p.hxl)을 숨긴 .stx-note 로 모으고, 제목 줄 오른쪽 끝 ⓘ 를 누르면 ⓘ 바로 아래 작은 말풍선(#stxPop)으로 보여 줌. 바깥 누름, 스크롤, Esc, 같은 ⓘ 다시 누름으로 닫힘. 다시 그릴 때마다 MutationObserver 로 적용 */
+(function(){const EMPTY=/없습니다|만들지 못했습니다/;let pop=null,cur=null;
   const ttl=c=>{const h=c.querySelector(":scope>header h3,:scope>header h2,:scope>header>:first-child");return h?(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.textContent:h.textContent).trim():""};
-  function close(){if(!sh)return;sh.classList.remove("in");setTimeout(()=>sh.classList.remove("on"),220);if(last)try{last.focus({preventScroll:true})}catch(e){}}
-  function open(c,from){last=from;
-    if(!sh){sh=document.createElement("div");sh.id="stxSheet";sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");sh.setAttribute("aria-label","집계 기준");document.body.appendChild(sh);
-      sh.addEventListener("click",e=>{if(e.target.classList.contains("dim")||e.target.closest(".x"))close()});
-      document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sh.classList.contains("on"))close()})}
-    const box=c.querySelector(":scope>.stx-note");
-    sh.innerHTML=`<div class="dim"></div><div class="bs"><div class="grab"></div><p class="hd"></p><div class="bd"></div><button type="button" class="x">닫기</button></div>`;
-    sh.querySelector(".hd").textContent=ttl(c)+" 집계 기준";
-    const bd=sh.querySelector(".bd");box.querySelectorAll("p").forEach(p=>{const q=document.createElement("p");q.textContent=p.textContent;bd.appendChild(q)});
-    sh.classList.add("on");requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add("in")));sh.querySelector(".x").focus({preventScroll:true})}
+  function close(){if(!pop||!cur)return;pop.classList.remove("on");cur.setAttribute("aria-expanded","false");cur=null}
+  function place(){if(!cur)return;const r=cur.getBoundingClientRect(),W=innerWidth,w=Math.min(280,W-24);pop.style.width=w+"px";
+    let x=Math.min(W-12-w,Math.max(12,r.right+6-w));pop.style.left=x+"px";pop.style.top=(r.bottom+6)+"px";const q=pop.getBoundingClientRect();if(Math.abs(q.left-x)>1||Math.abs(q.top-r.bottom-6)>1){pop.style.left=(2*x-q.left)+"px";pop.style.top=(2*(r.bottom+6)-q.top)+"px"}pop.style.setProperty("--ax",(r.left+r.width/2-x)+"px")}
+  function open(c,ib){if(cur===ib){close();return}close();
+    if(!pop){pop=document.createElement("div");pop.id="stxPop";pop.setAttribute("role","tooltip");document.body.appendChild(pop);
+      document.addEventListener("click",e=>{if(cur&&!pop.contains(e.target)&&!e.target.closest(".stx-ib"))close()},true);
+      document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+      document.addEventListener("scroll",close,{passive:true,capture:true});addEventListener("resize",close)}
+    pop.innerHTML="";c.querySelectorAll(":scope>.stx-note p").forEach(p=>{const q=document.createElement("p");q.textContent=p.textContent;pop.appendChild(q)});
+    cur=ib;ib.setAttribute("aria-expanded","true");place();requestAnimationFrame(()=>pop.classList.add("on"))}
   function fold(root){root.querySelectorAll(".stx-card").forEach(c=>{const hd=c.querySelector(":scope>header");if(!hd)return;
     const ps=[...c.querySelectorAll(":scope>p.nt,:scope>p.src,p.hxl")].filter(p=>!p.closest(".stx-note")&&!EMPTY.test(p.textContent));
     let box=c.querySelector(":scope>.stx-note"),ib=hd.querySelector(":scope>.stx-ib");
     if(!ps.length&&!(box&&box.childElementCount))return;
     if(!box){box=document.createElement("div");box.className="stx-note";box.hidden=true;c.appendChild(box)}
     ps.forEach(p=>box.appendChild(p));
-    if(!ib){ib=document.createElement("button");ib.type="button";ib.className="stx-ib";ib.textContent="ⓘ";ib.setAttribute("aria-label",ttl(c)+" 집계 기준 보기");ib.setAttribute("aria-haspopup","dialog");hd.appendChild(ib);
+    if(!ib){ib=document.createElement("button");ib.type="button";ib.className="stx-ib";ib.textContent="ⓘ";ib.setAttribute("aria-label",ttl(c)+" 집계 기준 보기");ib.setAttribute("aria-expanded","false");hd.appendChild(ib);
       ib.addEventListener("click",e=>{e.stopPropagation();open(c,ib)})}
     else if(hd.lastElementChild!==ib)hd.appendChild(ib)})}
-  function go(){document.querySelectorAll(".stx").forEach(s=>{fold(s);if(!s.__stxMo){s.__stxMo=new MutationObserver(()=>fold(s));s.__stxMo.observe(s,{childList:true,subtree:true})}})}
+  function go(){document.querySelectorAll(".stx").forEach(s=>{fold(s);if(!s.__stxMo){s.__stxMo=new MutationObserver(()=>{if(cur&&!cur.isConnected){pop.classList.remove("on");cur=null}fold(s)});s.__stxMo.observe(s,{childList:true,subtree:true})}})}
   document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go();setTimeout(go,1500)})();
 </script>
 
