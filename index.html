@@ -1853,6 +1853,70 @@ html.st-deals :is(.lsplit,.ledger,.comps,.newsband)[data-pg=deals],html.st-inv :
 .stx .stx-card.kr{--k0:#BCCBFF;--k1:#7F9BFA;--k2:#4A6CEB;--k3:#2F4BD8;--k4:var(--p1);--kg:var(--pg);--kn:var(--p0)}
 .stx .stx-card.kr .hx-b i[style*="3CC5A0"],.stx .stx-card.kr .hx-b[style*="3CC5A0"],.stx .stx-card.kr b.bio{background:var(--p1)!important}
 .stx .stx-card.kr .hx-b[style*="--kn"]{background:var(--p0)!important}
+
+/* 12/22 데스크탑 세 칸 레이아웃과 글자 가독성(시안 A, 사용자 결정). 821px 이상만, 휴대폰은 그대로 */
+@media (min-width:821px){
+:root{--faint:#5F6C7B;--muted:#4A5766}
+:root[data-theme="dark"]{--faint:#93A1B1;--muted:#AAB7C6}
+.wrap{max-width:1840px}
+.tabs .tab{font-size:15px}
+.ns-tm,.nw-d,.ud,.card .num,.ntr-r .rk{font-family:var(--f-body)!important;font-variant-numeric:tabular-nums}
+#secNews .ns-t{font-size:16.5px;line-height:1.45;word-break:keep-all}
+#secNews .ntr .ns-t{font-size:15.5px}
+#secNews .ns-mt,.ns-mt .ns-src,.ns-mt .ns-tm{font-size:13.5px}
+.ns-mt .nw-b{font-size:12.5px;line-height:21px}
+.fbx button svg{width:17px;height:17px}
+.ns-day{font-size:14.5px;color:var(--ink)}
+.ntr-sub button{font-size:14.5px;word-break:keep-all}.ntr-sub em{font-size:13px}.ntr-sub .ns-tm{font-size:12.5px}
+.ntr-h b{font-size:16px;flex-wrap:wrap}.ntr-h b small,.ntr-src{font-size:13px}.ntr-lab{font-size:13.5px}.ntr-n{font-size:12.5px;height:22px}
+#nsPane{padding:26px 30px;gap:14px}
+#nsPane h2{font-size:23px;word-break:keep-all;text-wrap:pretty}
+#nsPane p{font-size:16.5px;line-height:1.75;word-break:keep-all}
+#nsPane .dlab{font-size:13.5px}
+#nsPane .dsame button{font-size:15px;word-break:keep-all}#nsPane .dsame .ns-tm{font-size:13px}
+.nb-row a{font-size:15px;line-height:1.45}.nb-m,.nb-note{font-size:13px}.nb-m{text-wrap:pretty}
+.lsplit .cards,#secIssue .nw-list{zoom:1.1}
+#secIssue .nw-list,#isPane{word-break:keep-all}
+/* 검색창과 보기 탭을 한 줄로 */
+html[data-page="news"] .content{grid-template-columns:minmax(300px,480px) minmax(0,1fr)}
+html:is([data-page="deals"],[data-page="inv"],[data-page="fda"]) .content{grid-template-columns:minmax(240px,360px) minmax(0,1fr)}
+html:is([data-page="news"],[data-page="deals"],[data-page="inv"],[data-page="fda"]) .content>*{grid-column:1/-1}
+html[data-page="news"] .content>.bar[data-pg="news"]{grid-area:1/1}
+html[data-page="news"] .content>.srow[data-pg="news"]{grid-area:1/2}
+html:is([data-page="deals"],[data-page="inv"],[data-page="fda"]) .content>.vsw{grid-area:1/1;width:auto}
+html:is([data-page="deals"],[data-page="inv"],[data-page="fda"]) .content>.srow{grid-area:1/2}
+html[data-page="news"] #secNews{grid-template-columns:minmax(0,1fr) clamp(380px,38vw,700px)!important}
+#secIssue{grid-template-columns:minmax(0,1fr) clamp(380px,38vw,700px)}
+.lsplit{grid-template-columns:minmax(0,1fr) clamp(380px,38vw,700px)}
+}
+@media (min-width:821px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--faint:#93A1B1;--muted:#AAB7C6}}
+@media (min-width:1180px){#isPane .sbody,#sheet.inpane .sbody{zoom:1.1}}
+/* 좁은 창에서는 새 소식이 목록을 밀어내지 않게 높이 제한 */
+@media (min-width:821px) and (max-width:1359px){.newsband:not(.collapsed){max-height:230px;overflow-y:auto}}
+/* 세 칸: 많이 다뤄지는 기사, 핫 이슈, 새 소식이 왼쪽 칸. 왼쪽에 놓을 것이 없으면 두 칸 */
+@media (min-width:1360px){
+html[data-page="news"] #secNews:has(>.ntr){grid-template-columns:clamp(300px,21vw,390px) minmax(0,1fr) clamp(430px,33vw,620px)!important;column-gap:18px}
+#secNews:has(>.ntr)>*{grid-column:2!important}
+#secNews>.ntr{grid-column:1!important;grid-row:1/span 400;position:sticky;top:88px;align-self:start;max-height:calc(100vh - 108px);overflow-y:auto}
+#secNews:has(>.ntr)>.dpane{grid-column:3!important}
+#secNews>.ntr .mt{flex-wrap:wrap}#secNews>.ntr .ntr-src{flex-basis:100%}
+#secIssue:has(>.nw-hot){grid-template-columns:clamp(300px,21vw,390px) minmax(0,1fr) clamp(430px,33vw,620px);column-gap:18px}
+#secIssue:has(>.nw-hot)>*{grid-column:2}
+#secIssue:has(>.nw-hot)>.dpane{grid-column:3}
+#secIssue>h3.nw-h{grid-column:1!important;grid-row:1;align-self:center}
+#secIssue>.nw-hot{grid-column:1!important;grid-row:2/span 400;display:flex;flex-direction:column;overflow:visible;position:sticky;top:88px;align-self:start;max-height:calc(100vh - 108px);overflow-y:auto;padding:0}
+#secIssue>.nw-hot .nw-hc{flex:none!important;width:100%;min-height:0}
+#secIssue>.nw-hot~.nw-chips{grid-row:1}
+html[data-page="deals"]:not(.st-deals) .content:has(>.newsband[data-pg="deals"]:not([hidden]):not(.collapsed):not(.qoff)){grid-template-columns:clamp(300px,21vw,390px) minmax(0,1fr);column-gap:18px}
+html[data-page="deals"]:not(.st-deals) .content:has(>.newsband[data-pg="deals"]:not([hidden]):not(.collapsed):not(.qoff))>.newsband{grid-column:1;position:sticky;top:88px;align-self:start;max-height:calc(100vh - 108px);overflow-y:auto}
+html[data-page="deals"]:not(.st-deals) .content:has(>.newsband[data-pg="deals"]:not([hidden]):not(.collapsed):not(.qoff))>.lsplit{grid-column:2;grid-template-columns:minmax(0,1fr) clamp(430px,33vw,620px);gap:18px}
+html[data-page="inv"]:not(.st-inv) .content:has(>.newsband[data-pg="inv"]:not([hidden]):not(.collapsed):not(.qoff)){grid-template-columns:clamp(300px,21vw,390px) minmax(0,1fr);column-gap:18px}
+html[data-page="inv"]:not(.st-inv) .content:has(>.newsband[data-pg="inv"]:not([hidden]):not(.collapsed):not(.qoff))>.newsband{grid-column:1;position:sticky;top:88px;align-self:start;max-height:calc(100vh - 108px);overflow-y:auto}
+html[data-page="inv"]:not(.st-inv) .content:has(>.newsband[data-pg="inv"]:not([hidden]):not(.collapsed):not(.qoff))>.lsplit{grid-column:2;grid-template-columns:minmax(0,1fr) clamp(430px,33vw,620px);gap:18px}
+html[data-page="fda"]:not(.st-fda) .content:has(>.newsband[data-pg="fda"]:not([hidden]):not(.collapsed):not(.qoff)){grid-template-columns:clamp(300px,21vw,390px) minmax(0,1fr);column-gap:18px}
+html[data-page="fda"]:not(.st-fda) .content:has(>.newsband[data-pg="fda"]:not([hidden]):not(.collapsed):not(.qoff))>.newsband{grid-column:1;position:sticky;top:88px;align-self:start;max-height:calc(100vh - 108px);overflow-y:auto}
+html[data-page="fda"]:not(.st-fda) .content:has(>.newsband[data-pg="fda"]:not([hidden]):not(.collapsed):not(.qoff))>.lsplit{grid-column:2;grid-template-columns:minmax(0,1fr) clamp(430px,33vw,620px);gap:18px}
+}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -5882,7 +5946,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
 (function(){
   const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   try{PAGE_OF.secNews="news";PAGE_TAB.news="secNews";PAGE_NAME.news="뉴스"}catch(e){return}
-  let FEED=[],FUPD=null,SRCS=[],RG="kr",CATS=new Set(),PEND=null,STARV=false,Q="",LIM=60,OPEN=new Set(),MSG="",LOADED=0,BUSY=false,SEL=null,SHOWN=[],TREND=[],TALL=false,TOPEN=null,TSRC=null,TIDX=0,MODS=new Set(),TAS=new Set(),PM=null,PT=null,NMM=false,NTM=false;
+  let FEED=[],FUPD=null,SRCS=[],RG="kr",CATS=new Set(),PEND=null,STARV=false,Q="",LIM=60,OPEN=new Set(),MSG="",LOADED=0,BUSY=false,SEL=null,TPIN=null,SHOWN=[],TREND=[],TALL=false,TOPEN=null,TSRC=null,TIDX=0,MODS=new Set(),TAS=new Set(),PM=null,PT=null,NMM=false,NTM=false;
   const DESK=()=>matchMedia("(min-width:821px)").matches;
   const CAN_RF=!(window.claude&&typeof claude.use==="function");
   const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
@@ -6097,7 +6161,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     if(MSG||STARV)h+=`<div class="ns-cnt"><span role="status">${MSG?E(MSG):STARV?`별표한 기사 <b>${list.length}</b>건`:""}</span><span class="ns-cb"></span></div>`;
     if(!list.length)h+=`<div class="ns-list"><div class="nw-empty">${STARV?"별표한 기사가 없습니다. 기사를 펼쳐 별표를 눌러 두면 여기 모입니다.":RG==="rec"?"아직 추천할 기사가 없습니다. 관심 있는 기사에 좋아요를 누르면 같은 주제, 타겟, 모달리티의 기사가 여기 모입니다.":"조건에 맞는 뉴스가 없습니다."}</div></div>`;
     if(DESK()&&SEL){const si=list.findIndex(x=>x.id===SEL);if(si>=LIM)LIM=Math.ceil((si+1)/60)*60}
-    const shown=list.slice(0,LIM);SHOWN=shown;if(DESK()&&!shown.some(x=>x.id===SEL))SEL=shown.length?shown[0].id:null;let day="",buf="";
+    const shown=list.slice(0,LIM);SHOWN=shown;if(DESK()&&!shown.some(x=>x.id===SEL)&&!(TPIN&&SEL===TPIN&&!Q&&!STARV&&FEED.some(x=>x.id===SEL)))SEL=shown.length?shown[0].id:null;let day="",buf="";
     const HD=STARV?[]:src.filter(inQ).filter(x=>(fbHid(x)||lowHid(x))&&inRg(x)&&inCat(x,CATS)&&ntPass(ntx(x),MODS,TAS));
     const flush=()=>{if(buf){const hx=HD.filter(y=>String(y.t).slice(0,10)===day);if(hx.length)buf+=hidRows(day,hx);h+=buf+"</div>"}buf=""};
     shown.forEach(x=>{const k=String(x.t).slice(0,10);if(k!==day){flush();day=k;const n=list.filter(y=>String(y.t).slice(0,10)===k).length;buf=`<div class="ns-day">${dayLabel(k)}<span>${n}건</span></div><div class="ns-list">`}buf+=row(x)});
@@ -6108,7 +6172,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     if(DESK())h+=pane();
     sec.innerHTML=h;bind(sec,list);bindPane(sec);
   }
-  function pane(){const x=SHOWN.find(y=>y.id===SEL)||STAR.find(y=>y.id===SEL);
+  function pane(){const x=SHOWN.find(y=>y.id===SEL)||STAR.find(y=>y.id===SEL)||(SEL===TPIN?FEED.find(y=>y.id===SEL):null);
     if(!x)return `<aside class="dpane" id="nsPane"><div class="dempty">왼쪽에서 기사를 고르면 요약이 여기에 보입니다.</div></aside>`;
     const st=isStar(x.id),same=FEED.filter(y=>y.src===x.src&&y.id!==x.id).slice(0,5);
     return `<aside class="dpane" id="nsPane" aria-label="기사 미리보기"><div class="ns-mt"><span class="nw-b nw-b-${CB[x.cat]||"neutral"}">${E(x.cat)}</span><span class="ns-src">${E(x.src)}</span><span class="ns-tm" title="${E(String(x.t).replace("T"," "))}">${E(rel(x.t))}</span>${fbx(x)}</div><h2>${E(x.title)}</h2>`+
@@ -6154,7 +6218,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     sec.querySelectorAll("[data-tstar]").forEach(b=>b.onclick=()=>{const id=b.dataset.tstar,it=FEED.find(y=>y.id===id)||STAR.find(y=>y.id===id);if(!it)return;
       if(isStar(id))STAR=STAR.filter(y=>y.id!==id);else STAR.unshift({id:it.id,rg:it.rg,src:it.src,t:it.t,cat:it.cat,title:it.title,url:it.url,d:it.d||""});saveStar();draw()});
     {const ch=sec.querySelector(".ntr-ch"),on=ch&&ch.querySelector('[aria-selected="true"]');if(on)ch.scrollLeft=Math.max(0,on.offsetLeft-ch.offsetLeft-14)}
-    sec.querySelectorAll("[data-tsel]").forEach(b=>b.onclick=()=>{const id=b.dataset.tsel,x=FEED.find(y=>y.id===id);if(x&&((x.rg!==RG)||(CATS.size&&!inCat(x,CATS))||!ntPass(ntx(x),MODS,TAS))){RG=x.rg||RG;CATS=new Set();MODS=new Set();TAS=new Set()}pick(id,true)});
+    sec.querySelectorAll("[data-tsel]").forEach(b=>b.onclick=()=>{const id=b.dataset.tsel,x=FEED.find(y=>y.id===id);if(x&&((x.rg!==RG)||(CATS.size&&!inCat(x,CATS))||!ntPass(ntx(x),MODS,TAS))){RG=x.rg||RG;CATS=new Set();MODS=new Set();TAS=new Set()}TPIN=id;pick(id,true)});
   }
   function bind(sec,list){bindTrend(sec);
     sec.querySelectorAll("[data-hday]").forEach(b=>b.onclick=()=>{const k=b.dataset.hday;HOPEN.has(k)?HOPEN.delete(k):HOPEN.add(k);draw()});
