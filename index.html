@@ -1695,11 +1695,6 @@ html.st-deals :is(.lsplit,.ledger,.comps,.newsband)[data-pg=deals],html.st-inv :
 [data-theme="dark"] .fbx button[aria-pressed="true"]{color:#9EF0D6}
 .fbx button:focus-visible{outline:2px solid #3CC5A0;outline-offset:-6px;border-radius:12px}
 @media(hover:hover){.fbx button:hover{opacity:1;color:var(--ink,#1a1f36)}}
-#nfbToast{position:fixed;left:12px;right:12px;bottom:calc(146px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:10px;background:#1E2A78;color:#fff;border-radius:12px;padding:12px 8px 12px 14px;font-size:13px;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .2s,transform .2s}
-#nfbToast.on{opacity:1;transform:none;pointer-events:auto}
-#nfbToast button{all:unset;cursor:pointer;margin-left:auto;padding:8px 10px;color:#9EF0D6;font-weight:700;white-space:nowrap}
-@media(min-width:821px){#nfbToast{left:auto;right:24px;bottom:24px;max-width:440px}}
-@media(prefers-reduced-motion:reduce){#nfbToast{transition:none}}
 .opt.hrm b{margin-left:4px;font-weight:400;opacity:.6}
 
 .ns-hrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;width:100%;min-height:44px;padding:10px 14px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--faint)}
@@ -5894,7 +5889,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   const SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
   try{localStorage.removeItem("dealbook.news.read")}catch(e){}
   let STAR=LS("dealbook.news.star")||[];
-  const saveStar=()=>{SV("dealbook.news.star",STAR.slice(0,300));if(typeof syMark==="function"){FBW=null;syMark()}};
+  const saveStar=()=>{SV("dealbook.news.star",STAR.slice(0,300));if(typeof syMark==="function"){VDIRTY=true;syMark()}};
   const isStar=id=>STAR.some(s=>s.id===id);
 
   /* 좋아요, 관심 없음(12/13). 관심 없음은 그 기사의 주제(제목 키워드 사전)를 바로 숨김. 신약 핵심 기사(분류 딜, 임상, 허가, 투자, 상장, 물질명/타겟/모달리티 태그, 제목의 거래, 임상, 허가 낱말)는 주제로 숨기지 않고 그 기사만 숨김. 단 [주가], [책갈피] 같은 정기 꼭지(strong)는 예외. 좋아요, 관심 없음, 별표(0.5) 기록으로 주제, 매체, 태그 점수를 쌓아 같은 날짜 안에서 순서를 조정. PWA 는 localStorage, 아티팩트는 계정별 DB(data/users/<uid>/newsfb) */
@@ -5924,6 +5919,11 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   const CORE_RE=/L\/O|딜|공급계약|수주|계약|기술이전|기술수출|라이선스|임상|FDA|EMA|품목허가|허가|승인|신약|파이프라인|후보물질|IND|NDA|BLA|ADC|IPO|상장|인수|합병|M&A|투자 ?유치|시리즈 ?[A-D]|licens|acqui|merger|\bdeal\b|phase|trial|approv|financing|raises|series [A-D]|\b(buys|buyout|partner)/i;
   const FBK="dealbook.news.fb";
   let FB=(()=>{const o=LS(FBK)||{};return{v:o.v||{},ht:o.ht||[],hi:o.hi||[],sh:o.sh||[],m:o.m||0}})(),FBW=null,FBDB=null;
+  /* 12/22 사용자 결정: 좋아요, 관심 없음을 누르면 아이콘만 바뀌고 저장(FB)은 바로, 목록의 숨김, 순서, 추천, 흐림은 VW(마지막으로 반영한 기록의 사본)로만 계산. VW 는 앱을 열 때, 당겨서 새로고침, 10분 넘게 떠났다 돌아올 때 fbApply 로 갱신 */
+  let VW={v:{},hi:[],ht:[],sh:[],star:[]},VDIRTY=false,AWAY=0;const PHT=new Set();
+  function fbApply(soft){if(soft&&VDIRTY)return;VW={v:Object.fromEntries(Object.entries(FB.v).map(([i,o])=>[i,{s:o.s,f:o.f||[],t:(SY.v[i]||{}).t}])),hi:[...FB.hi],ht:[...FB.ht],sh:[...(FB.sh||[])],star:STAR.map(y=>({y,t:(SY.star[y.id]||{}).t}))};FBW=null;VDIRTY=false;PHT.clear()}
+  const awayLong=()=>AWAY>0&&Date.now()-AWAY>6e5;
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)AWAY=Date.now();else if(awayLong()){fbApply();draw()}});
   let TAG={};const TPC=new Map();
   const s1=x=>{const d=String(x.d||"");const m=d.match(/^[\s\S]{0,160}?[.!?다](\s|$)/);return m?m[0]:d.slice(0,120)};
   function topicsOf(x){let r=TPC.get(x.id);if(r)return r;const g=TAG[x.id];
@@ -5935,7 +5935,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   function tagLoad(j){if(!j||!j.tags)return;TAG=j.tags;TPC.clear();if(typeof FFC!=="undefined")FFC.clear();FBW=null;draw()}
   fetch("data/news_tags.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&!Object.keys(TAG).length)tagLoad(j)}).catch(()=>{});
   if(window.claude&&typeof claude.use==="function")claude.use("db").then(db=>{if(db)db.doc("feed/tags").get().then(s=>{if(s.exists)tagLoad(s.data())}).catch(()=>{})}).catch(()=>{});
-  const fbHid=x=>FB.hi.includes(x.id)||(!(FB.sh||[]).includes(x.id)&&FB.ht.some(k=>hidBy(x,k)));
+  const fbHid=x=>VW.hi.includes(x.id)||(!VW.sh.includes(x.id)&&VW.ht.some(k=>hidBy(x,k)));
   /* 날짜별 「숨긴 기사 n건」(12/13 시안 B): 묶음 맨 아래 한 줄, 누르면 흐린 줄로 펼침, 「다시 보기」로 그 기사만 되살림(FB.sh) */
   const HOPEN=new Set();
   /* 12/18 뉴스 펼침 움직임(시안 https://claude.ai/artifact/MWkicJADW64ZedZfeAMdKk). NXP 만 바꾸면 안이 바뀜 */
@@ -5962,9 +5962,9 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     xp.style.overflow="hidden";const h=xp.offsetHeight,d=v.cdur||v.dur;
     if(v.fade)xp.animate([{opacity:1},{opacity:0}],{duration:d*.7,easing:"ease-in",fill:"forwards"});
     const a=xp.animate([{height:h+"px"},{height:"0px"}],{duration:d,easing:v.cease||"cubic-bezier(.4,0,.2,1)",fill:"forwards"});a.onfinish=fin;setTimeout(()=>{if(XPB)fin()},d+400)}
-  function hidWhy(x){if(FB.hi.includes(x.id))return"관심 없음";if(lowHid(x)&&!FB.ht.some(k=>hidBy(x,k)))return"관심 낮음 "+scOf(x)+"점";const k=FB.ht.find(k=>hidBy(x,k));return TLAB[k]?TLAB[k]+" 주제":"숨김"}
+  function hidWhy(x){if(VW.hi.includes(x.id))return"관심 없음";if(lowHid(x)&&!VW.ht.some(k=>hidBy(x,k)))return"관심 낮음 "+scOf(x)+"점";const k=VW.ht.find(k=>hidBy(x,k));return TLAB[k]?TLAB[k]+" 주제":"숨김"}
   function hidRows(k,xs){const op=HOPEN.has(k);return `<button type="button" class="ns-hrow" data-hday="${k}" aria-expanded="${op}">숨긴 기사 ${xs.length}건<i>${op?"접기 ⌃":"보기 ⌄"}</i></button>`+(op?xs.map(x=>`<article class="ns-row ns-hid"><div class="ns-t"><a href="${E(x.url)}" target="_blank" rel="noopener noreferrer">${E(x.title)}</a></div><div class="ns-mt"><span class="ns-src">${E(x.src)}</span><span class="ns-tm">${E(rel(x.t))}</span><span class="ns-htag">${E(hidWhy(x))}</span><button type="button" class="ns-hback" data-unhide="${E(x.id)}">다시 보기</button></div></article>`).join(""):"")}
-  function unhide(id){if(FB.hi.includes(id)){FB.hi=FB.hi.filter(k=>k!==id);const v=FB.v[id];if(v&&v.s<0)delete FB.v[id]}else{FB.sh=(FB.sh||[]).concat(id).slice(-500)}fbSave();draw()}
+  function unhide(id){if(VW.hi.includes(id)){[FB,VW].forEach(o=>{o.hi=o.hi.filter(k=>k!==id);const v=o.v[id];if(v&&v.s<0)delete o.v[id]});FBW=null}else{FB.sh=(FB.sh||[]).concat(id).slice(-500);VW.sh=VW.sh.concat(id)}fbSave();draw()}
   /* 회사 특징(c:, 12/14): CO_RAW 별칭 중 한글 3자 이상, 영문 4자 이상만 제목에서 찾아 대표 이름으로 묶음 */
   let CORX=null,COM=null;
   function coOf(t){if(CORX===null){COM=new Map();const al=[];try{String(typeof CO_RAW==="string"?CO_RAW:"").split("\n").forEach(l=>{const p=l.split("|").map(s=>s.trim()).filter(Boolean);if(!p.length)return;p.forEach(a=>{if((/[가-힣]/.test(a)&&a.length>=3)||(!/[가-힣]/.test(a)&&a.length>=4)){if(!COM.has(a.toLowerCase())){COM.set(a.toLowerCase(),p[0]);al.push(a)}}})})}catch(e){}
@@ -5974,16 +5974,16 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   function fbF(x){let r=FFC.get(x.id);if(r)return r;const g=ntx(x);r=[...topicsOf(x).map(t=>"t:"+t.k),"s:"+x.src,...g.mod.map(k=>"m:"+k),...g.tg.map(k=>"g:"+k),...g.ta.map(k=>"a:"+k),...coOf(x.title).map(k=>"c:"+k)];FFC.set(x.id,r);return r}
   /* 기기 안 가중치(12/14): 좋아요 +1, 관심 없음 −1, 별표 +0.5 에 누른 지 30일 반감기를 곱함(시각은 동기화 기록 SY). 매체는 ×0.5 */
   const HL=30*864e5,dec=t=>t?Math.pow(.5,Math.max(0,Date.now()-t)/HL):1;
-  function fbScore(x){if(!FBW){FBW=new Map();const add=(f,s)=>f.forEach(k=>FBW.set(k,(FBW.get(k)||0)+s*(k.startsWith("s:")?.5:1)));Object.entries(FB.v).forEach(([i,o])=>{const l=SY.v[i];add(o.f||[],o.s*dec(l&&l.t))});STAR.forEach(y=>{const l=SY.star[y.id];add(fbF(y),.5*dec(l&&l.t))})}
+  function fbScore(x){if(!FBW){FBW=new Map();const add=(f,s)=>f.forEach(k=>FBW.set(k,(FBW.get(k)||0)+s*(k.startsWith("s:")?.5:1)));Object.values(VW.v).forEach(o=>add(o.f,o.s*dec(o.t)));VW.star.forEach(o=>add(fbF(o.y),.5*dec(o.t)))}
     return fbF(x).reduce((a,k)=>a+(FBW.get(k)||0),0)}
   /* 관심 점수(12/14, 0~100): AI 예약 작업 점수(news_tags.json tags[id][2])가 있으면 그것, 없으면 기기 안 가중치 50+20×점수. 70 이상 추천, 30 이하 아래로. 관심 낮음(흐리게, 숨기기)은 AI 점수 30 이하 또는 AI 점수가 없을 때 기기 점수 10 이하(관심 없음 한 번으로 비슷한 기사가 흐려지지 않게) */
   const aiOf=x=>{const g=TAG[x.id];return g&&typeof g[2]==="number"?g[2]:null};
   const whyOf=x=>{const g=TAG[x.id];return g&&g[3]?String(g[3]):""};
-  const hasFb=()=>Object.keys(FB.v).length>0||STAR.length>0;
+  const hasFb=()=>Object.keys(VW.v).length>0||VW.star.length>0;
   const scOf=x=>{const a=aiOf(x);if(a!=null)return a;return hasFb()?Math.max(0,Math.min(100,Math.round(50+20*fbScore(x)))):50};
   const fbB=s=>s>=70?0:s<=30?2:1;
   const LVK="dealbook.news.lv";let LV=LS(LVK)||"dim";
-  const isLow=x=>!isStar(x.id)&&!(FB.sh||[]).includes(x.id)&&(aiOf(x)!=null?scOf(x)<=30:hasFb()&&scOf(x)<=10);
+  const isLow=x=>!VW.star.some(o=>o.y.id===x.id)&&!VW.sh.includes(x.id)&&(aiOf(x)!=null?scOf(x)<=30:hasFb()&&scOf(x)<=10);
   const lowHid=x=>LV==="hide"&&isLow(x);
   /* 추천 이유(12/14 시안 D): AI 이유가 있으면 그것, 없으면 기기 안 가중치에서 가장 큰 회사, 타겟, 모달리티, 주제 */
   function recWhy(x){const w=whyOf(x);if(w)return w;fbScore(x);let best=null,bv=0;fbF(x).forEach(k=>{if(!/^(c|g|m|t):/.test(k))return;const v=FBW.get(k)||0;if(v>bv){bv=v;best=k}});
@@ -6000,9 +6000,9 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
   const fbPos=k=>Object.values(FB.v).filter(o=>o.s>0&&(o.f||[]).includes("t:"+k)).length+.5*STAR.filter(y=>topicsOf(y).some(t=>t.k===k)).length;
   const fbNet=k=>fbNeg(k)-fbPos(k);
   function fbMig(){if(FB.m>=2)return false;Object.entries(FB.v).forEach(([i,o])=>{if(o.s<0&&!FB.hi.includes(i))FB.hi.push(i)});FB.ht=FB.ht.filter(k=>fbNet(k)>=FB_N);FB.m=2;return true}
-  function fbSave(){FBW=null;const ks=Object.keys(FB.v);if(ks.length>600)ks.slice(0,ks.length-600).forEach(k=>{CAPD.add(k);delete FB.v[k]});syMark();if(FB.hi.length>500)FB.hi=FB.hi.slice(-500);SV(FBK,FB);if(FBDB){const top=(m,n)=>Object.fromEntries(Object.entries(m).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).slice(0,n).map(([k,l])=>[k,{s:l.s,on:l.on,t:l.t,title:l.title,src:l.src}]));FBDB.set({v:FB.v,ht:FB.ht,hi:FB.hi,sh:FB.sh||[],m:FB.m||0,log:{v:top(SY.v,300),star:top(SY.star,100)},updated:new Date().toISOString()}).catch(()=>{})}}
+  function fbSave(){const ks=Object.keys(FB.v);if(ks.length>600)ks.slice(0,ks.length-600).forEach(k=>{CAPD.add(k);delete FB.v[k]});syMark();if(FB.hi.length>500)FB.hi=FB.hi.slice(-500);SV(FBK,FB);if(FBDB){const top=(m,n)=>Object.fromEntries(Object.entries(m).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).slice(0,n).map(([k,l])=>[k,{s:l.s,on:l.on,t:l.t,title:l.title,src:l.src}]));FBDB.set({v:FB.v,ht:FB.ht,hi:FB.hi,sh:FB.sh||[],m:FB.m||0,log:{v:top(SY.v,300),star:top(SY.star,100)},updated:new Date().toISOString()}).catch(()=>{})}}
   if(window.claude&&typeof claude.use==="function"){Promise.all([claude.use("db"),claude.use("user")]).then(async([db,u])=>{const uid=u?await u.id():null;if(!db||!uid)return;FBDB=db.doc("data/users/"+uid+"/newsfb");const s=await FBDB.get();
-    if(s.exists){const d=s.data()||{};FB={v:d.v||{},ht:d.ht||[],hi:d.hi||[],sh:d.sh||[],m:d.m||0};FBW=null;if(fbMig())fbSave();else SV(FBK,FB);draw()}else if(Object.keys(FB.v).length||FB.ht.length||FB.hi.length)fbSave()}).catch(()=>{})}
+    if(s.exists){const d=s.data()||{};FB={v:d.v||{},ht:d.ht||[],hi:d.hi||[],sh:d.sh||[],m:d.m||0};if(fbMig())fbSave();else SV(FBK,FB);fbApply();draw()}else if(Object.keys(FB.v).length||FB.ht.length||FB.hi.length)fbSave()}).catch(()=>{})}
   if(fbMig())SV(FBK,FB);
   /* 기기 동기화(12/14): 좋아요, 관심 없음, 별표, 숨김을 시각과 함께 SY(dealbook.news.sync)에 적고(빠진 항목은 s:0/on:0 묘비), 토큰이 있으면 GitHub API 로 data/feedback.json 과 합침. 같은 항목은 나중 시각이 이김. 예약 작업은 이 파일로 관심사 프로필을 만듦 */
   const SYK="dealbook.news.sync",GHK="dealbook.gh.token",GHU="https://api.github.com/repos/schung-pixel/bio-deals/contents/data/feedback.json";
@@ -6031,7 +6031,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     if(r.status===404)return{sha:null,data:null};if(!r.ok)throw new Error(r.status===401?"토큰이 맞지 않거나 만료됐습니다":r.status===403?"토큰에 저장소 쓰기 권한이 없습니다":"GitHub 응답 "+r.status);
     const j=await r.json();return{sha:j.sha,data:JSON.parse(b64d(j.content||"")||"null")}}
   /* 동기화: 받아서 합치고, 이 기기에 원격에 없는 변경이 있으면 올림. 충돌(409, 422)이면 한 번 더 */
-  async function sync(push){const t=tok();if(!t||SYB||!window.fetch)return false;SYB=true;SYE="";let moved=false;
+  async function sync(push,ap){const t=tok();if(!t||SYB||!window.fetch)return false;SYB=true;SYE="";let moved=false;
     try{for(let k=0;k<2;k++){const g=await ghGet(t);if(syMerge(g.data))moved=true;
         const R=g.data||{},dirty=["v","star","hi","ht","sh"].some(n=>Object.entries(SY[n]).some(([i,l])=>{const o=(R[n]||{})[i];return !o||(o.t||0)<(l.t||0)}));
         if(!dirty||!push){SYD=false;break}
@@ -6039,33 +6039,31 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
         const r=await fetch(GHU,{method:"PUT",headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:"딜북 뉴스 피드백 동기화",content:b64e(JSON.stringify(body)),branch:"main",...(g.sha?{sha:g.sha}:{})})});
         if(r.ok){SYD=false;break}if(r.status!==409&&r.status!==422)throw new Error(r.status===403||r.status===404?"토큰에 저장소 쓰기 권한이 없습니다":"GitHub 응답 "+r.status)}
       SY.at=Date.now();SY.n=Object.keys(SY.v).length+Object.keys(SY.star).length;SV(SYK,SY)}
-    catch(e){SYE=String(e&&e.message||e)}SYB=false;if(moved)draw();if(typeof syUI==="function")syUI();return moved}
+    catch(e){SYE=String(e&&e.message||e)}SYB=false;if(moved){if(ap)fbApply(true);draw()}if(typeof syUI==="function")syUI();return moved}
   function sySoon(ms){clearTimeout(SYT);if(tok())SYT=setTimeout(()=>sync(true),ms)}
-  document.addEventListener("visibilitychange",()=>{if(!tok())return;if(document.hidden){if(SYD)sync(true)}else if(Date.now()-(SY.at||0)>3e5)sync(SYD)});
-  window.__nsSync={set:t=>{try{if(t)localStorage.setItem(GHK,String(t).trim());else localStorage.removeItem(GHK)}catch(e){}return t?sync(true):Promise.resolve(false)},
-    state:()=>({on:!!tok(),at:SY.at||0,n:Object.keys(SY.v).filter(k=>SY.v[k].s).length+Object.keys(SY.star).filter(k=>SY.star[k].on).length,busy:SYB,err:SYE}),go:()=>sync(true)};
-  syMark();if(tok())setTimeout(()=>sync(SYD),1500);
+  document.addEventListener("visibilitychange",()=>{if(!tok())return;if(document.hidden){if(SYD)sync(true)}else if(Date.now()-(SY.at||0)>3e5)sync(SYD,awayLong())});
+  window.__nsSync={set:t=>{try{if(t)localStorage.setItem(GHK,String(t).trim());else localStorage.removeItem(GHK)}catch(e){}return t?sync(true,true):Promise.resolve(false)},
+    state:()=>({on:!!tok(),at:SY.at||0,n:Object.keys(SY.v).filter(k=>SY.v[k].s).length+Object.keys(SY.star).filter(k=>SY.star[k].on).length,busy:SYB,err:SYE}),go:()=>sync(true,true)};
+  syMark();fbApply();if(tok())setTimeout(()=>sync(SYD,true),1500);
   const TUP=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 10v10H4V10h3zm0 0l4-7c1.4 0 2.3 1.1 2 2.5L12.4 9H18c1.2 0 2.1 1.1 1.9 2.3l-1.3 7c-.2 1-1 1.7-2 1.7H7"/></svg>`;
-  const fbx=x=>{const v=FB.v[x.id],s=v?v.s:0;return `<span class="fbx"><button type="button" data-fb="1" aria-pressed="${s>0}" aria-label="좋아요" title="좋아요">${s>0?TUP.replace('fill="none"','fill="currentColor" fill-opacity=".2"'):TUP}</button><button type="button" data-fb="-1" class="dn" aria-label="관심 없음, 같은 주제 숨기기" title="관심 없음">${TUP}</button></span>`};
-  let TT=0;
-  function fbToast(msg,undo){let t=$("nfbToast");if(!t){t=document.createElement("div");t.id="nfbToast";t.setAttribute("role","status");document.body.appendChild(t)}
-    t.innerHTML=`<span>${E(msg)}</span>${undo?`<button type="button">되돌리기</button>`:""}`;const hide=()=>t.classList.remove("on");
-    const b=t.querySelector("button");if(b)b.onclick=()=>{undo();hide()};requestAnimationFrame(()=>t.classList.add("on"));clearTimeout(TT);TT=setTimeout(hide,6000)}
-  function vote(id,s){const x=FEED.find(y=>y.id===id)||STAR.find(y=>y.id===id);if(!x)return;const prev=FB.v[id];
-    if(s>0){if(prev&&prev.s>0)delete FB.v[id];else FB.v[id]={s:1,f:fbF(x)};fbSave();draw();return}
-    if(prev&&prev.s<0&&fbHid(x))return;
-    const core=isCore(x),q=topicsOf(x).filter(t=>t.strong||!core).map(t=>t.k);FB.v[id]={s:-1,f:fbF(x),q};
-    const hadHi=FB.hi.includes(id);if(!hadHi)FB.hi.push(id);
-    const tp=topicsOf(x).find(t=>q.includes(t.k)&&!FB.ht.includes(t.k)),n=tp?fbNet(tp.k):0,lk=tp?fbPos(tp.k)>0:false;let msg,undo;
-    const back=()=>{if(prev)FB.v[id]=prev;else delete FB.v[id];if(!hadHi)FB.hi=FB.hi.filter(k=>k!==id)};
-    if(tp&&n>=FB_N){FB.ht.push(tp.k);const c=vis().filter(y=>hidBy(y,tp.k)).length;msg=c?`관심 없음이 쌓여 「${tp.t}」 주제 기사 ${c}건을 숨겼습니다`:`관심 없음이 쌓여 「${tp.t}」 주제를 숨김 목록에 넣었습니다. 주제 분류가 끝난 기사부터 숨겨집니다`;undo=()=>{FB.ht=FB.ht.filter(k=>k!==tp.k);back();fbSave();draw()}}
-    else{msg=tp?`이 기사를 숨겼습니다. 「${tp.t}」 관심 없음 ${Math.max(0,Math.floor(n))}/${FB_N}${lk?" (좋아요 반영)":""}`:core?"이 기사를 숨겼습니다. 신약 관련 기사는 주제로 숨기지 않습니다":"이 기사를 숨겼습니다";undo=()=>{back();fbSave();draw()}}
-    OPEN.delete(id);fbSave();draw();fbToast(msg,undo)}
+  const fbSvg=on=>on?TUP.replace('fill="none"','fill="currentColor" fill-opacity=".2"'):TUP;
+  const fbx=x=>{const v=FB.v[x.id],s=v?v.s:0;return `<span class="fbx"><button type="button" data-fb="1" aria-pressed="${s>0}" aria-label="좋아요" title="좋아요">${fbSvg(s>0)}</button><button type="button" data-fb="-1" class="dn" aria-pressed="${s<0}" aria-label="관심 없음" title="관심 없음">${fbSvg(s<0)}</button></span>`};
+  /* 누른 기사의 엄지 표시만 그 자리에서 바꿈(목록은 다시 그리지 않음) */
+  function fbPaint(id){const s=(FB.v[id]||{}).s||0,q=[`#secNews .ns-row[data-nid="${CSS.escape(id)}"] [data-fb]`];if(SEL===id)q.push("#nsPane [data-fb]");
+    document.querySelectorAll(q.join(",")).forEach(b=>{const on=s===+b.dataset.fb;b.setAttribute("aria-pressed",String(on));b.innerHTML=fbSvg(on)})}
+  /* 같은 엄지를 다시 누르면 취소, 다른 엄지를 누르면 바꿈. 주제 숨김(FB_N 번)은 여기서 정해 두고 fbApply 때 보임. 반영 전에 취소해 기준에 못 미치면(PHT) 주제 숨김도 거둠 */
+  function vote(id,s){const x=FEED.find(y=>y.id===id)||STAR.find(y=>y.id===id);if(!x)return;const prev=FB.v[id],same=prev&&prev.s===s;
+    delete FB.v[id];FB.hi=FB.hi.filter(k=>k!==id);
+    if(!same&&s>0)FB.v[id]={s:1,f:fbF(x)};
+    if(!same&&s<0){const core=isCore(x),q=topicsOf(x).filter(t=>t.strong||!core).map(t=>t.k);FB.v[id]={s:-1,f:fbF(x),q};FB.hi.push(id);
+      const k=q.find(k=>!FB.ht.includes(k));if(k&&fbNet(k)>=FB_N){FB.ht.push(k);PHT.add(k)}}
+    FB.ht=FB.ht.filter(k=>!PHT.has(k)||fbNet(k)>=FB_N);
+    VDIRTY=true;fbSave();fbPaint(id)}
   function hidG(){const g=$("nHidG"),o=$("nHid");if(!g||!o)return;const all=vis();
-    const it=FB.ht.map(k=>{return{k,t:TLAB[k]||k,n:all.filter(y=>hidBy(y,k)).length}});
-    g.hidden=!it.length&&!FB.hi.length;
-    o.innerHTML=it.map(i=>`<button type="button" class="opt hrm" data-hk="${E(i.k)}" aria-label="${E(i.t)} 다시 보기"><span>${E(i.t)}</span><small>${i.n}</small><b aria-hidden="true">✕</b></button>`).join("")+(FB.hi.length?`<button type="button" class="opt hrm" data-hk="_one" aria-label="하나씩 숨긴 기사 다시 보기"><span>하나씩 숨긴 기사</span><small>${FB.hi.length}</small><b aria-hidden="true">✕</b></button>`:"");
-    o.querySelectorAll("[data-hk]").forEach(b=>b.onclick=()=>{const k=b.dataset.hk;if(k==="_one"){FB.v=Object.fromEntries(Object.entries(FB.v).filter(([i,v])=>!(v.s<0&&FB.hi.includes(i))));FB.hi=[]}else FB.ht=FB.ht.filter(z=>z!==k);fbSave();draw();if(PEND)nOpts();else hidG()})}
+    const it=VW.ht.map(k=>{return{k,t:TLAB[k]||k,n:all.filter(y=>hidBy(y,k)).length}});
+    g.hidden=!it.length&&!VW.hi.length;
+    o.innerHTML=it.map(i=>`<button type="button" class="opt hrm" data-hk="${E(i.k)}" aria-label="${E(i.t)} 다시 보기"><span>${E(i.t)}</span><small>${i.n}</small><b aria-hidden="true">✕</b></button>`).join("")+(VW.hi.length?`<button type="button" class="opt hrm" data-hk="_one" aria-label="하나씩 숨긴 기사 다시 보기"><span>하나씩 숨긴 기사</span><small>${VW.hi.length}</small><b aria-hidden="true">✕</b></button>`:"");
+    o.querySelectorAll("[data-hk]").forEach(b=>b.onclick=()=>{const k=b.dataset.hk;if(k==="_one"){const h=new Set(VW.hi);[FB,VW].forEach(o=>{o.v=Object.fromEntries(Object.entries(o.v).filter(([i,v])=>!(v.s<0&&h.has(i))));o.hi=o.hi.filter(i=>!h.has(i))});FBW=null}else[FB,VW].forEach(o=>{o.ht=o.ht.filter(z=>z!==k)});fbSave();draw();if(PEND)nOpts();else hidG()})}
   /* 다른 매체가 같은 사건을 다룬 중복 기사(수집 스크립트 dedup.py 의 dup)는 목록에서 숨김 */
   let DUPS={},HID=new Set();
   const vis=()=>FEED.filter(x=>!HID.has(x.id));
@@ -6106,7 +6104,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     flush();
     if(list.length>LIM)h+=`<button type="button" class="ns-more" id="nsMore">더 보기 (${list.length-LIM}건 남음)</button>`;
     const okS=SRCS.filter(s=>s.ok).map(s=>s.src),bad=SRCS.filter(s=>!s.ok).map(s=>s.src);
-    h+=`<p class="ns-foot">${okS.length?`수집 매체: ${E(okS.join(", "))}. `:""}${bad.length?`이번 수집 실패: ${E(bad.join(", "))}. `:""}최근 7일 헤드라인을 30분마다 자동으로 모읍니다. 분류는 제목 키워드 기준이라 틀릴 수 있습니다. ${window.claude&&typeof claude.use==="function"?"별표는 이 기기에, 좋아요와 관심 없음 기록은 계정에 저장됩니다":"별표와 좋아요, 관심 없음 기록은 이 기기에만 저장됩니다"}. 관심 없음을 누른 주제는 필터의 「숨긴 주제」에서 되돌릴 수 있습니다.</p>`;
+    h+=`<p class="ns-foot">${okS.length?`수집 매체: ${E(okS.join(", "))}. `:""}${bad.length?`이번 수집 실패: ${E(bad.join(", "))}. `:""}최근 7일 헤드라인을 30분마다 자동으로 모읍니다. 분류는 제목 키워드 기준이라 틀릴 수 있습니다. ${window.claude&&typeof claude.use==="function"?"별표는 이 기기에, 좋아요와 관심 없음 기록은 계정에 저장됩니다":"별표와 좋아요, 관심 없음 기록은 이 기기에만 저장됩니다"}. 좋아요와 관심 없음은 다음에 앱을 열거나 새로고침할 때 목록에 반영됩니다. 관심 없음을 누른 주제는 필터의 「숨긴 주제」에서 되돌릴 수 있습니다.</p>`;
     if(DESK())h+=pane();
     sec.innerHTML=h;bind(sec,list);bindPane(sec);
   }
@@ -6203,7 +6201,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     {const ids=new Set(FEED.map(x=>x.id));DUPS={};HID=new Set();FEED.forEach(x=>{if(x.dup&&ids.has(x.dup)){(DUPS[x.dup]=DUPS[x.dup]||[]).push(x.id);HID.add(x.id)}})}
     FUPD=(j&&j.updated)||null;SRCS=((j&&j.sources)||[]).filter(x=>x&&x.src!=="KoreaBiomed");TREND=(Array.isArray(j&&j.trend)?j.trend:[]).map(g=>{const k=(g.srcs||[]).includes("KoreaBiomed");if(!k)return g;const ids=new Set(FEED.map(x=>x.id));return{...g,srcs:g.srcs.filter(x=>x!=="KoreaBiomed"),ids:(g.ids||[]).filter(i=>ids.has(i)),n:(g.n||0)-1}}).filter(g=>(g.ids||[]).length&&(g.n||0)>=3);LOADED=Date.now();draw();stamp()}
   let mt=0;const say=m=>{MSG=m;draw();clearTimeout(mt);mt=setTimeout(()=>{MSG="";draw()},4000)};
-  function refresh(show){if(BUSY||!CAN_RF)return;BUSY=true;if(show)draw();const before=new Set(FEED.map(x=>x.id));
+  function refresh(show){if(BUSY||!CAN_RF)return;BUSY=true;if(show){fbApply();draw()}const before=new Set(FEED.map(x=>x.id));
     fetch("data/feed.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{BUSY=false;fetch("data/news_tags.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(t=>{if(t&&t.tags){TAG=t.tags;TPC.clear();FFC.clear();FBW=null;draw()}}).catch(()=>{});setFeed(j);const n=FEED.filter(x=>!before.has(x.id)).length;if(show||n)say(n?`새 기사 ${n}건을 불러왔습니다`:`새 기사 없음, 마지막 수집 ${String(FUPD||"").slice(11,16)}`)}).catch(()=>{BUSY=false;if(show)say("불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.");else draw()})}
   window.__nsRF={go:()=>refresh(true),busy:()=>BUSY,ok:CAN_RF};
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LOADED&&Date.now()-LOADED>6e5)refresh(false)});
