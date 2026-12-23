@@ -6691,6 +6691,10 @@
 [
 "Labiotech(Lilly 전략)",
 "https://www.labiotech.eu/top-pharma-strategy/eli-lilly-pipeline-2026/"
+],
+[
+"News Tribune(Lilly 인수 전략)",
+"https://www.newstribune.com/news/2026/may/27/lilly-goes-on-20-billion-buying-spree-as-company/"
 ]
 ],
 "at": "2026-12-23"
@@ -6743,6 +6747,150 @@
 [
 "Pharmaceutical Technology(Roche 실적과 파이프라인)",
 "https://www.pharmaceutical-technology.com/news/roches-pharma-sales-grow-7-but-pipeline-trimmed-down/"
+]
+],
+"at": "2026-12-23"
+},
+"d202603-017": {
+"deal": [
+"Gilead Sciences는 미국 캘리포니아의 Ouro Medicines를 인수하기로 했다. 종결 때 현금 $1,675M을 지급하고, 성과에 따라 최대 $500M을 더 준다. Total은 $2,175M이다. 물질은 원래 중국 Keymed Biosciences에서 나왔으며 중국권 권리는 Keymed가 갖고 있다.",
+"핵심 자산 gamgertamig(OM336)은 B세포 계열의 BCMA와 T세포의 CD3에 함께 붙는 이중항체다. 병을 일으키는 세포를 T세포가 제거하게 해, 새로 만들어진 면역세포가 정상 조직을 공격하지 않도록 바꾸는 이른바 면역 재설정을 노린다. 자가면역 용혈성 빈혈과 면역성 혈소판감소증에서 초기 임상을 진행했고, 두 질환 모두 미국 FDA의 신속심사와 희귀의약품 지정을 받았다."
+],
+"bg": [
+"Gilead는 염증을 성장 영역으로 정했고, Daniel O'Day CEO는 1월에 염증 분야는 장기 전략이라 주로 이른 단계의 거래를 찾는다고 말했다. LEO Pharma와 전임상 STAT6 물질을 개발하는 협력에 이어, 이번에는 임상에 들어간 자산을 확보했다. 2036년까지 큰 독점권 만료가 없어 여러 적응증으로 넓힐 후보에 시간을 두고 투자할 여유도 있다.",
+"확정 지급액이 Total의 77%로 높다. 초기 임상 자산에 큰 금액을 먼저 지급하는 대신, Gilead는 최대주주로 있는 Galapagos와 위험을 나누려 했다. 논의한 안은 Upfront와 마일스톤을 절반씩 내고, Galapagos가 Ouro 인력을 넘겨받아 허가용 임상 착수까지 개발하는 내용이다. 판매 권리는 Gilead가 갖고 Galapagos에 로열티를 준다. 비슷한 거래가 앱에 5건에 못 미쳐 중앙값 비교는 뺐다. 같은 BCMA 이중항체 분야에서는 UCB가 5월 Candid를 Upfront $2,000M, Total $2,200M에 인수해 비슷한 값을 매겼다.",
+"환자 세포로 만드는 치료제는 공정이 복잡하고 전처치가 필요하지만 T세포 연결 항체는 그런 부담을 피할 수 있다. 그 대신 면역 재설정을 노리는 회사가 늘어 경쟁도 심하다. Gilead는 두 적응증의 허가용 임상을 2027년에 시작할 것으로 예상했다. 한 번 치료한 효과가 얼마나 오래가는지와 감염 같은 안전성 문제를 관리할 수 있는지가 핵심 확인 사항으로 보인다."
+],
+"src": [
+[
+"MedCity News(Ouro 인수)",
+"https://medcitynews.com/2026/03/gilead-sciences-ouro-acquisition-inflammation-autoimmune-disease-immune-system-reset-galapagos-gild-glpg/"
+],
+[
+"Labiotech(2026년 3월 거래)",
+"https://www.labiotech.eu/?p=136371"
+],
+[
+"BioPharma Dive(Gilead 거래 전략)",
+"https://biopharmadive.com/news/gilead-deal-strategy-arcellx-ouro-tubulis-cancer-autoimmune/816935"
+]
+],
+"at": "2026-12-23"
+},
+"d202602-016": {
+"deal": [
+"중국 WuXi XDC는 AI 신약회사 Earendil Labs에 항체약물접합체용 기술 WuXiTecan-2를 여러 표적에 쓸 수 있는 전 세계 독점 권리를 줬다. WuXi XDC는 Upfront와 개발, 허가, 판매 마일스톤을 합쳐 최대 약 $885M을 받을 수 있고 매출에 따른 단계별 로열티도 받는다. Upfront 금액은 따로 공개되지 않았다. 독점은 계약에서 정한 표적에 한정된다.",
+"WuXiTecan-2는 항체에 붙일 항암 약물과 둘을 잇는 링커를 묶은 기술이다. Earendil은 AI로 찾은 항체와 이중항체에 이를 붙여 후보를 만들고 이후 개발과 허가, 판매를 맡는다. WuXi XDC는 공정 개발과 구성품 생산을 지원한다. Earendil의 전임상 후보에는 CEACAM5와 CDH17, TROP2와 PD-L1을 함께 겨냥하는 물질이 있지만 이번 계약의 표적은 밝히지 않았다."
+],
+"bg": [
+"Earendil의 Zhenping Zhu 공동 CEO는 이 기술이 새 항체약물접합체 개발의 성공률과 속도를 크게 높일 것으로 본다고 말했다. AI로 항체를 고르는 데 강점이 있는 회사가 약물과 링커까지 직접 개발하는 대신 준비된 기술과 생산망을 빌린 것이다. Sanofi와 자가면역질환 이중항체 협력을 두 건 맺은 데 이어 자체 항암 자산을 키우려는 움직임으로 보인다.",
+"같은 유형의 발굴 단계 항체약물접합체 거래 27건의 Total 중앙값은 $1,027.5M이고, 이번 금액은 그 86% 수준이다. Upfront 중앙값은 $27.5M(14건)이지만 이번에는 비공개라 비교할 수 없다. WuXi XDC는 원래 다른 회사의 개발과 생산을 맡아 온 회사다. 기술을 라이선스하면 용역 매출에 더해 제품 성공에 따른 수익까지 얻을 수 있다.",
+"이중항체 접합체는 두 표적을 함께 겨냥해 종양 선택성을 높일 수 있는지, 두 표적이 있는 정상 조직에서 독성이 늘지는 않는지 보여야 한다. 표적과 전임상 자료가 비공개라 경쟁 비교는 이르다. 첫 후보의 임상 신청과 WuXi XDC가 받는 초기 지급액이 드러나면 기술의 가치를 더 정확히 가늠할 수 있다."
+],
+"src": [
+[
+"BioSpace(WuXi XDC 보도자료)",
+"https://www.biospace.com/press-releases/wuxi-xdc-enters-strategic-collaboration-with-earendil-labs-on-wuxitecan-2-payload-linker-technology-platform"
+],
+[
+"Fierce Biotech(WuXi XDC 계약)",
+"https://www.fiercebiotech.com/biotech/earendil-pens-885m-pact-use-wuxi-xdcs-linker-tech-next-gen-adcs"
+]
+],
+"at": "2026-12-23"
+},
+"d202602-020": {
+"deal": [
+"Danaher는 환자 감시장비 회사 Masimo를 주당 현금 $180에 인수하기로 했다. 떠안는 부채를 더하고 보유 현금을 뺀 기업가치는 약 $9.9B이다. 보유 현금과 차입금으로 대금을 마련하며, 규제 승인과 Masimo 주주 동의를 거쳐 2026년 하반기에 끝낼 계획이었다. 신약이 아닌 의료기기 회사의 인수다.",
+"Masimo는 피를 뽑지 않고 산소포화도를 재는 맥박산소측정 장비로 잘 알려져 있다. 여러 환자 감시 기술과 AI 기반 모니터링도 갖고 있으며 주로 급성기 병원에서 쓴다. 인수 뒤에는 Danaher의 진단 부문에서 Radiometer, Leica Biosystems, Cepheid, Beckman Coulter Diagnostics와 나란히 독립 회사로 운영된다."
+],
+"bg": [
+"Danaher의 Rainer Blair CEO는 Masimo를 오래 지켜봤으며 진단 사업을 크게 강화할 회사라고 설명했다. 검체를 분석하는 기존 진단 사업에 병상에서 계속 측정하는 장비를 더하면 급성기 병원 고객에게 제공할 범위가 넓어진다. Danaher의 글로벌 규모와 운영 방식을 이용해 Masimo의 판매 지역과 수익성을 키우겠다는 전략이다.",
+"인수가격은 2027년 예상 EBITDA의 약 18배이고, 연간 시너지가 모두 난다고 보면 15배다. Danaher는 2027년 Masimo의 EBITDA가 $530M을 넘고, 5년 차까지 해마다 비용 $125M 이상과 매출 $50M 이상의 시너지가 날 것으로 예상한다. 앱의 신약 회사 인수와는 사업과 이익 구조가 달라 중앙값 비교는 뺐다. 이미 이익을 내는 회사라 단계별 지급 없이 전액 현금으로 산다.",
+"첫 1년의 조정 주당순이익 기여는 $0.15~$0.20로 작고, 5년 차에는 약 $0.70로 늘어난다는 계획이다. 가격의 근거가 이후 통합 성과에 많이 기대는 셈이다. 우선 규제 승인을 마치고 독립 운영을 유지하면서 약속한 비용 절감을 달성해야 한다. 장기 매출이 회사가 예상한 한 자릿수 후반으로 성장하는지도 확인할 지점이다."
+],
+"src": [
+[
+"Danaher(인수 발표)",
+"https://investors.danaher.com/2026-02-17-Danaher-To-Acquire-Masimo-Corporation"
+],
+[
+"Cleary Gottlieb(거래 자문)",
+"https://www.clearygottlieb.com/news-and-insights/news-listing/danahers-9-9-billion-acquisition-of-masimo"
+]
+],
+"at": "2026-12-23"
+},
+"d202602-021": {
+"deal": [
+"프랑스 THX Pharma는 희귀질환 후보 Batten-1과 TX01의 권리를 자국 제약사 Biocodex에 넘겼다. Biocodex는 Batten-1은 전 세계에서, TX01은 미국과 캐나다에서 독점 개발하고 판매한다. Upfront는 EUR 12M(약 $14M), 마일스톤은 최대 EUR 161M이며 Total은 EUR 173M(약 $206M)이다. 순매출에는 두 자릿수 단계별 로열티가 붙는다.",
+"Batten-1은 소아기에 시작되는 CLN3 바텐병 치료 후보로, 2026년 3상 시작을 준비하고 있었다. 이 병은 시력과 인지, 운동 기능을 차례로 잃고 이른 나이에 사망하는 초희귀 신경질환이며 승인된 치료제가 없다. TX01은 이미 허가된 성분을 먹기 쉽게 바꾼 제형으로, 1형 고셔병과 C형 니만-픽병이 대상이다."
+],
+"bg": [
+"Biocodex의 Nicolas Coudurier CEO는 이번 계약이 미충족 수요가 큰 희귀질환에 집중하는 회사의 혁신 전략과 맞는다고 밝혔다. 후기 임상을 앞둔 물질과 기존 성분의 새 제형을 함께 확보해 개발 위험이 서로 다른 두 자산을 얻었다. THX의 Mathieu Charvériat CEO는 Biocodex의 임상, 생산, 허가 역량을 활용해 유럽과 미국에서 더 큰 계획을 추진할 수 있다고 말했다.",
+"THX가 임상개발을 계속 이끌고 Biocodex는 자금과 과학적 지원, 환자 접근 프로그램, 판매를 맡는다. 작은 회사가 개발 전문성을 유지하면서 상업화 비용을 덜 수 있는 구조다. Upfront는 Total의 약 7%여서 나머지는 임상과 판매 성과에 달려 있다. 두 물질의 단계와 권리 지역이 달라, 앱에 비슷한 거래가 5건에 못 미쳐 중앙값 비교는 뺐다.",
+"회사는 Batten-1을 2030년까지 첫 치료제로 여러 나라에 내놓는 것을 목표로 한다. 환자가 매우 적어 3상 모집과 효과를 판단할 지표 설정이 쉽지 않을 것으로 보인다. TX01은 기존 제품보다 먹기 편하다는 장점을 자료로 입증하고 보험 급여까지 받아야 한다. 두 회사는 연구를 처음 지원한 Beyond Batten Disease Foundation과도 협력을 이어 간다."
+],
+"src": [
+[
+"Pharmaceutical Technology(THX 계약)",
+"https://www.pharmaceutical-technology.com/newsletters/thx-pharma-biocodex-drugs-deal"
+],
+[
+"PharmaTimes(THX 계약)",
+"https://pharmatimes.com/news/thx-pharma-and-biocodex-sign-rare-disease-licensing-deal/"
+]
+],
+"at": "2026-12-23"
+},
+"d202602-008": {
+"deal": [
+"미국 Nanoly Bioscience는 바이오의약품을 냉장하지 않고도 안정하게 보관하는 DynaShield 기술을 Bio Usawa에 라이선스했다. Bio Usawa는 자사 제품뿐 아니라 다른 회사의 바이오의약품과 백신에도 이 기술을 전 세계에서 독점 사용하고 재실시할 수 있다. 계약 가치는 최대 $500M이지만 Upfront와 마일스톤, 로열티 구성은 공개되지 않았다.",
+"DynaShield는 특수 고분자 구조로 단백질을 감싸 열에 변성되는 것을 막는 기술이다. 냉장 유통망이 부족한 지역에서도 약효를 오래 유지하는 것이 목표다. 새 치료 물질을 도입한 것이 아니라 여러 제품에 붙일 수 있는 제형 기술 계약이다. 회사 발표에는 어떤 제품에서 얼마 동안 안정했는지를 보여 주는 수치는 나오지 않았다."
+],
+"bg": [
+"Bio Usawa의 Menghis Bairu CEO는 바이오의약품을 저렴하고 쉽게 쓰게 하려는 회사 목표에서 냉장 유통이 가장 큰 물류 장벽이라고 설명했다. 회사는 르완다에 이동식 생산 설비를 들여와 황반부종 항체부터 만들고, 이후 암과 면역질환 약으로 넓힐 계획이다. 현지 생산에 상온 유통 기술까지 더하면 의약품 접근성을 높이는 사업 전체를 연결할 수 있다.",
+"최대 $500M은 앱에 있는 비슷한 전임상 전달 기술 거래 6건의 Total 중앙값 $785M의 약 64%다. 지급 조건이 공개되지 않아 확정할 수는 없지만, 실제로는 제품화와 재실시 성과에 따라 나눠 지급되는 상한일 가능성이 있다. 다른 회사 제품에도 권리를 다시 줄 수 있어, 외부에서 받을 수입이 비용 일부를 메우는 구조도 가능해 보인다.",
+"회사가 인용한 자료에 따르면 백신의 최대 절반이 유통 문제 등으로 버려진다. 기술이 통하면 비용과 접근성 모두에 도움이 되겠지만, 제품마다 안정성을 따로 확인하고 품질과 안전성에 변화가 없음을 규제기관에 보여야 한다. 첫 적용 제품과 냉장 없이 버티는 기간, 실제 지급 조건이 나와야 $500M의 의미를 판단할 수 있다."
+],
+"src": [
+[
+"Santé log(계약 보도자료)",
+"https://www.santelog.com/actualites-sante-nasdaq/defeating-cold-chain-barrier-bio-usawa-and-nanoly-bioscience-announce"
+],
+[
+"Fierce Pharma(Bio Usawa 생산 계획)",
+"https://www.fiercepharma.com/manufacturing/bio-usawa-inks-deal-deploy-modular-bio-manufacturing-units-rwanda"
+]
+],
+"at": "2026-12-23"
+},
+"d202601-013": {
+"deal": [
+"알테오젠은 GSK 자회사 Tesaro에 재조합 히알루로니다제 ALT-B4를 써서 항암제 Jemperli(dostarlimab)의 피하주사 제형을 개발하고 판매할 권리를 줬다. Upfront는 $20M(295억 원)이고 개발, 허가, 판매 마일스톤은 최대 $265M이다. Total은 $285M(약 4,200억 원)이며 제품이 나오면 로열티를 받는다. 개발과 판매는 Tesaro가, 임상과 상업용 ALT-B4 공급은 알테오젠이 맡는다.",
+"ALT-B4는 알테오젠의 하이브로자임 기술로 만든 효소다. 피부 아래의 히알루론산을 잠시 분해해, 정맥으로 오래 맞던 바이오의약품을 피하주사로 투여할 수 있게 돕는다. Jemperli는 GSK의 면역관문억제제다. 새 항암 물질을 만드는 계약이 아니라 이미 파는 약의 투여 방법을 바꾸는 제형 기술 계약이다."
+],
+"bg": [
+"GSK가 밝힌 도입 이유는 확인한 자료에 나오지 않아 추정이다. 이미 허가된 Jemperli를 짧게 맞는 주사로 바꾸면 환자와 병원의 편의를 높이고 제품의 경쟁력을 오래 유지할 수 있다. GSK는 dolutegravir 독점권이 끝나는 2028~2030년을 앞두고 다른 제품의 매출을 키워야 하므로, 새 약을 만드는 것보다 부담이 작은 제형 개선을 선택한 것으로 보인다.",
+"Upfront는 Total의 약 7%다. 같은 유형의 전달 기술 거래 14건의 Total 중앙값 $690.5M보다 작은데, 대상이 제품 하나로 좁혀진 점이 영향을 준 것으로 보인다. 알테오젠은 3월 Biogen과 제품 2개를 대상으로 Upfront $20M, 추가 최대 $549M 규모 계약을 맺었고 9월에는 Novartis와 최대 $3.2B 계약을 맺었다. 이번 거래는 2026년 이어진 네 건의 글로벌 계약 가운데 첫 번째다.",
+"남은 과제는 피하주사 제형이 정맥주사와 비슷한 약물 농도와 효과, 안전성을 내는지 확인하는 임상이다. 알테오젠은 상업용 물량을 안정적으로 공급해야 한다. 업계에서는 Merck와 Halozyme의 특허 분쟁도 이어져 관련 기술의 권리 관계가 관심을 받고 있다. Jemperli의 피하 제형이 언제 임상에 들어가고 어떤 적응증부터 허가받는지가 다음 확인 지점이다."
+],
+"src": [
+[
+"Fierce Pharma(알테오젠 계약들)",
+"https://www.fiercepharma.com/pharma/biogen-pays-20m-upfront-tap-alteogens-subq-delivery-tech"
+],
+[
+"데일리팜(2026년 기술수출)",
+"https://www.dailypharm.com/user/news/341683"
+],
+[
+"Korea Times(Novartis 계약)",
+"https://koreatimes.co.kr/business/companies/20260902/alteogen-signs-deal-with-novartis-worth-up-to-32-bil-for-subcutaneous-formulations"
+],
+[
+"GSK(Nuvalent 인수 발표)",
+"https://www.gsk.com/en-gb/media/press-releases/gsk-enters-agreement-to-acquire-nuvalent-inc/"
 ]
 ],
 "at": "2026-12-23"
