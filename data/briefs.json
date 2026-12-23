@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-23",
+"updated": "2026-12-24",
 "items": {
 "d202612-101": {
 "deal": [
@@ -7622,6 +7622,212 @@
 ]
 ],
 "at": "2026-12-23"
+},
+"d202612-102": {
+"deal": [
+"Pfizer가 HitGen과 여러 표적을 대상으로 induced proximity 저분자를 발굴하는 연구 협력과 라이선스 계약을 맺었다. HitGen이 받을 수 있는 금액은 프로그램당 $250M 초과로, 연구, 개발, 판매 마일스톤과 순매출 연동 단계별 Royalty가 포함된다. Upfront 금액, 표적 수, 전체 상한은 공개되지 않았다. 협력 기간이 끝나면 임상개발, 생산, 상업화는 Pfizer가 맡는다.",
+"HitGen은 중국 청두에 본사를 둔 상하이 상장사로, 1.2조 개가 넘는 분자를 담은 DNA 암호화 라이브러리(DEL)가 핵심 기반이다. 이번 협력에는 두 단백질을 가깝게 붙이는 이중기능성 저분자 화합물(분자접착제) 플랫폼을 쓴다. 표적을 분해하지 않고 기능을 조절하는 방식이며, 회사는 직접 결합이나 분해와 구별되는 기전이라고 설명했다. 모든 프로그램이 발굴 단계여서 공개된 후보물질 자료는 없다."
+],
+"bg": [
+"도입사가 밝힌 이유는 확인되지 않아 추정이다. Pfizer는 2018년 Arvinas와 PROTAC 협력을 시작해 2021년 $1B을 추가로 투입했고, 2024년에는 분자접착제 분해제 확보를 위해 Triana Biomedicines에 Upfront $49M을 지급했다. 2026년 5월 PROTAC이 처음 FDA 허가를 받았으나 자체 판매 대신 외부에 권리를 넘겼다. 분해에 치우쳤던 근접 유도 기술을 비분해 기전으로 넓히려는 거래로 보인다. 3분기 실적 발표에서 경영진이 2027~2029년 특허 만료 전환기를 언급하면서 투자를 이어가겠다고 한 점을 고려하면, 초기 비용을 억제하면서 장기 후보를 늘리는 의도도 있는 것으로 보인다.",
+"회사 인수나 완성된 물질의 도입이 아니라 표적별 성과에 대가를 지급하는 구조다. 2017년부터 HitGen과 일해 온 Pfizer가 플랫폼 역량을 이미 알고 있어 이런 방식이 가능했던 것으로 보인다. 앱에 수록된 발굴 단계 플랫폼 라이선스의 Total 중앙값은 $1,046M(69건), Upfront 중앙값은 $35M(33건)이다. 이 거래의 $250M은 프로그램 1건당 하한이라 전체 상한 기준인 중앙값과 바로 비교할 수 없고, Upfront도 비공개라 확정 대가의 수준은 판단하기 어렵다.",
+"비분해 근접 유도 분야에서는 J&J가 Halda를 $3.05B에 인수했고, Lilly가 Magnet Biomedicine에 $1.25B이 넘는 마일스톤을 약속했다. HitGen은 J&J, Boehringer Ingelheim, Takeda와도 협력해 온 회사여서 Pfizer가 플랫폼을 독점하는 것은 아니다. 난공략 표적에서 두 단백질의 결합이 실제 기능 조절로 이어지는지, 이중기능성 분자의 크기에도 경구 흡수와 선택성을 확보하는지가 첫 검증 과제로 보인다."
+],
+"src": [
+[
+"HitGen 보도자료",
+"https://www.prnewswire.com/news-releases/hitgen-enters-into-strategic-multi-target-collaboration-with-pfizer-to-advance-induced-proximity-therapeutics-302973771.html"
+],
+[
+"pharmaphorum",
+"https://pharmaphorum.com/news/pfizer-signs-wide-ranging-induced-proximity-deal-hitgen"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/pfizer-taps-hitgen-250m-program-induced-proximity-pact"
+],
+[
+"Pfizer 2026년 3분기 실적 발표 녹취",
+"https://www.fool.com/earnings/call-transcripts/2026/11/03/pfizer-pfe-q3-2026-earnings-call-transcript/"
+]
+],
+"at": "2026-12-24"
+},
+"d202612-103": {
+"deal": [
+"Formation Bio가 Medivir의 cathepsin K 저해제 MIV-711을 최대 $397.5M에 도입했다. 모든 적응증에 대한 전 세계 독점 권리다. Upfront는 $30M, 개발, 허가, 판매 마일스톤은 최대 $367.5M이다. Royalty는 순매출의 한 자릿수 중반에서 10%대 초반이며, 재라이선스 수익 분배와 우선심사권 매각 순수익의 50%는 Total에 포함되지 않는다. 계약은 Medivir 자회사 OsteoCat과 Formation Bio의 신설 자회사 Greenpoint Bio가 맺었다.",
+"Medivir는 스웨덴 상장사다. MIV-711은 골과 연골의 분해에 관여하는 cathepsin K를 막는 경구 저분자다. 슬관절 골관절염 환자 244명의 2a상(PMID 31887743)에서 1차 평가변수인 통증은 위약과 차이가 없었다. 반면 26주 내측 대퇴골 면적 증가를 두 용량 모두 유의하게 줄였고(P=0.002, 0.004), 연골 얇아짐은 100mg에서만 유의하게 줄였다(P=0.023)."
+],
+"bg": [
+"Formation Bio CEO Benjamine Liu는 증상 완화가 아니라 골과 연골이 손상되는 생물학적 과정에 개입하는 물질이라는 점을 도입 이유로 들었다. 회사는 공개하지 않은 대형 근골격계 질환에서 후기 개발을 추진하고, 골형성부전증과 Perthes병 개발도 이어간다. 2026년 10월 조성한 $600M 펀드의 방침은 임상 개념입증 경로가 뚜렷한 1상과 2상 자산을 사서 별도 법인에 담고, 2~4년 안에 주요 성과를 낸 뒤 제약사에 넘기는 것이다. 구조 개선 신호와 안전성 자료를 이미 갖춘 물질을 골라 후기 개발로 넘기는 이번 거래는 이 방침에 맞는 것으로 보인다. Lynk의 TYK2 저해제와 CTFH의 FHND5032를 각각 별도 법인에 담은 방식도 같다.",
+"단일 물질을 사는 라이선스여서 Medivir의 나머지 파이프라인은 이전되지 않는다. 앱에 수록된 2상 저분자 라이선스의 중앙값은 Total $472.5M(32건), Upfront $40M(25건)이다. 이 거래는 Total이 중앙값의 84%, Upfront가 75%이고, Upfront 비중도 7.5%로 중앙값 10.0%(24건)보다 낮다. 통증에서 효과를 보이지 못한 이력이 확정 대가에 반영된 것으로 보인다. Medivir는 Upfront 순액을 주주에게 배분할 계획이며, 희귀 골질환에 배정했던 약 $15M의 개발비 부담도 덜었다.",
+"골형성부전증과 Perthes병에는 승인된 질병조절 치료제가 없고 두 적응증 모두 FDA 희귀의약품과 희귀소아질환 지정을 받았다. 대형 적응증은 경쟁상 이유로 공개되지 않아 경쟁 약물과 비교할 수 없다. 2a상은 26주로 짧았고 영상 지표 개선이 통증 완화로 이어지지 않았다. 구조 지표와 환자가 느끼는 효과를 잇는 평가변수 설계, 장기 투여 안전성이 다음 임상의 핵심으로 보인다."
+],
+"src": [
+[
+"Formation Bio 보도자료",
+"https://www.prnewswire.com/news-releases/formation-bio-in-licenses-exclusive-worldwide-rights-to-medivirs-miv-711-in-deal-worth-up-to-397-5-million-302973605.html"
+],
+[
+"Nordic Life Science",
+"https://nordiclifescience.org/medivir-in-licensing-deal-worth-up-to-usd-400-million/"
+],
+[
+"Europe Pharma Today",
+"https://europepharmatoday.com/news/medivir-formation-bio-miv-711-licence-december-2026"
+],
+[
+"MIV-711 2a상 논문(PubMed)",
+"https://pubmed.ncbi.nlm.nih.gov/31887743/"
+],
+[
+"Formation Bio 펀드 보도자료",
+"https://www.prnewswire.com/news-releases/formation-bio-announces-600-million-debut-fund-to-expand-drug-development-capacity-302921852.html"
+]
+],
+"at": "2026-12-24"
+},
+"d202612-104": {
+"deal": [
+"Amgen이 Soufflé Therapeutics와 세포 표적형 siRNA를 공동 연구하고 도입하는 다년 계약을 맺었다. 발표 금액은 최대 $7.1B으로 Upfront $500M, 지분투자 $150M~$200M, 조건부 마일스톤 최대 $6.35B을 합친 값이며 Royalty는 별도다. 심장과 골격근은 협력 범위에서 빠졌다. 두 회사가 각각 표적을 골라 독자 개발할 수 있고, 제품이 나오면 서로 Royalty를 낸다. 대상 질환과 표적 수, Royalty 비율은 공개되지 않았으며 HSR 심사를 통과해야 발효된다.",
+"Soufflé는 Robert Langer와 Susan Langer가 창업한 미국 매사추세츠의 비상장사다. REMEDY 플랫폼은 세포 종류별 수용체를 찾고 항체 같은 리간드를 붙여 간 이외 조직으로 siRNA를 전달한다. 자체 파이프라인은 안면견갑상완근디스트로피와 심부전 등 근육, 심장 질환 중심이고 이번 계약 후에도 전부 보유한다. 협력 과제는 발굴 단계여서 공개된 임상 자료는 없다."
+],
+"bg": [
+"Amgen CSO Howard Chang은 RNA 치료제를 필요한 세포에 정확히 전달하는 일이 이 분야의 핵심 과제라며, 자사의 인간 유전학과 질환 생물학에 Soufflé의 전달 기술을 결합하겠다고 밝혔다. Amgen은 항체 공학과 바이오의약품 생산 역량도 제공한다. siRNA가 성과를 낸 곳은 주로 간이어서, 유전학으로 찾은 간 외 표적을 약물로 옮길 수단을 확보한 거래로 보인다. CEO Robert Bradway는 3분기 실적 발표에서 네 개 핵심 치료 영역에 맞는 외부 도입을 이어가겠다고 했다. 여러 영역에 쓸 수 있는 플랫폼은 이 방침에 부합하는 것으로 보인다.",
+"Amgen은 시드 단계부터 Soufflé에 투자해 왔다. 이미 주주인 회사를 인수하지 않고 협력과 추가 지분을 택했으며, Soufflé는 심장과 근육 사업의 독립성을 지켰다. 앱에 수록된 발굴 단계 RNA 치료제 라이선스의 중앙값은 Total $1,035.5M(24건), Upfront $35M(15건)이다. 이 거래는 Total이 약 6.9배, Upfront가 약 14배다. 지분투자를 뺀 Total은 $6.85B이고 Upfront 비중은 7.3%로 중앙값 2.1%(14건)보다 높다. 임상 자료 없이 Upfront $500M을 낸 것은 플랫폼 접근권을 선점하려는 대가로 보인다. 다만 금액의 약 90%는 조건부 마일스톤이다.",
+"2026년에는 Merck KGaA의 Silence Therapeutics 인수($1.3B), GSK와 SiranBio의 $1B 규모 계약 등 대형 제약사의 siRNA 거래가 이어졌다. Soufflé는 Bayer와도 협력하고 있다. 플랫폼의 사람 대상 전달 효율은 아직 공개되지 않았다. 수용체의 세포 선택성, 세포 안으로 들어간 siRNA의 활성 유지, 항체 접합체의 반복 투여 안전성이 우선 확인할 과제로 보인다. 회사가 2026년 임상 진입을 목표로 했던 자체 과제의 결과가 첫 근거가 될 것으로 보인다."
+],
+"src": [
+[
+"Amgen 보도자료",
+"https://www.prnewswire.com/news-releases/amgen-and-souffle-therapeutics-announce-broad-strategic-collaboration-to-advance-sirna-medicines-302972380.html"
+],
+[
+"pharmaphorum",
+"https://pharmaphorum.com/news/amgen-mixes-71bn-rd-alliance-souffle"
+],
+[
+"Amgen 2026년 3분기 실적 발표 녹취",
+"https://www.fool.com/earnings/call-transcripts/2026/11/04/amgen-amgn-q3-2026-earnings-call-transcript/"
+]
+],
+"at": "2026-12-24"
+},
+"d202612-105": {
+"deal": [
+"AbbVie가 Raynovent의 GLP-1/GIP 이중작용 펩타이드 RAY1225를 최대 $2.2B에 도입했다. Upfront는 $150M, 개발, 허가, 판매 마일스톤은 최대 $2.05B이고 Royalty는 최대 두 자릿수 %다. 중국 본토, 홍콩, 마카오, 대만을 제외한 전 세계 독점 권리이며 RAY1225 외의 같은 계열 펩타이드도 포함된다.",
+"Raynovent는 중국 광둥의 신약 개발사다. RAY1225는 cAMP 신호에 치우친 작용제로 반감기가 약 10일이어서 2주 1회 투여하고, 유지기에는 월 1회 투여도 가능성이 있다. 중국 비만 3상 REBUILDING-2(평균 BMI 33.2)의 52주 체중 감소는 3, 6, 9mg에서 각각 13.02%, 19.21%, 22.24%였고 위약은 1.79%였다. 9mg군의 53.8%가 체중을 20% 이상 줄였다. 9mg의 오심은 24.8%, 구토는 21.7%였으나 위장관 이상반응으로 투약을 중단한 환자는 없었다."
+],
+"bg": [
+"AbbVie 비만 임상개발 부사장 Puneet Arora는 RAY1225가 장기지속형 amylin 유사체 ABBV-295를 보완하며 병용과 복합제 개발이 가능하다고 밝혔다. ABBV-295는 2025년 3월 Gubra에서 Upfront $350M에 도입해 현재 2상에 있다. 경영진은 3분기 실적 발표에서 GLP-1이 필요한지 묻는 질문에 ABBV-295와 복합제로 만들 수 있는 incretin에 관심이 있다고 답했고, 화농성 한선염과 건선 등 기존 면역질환 환자로 넓힐 가능성도 언급했다. amylin만 있던 비만 사업에 후기 incretin을 더하고 면역질환 영업 기반과 연결하려는 거래로 보인다. Fierce Biotech은 자비 부담 환자를 상대해 온 미용 사업 경험도 활용할 수 있다고 봤다.",
+"중국 3상 자료가 있는 물질을 중국권 밖 권리만 사들여 초기 임상 기간을 줄인 라이선스다. 앱에 수록된 3상 펩타이드 라이선스는 비교 건수가 적어 중앙값을 쓰지 않았다. 같은 기전의 3상 자산인 Hansoh의 HS-20094를 Regeneron이 도입한 거래는 Total $2,010M, Upfront $80M이었다. 이번 거래는 Total이 약 9% 많고 Upfront는 약 1.9배다. Upfront 비중은 6.8%로 HS-20094의 4.0%보다 높지만 대가의 대부분은 여전히 조건부다. 2주 투여 간격과 확보된 52주 자료가 확정 대가를 높인 것으로 보인다.",
+"tirzepatide의 위약 보정 체중 감소는 72주에 최대 17.8%다. RAY1225 9mg은 52주에 단순 계산으로 20.5%포인트지만 대상 환자와 기간이 달라 우위로 해석할 수 없다. Lilly는 retatrutide와 amylin 후보도 갖고 있어 격차가 더 벌어질 수 있다. 중국 환자 자료가 다른 인종에서 재현되는지, 2주 이상 간격에서 효능과 내약성이 유지되는지, ABBV-295와 한 제형으로 만들 수 있는지가 다음 검증 과제로 보인다."
+],
+"src": [
+[
+"AbbVie 보도자료",
+"https://news.abbvie.com/2026-12-21-AbbVie-Enters-into-Exclusive-Licensing-Agreement-with-Raynovent,-Expanding-Obesity-Pipeline"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/abbvie-pay-150m-upfront-phase-3-biweekly-zepbound-rival"
+],
+[
+"AbbVie 2026년 3분기 실적 발표 녹취",
+"https://www.benzinga.com/news/26/10/62742591/abbvie-q3-2026-earnings-call-transcript"
+]
+],
+"at": "2026-12-24"
+},
+"d202612-106": {
+"deal": [
+"Ipsen이 Corellia의 전임상 ADC를 최대 $880M에 도입했다. 혈액암을 겨냥한 전 세계 독점 권리이며 Royalty는 한 자릿수 단계별 비율이다. 모회사 Champions Oncology의 공시에 따르면 Upfront와 첫 개발 마일스톤을 합친 금액이 $45M이고, Upfront 단독 금액은 공개되지 않았다. IND 준비 연구부터 이후 개발은 모두 Ipsen이 맡는다.",
+"Corellia는 2023년 Champions Oncology에서 출범한 미국 메릴랜드의 ADC 개발사다. 환자 유래 종양 모델과 데이터를 AI로 분석해 표적을 찾고 단일 및 이중 페이로드 ADC를 설계한다. 이번 물질은 새 표적을 겨냥하며 회사는 계열 최초 가능성이 있다고 주장한다. 표적과 페이로드, 전임상 수치, IND 일정은 공개되지 않았다."
+],
+"bg": [
+"Ipsen 초기개발 총괄 Mary Jane Hinrichs는 혈액암 파이프라인을 넓히려는 전략에서 ADC가 중요한 축이며, 이번 물질로 치료지수가 개선된 차별화 ADC를 더한다고 설명했다. Ipsen은 2026년 3분기에 Kartos 인수를 마쳐 골수섬유증 3상 물질 navtemadlin을 확보했고, 급성 골수성 백혈병에서는 IPN60340을 개발하고 있다. 혈액암의 후기 자산에 비해 얇은 초기 단계를 채우는 거래로 보인다. Tazverik을 2026년 3월 철수한 뒤 혈액암 후속 제품을 확보할 필요도 커진 것으로 보인다. 연간 매출 성장 전망을 약 23.0%로 올린 실적이 연속 도입의 재원을 뒷받침하는 것으로 보인다.",
+"플랫폼이나 회사가 아니라 물질 하나를 사는 라이선스여서 Corellia의 기술은 모회사에 남는다. 앱에 수록된 전임상 ADC 라이선스의 Total 중앙값은 $995.5M(28건)으로 이 거래는 그 88%다. 비슷한 단계의 ADC인 SIM0613을 Simcere Zaiming에서 도입한 거래도 최대 $1,060M이었다. Upfront 중앙값은 $55M(13건)인데, 이 거래의 $45M은 첫 개발 마일스톤이 포함된 값이라 실제 Upfront는 이보다 적다. 표적 검증이 덜 된 위험을 후속 마일스톤으로 넘긴 구조로 보인다. Champions Oncology는 첫 마일스톤이 비교적 가까운 시기에 달성될 것으로 예상했다.",
+"Ipsen은 Sutro의 STRO-003, Foreseen의 FS001, SIM0613에 이어 네 번째로 외부 ADC를 도입한 것으로 확인된다. 이번 물질은 표적이 공개되지 않아 혈액암의 기존 ADC나 이중항체와 비교하기 어렵다. 정상 조혈세포에 표적이 얼마나 발현되는지, 환자 유래 모델에서 본 효능과 치료지수가 GLP 독성시험에서도 유지되는지가 IND 전 핵심 확인 사항으로 보인다."
+],
+"src": [
+[
+"Ipsen 보도자료",
+"https://www.ipsen.com/press-release/ipsen-strengthens-oncology-pipeline-through-exclusive-licensing-agreement-with-corellia-to-advance-differentiated-antibody-drug-conjugate-3424868/"
+],
+[
+"Champions Oncology 8-K(SEC)",
+"https://www.sec.gov/Archives/edgar/data/771856/000162828026080560/csbr-20261218.htm"
+],
+[
+"BioPharm International",
+"https://www.biopharminternational.com/view/ipsen-licenses-corellia-novel-target-adc-hematologic-cancers"
+],
+[
+"Ipsen 2026년 9개월 실적",
+"https://www.globenewswire.com/news-release/2026/10/22/3386012/0/en/ipsen-delivers-outstanding-sales-growth-in-the-first-nine-months-of-2026-and-further-upgrades-its-full-year-guidance.html"
+]
+],
+"at": "2026-12-24"
+},
+"d202612-107": {
+"deal": [
+"Innovent Biologics가 중국 쑤저우의 Puhe Biopharma 지분 100%를 현금 RMB 1.5B(약 $224M)에 인수하기로 했다. 여기에 앞으로의 기술수출 수익에 연동한 조건부 대금이 붙지만 금액은 공개되지 않아 Total에 넣지 않았다. 파이프라인과 저분자 플랫폼, 핵심 연구 인력이 함께 넘어오며 통상적인 종결 조건이 남아 있다.",
+"Puhe는 2021년 설립된 저분자 항암 신약 개발사다. 가장 앞선 PH020은 MTA와 협력해 결합하는 PRMT5 저해제로 글로벌 1상에 있으며, 2025년 3월 Bayer에 전 세계 독점 권리를 넘겼다. 자체 보유 물질로는 IND 제출을 앞둔 pan-RAS(ON) 분자접착제 PH033, IND 준비 단계의 MAT2A 저해제 PH050과 STAT6 PROTAC PH051이 있다."
+],
+"bg": [
+"Innovent 항암 R&D 총괄 Hui Zhou는 저분자 연구 역량과 파이프라인을 강화하고 기존 고분자 플랫폼을 보완하는 인수라고 밝혔다. Innovent의 항암 전략은 PD-1/IL-2α-bias 항체 IBI363과 CLDN18.2 ADC IBI343 등 면역항암제와 ADC의 조합이 중심이다. 세포 안의 RAS와 합성치사 표적은 항체로 다루기 어려워 저분자로 그 빈칸을 메우는 거래로 보인다. 회사는 2030년까지 5개 이상을 글로벌 3상에 올리겠다는 목표를 제시했고, 2026년 상반기 매출은 RMB 8.6B으로 45% 늘었다. 늘어난 현금을 후속 후보와 인력 확보에 쓴 것으로 보인다.",
+"개별 물질을 도입하지 않고 회사를 인수해 여러 초기 과제와 연구팀을 한꺼번에 얻었다. BioXconomy는 연구팀의 가치가 파이프라인만큼 클 수 있다고 평가했다. 앱에 수록된 1상 저분자 M&A의 중앙값은 Total $1,062.5M(10건), Upfront $225M(6건)이다. 공개된 현금은 Upfront 중앙값과 거의 같지만 Total 중앙값의 21%에 그친다. 조건부 대금이 비공개라 최대 규모는 비교할 수 없다. 선두 물질의 권리가 이미 Bayer에 있어, 매도자 몫을 앞으로의 기술수출 수익과 연결해 가치 차이를 조정한 것으로 보인다.",
+"RAS에서는 Revolution Medicines의 pan-RAS 분자접착제 Rasonque가 이미 허가돼 판매되고 있고, MAT2A에서는 Ideaya, Servier, Insilico가 경쟁 후보를 개발하고 있다. STAT6 분해제는 Kymera의 KT-621이 2b상 결과를 낸 상태다. Puhe의 자체 보유 자산은 대부분 임상 전이어서 후발이라는 약점이 뚜렷하다. PH033의 첫 임상에서 Rasonque 대비 내약성이나 내성 극복을 보이는지, Innovent의 항체 및 ADC와 병용 효과가 나는지가 인수 가치를 가를 것으로 보인다."
+],
+"src": [
+[
+"Innovent 보도자료",
+"https://www.prnewswire.com/news-releases/innovent-announces-strategic-acquisition-of-puhe-biopharma-to-strengthen-small-molecule-rd-capabilities-and-build-a-cutting-edge-pipeline-portfolio-302972317.html"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/innovent-buying-bayer-partnered-puhe-224m-add-small-molecule-capabilities"
+],
+[
+"BioXconomy",
+"https://www.bioxconomy.com/partnering/innovent-to-build-out-small-molecule-pipeline-with-puhe-buy"
+],
+[
+"Innovent 2026년 상반기 실적",
+"https://www.manilatimes.net/2026/08/25/tmt-newswire/pr-newswire/innovent-announces-2026-interim-results-and-business-updates/2411573"
+]
+],
+"at": "2026-12-24"
+},
+"d202606-101": {
+"deal": [
+"Merck KGaA가 미국 생명과학 도구 회사 Bio-Techne을 기업가치 약 $11.3B(€9.9B)에 인수했다. 주당 현금 $73로 발표 전 1개월 거래량가중평균보다 36%, 전일 종가보다 24% 높은 가격이다. 2026년 6월 25일 합의를 발표하고 12월 2일 인수를 마쳤다. 전액 현금이라 마일스톤이나 Royalty는 없다. 앱의 Total은 회사가 발표한 기업가치를 옮긴 값으로 지분가치와는 다르다.",
+"Bio-Techne은 미네소타주 미니애폴리스에 있으며 신약 후보를 개발하는 회사는 아니다. 재조합 단백질, 사이토카인, 항체, 면역분석 시약과 ProteinSimple 단백질 분석 장비, 조직에서 RNA를 보는 RNAscope를 판다. 제품은 50만 종이 넘고 직원은 3,000명 이상이다. 세포치료 배양용기 G-Rex를 만드는 Wilson Wolf 지분 19.9%도 갖고 있으며, G-Rex는 승인된 세포치료제 6개의 생산에 쓰인다."
+],
+"bg": [
+"그룹 CEO Kai Beckmann은 개별 제품 중심에서 연구, 개발, 생산을 잇는 통합 솔루션으로 옮겨가는 전략을 앞당기는 인수라고 밝혔다. 생명과학 부문 CEO Jean-Charles Wirth는 세포치료 생산 시장이 연 20% 넘게 성장할 것으로 보고, 다중오믹스와 공간생물학, 정밀진단을 함께 성장 영역으로 꼽았다. Merck KGaA는 여과, 크로마토그래피, 배지 등 생산 공정 제품에 강점이 있어 초기 연구용 시약과 단백질 분석이 보완되는 것으로 보인다. 앞서 인수한 Mirus Bio의 형질전환 시약, HUB Organoids의 오가노이드와도 연결된다. 취임한 지 몇 주 된 새 CEO가 인수를 성장 수단으로 강조한 직후 나온 첫 대형 거래다.",
+"회사는 연간 비용 시너지 약 €140M을 3년 차에 달성하고 그때부터 주당순이익도 늘 것으로 예상했다. 자금은 보유 현금과 신규 차입으로 마련하며 순차입금은 EBITDA의 3배 미만으로 관리한다. 앱에 수록된 허가 단계 기기 및 진단 M&A의 Total 중앙값은 $766.5M(106건)으로 이 거래는 약 15배다. 비교군에는 규모가 작은 기기 및 진단 회사가 많고 이 금액은 기업가치 기준이어서 가격 수준을 판단하는 근거로는 약하다. 회사 역사로는 $17B에 인수한 Sigma-Aldrich 다음으로 크다.",
+"Dow Jones는 Thermo Fisher Scientific과 Danaher도 최근 1년 사이 수십억 규모의 인수를 했다며 도구 업체의 규모 경쟁을 짚었다. Bio-Techne의 고객이 바이오텍과 연구기관인 만큼 연구비와 자금 조달 여건이 실적을 좌우할 것으로 보인다. 남은 과제는 시약과 장비의 교차 판매로 회사가 제시한 한 자릿수 후반 성장률을 지키고, 약 €500M의 일회성 통합 비용 안에서 시너지를 내는 일이다. 2027년 말 이후로 예정된 Wilson Wolf 잔여 지분 인수도 추가 자금이 필요한 변수로 보인다."
+],
+"src": [
+[
+"Merck KGaA 인수 발표",
+"https://finviz.com/news/363917/merck-kgaa-darmstadt-germany-agrees-to-acquire-bio-techne-strengthening-leadership-position-in-fast-growing-life-sciences-markets"
+],
+[
+"Merck KGaA 인수 완료 보도자료",
+"https://www.prnewswire.com/news-releases/merck-kgaa-darmstadt-germany-completes-us-11-3-billion-acquisition-of-bio-techne-302955673.html"
+],
+[
+"Merck KGaA 인수 설명회 녹취",
+"https://stockanalysis.com/quote/etr/MRK/transcripts/700828-m-a-announcement/"
+],
+[
+"Dow Jones(Morningstar)",
+"https://www.morningstar.com/news/dow-jones/202606253917/germanys-merck-to-buy-bio-techne-in-11-billion-deal-update"
+]
+],
+"at": "2026-12-24"
 }
 },
 "skip": {}
