@@ -8,14 +8,15 @@ data/fda_suppl.json 에 쓴다. 앱은 fda.json(신규 승인)과 합쳐 승인 
   (기본: 이미 받은 파일이 있으면 최근 120일만 다시 확인).
 - CDER 소관(NDA, 치료용 BLA)만. CBER(백신, 세포, 유전자) 보완 승인은 openFDA 에 없음.
 - 사람이 채운 필드(indication, hl, trial, change, moa 등)는 다시 받아도 덮어쓰지 않음(MANUAL).
-- 적응증 문구는 openFDA 에 없어 승인 서신(PDF)의 "provides for ..." 문장을 ind_en 으로 뽑는다(한 번에 SUPPL_LETTERS 건,
-  기본 200). 한국어 indication 은 Claude 작업이나 수동으로 채운다(앱은 indication 이 없으면 ind_en 을 보여 줌).
+- 적응증 문구는 openFDA 에 없어 승인 서신(PDF)의 승인 내용 문장을 ind_en 으로 뽑는다(fda_letter.py, 한 번에 SUPPL_LETTERS 건,
+  기본 200). 서신에서 못 얻으면 승인 라벨의 최근 주요 변경 항목(ind_src rmc)이나 적응증(ind_src ind)을 넣는다. 한국어 indication 은 Claude 작업이나 수동으로 채운다(앱은 indication 이 없으면 ind_en 을 보여 줌).
 """
 import datetime as dt, io, json, os, re, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from daily_collect import guess_modality, norm, get, log  # noqa: E402
+import fda_label, fda_letter  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, 'data')
@@ -60,8 +61,8 @@ def apps_between(a, b):
     return out
 
 
-def letter_sentence(url):
-    """승인 서신 PDF 에서 보완 내용 문장(provides for ...)을 뽑는다."""
+def letter_sentence(url, subno):
+    """승인 서신 PDF 에서 자기 보완 번호의 승인 내용 문장을 뽑는다(fda_letter.py)."""
     from pypdf import PdfReader
     url = url.split(';')[0].split(',')[0].strip()
     if not url.lower().endswith('.pdf'): url += 'ltr.pdf'
@@ -69,12 +70,18 @@ def letter_sentence(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; bio-deals-dealbook/1.0)'})
     with urllib.request.urlopen(req, timeout=60) as r:
         pdf = PdfReader(io.BytesIO(r.read()))
-    t = ' '.join((pg.extract_text() or '') for pg in pdf.pages[:3])
-    t = re.sub(r'\s+', ' ', t)
-    m = re.search(r'(?:supplemental|supplement)[^.]{0,200}?provides? for (.{20,900}?)(?<!\b[A-Z])(?<!\be\.g)(?<!\bi\.e)\.(?=\s+[A-Z(]|\s*$)', t, re.I)
-    if not m:
-        m = re.search(r'provides? for (.{20,900}?)\.(?=\s+[A-Z(])', t, re.I)
-    return m.group(1).strip()[:600] if m else ''
+    return fda_letter.change(' '.join((pg.extract_text() or '') for pg in pdf.pages[:3]), subno)
+
+
+def fill_moa(items):
+    """작용기전, 모달리티 빈칸을 성분별 표(tools/fda_moa.json)로 채운다. 새 성분은 표에 한 줄 더하면 된다."""
+    moa = json.load(open(os.path.join(HERE, 'fda_moa.json'), encoding='utf-8'))
+    n = 0
+    for i in items:
+        m = moa.get((i.get('generic') or '').strip().lower())
+        if m and not i.get('moa'):
+            i['moa'], i['modality'], i['mod_sub'] = m; n += 1
+    return n
 
 
 def title(s):
@@ -117,7 +124,7 @@ def main():
         generic = ((of.get('generic_name') or [''])[0] or
                    '; '.join(x.get('name', '') for x in prods[0].get('active_ingredients', []))).lower()
         sponsor = title(app.get('sponsor_name', ''))
-        par = par_b.get(norm(brand)) or par_g.get(norm(generic))
+        par = par_b.get(norm(re.sub(r'\(.*?\)', '', brand))) or par_g.get(norm(generic))
         for s in subs:
             if s.get('submission_type') != 'SUPPL' or s.get('submission_class_code') != 'EFFICACY': continue
             if s.get('submission_status') != 'AP': continue
@@ -163,16 +170,31 @@ def main():
             twin.pop('ind_todo', None)
             del by_id[mid]
     lim = int(os.environ.get('SUPPL_LETTERS') or 200)
+    # 내용을 못 얻은 건은 다섯 번까지 다시 시도(서신이 라벨보다 늦게 올라오는 일이 있음). 라벨에서 얻은 문구는 서신이 나오면 바꿈
     todo = [i for i in sorted(by_id.values(), key=lambda r: r['date'], reverse=True)
-            if i.get('letter') and 'ind_en' not in i and not i.get('indication')]
+            if not i.get('indication') and (i.get('letter') or i.get('label')) and i.get('ind_try', 0) < 5
+            and (not i.get('ind_en') or i.get('ind_src') in ('rmc', 'ind'))]
     n_l = 0
     for i in todo[:lim]:
-        try:
-            i['ind_en'] = letter_sentence(i['letter'])
-        except Exception as e:
-            log('서신 실패', i['id'], e); i['ind_en'] = ''
+        t = ''
+        if i.get('letter'):
+            try:
+                t = letter_sentence(i['letter'], i.get('subno'))
+            except Exception as e:
+                log('서신 실패', i['id'], e)
+        if t:
+            i['ind_en'] = t; i.pop('ind_src', None); i.pop('ind_try', None)
+        else:
+            i['ind_try'] = i.get('ind_try', 0) + 1
+            if i.get('label') and not i.get('ind_en'):
+                try:
+                    t, k = fda_label.label_change(fda_label.pdf_text(i['label']), i['date'])
+                    if t: i['ind_en'], i['ind_src'] = t, k
+                except Exception as e:
+                    log('라벨 실패', i['id'], e)
         n_l += 1
         time.sleep(0.3)
+    log('작용기전 채움', fill_moa(by_id.values()))
     log('서신 문장', n_l, '남은 건', max(0, len(todo) - lim),
         '추출 성공', sum(1 for i in by_id.values() if i.get('ind_en')))
     items = sorted(by_id.values(), key=lambda r: (r['date'], r['id']), reverse=True)

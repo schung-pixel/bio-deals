@@ -1,0 +1,2677 @@
+{
+"(daunorubicin and cytarabine) liposome": [
+"안트라사이클린과 시타라빈 5:1 몰비 리포솜 복합제(topoisomerase II 억제 + DNA 합성 억제)",
+"Small Molecule",
+"PPI/Other"
+],
+"abacavir sulfate": [
+"뉴클레오사이드 역전사효소 억제제(NRTI)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"abacavir sulfate, dolutegravir sodium, lamivudine": [
+"HIV 통합효소 억제제(INSTI) + NRTI 2제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"abacavir sulfate; lamivudine": [
+"NRTI 2제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"abatacept": [
+"CTLA-4-Fc 융합단백질(CD80/CD86 결합, T세포 공동자극 차단)",
+"Protein Therapeutic",
+"Fusion Protein"
+],
+"abiraterone acetate": [
+"CYP17 억제제(안드로겐 생합성 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"acetaminophen": [
+"비오피오이드 해열진통제(중추 작용, 정확한 기전 미확립)",
+"Small Molecule",
+"PPI/Other"
+],
+"acetylcysteine": [
+"글루타티온 전구체(acetaminophen 독성 대사체 해독제)",
+"Small Molecule",
+"PPI/Other"
+],
+"aclidinium bromide": [
+"지속성 무스카린 수용체 길항제(LAMA)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"adalimumab": [
+"TNF-α 억제 단클론항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"adalimumab-adaz": [
+"TNF-α 억제 단클론항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"adalimumab-adbm": [
+"TNF-α 억제 단클론항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"adalimumab-afzb": [
+"TNF-α 억제 단클론항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"adalimumab-aqvh": [
+"TNF-α 억제 단클론항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"adalimumab-atto": [
+"TNF-α 억제 단클론항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"adalimumab-bwwd": [
+"TNF-α 억제 단클론항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"adalimumab-fkjp": [
+"TNF-α 억제 단클론항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"adapalene": [
+"레티노이드(핵 레티노산 수용체 작용)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"ado-trastuzumab emtansine": [
+"HER2 표적 ADC(DM1 미세소관 억제제)",
+"ADC",
+"Microtubule Payload"
+],
+"afatinib": [
+"비가역적 EGFR/HER2/HER4 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"aflibercept": [
+"VEGF 수용체-Fc 융합단백질(VEGF-A, PlGF 포획)",
+"Protein Therapeutic",
+"Fusion Protein"
+],
+"agalsidase beta": [
+"재조합 α-galactosidase A 효소대체요법",
+"Protein Therapeutic",
+"Enzyme/Enzyme Replacement"
+],
+"albuterol sulfate": [
+"속효성 β2 작용제(SABA)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"albuterol sulfate and budesonide": [
+"속효성 β2 작용제 + 흡입 코르티코스테로이드 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"alcaftadine": [
+"히스타민 H1 수용체 길항제(점안)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"alemtuzumab": [
+"CD52 표적 세포용해 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"alogliptin": [
+"DPP-4 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"alogliptin and metformin hydrochloride": [
+"DPP-4 억제제 + 비구아나이드 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"alogliptin benzoate and pioglitazone hydrochloride": [
+"DPP-4 억제제 + PPARγ 작용제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"amantadine": [
+"비경쟁적 NMDA 수용체 길항 추정(정확한 기전 미확립)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"ambrisentan": [
+"엔도텔린 A 수용체 길항제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"amikacin": [
+"아미노글리코사이드 항생제(30S 리보솜 억제, 흡입 리포솜)",
+"Small Molecule",
+"PPI/Other"
+],
+"aminolevulinic acid hydrochloride": [
+"광역동요법 감작 전구물질(protoporphyrin IX로 전환)",
+"Small Molecule",
+"PPI/Other"
+],
+"amivantamab and hyaluronidase-lpuj (human recombinant)": [
+"EGFR x MET 이중특이 항체(피하주사용 hyaluronidase 복합)",
+"Multispecific Antibody",
+"Other Bispecific"
+],
+"amphetamine": [
+"중추신경 자극제(암페타민계, 노르에피네프린과 도파민 재흡수 차단 및 유리)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"amphetamine sulfate": [
+"중추신경 자극제(암페타민계, 노르에피네프린과 도파민 재흡수 차단 및 유리)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"anakinra": [
+"IL-1 수용체 길항제",
+"Protein Therapeutic",
+"Other Protein"
+],
+"anidulafungin": [
+"에키노칸딘 항진균제(1,3-β-D-glucan 합성 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"apixaban": [
+"FXa 직접 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"apomorphine hydrochloride": [
+"도파민 작용제(비맥각계)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"apremilast": [
+"PDE4 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"aprepitant": [
+"NK1 수용체 길항제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"aripiprazole": [
+"도파민 D2와 5-HT1A 부분 작용제, 5-HT2A 길항제(비정형 항정신병약)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"arsenic trioxide": [
+"PML-RARα 분해 유도 비소 제제",
+"Small Molecule",
+"PPI/Other"
+],
+"asenapine maleate": [
+"도파민 D2와 5-HT2A 길항제(비정형 항정신병약)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"atazanavir": [
+"HIV 프로테아제 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"atazanavir and cobicistat": [
+"HIV 프로테아제 억제제 + CYP3A 억제제(약동학 증강) 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"atezolizumab and hyaluronidase-tqjs": [
+"PD-L1 차단 항체(피하주사용 hyaluronidase 복합)",
+"Antibody",
+"Monoclonal Antibody"
+],
+"atorvastatin calcium": [
+"HMG-CoA 환원효소 억제제(스타틴)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"atropine and pralidoxime chloride": [
+"무스카린 길항제 + 콜린에스테라아제 재활성제(유기인제 중독 해독)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"avanafil": [
+"PDE5 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"axitinib": [
+"VEGFR-1/2/3 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"azacitidine": [
+"DNA 저메틸화제(뉴클레오사이드 대사 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"azelastine hydrochloride": [
+"히스타민 H1 수용체 길항제(비강 분무)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"azelastine hydrochloride and fluticasone propionate": [
+"히스타민 H1 길항제 + 코르티코스테로이드 비강 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"barium sulfate": [
+"X선 불투과성 위장관 조영제",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"becaplermin gel 0.01%": [
+"재조합 인간 혈소판유래 성장인자(PDGF-BB)",
+"Protein Therapeutic",
+"Other Protein"
+],
+"bedaquiline fumarate": [
+"디아릴퀴놀린계 항결핵제(마이코박테리아 ATP 합성효소 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"belatacept": [
+"CTLA-4-Fc 융합단백질(T세포 공동자극 차단)",
+"Protein Therapeutic",
+"Fusion Protein"
+],
+"belimumab": [
+"BLyS(BAFF) 억제 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"bempedoic acid and ezetimibe": [
+"ACL 억제제 + 콜레스테롤 흡수 억제제(NPC1L1) 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"bevacizumab": [
+"VEGF-A 억제 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"bevacizumab-awwb": [
+"VEGF-A 억제 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"bevacizumab-bvzr": [
+"VEGF-A 억제 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"bexarotene": [
+"레티노이드 X 수용체(RXR) 작용제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"blinatumomab": [
+"CD19 x CD3 이중특이 T세포 인게이저",
+"Multispecific Antibody",
+"T-Cell/Immune Cell Engager"
+],
+"bortezomib": [
+"26S 프로테아좀 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"bosutinib": [
+"BCR-ABL, SRC 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"botulinum toxin type a": [
+"A형 보툴리눔 독소(아세틸콜린 유리 억제)",
+"Protein Therapeutic",
+"Other Protein"
+],
+"brentuximab vedotin": [
+"CD30 표적 ADC(MMAE 미세소관 억제제)",
+"ADC",
+"Microtubule Payload"
+],
+"budesonide": [
+"코르티코스테로이드",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"budesonide and formoterol fumarate dihydrate": [
+"흡입 코르티코스테로이드 + 지속성 β2 작용제(ICS/LABA)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"budesonide; formoterol fumarate": [
+"흡입 코르티코스테로이드 + 지속성 β2 작용제(ICS/LABA)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"budesonide; formoterol fumarate; glycopyrrolate": [
+"흡입 코르티코스테로이드 + LAMA + LABA 3제 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"bupivacaine": [
+"아마이드계 국소마취제(나트륨 채널 차단, 리포솜 서방형)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"bupivacaine and meloxicam": [
+"국소마취제 + NSAID 서방형 복합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"buprenorphine": [
+"μ-오피오이드 수용체 부분 작용제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"buprenorphine hydrochloride and naloxone hydrochloride": [
+"μ-오피오이드 부분 작용제 + 오피오이드 길항제 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"buprenorphine hydrochloride, naloxone hydrochloride": [
+"μ-오피오이드 부분 작용제 + 오피오이드 길항제 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"buprenorphine hydrochloride; naloxone hydrochloride": [
+"μ-오피오이드 부분 작용제 + 오피오이드 길항제 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"cabazitaxel": [
+"탁산계 미세소관 억제제",
+"Small Molecule",
+"PPI/Other"
+],
+"cabotegravir": [
+"HIV 통합효소 억제제(INSTI, 지속성 주사)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"cabotegravir and rilpivirine": [
+"INSTI + NNRTI 지속성 주사 병용제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"cabotegravir sodium": [
+"HIV 통합효소 억제제(INSTI)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"cabozantinib": [
+"MET, VEGFR2, RET, AXL 다중 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"calcipotriene": [
+"비타민 D3 유사체(외용)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"calcipotriene and betamethasone dipropionate": [
+"비타민 D3 유사체 + 코르티코스테로이드 외용 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"calcitriol": [
+"비타민 D3 유사체(외용)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"calcium, magnesium, potassium, and sodium oxybates": [
+"중추신경 억제제(GHB, GABA-B 작용 추정, 저나트륨 제형)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"canagliflozin": [
+"SGLT2 억제제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"canagliflozin and metformin hydrochloride": [
+"SGLT2 억제제 + 비구아나이드 복합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"canakinumab": [
+"IL-1β 억제 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"capecitabine": [
+"플루오로피리미딘계 대사길항제(5-FU 전구약물)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"capsaicin": [
+"TRPV1 채널 작용제(국소 패치)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"carbamazepine": [
+"나트륨 채널 차단 항경련제(양극성 장애 기전 미확립)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"carfilzomib": [
+"비가역적 프로테아좀 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"carglumic acid": [
+"CPS1 활성제(N-acetylglutamate 유사체)",
+"Small Molecule",
+"PPI/Other"
+],
+"cefazolin": [
+"1세대 세팔로스포린계 항생제(세포벽 합성 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"cefazolin sodium": [
+"1세대 세팔로스포린계 항생제(세포벽 합성 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"ceftaroline fosamil": [
+"MRSA 활성 세팔로스포린계 항생제(PBP2a 결합)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"ceftolozane and tazobactam": [
+"세팔로스포린 + β-락타마제 억제제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"celecoxib": [
+"COX-2 선택적 NSAID",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"ceritinib": [
+"ALK 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"certolizumab pegol": [
+"TNF-α 억제 PEG화 항체 절편(Fab′)",
+"Antibody",
+"Fragment/Nanobody"
+],
+"cetuximab": [
+"EGFR 길항 단클론항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"chlorhexidine gluconate and isopropyl alcohol": [
+"외용 소독제(세균 세포막 파괴 + 단백질 변성)",
+"Small Molecule",
+"PPI/Other"
+],
+"chlorpheniramine maleate, ibuprofen, and phenylephrine hydrochloride": [
+"항히스타민제 + NSAID + 비충혈 제거제 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"cinacalcet hydrochloride": [
+"칼슘 감지 수용체 작용제(calcimimetic)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"ciprofloxacin": [
+"플루오로퀴놀론계 항생제(DNA gyrase, topoisomerase IV 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"ciprofloxacin hydrochloride": [
+"플루오로퀴놀론계 항생제(DNA gyrase, topoisomerase IV 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"citric acid anhydrous and 13c urea": [
+"요소분해효소 호기검사용 진단제(H. pylori)",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"citric acid; magnesium oxide; sodium picosulfate": [
+"자극성 + 삼투성 장세척제",
+"Small Molecule",
+"PPI/Other"
+],
+"clofarabine": [
+"퓨린 뉴클레오사이드 대사길항제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"cobicistat": [
+"CYP3A 억제제(약동학 증강제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"colchicine": [
+"미세소관 중합 억제 항통풍제",
+"Small Molecule",
+"PPI/Other"
+],
+"colesevelam hydrochloride": [
+"담즙산 결합 수지",
+"Small Molecule",
+"PPI/Other"
+],
+"collagenase clostridium histolyticum": [
+"콜라겐 분해효소(Clostridium histolyticum 유래)",
+"Protein Therapeutic",
+"Enzyme/Enzyme Replacement"
+],
+"copper": [
+"구리 자궁내 장치(정자 운동과 수정 저해)",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"crizotinib": [
+"ALK, ROS1, MET 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"cysteamine bitartrate": [
+"시스틴 제거제(라이소좀 내 시스틴 고갈)",
+"Small Molecule",
+"PPI/Other"
+],
+"dabigatran etexilate mesylate": [
+"직접 트롬빈 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"dabrafenib": [
+"BRAF V600 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"dactinomycin": [
+"DNA 결합 항종양 항생제(RNA 합성 억제)",
+"Small Molecule",
+"PPI/Other"
+],
+"dalbavancin": [
+"리포글리코펩타이드계 항생제(세포벽 합성 억제)",
+"Peptide",
+"Other Peptide"
+],
+"dalteparin sodium": [
+"저분자량 헤파린(안티트롬빈 매개 FXa, 트롬빈 억제)",
+"Small Molecule",
+"PPI/Other"
+],
+"dapagliflozin": [
+"SGLT2 억제제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"dapagliflozin and metformin hydrochloride": [
+"SGLT2 억제제 + 비구아나이드 복합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"dapagliflozin; saxagliptin hydrochloride": [
+"SGLT2 억제제 + DPP-4 억제제 복합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"dapsone": [
+"설폰계 외용제(여드름 기전 미확립)",
+"Small Molecule",
+"PPI/Other"
+],
+"daptomycin": [
+"환상 리포펩타이드계 항생제(세균 세포막 탈분극)",
+"Peptide",
+"Macrocyclic Peptide"
+],
+"daptomycin in sodium chloride": [
+"환상 리포펩타이드계 항생제(세균 세포막 탈분극)",
+"Peptide",
+"Macrocyclic Peptide"
+],
+"daratumumab and hyaluronidase-fihj (human recombinant)": [
+"CD38 표적 세포용해 항체(피하주사용 hyaluronidase 복합)",
+"Antibody",
+"Monoclonal Antibody"
+],
+"darbepoetin alfa": [
+"적혈구생성 촉진제(EPO 수용체 작용)",
+"Protein Therapeutic",
+"Cytokine/Immunocytokine"
+],
+"darunavir": [
+"HIV 프로테아제 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"darunavir ethanolate and cobicistat": [
+"HIV 프로테아제 억제제 + CYP3A 억제제(약동학 증강) 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"darunavir, cobicistat, emtricitabine, and tenofovir alafenamide": [
+"HIV 프로테아제 억제제 + CYP3A 억제제 + NRTI 2제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"dasabuvir sodium; ombitasvir, paritaprevir, ritonavir": [
+"HCV NS5B(비뉴클레오사이드) + NS5A + NS3/4A 프로테아제 억제제 복합 요법",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"dasatinib": [
+"BCR-ABL, SRC 계열 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"deferasirox": [
+"철 킬레이트제",
+"Small Molecule",
+"PPI/Other"
+],
+"deferiprone": [
+"철 킬레이트제",
+"Small Molecule",
+"PPI/Other"
+],
+"denosumab": [
+"RANKL 억제 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"desoximetasone": [
+"외용 코르티코스테로이드",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"desvenlafaxine succinate": [
+"세로토닌 노르에피네프린 재흡수 억제제(SNRI)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"dexamethasone": [
+"코르티코스테로이드(누점 삽입물)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"dexlansoprazole": [
+"프로톤 펌프 억제제(PPI)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"dexmedetomidine": [
+"α2-아드레날린 수용체 작용제(진정)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"dexmedetomidine hydrochloride": [
+"α2-아드레날린 수용체 작용제(진정)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"dexrazoxane hydrochloride": [
+"안트라사이클린 심독성, 혈관외유출 보호제(철 킬레이트 대사체)",
+"Small Molecule",
+"PPI/Other"
+],
+"dextroamphetamine sulfate, dextroamphetamine saccharate, amphetamine aspartate monohydrate, and amphetamine sulfate": [
+"중추신경 자극제(암페타민 혼합염)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"dextromethorphan hydrobromide, bupropion hydrochloride": [
+"NMDA 길항제, σ1 작용제 + CYP2D6 억제제(아미노케톤계 항우울제) 복합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"diazepam": [
+"벤조다이아제핀(GABA-A 수용체 양성 조절, 비강 분무)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"dichlorphenamide": [
+"탄산탈수효소 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"diclofenac epolamine": [
+"NSAID(COX 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"diclofenac potassium": [
+"NSAID(COX 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"diclofenac sodium": [
+"NSAID(COX 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"dimethyl fumarate": [
+"Nrf2 경로 활성제(푸마르산 에스터, 활성 대사체 monomethyl fumarate)",
+"Small Molecule",
+"PPI/Other"
+],
+"diroximel fumarate": [
+"Nrf2 경로 활성제(푸마르산 에스터, 활성 대사체 monomethyl fumarate)",
+"Small Molecule",
+"PPI/Other"
+],
+"docetaxel": [
+"탁산계 미세소관 억제제",
+"Small Molecule",
+"PPI/Other"
+],
+"dolutegravir sodium": [
+"HIV 통합효소 억제제(INSTI)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"dolutegravir sodium and lamivudine": [
+"INSTI + NRTI 2제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"dolutegravir sodium and rilpivirine hydrochloride": [
+"INSTI + NNRTI 2제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"doravirine, lamivudine, and tenofovir disoproxil fumarate": [
+"NNRTI + NRTI 2제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"doxercalciferol": [
+"비타민 D2 유사체(PTH 억제)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"doxorubicin hydrochloride liposome": [
+"안트라사이클린 topoisomerase II 억제제(PEG화 리포솜)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"doxycycline hyclate": [
+"테트라사이클린계 항생제(30S 리보솜 억제)",
+"Small Molecule",
+"PPI/Other"
+],
+"dronedarone": [
+"다채널 차단 항부정맥제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"dulaglutide": [
+"GLP-1 수용체 작용제(GLP-1-Fc 융합)",
+"Protein Therapeutic",
+"Fusion Protein"
+],
+"duloxetine": [
+"세로토닌 노르에피네프린 재흡수 억제제(SNRI)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"duloxetine hydrochloride": [
+"세로토닌 노르에피네프린 재흡수 억제제(SNRI)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"eculizumab": [
+"보체 C5 억제 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"efgartigimod alfa and hyaluronidase (human recombinant)": [
+"FcRn 차단 Fc 절편(피하주사용 hyaluronidase 복합)",
+"Antibody",
+"Fragment/Nanobody"
+],
+"efinaconazole": [
+"아졸계 항진균제(lanosterol 14α-demethylase 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"elexacaftor, tezacaftor, and ivacaftor": [
+"CFTR 교정제 2종 + 강화제 복합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"eliglustat": [
+"glucosylceramide synthase 억제제(기질감소요법)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"eltrombopag olamine": [
+"트롬보포이에틴(TPO) 수용체 작용제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"elvitegravir, cobicistat, emtricitabine, and tenofovir disoproxil fumarate": [
+"INSTI + CYP3A 억제제(약동학 증강) + NRTI 2제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"empagliflozin": [
+"SGLT2 억제제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"empagliflozin and linagliptin": [
+"SGLT2 억제제 + DPP-4 억제제 복합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"empagliflozin and metformin hydrochloride": [
+"SGLT2 억제제 + 비구아나이드 복합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"empagliflozin, linagliptin, metformin hydrochloride": [
+"SGLT2 억제제 + DPP-4 억제제 + 비구아나이드 복합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"empagliflozin, metformin hydrochloride": [
+"SGLT2 억제제 + 비구아나이드 복합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"emtricitabine and tenofovir alafenamide": [
+"NRTI 2제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"emtricitabine and tenofovir disoproxil fumarate": [
+"NRTI 2제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"emtricitabine, rilpivirine hydrochloride, and tenofovir alafenamide": [
+"NNRTI + NRTI 2제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"emtricitabine, rilpivirine hydrochloride, and tenofovir disoproxil fumarate": [
+"NNRTI + NRTI 2제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"enzalutamide": [
+"안드로겐 수용체 억제제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"epinephrine": [
+"비선택적 α, β 아드레날린 작용제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"epoetin alfa-epbx": [
+"적혈구생성 촉진제(EPO 수용체 작용)",
+"Protein Therapeutic",
+"Cytokine/Immunocytokine"
+],
+"eribulin mesylate": [
+"할리콘드린계 미세소관 억제제",
+"Small Molecule",
+"PPI/Other"
+],
+"erlotinib hydrochloride": [
+"EGFR 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"ertugliflozin and metformin hydrochloride": [
+"SGLT2 억제제 + 비구아나이드 복합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"ertugliflozin and sitagliptin": [
+"SGLT2 억제제 + DPP-4 억제제 복합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"escitalopram": [
+"선택적 세로토닌 재흡수 억제제(SSRI)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"escitalopram oxalate": [
+"선택적 세로토닌 재흡수 억제제(SSRI)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"esketamine hydrochloride": [
+"비경쟁적 NMDA 수용체 길항제(비강 분무)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"eslicarbazepine acetate": [
+"전압개폐성 나트륨 채널 억제 항경련제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"esomeprazole magnesium; naproxen": [
+"NSAID + PPI 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"estradiol": [
+"에스트로겐",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"estradiol; progesterone": [
+"에스트로겐 + 프로게스테론 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"etanercept": [
+"TNF 수용체-Fc 융합단백질(TNF 억제)",
+"Protein Therapeutic",
+"Fusion Protein"
+],
+"etanercept-szzs": [
+"TNF 수용체-Fc 융합단백질(TNF 억제)",
+"Protein Therapeutic",
+"Fusion Protein"
+],
+"etanercept-ykro": [
+"TNF 수용체-Fc 융합단백질(TNF 억제)",
+"Protein Therapeutic",
+"Fusion Protein"
+],
+"etonogestrel": [
+"프로게스틴 피하 이식제(피임)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"etonogestrel and ethinyl estradiol": [
+"프로게스틴 + 에스트로겐 질내 링(피임)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"etravirine": [
+"비뉴클레오사이드 역전사효소 억제제(NNRTI)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"everolimus": [
+"mTOR 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"exemestane": [
+"아로마타제 불활성화제(스테로이드계)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"exenatide": [
+"GLP-1 수용체 작용제",
+"Peptide",
+"Incretin/Metabolic Peptide"
+],
+"exenatide synthetic": [
+"GLP-1 수용체 작용제",
+"Peptide",
+"Incretin/Metabolic Peptide"
+],
+"ezetimibe; rosuvastatin calcium": [
+"콜레스테롤 흡수 억제제(NPC1L1) + 스타틴 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"febuxostat": [
+"잔틴 산화효소 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"fenfluramine": [
+"세로토닌 유리 및 5-HT 수용체 작용(드라베 증후군 기전 미확립)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"fentanyl": [
+"μ-오피오이드 수용체 작용제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"fentanyl hydrochloride": [
+"μ-오피오이드 수용체 작용제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"ferric carboxymaltose injection": [
+"비경구 철 보충제",
+"Small Molecule",
+"PPI/Other"
+],
+"ferric citrate": [
+"철 기반 인산염 결합제(경구 철 보충)",
+"Small Molecule",
+"PPI/Other"
+],
+"ferric derisomaltose": [
+"비경구 철 보충제",
+"Small Molecule",
+"PPI/Other"
+],
+"ferumoxytol": [
+"비경구 철 보충제",
+"Small Molecule",
+"PPI/Other"
+],
+"fesoterodine fumarate": [
+"무스카린 수용체 길항제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"fexofenadine hydrochloride and pseudoephedrine hydrochloride": [
+"히스타민 H1 길항제 + 비충혈 제거제 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"fidaxomicin": [
+"마크로라이드계 항생제(세균 RNA 중합효소 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"filgrastim": [
+"G-CSF(호중구 생성 촉진)",
+"Protein Therapeutic",
+"Cytokine/Immunocytokine"
+],
+"fingolimod hcl": [
+"S1P 수용체 조절제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"florbetaben f 18": [
+"β-아밀로이드 PET 진단용 방사성의약품",
+"Radiopharmaceutical",
+"Imaging/Diagnostic"
+],
+"florbetapir f 18": [
+"β-아밀로이드 PET 진단용 방사성의약품",
+"Radiopharmaceutical",
+"Imaging/Diagnostic"
+],
+"fludarabine phosphate": [
+"퓨린 유사체 대사길항제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"fluorouracil": [
+"피리미딘계 대사길항제(thymidylate synthase 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"flutemetamol f-18": [
+"β-아밀로이드 PET 진단용 방사성의약품",
+"Radiopharmaceutical",
+"Imaging/Diagnostic"
+],
+"fluticasone furoate": [
+"코르티코스테로이드(흡입, 비강)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"fluticasone furoate and vilanterol trifenatate": [
+"흡입 코르티코스테로이드 + 지속성 β2 작용제(ICS/LABA)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"fluticasone furoate, umeclidinium bromide and vilanterol trifenatate": [
+"흡입 코르티코스테로이드 + LAMA + LABA 3제 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"fluticasone propionate": [
+"코르티코스테로이드",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"fluticasone propionate and salmeterol": [
+"흡입 코르티코스테로이드 + 지속성 β2 작용제(ICS/LABA)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"fondaparinux sodium": [
+"안티트롬빈 매개 선택적 FXa 억제제",
+"Small Molecule",
+"PPI/Other"
+],
+"fosaprepitant dimeglumine": [
+"NK1 수용체 길항제(aprepitant 전구약물)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"fosphenytoin sodium": [
+"나트륨 채널 조절 항경련제(phenytoin 전구약물)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"fulvestrant": [
+"에스트로겐 수용체 길항제(ER 분해 유도)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"furosemide injection 80 mg/ 10 ml": [
+"루프 이뇨제(Na-K-2Cl 공동수송체 억제, 피하주입)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"gadobenate dimeglumine": [
+"가돌리늄 기반 MRI 조영제",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"gadobutrol": [
+"가돌리늄 기반 MRI 조영제",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"gadoterate meglumine": [
+"가돌리늄 기반 MRI 조영제",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"gadoteridol": [
+"가돌리늄 기반 MRI 조영제",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"gadoxetate disodium": [
+"가돌리늄 기반 MRI 조영제",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"ganciclovir sodium": [
+"CMV DNA 중합효소 억제 뉴클레오사이드 유사체",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"gatifloxacin": [
+"플루오로퀴놀론계 항생제(점안)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"gemtuzumab ozogamicin": [
+"CD33 표적 ADC(calicheamicin)",
+"ADC",
+"Other Cytotoxic Payload"
+],
+"glucagon": [
+"글루카곤 수용체 작용제(저혈당 치료)",
+"Peptide",
+"Incretin/Metabolic Peptide"
+],
+"glucagon injection, solution": [
+"글루카곤 수용체 작용제(저혈당 치료)",
+"Peptide",
+"Incretin/Metabolic Peptide"
+],
+"glycerol phenylbutyrate": [
+"질소 결합제(phenylbutyrate 전구약물)",
+"Small Molecule",
+"PPI/Other"
+],
+"glycopyrrolate": [
+"무스카린 수용체 길항제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"golimumab": [
+"TNF-α 억제 단클론항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"guanfacine": [
+"중추 α2A-아드레날린 수용체 작용제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"halobetasol propionate": [
+"외용 코르티코스테로이드",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"hexaminolevulinate hydrochloride": [
+"방광암 형광 방광경 검사용 광감작 진단제",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"human albumin microspheres and perflutren": [
+"미세기포 초음파 조영제",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"hydrocortisone probutate": [
+"외용 코르티코스테로이드",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"hydroxyurea": [
+"대사길항제(ribonucleotide reductase 억제, HbF 증가)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"ibrutinib": [
+"비가역적 BTK 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"ibuprofen": [
+"NSAID(COX 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"icosapent ethyl": [
+"고순도 EPA 에틸에스터(중성지방 저하)",
+"Small Molecule",
+"PPI/Other"
+],
+"iloperidone": [
+"도파민 D2와 5-HT2A 길항제(비정형 항정신병약)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"imatinib mesylate": [
+"BCR-ABL, KIT, PDGFR 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"imiglucerase": [
+"재조합 glucocerebrosidase 효소대체요법",
+"Protein Therapeutic",
+"Enzyme/Enzyme Replacement"
+],
+"incobotulinumtoxina": [
+"A형 보툴리눔 독소(아세틸콜린 유리 억제)",
+"Protein Therapeutic",
+"Other Protein"
+],
+"indocyanine green": [
+"근적외선 형광 영상 진단제",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"infliximab": [
+"TNF-α 억제 단클론항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"infliximab-dyyb": [
+"TNF-α 억제 단클론항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"infliximab-qbtx": [
+"TNF-α 억제 단클론항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"ingenol mebutate": [
+"세포사 유도 외용제(정확한 기전 미확립)",
+"Microbiome/Other",
+"Natural Product/Botanical"
+],
+"insulin aspart injection": [
+"속효성 인슐린 유사체",
+"Protein Therapeutic",
+"Hormone/Insulin Analog"
+],
+"insulin aspart; insulin degludec": [
+"지속성 인슐린 + 속효성 인슐린 복합제",
+"Protein Therapeutic",
+"Hormone/Insulin Analog"
+],
+"insulin degludec and liraglutide": [
+"지속성 인슐린 + GLP-1 수용체 작용제 복합제",
+"Protein Therapeutic",
+"Hormone/Insulin Analog"
+],
+"insulin glargine": [
+"지속성 인슐린 유사체",
+"Protein Therapeutic",
+"Hormone/Insulin Analog"
+],
+"insulin glargine and lixisenatide": [
+"지속성 인슐린 + GLP-1 수용체 작용제 복합제",
+"Protein Therapeutic",
+"Hormone/Insulin Analog"
+],
+"insulin human": [
+"흡입형 속효성 인간 인슐린",
+"Protein Therapeutic",
+"Hormone/Insulin Analog"
+],
+"insulin icodec": [
+"주 1회 지속성 인슐린 유사체",
+"Protein Therapeutic",
+"Hormone/Insulin Analog"
+],
+"insulin lispro-aabc": [
+"속효성 인슐린 유사체",
+"Protein Therapeutic",
+"Hormone/Insulin Analog"
+],
+"interferon beta-1a": [
+"인터페론 베타(다발성경화증 면역조절)",
+"Protein Therapeutic",
+"Cytokine/Immunocytokine"
+],
+"interferon beta-1b": [
+"인터페론 베타(다발성경화증 면역조절)",
+"Protein Therapeutic",
+"Cytokine/Immunocytokine"
+],
+"iodixanol": [
+"요오드계 X선 조영제",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"ioflupane i-123": [
+"도파민 수송체 SPECT 진단용 방사성의약품",
+"Radiopharmaceutical",
+"Imaging/Diagnostic"
+],
+"iopamidol": [
+"요오드계 X선 조영제",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"iopromide": [
+"요오드계 X선 조영제",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"ipilimumab": [
+"CTLA-4 차단 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"irinotecan hydrochloride": [
+"topoisomerase I 억제제(리포솜)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"isopropyl alcohol": [
+"외용 소독제(단백질 변성)",
+"Small Molecule",
+"PPI/Other"
+],
+"ivacaftor": [
+"CFTR 강화제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"ivermectin": [
+"외용 구충제(글루탐산 개폐 염소 채널 결합)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"kit for the preparation of gallium ga 68 gozetotide injection": [
+"PSMA PET 진단용 방사성의약품(Ga-68)",
+"Radiopharmaceutical",
+"Imaging/Diagnostic"
+],
+"kit for the preparation of technetium tc 99m pentetate": [
+"신장, 뇌, 폐 영상용 방사성 진단제(Tc-99m)",
+"Radiopharmaceutical",
+"Imaging/Diagnostic"
+],
+"lacosamide": [
+"전압개폐성 나트륨 채널 서서한 불활성화 촉진 항경련제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"lamivudine": [
+"뉴클레오사이드 역전사효소 억제제(NRTI)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"lamotrigine": [
+"나트륨 채널 억제 항경련제(글루탐산 유리 억제)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"lanreotide acetate": [
+"소마토스타틴 유사체",
+"Peptide",
+"Macrocyclic Peptide"
+],
+"lapatinib": [
+"EGFR/HER2 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"ledipasvir and sofosbuvir": [
+"HCV NS5A 억제제 + NS5B 중합효소 억제제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"lenalidomide": [
+"thalidomide 유사체(cereblon 조절, Aiolos와 Ikaros 분해)",
+"Protein Degrader",
+"Molecular Glue"
+],
+"letrozole; ribociclib succinate": [
+"아로마타제 억제제 + CDK4/6 억제제 병용 포장",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"leucovorin calcium": [
+"엽산 유사체(methotrexate 독성 해독)",
+"Small Molecule",
+"PPI/Other"
+],
+"leuprolide acetate": [
+"GnRH 작용제",
+"Peptide",
+"Other Peptide"
+],
+"levalbuterol hydrochloride": [
+"속효성 β2 작용제(SABA)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"levalbuterol tartrate": [
+"속효성 β2 작용제(SABA)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"levetiracetam": [
+"SV2A 결합 항경련제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"levomilnacipran hydrochloride": [
+"세로토닌 노르에피네프린 재흡수 억제제(SNRI)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"levonorgestrel": [
+"프로게스틴 방출 자궁내 장치(피임)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"levothyroxine sodium": [
+"갑상선 호르몬(T4) 보충제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"lidocaine": [
+"아마이드계 국소마취제(나트륨 채널 차단, 패치)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"linaclotide": [
+"guanylate cyclase-C 작용제",
+"Peptide",
+"Other Peptide"
+],
+"linagliptin": [
+"DPP-4 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"linagliptin and metformin hydrochloride": [
+"DPP-4 억제제 + 비구아나이드 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"liraglutide": [
+"GLP-1 수용체 작용제",
+"Peptide",
+"Incretin/Metabolic Peptide"
+],
+"lisdexamfetamine dimesylate": [
+"중추신경 자극제(dextroamphetamine 전구약물)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"lomitapide mesylate": [
+"MTP 억제제(지단백 조립 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"lopinavir and ritonavir": [
+"HIV 프로테아제 억제제 + CYP3A 억제제(약동학 증강) 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"lopinavir; ritonavir": [
+"HIV 프로테아제 억제제 + CYP3A 억제제(약동학 증강) 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"loteprednol etabonate": [
+"점안 코르티코스테로이드",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"lubiprostone": [
+"ClC-2 염소 채널 활성제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"luliconazole": [
+"아졸계 항진균제(lanosterol 14α-demethylase 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"lurasidone hydrochloride": [
+"도파민 D2와 5-HT2A 길항제(비정형 항정신병약)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"macitentan": [
+"엔도텔린 A/B 수용체 길항제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"mannitol": [
+"삼투성 이뇨제",
+"Small Molecule",
+"PPI/Other"
+],
+"maraviroc": [
+"CCR5 길항제(HIV 진입 억제)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"mecasermin": [
+"재조합 인간 IGF-1",
+"Protein Therapeutic",
+"Hormone/Insulin Analog"
+],
+"meclizine hydrochloride": [
+"항히스타민제(H1 길항, 전정 억제)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"medroxyprogesterone acetate": [
+"프로게스틴 주사제(피임)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"memantine hydrochloride and donepezil hydrochloride": [
+"NMDA 길항제 + 아세틸콜린에스테라아제 억제제 복합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"mesalamine": [
+"아미노살리실산(장 점막 국소 항염)",
+"Small Molecule",
+"PPI/Other"
+],
+"metformin hydrochloride; pioglitazone hydrochloride": [
+"비구아나이드 + PPARγ 작용제 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"metformin hydrochloride; saxagliptin hydrochloride": [
+"비구아나이드 + DPP-4 억제제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"methacholine chloride": [
+"무스카린 수용체 작용제(기관지 유발검사 진단제)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"methotrexate": [
+"엽산 유사체 대사길항제(DHFR 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"methotrexate sodium": [
+"엽산 유사체 대사길항제(DHFR 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"methoxy polyethylene glycol-epoetin beta": [
+"지속성 적혈구생성 촉진제(PEG화 EPO)",
+"Protein Therapeutic",
+"Cytokine/Immunocytokine"
+],
+"methylene blue": [
+"산화환원제(메트헤모글로빈 환원)",
+"Small Molecule",
+"PPI/Other"
+],
+"methylphenidate hydrochloride": [
+"중추신경 자극제(노르에피네프린과 도파민 재흡수 억제)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"metronidazole": [
+"니트로이미다졸계 항균제",
+"Small Molecule",
+"PPI/Other"
+],
+"micafungin sodium": [
+"에키노칸딘 항진균제(1,3-β-D-glucan 합성 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"mifepristone": [
+"프로게스테론 수용체 길항제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"miglustat": [
+"효소 안정화제(cipaglucosidase alfa 병용)",
+"Small Molecule",
+"PPI/Other"
+],
+"mirabegron": [
+"β3-아드레날린 수용체 작용제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"mometasone furoate": [
+"코르티코스테로이드",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"mometasone furoate and formoterol fumarate dihydrate": [
+"흡입 코르티코스테로이드 + 지속성 β2 작용제(ICS/LABA)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"morphine sulfate": [
+"μ-오피오이드 수용체 작용제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"mosunetuzumab": [
+"CD20 x CD3 이중특이 T세포 인게이저",
+"Multispecific Antibody",
+"T-Cell/Immune Cell Engager"
+],
+"moxifloxacin hydrochloride": [
+"플루오로퀴놀론계 항생제(DNA gyrase, topoisomerase IV 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"mycophenolate mofetil": [
+"IMPDH 억제 면역억제제(림프구 증식 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"mycophenolate mofetil hydrochloride": [
+"IMPDH 억제 면역억제제(림프구 증식 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"naftifine hydrochloride": [
+"알릴아민계 항진균제(squalene epoxidase 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"naloxone hcl": [
+"오피오이드 수용체 길항제(비강 분무)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"naloxone hydrochloride": [
+"오피오이드 수용체 길항제(비강 분무)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"naloxone hydrochloride nasal": [
+"오피오이드 수용체 길항제(비강 분무)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"naphazoline hydrochloride and pheniramine maleate": [
+"혈관수축제 + 항히스타민제 점안 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"nelarabine": [
+"퓨린 뉴클레오사이드 대사길항제(ara-G 전구약물)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"nilotinib hydrochloride": [
+"BCR-ABL 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"nintedanib": [
+"VEGFR, FGFR, PDGFR 다중 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"niraparib tosylate monohydrate and abiraterone acetate": [
+"PARP 억제제 + CYP17 억제제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"nirmatrelvir and ritonavir": [
+"SARS-CoV-2 주 프로테아제(Mpro) 억제제 + CYP3A 억제제(약동학 증강)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"nitisinone": [
+"4-HPPD(4-hydroxyphenylpyruvate dioxygenase) 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"nitric oxide": [
+"흡입 폐혈관 확장제(cGMP 증가)",
+"Small Molecule",
+"PPI/Other"
+],
+"nivolumab": [
+"PD-1 차단 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"nivolumab and hyaluronidase-nvhy": [
+"PD-1 차단 항체(피하주사용 hyaluronidase 복합)",
+"Antibody",
+"Monoclonal Antibody"
+],
+"norgestrel": [
+"프로게스틴 단일 경구 피임제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"obinutuzumab": [
+"CD20 표적 세포용해 항체(당쇄 조작)",
+"Antibody",
+"Monoclonal Antibody"
+],
+"ofatumumab": [
+"CD20 표적 세포용해 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"olaparib": [
+"PARP 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"olezarsen sodium": [
+"apoC-III 표적 ASO(GalNAc 접합)",
+"RNA Therapeutics",
+"ASO"
+],
+"olive oil and soybean oil": [
+"지질 유제(필수지방산과 열량 공급)",
+"Microbiome/Other",
+"Natural Product/Botanical"
+],
+"olopatadine hydrochloride": [
+"히스타민 H1 길항제, 비만세포 안정화제(점안)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"olopatadine hydrochloride and mometasone furoate": [
+"히스타민 H1 길항제 + 코르티코스테로이드 비강 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"omalizumab": [
+"항IgE 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"ombitasvir; paritaprevir; ritonavir": [
+"HCV NS5A + NS3/4A 프로테아제 억제제 복합제(ritonavir 증강)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"omeprazole magnesium": [
+"프로톤 펌프 억제제(PPI)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"onabotulinumtoxina": [
+"A형 보툴리눔 독소(아세틸콜린 유리 억제)",
+"Protein Therapeutic",
+"Other Protein"
+],
+"oseltamivir phosphate": [
+"인플루엔자 뉴라미니다아제 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"ospemifene": [
+"에스트로겐 작용/길항제(SERM)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"oxcarbazepine": [
+"나트륨 채널 차단 항경련제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"oxycodone": [
+"μ-오피오이드 수용체 작용제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"oxycodone hydrochloride": [
+"μ-오피오이드 수용체 작용제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"oxymorphone hydrochloride": [
+"μ-오피오이드 수용체 작용제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"paclitaxel": [
+"탁산계 미세소관 억제제",
+"Small Molecule",
+"PPI/Other"
+],
+"paliperidone palmitate": [
+"도파민 D2와 5-HT2A 길항제(비정형 항정신병약, 지속성 주사)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"palonosetron": [
+"5-HT3 수용체 길항제(항구토)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"palonosetron hydrochloride": [
+"5-HT3 수용체 길항제(항구토)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"panitumumab": [
+"EGFR 길항 단클론항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"pantoprazole sodium": [
+"프로톤 펌프 억제제(PPI)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"paricalcitol": [
+"비타민 D 수용체 작용제(PTH 억제)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"pasireotide": [
+"소마토스타틴 유사체(다중 수용체 결합)",
+"Peptide",
+"Macrocyclic Peptide"
+],
+"pegaspargase": [
+"PEG화 아스파라긴 분해효소",
+"Protein Therapeutic",
+"Enzyme/Enzyme Replacement"
+],
+"pegfilgrastim": [
+"지속성 G-CSF(PEG화)",
+"Protein Therapeutic",
+"Cytokine/Immunocytokine"
+],
+"pegfilgrastim-cbqv": [
+"지속성 G-CSF(PEG화)",
+"Protein Therapeutic",
+"Cytokine/Immunocytokine"
+],
+"peginterferon alfa-2a": [
+"PEG화 인터페론 알파",
+"Protein Therapeutic",
+"Cytokine/Immunocytokine"
+],
+"peginterferon beta-1a": [
+"PEG화 인터페론 베타(다발성경화증 면역조절)",
+"Protein Therapeutic",
+"Cytokine/Immunocytokine"
+],
+"pegloticase": [
+"PEG화 요산 분해효소(uricase)",
+"Protein Therapeutic",
+"Enzyme/Enzyme Replacement"
+],
+"pegvisomant": [
+"성장호르몬 수용체 길항제(PEG화)",
+"Protein Therapeutic",
+"Other Protein"
+],
+"pembrolizumab": [
+"PD-1 차단 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"pemetrexed": [
+"엽산 유사체 대사길항제(TS, DHFR, GARFT 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"pemetrexed disodium": [
+"엽산 유사체 대사길항제(TS, DHFR, GARFT 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"peramivir": [
+"인플루엔자 뉴라미니다아제 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"perampanel": [
+"비경쟁적 AMPA 수용체 길항제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"perflutren": [
+"미세기포 초음파 조영제",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"pertuzumab": [
+"HER2 이합체화 억제 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"pertuzumab, trastuzumab, and hyaluronidase-zzxf": [
+"HER2 표적 항체 2종 복합제(피하주사용 hyaluronidase 복합)",
+"Antibody",
+"Monoclonal Antibody"
+],
+"phentermine and topiramate": [
+"교감신경 흥분성 식욕억제제 + topiramate 서방형 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"phentolamine mesylate": [
+"비선택적 α-아드레날린 길항제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"phenylephrine and ketorolac": [
+"α1 작용제 + NSAID 안내 관류 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"phenylephrine hydrochloride": [
+"α1-아드레날린 수용체 작용제(승압)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"pilocarpine hydrochloride": [
+"무스카린 수용체 작용제(축동, 점안)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"pioglitazone": [
+"PPARγ 작용제(thiazolidinedione)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"pioglitazone and glimepiride": [
+"PPARγ 작용제 + 설포닐우레아 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"pioglitazone and metformin hydrochloride": [
+"PPARγ 작용제 + 비구아나이드 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"piperacillin sodium; tazobactam sodium": [
+"페니실린계 항생제 + β-락타마제 억제제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"pitavastatin calcium": [
+"HMG-CoA 환원효소 억제제(스타틴)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"pomalidomide": [
+"thalidomide 유사체(cereblon 조절, Aiolos와 Ikaros 분해)",
+"Protein Degrader",
+"Molecular Glue"
+],
+"ponatinib hydrochloride": [
+"BCR-ABL 키나아제 억제제(T315I 변이 포함)",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"posaconazole": [
+"아졸계 항진균제(lanosterol 14α-demethylase 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"prasugrel hydrochloride": [
+"P2Y12 혈소판 억제제(비가역적)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"pregabalin": [
+"전압개폐성 칼슘 채널 α2-δ 결합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"raltegravir": [
+"HIV 통합효소 억제제(INSTI)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"ramucirumab": [
+"VEGFR2 길항 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"ranibizumab": [
+"VEGF-A 억제 항체 절편(Fab, 안내 투여)",
+"Antibody",
+"Fragment/Nanobody"
+],
+"ranibizumab-nuna": [
+"VEGF-A 억제 항체 절편(Fab, 안내 투여)",
+"Antibody",
+"Fragment/Nanobody"
+],
+"raxibacumab": [
+"탄저균 방어항원(PA) 결합 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"regadenoson": [
+"아데노신 A2A 수용체 작용제(약물부하 심근관류검사)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"regorafenib": [
+"VEGFR, TIE2 등 다중 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"relugolix, estradiol hemihydrate, and norethindrone acetate": [
+"GnRH 수용체 길항제 + 에스트로겐 + 프로게스틴 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"rifaximin": [
+"리파마이신계 항생제(세균 RNA 중합효소 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"rilonacept": [
+"IL-1 포획 융합단백질(IL-1 Trap)",
+"Protein Therapeutic",
+"Fusion Protein"
+],
+"rilpivirine hydrochloride": [
+"비뉴클레오사이드 역전사효소 억제제(NNRTI)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"riluzole": [
+"ALS 치료제(글루탐산 유리 억제 추정, 기전 미확립)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"rimabotulinumtoxinb": [
+"B형 보툴리눔 독소(아세틸콜린 유리 억제)",
+"Protein Therapeutic",
+"Other Protein"
+],
+"riociguat": [
+"가용성 guanylate cyclase(sGC) 자극제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"risperidone": [
+"도파민 D2와 5-HT2A 길항제(비정형 항정신병약, 지속성 주사)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"rituximab": [
+"CD20 표적 세포용해 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"rituximab-abbs": [
+"CD20 표적 세포용해 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"rituximab-arrx": [
+"CD20 표적 세포용해 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"rituximab-pvvr": [
+"CD20 표적 세포용해 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"rivaroxaban": [
+"FXa 직접 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"rizatriptan benzoate": [
+"5-HT1B/1D 수용체 작용제(트립탄)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"roflumilast": [
+"PDE4 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"romidepsin": [
+"HDAC 억제제",
+"Peptide",
+"Macrocyclic Peptide"
+],
+"romiplostim": [
+"TPO 수용체 작용제(펩티바디)",
+"Protein Therapeutic",
+"Fusion Protein"
+],
+"ropinirole hydrochloride": [
+"도파민 작용제(비맥각계)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"rosuvastatin": [
+"HMG-CoA 환원효소 억제제(스타틴)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"rosuvastatin calcium": [
+"HMG-CoA 환원효소 억제제(스타틴)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"rubidium chloride rb-82": [
+"심근관류 PET 진단용 방사성의약품(Rb-82)",
+"Radiopharmaceutical",
+"Imaging/Diagnostic"
+],
+"rufinamide": [
+"나트륨 채널 조절 항경련제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"ruxolitinib": [
+"JAK1/JAK2 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"sargramostim": [
+"GM-CSF(골수계 세포 생성 촉진)",
+"Protein Therapeutic",
+"Cytokine/Immunocytokine"
+],
+"saxagliptin hydrochloride": [
+"DPP-4 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"scopolamine": [
+"무스카린 수용체 길항제(경피 패치, 항구토)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"sertraline hydrochloride": [
+"선택적 세로토닌 재흡수 억제제(SSRI)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"sevelamer carbonate": [
+"비칼슘계 인산염 결합제",
+"Small Molecule",
+"PPI/Other"
+],
+"sildenafil citrate": [
+"PDE5 억제제(폐동맥고혈압)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"simeprevir sodium": [
+"HCV NS3/4A 프로테아제 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"sirolimus": [
+"mTOR 억제 면역억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"sitagliptin": [
+"DPP-4 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"sitagliptin and metformin hydrochloride": [
+"DPP-4 억제제 + 비구아나이드 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"smoflipid": [
+"지질 유제(대두유, MCT, 올리브유, 어유)",
+"Microbiome/Other",
+"Natural Product/Botanical"
+],
+"sodium oxybate": [
+"중추신경 억제제(GHB, GABA-B 작용 추정)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"sodium phenylbutyrate": [
+"질소 결합제(요소회로 이상)",
+"Small Molecule",
+"PPI/Other"
+],
+"sodium picosulfate, magnesium oxide, and anhydrous citric acid": [
+"자극성 + 삼투성 장세척제",
+"Small Molecule",
+"PPI/Other"
+],
+"sodium sulfate, potassium sulfate, magnesium sulfate": [
+"삼투성 장세척제",
+"Small Molecule",
+"PPI/Other"
+],
+"sofosbuvir": [
+"HCV NS5B 중합효소 억제제(뉴클레오타이드 유사체)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"somatropin": [
+"재조합 인간 성장호르몬",
+"Protein Therapeutic",
+"Hormone/Insulin Analog"
+],
+"sorafenib": [
+"RAF, VEGFR, PDGFR 다중 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"sotalol hydrochloride": [
+"β 차단, 칼륨 채널 차단 항부정맥제(II/III군)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"spinosad": [
+"외용 구충제(곤충 신경계 과흥분 유도)",
+"Microbiome/Other",
+"Natural Product/Botanical"
+],
+"sucroferric oxyhydroxide": [
+"철 기반 인산염 결합제",
+"Small Molecule",
+"PPI/Other"
+],
+"sulfur hexafluoride": [
+"미세기포 초음파 조영제",
+"Microbiome/Other",
+"Device/Imaging Agent"
+],
+"sumatriptan succinate": [
+"5-HT1B/1D 수용체 작용제(트립탄)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"sumatriptan succinate and naproxen sodium": [
+"5-HT1B/1D 수용체 작용제 + NSAID 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"sunitinib malate": [
+"VEGFR, PDGFR, KIT 다중 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"suvorexant": [
+"이중 오렉신 수용체 길항제(DORA)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"tacrolimus": [
+"칼시뉴린 억제 면역억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"tacrolimus extended-release capsules": [
+"칼시뉴린 억제 면역억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"tadalafil": [
+"PDE5 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"taliglucerase alfa": [
+"재조합 glucocerebrosidase 효소대체요법(식물세포 발현)",
+"Protein Therapeutic",
+"Enzyme/Enzyme Replacement"
+],
+"tamoxifen citrate": [
+"에스트로겐 작용/길항제(SERM)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"tapentadol hydrochloride": [
+"μ-오피오이드 작용, 노르에피네프린 재흡수 억제 진통제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"tasimelteon": [
+"멜라토닌 MT1/MT2 수용체 작용제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"tavaborole": [
+"옥사보롤계 항진균제(leucyl-tRNA synthetase 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"tazobactam sodium and piperacillin sodium": [
+"페니실린계 항생제 + β-락타마제 억제제 복합제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"tbo-filgrastim": [
+"G-CSF(호중구 생성 촉진)",
+"Protein Therapeutic",
+"Cytokine/Immunocytokine"
+],
+"tedizolid phosphate": [
+"옥사졸리디논계 항생제(50S 리보솜 억제)",
+"Small Molecule",
+"PPI/Other"
+],
+"teduglutide": [
+"GLP-2 유사체",
+"Peptide",
+"Other Peptide"
+],
+"tegaserod maleate": [
+"5-HT4 수용체 부분 작용제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"telavancin hydrochloride": [
+"리포글리코펩타이드계 항생제(세포벽 합성 억제)",
+"Peptide",
+"Other Peptide"
+],
+"temozolomide": [
+"알킬화제",
+"Small Molecule",
+"PPI/Other"
+],
+"tenecteplase": [
+"조직 플라스미노겐 활성제(혈전용해)",
+"Protein Therapeutic",
+"Enzyme/Enzyme Replacement"
+],
+"tenofovir alafenamide": [
+"HBV 뉴클레오사이드 유사체 역전사효소 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"tenofovir disoproxil fumarate": [
+"뉴클레오타이드 유사체 역전사효소 억제제(HIV-1, HBV)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"teriflunomide": [
+"DHODH 억제제(피리미딘 합성 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"teriparatide": [
+"부갑상선호르몬 유사체(PTH 1-34)",
+"Peptide",
+"Other Peptide"
+],
+"tezacaftor and ivacaftor": [
+"CFTR 교정제 + 강화제 복합제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"thyrotropin alfa": [
+"재조합 갑상선자극호르몬(진단 및 잔여조직 제거 보조)",
+"Protein Therapeutic",
+"Hormone/Insulin Analog"
+],
+"ticagrelor": [
+"P2Y12 혈소판 억제제(가역적)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"tilmanocept": [
+"CD206 결합 림프절 영상 방사성 진단제(Tc-99m)",
+"Radiopharmaceutical",
+"Imaging/Diagnostic"
+],
+"tiotropium bromide and olodaterol": [
+"LAMA + LABA 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"tiotropium bromide inhalation spray": [
+"지속성 무스카린 수용체 길항제(LAMA)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"tocilizumab": [
+"IL-6 수용체 길항 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"tofacitinib": [
+"JAK 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"topiramate": [
+"다중 기전 항경련제(나트륨 채널 차단, GABA-A 증강, AMPA 길항)",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"topotecan hydrochloride": [
+"topoisomerase I 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"trametinib": [
+"MEK1/2 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"trastuzumab": [
+"HER2 표적 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"trastuzumab and hyaluronidase-oysk": [
+"HER2 표적 항체(피하주사용 hyaluronidase 복합)",
+"Antibody",
+"Monoclonal Antibody"
+],
+"travoprost intracameral": [
+"프로스타글란딘 유사체(전방 내 임플란트)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"treprostinil": [
+"프로스타사이클린 유사체",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"tretinoin": [
+"레티노이드(전골수구 분화 유도)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"triamcinolone acetonide extended-release injectable suspension": [
+"코르티코스테로이드(관절강내 서방형)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"ulipristal acetate": [
+"선택적 프로게스테론 수용체 조절제(응급 피임)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"umeclidinium": [
+"지속성 무스카린 수용체 길항제(LAMA)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"umeclidinium bromide and vilanterol trifenatate": [
+"LAMA + LABA 복합제",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"ustekinumab": [
+"IL-12/IL-23 p40 억제 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"ustekinumab-auub": [
+"IL-12/IL-23 p40 억제 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"ustekinumab-kfce": [
+"IL-12/IL-23 p40 억제 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"valganciclovir": [
+"CMV DNA 중합효소 억제제(ganciclovir 전구약물)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"valganciclovir hydrochloride": [
+"CMV DNA 중합효소 억제제(ganciclovir 전구약물)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"valsartan": [
+"안지오텐신 II 수용체 차단제(ARB)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"vancomycin": [
+"글리코펩타이드계 항생제(세포벽 합성 억제)",
+"Peptide",
+"Other Peptide"
+],
+"vancomycin hydrochloride": [
+"글리코펩타이드계 항생제(세포벽 합성 억제)",
+"Peptide",
+"Other Peptide"
+],
+"vandetanib": [
+"RET, VEGFR, EGFR 다중 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"vardenafil hydrochloride": [
+"PDE5 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"varenicline tartrate": [
+"α4β2 니코틴성 아세틸콜린 수용체 부분 작용제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"vedolizumab": [
+"α4β7 인테그린 길항 항체",
+"Antibody",
+"Monoclonal Antibody"
+],
+"vemurafenib": [
+"BRAF V600 키나아제 억제제",
+"Small Molecule",
+"Kinase Inhibitor"
+],
+"vigabatrin": [
+"GABA transaminase 비가역적 억제제",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"vilazodone hydrochloride": [
+"SSRI, 5-HT1A 부분 작용제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"vismodegib": [
+"Hedgehog 경로 억제제(SMO)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"voriconazole": [
+"아졸계 항진균제(lanosterol 14α-demethylase 억제)",
+"Small Molecule",
+"Other Enzyme Inhibitor"
+],
+"vortioxetine": [
+"세로토닌 재흡수 억제, 5-HT 수용체 조절 항우울제",
+"Small Molecule",
+"Ion Channel/Transporter"
+],
+"zilucoplan sodium": [
+"보체 C5 억제 펩타이드",
+"Peptide",
+"Macrocyclic Peptide"
+],
+"ziprasidone": [
+"도파민 D2와 5-HT2A 길항제(비정형 항정신병약)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+],
+"ziv-aflibercept": [
+"VEGF 수용체-Fc 융합단백질(VEGF-A, VEGF-B, PlGF 포획)",
+"Protein Therapeutic",
+"Fusion Protein"
+],
+"zolmitriptan": [
+"5-HT1B/1D 수용체 작용제(트립탄)",
+"Small Molecule",
+"GPCR/Receptor Modulator"
+]
+}

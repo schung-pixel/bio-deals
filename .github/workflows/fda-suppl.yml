@@ -32,11 +32,14 @@ jobs:
           SUPPL_SINCE: ${{ github.event.inputs.since }}
           SUPPL_LETTERS: ${{ github.event.inputs.letters }}
         run: python tools/fda_suppl.py
+      - name: 처방정보 영문 요약부
+        run: python tools/fda_label.py
+        continue-on-error: true
       - name: 커밋
         run: |
           git config user.name "dealbook-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fda_suppl.json
+          git add data/fda_suppl.json data/fda_label.json
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "딜북 FDA 적응증 추가 수집 $(TZ=Asia/Seoul date +%F)"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 10; done
