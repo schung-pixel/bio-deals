@@ -1312,6 +1312,220 @@
 ]
 ],
 "at": "2026-12-23"
+},
+"d202610-016": {
+"deal": [
+"Roche가 Zymeworks의 삼중항체 ZW209를 전 세계 독점으로 도입했다. Upfront $55M, 1b상을 시작할 때 $40M, 이후 개발, 상업화, 매출 마일스톤 최대 $718M으로 Total은 약 $813M이다. 순매출 로열티는 한 자릿수 후반에서 10%대 중반이다. 미국 반독점 심사 기간이 끝나야 효력이 생긴다.",
+"ZW209는 암세포의 DLL3와 T세포의 CD3, CD28을 함께 붙잡는 항체다. Fierce Biotech에 따르면 전임상에서 이중항체보다 T세포 상태와 항암 활성이 좋았고 소세포폐암 이종이식 모델에서 효과를 보였다. 미국에서 임상 승인을 받아 소세포폐암과 신경내분비암 등을 대상으로 1상을 시작했다. Zymeworks는 캐나다 밴쿠버의 나스닥 상장사다."
+],
+"bg": [
+"Roche의 사업개발 책임자 Boris Zaïtra는 폐암 환자를 위한 새 치료를 개발해 온 노력을 보완하는 물질이라고 설명했다. Roche는 소세포폐암에서 Tecentriq을 팔고 있고 MediLink의 ADC도 개발한다. 이미 있는 면역항암제와 ADC에 T세포를 직접 끌어오는 항체를 더해 이 암의 치료 수단을 넓히려는 것으로 보인다. Zymeworks의 Kenneth Galbraith CEO는 허가 약 Imdelltra보다 더 줄 것이 있어 DLL3를 택했다고 말했다.",
+"1a상은 Zymeworks가 수행하되 비용은 Roche가 낸다. 다음 단계로 넘어갈 때 $40M을 더 내므로, 첫 사람 자료를 본 뒤 투자를 늘리는 구조다. Zymeworks는 개발 위험을 나누면서 성공 때 몫을 남기는 전략이라고 밝혔다. 앱에 수록된 1상 다중 특이 항체 라이선스의 중앙값은 Upfront $60M(17건), Total $1,187.5M(22건)이어서 Upfront는 비슷하고 Total은 낮다.",
+"Amgen의 Imdelltra는 2024년 FDA 승인을 받았고 Boehringer의 DLL3 이중항체는 3상에 있다. 뒤따르는 물질이므로 CD28 신호를 더한 설계가 사람에게서도 더 깊고 오래가는 반응으로 이어지는지 보여 줘야 한다. 1a상 결과와 1b상 시작에 따른 $40M 지급이 다음 확인 지점이다."
+],
+"src": [
+[
+"Zymeworks 보도자료",
+"https://www.globenewswire.com/news-release/2026/10/23/3387120/0/en/zymeworks-enters-into-an-exclusive-global-license-and-collaboration-agreement-with-roche-for-zw209-a-trispecific-t-cell-engager-targeting-dll3.html"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/roche-pays-zymeworks-55m-trispecific-challenger-amgens-imdelltra"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-017": {
+"deal": [
+"셀트리온이 미국 Kaigene의 자가면역질환 항체 KG013을 도입했다. 전 세계 독점 개발권과 판매권을 갖고, Kaigene은 한국 시장에서 함께 판매할 권리를 남겼다. Upfront와 마일스톤을 합친 Total은 최대 $580.5M(약 7,695억원)이며 매출 로열티는 별도다. Upfront 금액은 공개되지 않았다.",
+"KG013은 항체를 만드는 B세포의 생존을 돕는 단백질 APRIL을 막는다. 첫 적응증은 IgA 신증이다. 병의 원인이 되는 IgA를 줄이면서 1세대 약보다 적은 용량을 더 긴 간격으로 투여하는 것이 목표다. 전임상 단계이고 공개된 수치 자료는 없다. Kaigene은 메릴랜드의 바이오텍이다."
+],
+"bg": [
+"셀트리온은 외부 기술 도입으로 자가면역 파이프라인이 더 탄탄해졌다고 밝혔다. 2025년 11월 같은 회사에서 FcRn 억제제 KG006과 이중 작용 물질 KG002를 들여온 데 이은 두 번째 거래다. 머니투데이는 IgG를 분해하는 KG006과 IgA, IgM 생성을 줄이는 KG013이 서로를 보완한다는 분석을 전했다. 셀트리온은 자가면역을 항암, 비만대사와 함께 신약의 축으로 정했고, 이미 세계 시장에서 파는 자가면역 바이오시밀러의 판매망을 이 신약에 활용하려 한다.",
+"2025년 거래는 Total $744M 가운데 Upfront가 $8M에 그쳤다. 이번에도 초기 비용을 낮추고 성과에 따라 지급하는 방식으로 보이지만 Upfront가 비공개라 확인할 수 없다. 앱에 수록된 비슷한 항체 라이선스의 Total 중앙값은 $596M(9건)으로 이 거래와 거의 같다. 같은 계열에서는 Vor Bio가 RemeGen의 전임상 물질을 Upfront $56M, Total $356M에 도입했다.",
+"회사는 미국의 IgA 신증 진단 환자를 약 16만 명, 한국은 약 3만 명으로 본다. 오래 써야 하는 병이어서 장기 안전성이 중요한 과제로 꼽힌다. 전임상 물질이므로 1세대 약보다 투여 간격이 실제로 길어지는지를 첫 임상에서 확인해야 한다. 임상 신청 시점은 공개되지 않았다."
+],
+"src": [
+[
+"머니투데이 더바이오",
+"https://www.mt.co.kr/en/thebio/2026/10/22/2026102211313157807"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/celltrion-picks-another-kaigene-autoimmune-antibody-5805m"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-015": {
+"deal": [
+"Menarini의 항암 자회사 Stemline Therapeutics가 Georgiamune의 경구 면역항암제 GIM-621을 전 세계 독점으로 도입했다. Upfront와 단기 지급을 합쳐 $45M이고, 전임상부터 상업화까지의 마일스톤을 더한 Total은 최대 $1.1B이다. 로열티는 별도다. Upfront만의 금액은 나누어 공개하지 않았다.",
+"GIM-621은 여러 고형암을 겨냥하는 저분자 면역항암제로 전임상 단계다. 회사는 계열 내 최초라고 소개하지만 구체적인 기전과 자료는 밝히지 않았다. Georgiamune은 메릴랜드주 게이더스버그의 바이오텍으로 Samir Khleif가 창업해 이끈다. 계약 한 달 전 시리즈 B로 $93M을 조달했고, 항암과 자가면역에서 임상 물질 3개를 갖고 있다."
+],
+"bg": [
+"Menarini의 Elcin Barker Ergun CEO는 고형암 포트폴리오를 잘 보완하는 프로그램이며 회사의 항암 개발, 판매 역량으로 속도를 낼 수 있다고 말했다. Stemline은 유방암, 다발골수종, 희귀 혈액암에서 허가 약 3개를 팔고 있다. Insilico에서도 최근 2년 동안 두 번 물질을 들여왔고 그중 하나는 최대 $550M 규모였다. 판매 조직은 갖췄지만 초기 물질은 외부에서 채우는 전략의 연장으로 보인다.",
+"앱에 수록된 전임상 저분자 라이선스의 중앙값은 Upfront $20M(35건), Total $550M(49건)이다. 이 거래는 둘 다 두 배 수준이다. 다만 $45M에는 단기 지급이 섞여 있어 순수한 Upfront는 더 작다. 확정에 가까운 금액은 Total의 약 4%다.",
+"Georgiamune은 이미 임상 중인 세 프로그램은 직접 개발하고 이 물질만 넘겼다. 여러 암종으로 넓히는 데 필요한 큰 개발비를 상대에게 맡긴 것으로 보인다. 타겟과 기전이 공개되지 않아 경쟁 약을 특정하기 어렵다. 임상 신청 시점과 첫 자료 공개가 가치를 판단할 출발점이다."
+],
+"src": [
+[
+"Georgiamune, Menarini 보도자료",
+"https://www.businesswire.com/news/home/20261022670635/en/Georgiamune-and-Menarini-Group-Enter-Exclusive-Global-License-and-Collaboration-Agreement-for-GIM-621-a-First-in-Class-Oral-Immuno-Oncology-Agent"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/menarini-stemline-pick-georgiamune-preclinical-cancer-immunotherapy-11b"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-014": {
+"deal": [
+"Gilead가 PepStar Therapeutics의 경구 IL-23 수용체 억제제 프로그램을 $1.275B 현금에 사들인다. 주력 물질 HCXT-2001과 전 세계 권리를 갖는 자산 인수다. 대금은 종결 때 한 번에 내며 마일스톤과 로열티는 언급되지 않았다. 2026년 4분기 종결이 목표다.",
+"HCXT-2001은 고리 모양 펩타이드로 만든 먹는 약으로, 반감기를 늘려 오래 작용하도록 설계했다. 1상 단계이며, 반복 투여 시험에서는 매일 투여와 주 1회 투여를 함께 볼 수 있다고 보도됐다. 건강한 사람 대상이어서 환자 효능 자료는 아직 없다. PepStar는 상하이의 비상장사이며 Haibing Guo가 창업해 이끈다."
+],
+"bg": [
+"Gilead의 Dietmar Berger 최고의료책임자는 이 약이 커지는 염증 파이프라인에 차별화된 경구 방식을 더한다고 말했다. 단독으로도, α4β7 억제제 emvistegrast와의 병용으로도 염증성 장질환 환자의 하루 한 번 먹는 약이 될 수 있다고 봤다. emvistegrast는 이미 2상에서 성공했다. BMO도 먹는 약끼리의 조합을 가능하게 하는 논리적인 보완이라고 평가했다. HIV와 간염 밖에서 항암과 염증을 키우려는 Gilead의 최근 거래 방향과 맞는다.",
+"1상 물질에 $1.275B을 조건 없이 내므로 임상 실패 위험은 Gilead가 모두 진다. 이 비용으로 4분기 주당순이익이 $0.79~$0.83 줄어든다고 밝혔다. 같은 계열인 Hansoh의 경구 물질은 2026년 7월 Avere가 Upfront $120M, Total $2.3B에 도입해, 상한은 높아도 확정 금액은 훨씬 작았다. 비슷한 거래가 앱에 5건이 되지 않아 중앙값 비교는 하지 않았다.",
+"같은 경로에서는 J&J의 경구약 Icotyde가 건선에 이미 쓰이고, AbbVie의 주사제 Skyrizi는 상반기에만 $10B 가까이 팔렸다. BMO는 투여 횟수를 줄이고 emvistegrast와 함께 쓸 수 있다는 점이 핵심 차별점이 될 수 있다고 봤다. Icotyde는 복용 뒤 30분 이상 먹지 말아야 한다. 1상에서 음식의 영향을 보고 있어 이 제한을 피할 수 있는지, 간격을 늘려도 효과가 유지되는지가 남은 확인 지점이다."
+],
+"src": [
+[
+"Gilead 보도자료",
+"https://www.businesswire.com/news/home/20261022181871/en/Gilead-to-Acquire-Investigational-Oral-IL-23R-Inhibitor-HCXT-2001-Strengthening-Its-Inflammation-Pipeline-in-IBD"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/gilead-pay-13b-upfront-pepstars-oral-il-23-challenger-jjs-icotyde"
+],
+[
+"BioPharma Dive(Gilead 거래 전략)",
+"https://biopharmadive.com/news/gilead-deal-strategy-arcellx-ouro-tubulis-cancer-autoimmune/816935"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-025": {
+"deal": [
+"Alcon이 안과 세포치료 회사 Neurotech Pharmaceuticals를 $550M에 인수했다. 판매 실적에 따라 추가로 지급하는 조건이 있으나 금액은 공개되지 않았다.",
+"Neurotech의 Encelto는 유전자를 바꾼 세포를 캡슐에 담아 눈 안에 심는 치료제다. 세포가 신경영양인자(rhCNTF)를 계속 내보내 망막의 광수용체를 보호한다. 희귀 망막질환인 황반모세혈관확장증 2형(MacTel)에서 2025년 3월 FDA 승인을 받은 첫 약이자 유일한 약이다. 회사가 추산하는 미국 환자는 2만 5천 명, 해마다 새로 진단되는 환자는 2천~3천 명이다. 매출은 공개되지 않았다."
+],
+"bg": [
+"David Endicott CEO는 세포치료, 의약품, 수술이 만나는 플랫폼이어서 Alcon의 역량을 크게 보완한다고 말했다. Encelto는 수술로 심어야 하므로 망막 수술 분야의 경험이 보급에 직접 도움이 된다는 설명이다. Alcon은 2021년 Simbrinza($355M), 2022년 Aerie($770M)와 Kala의 두 제품($60M)을 사들이며 안과 의약품을 늘려 왔다. 녹내장과 안구건조증에 이어 망막으로 의약품 사업을 넓히는 거래로 보인다.",
+"허가 약과 플랫폼을 함께 사면서 대금 대부분을 바로 냈다. 개발 위험은 낮지만 판매 초기여서, 매출이 커질 때만 추가로 내도록 한 구조다. 회사는 2027년 매출 성장에 조금 보탬이 되고 주당순이익은 약간 줄었다가 이후 늘어날 것으로 예상했다. 허가 단계 세포치료 회사 인수는 앱에 5건이 되지 않아 중앙값 비교는 하지 않았다.",
+"지금은 미국에서만 팔리므로 해외 허가가 첫 과제다. 환자가 적고 수술이 필요한 약이라 진단과 시술 의사를 늘리는 속도가 매출을 정할 것으로 보인다. 한 번 심으면 약을 계속 내보내는 방식이어서, 반복 주사가 필요한 다른 만성 눈병으로 플랫폼을 넓힐 수 있는지도 인수 가치를 좌우한다."
+],
+"src": [
+[
+"Fierce Pharma",
+"https://www.fiercepharma.com/pharma/alcon-ponies-550m-neurotech-encelto-and-gene-therapy-platform"
+],
+[
+"Healio",
+"https://www.healio.com/news/ophthalmology/20261021/alcon-acquires-neurotech-pharmaceuticals"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-013": {
+"deal": [
+"Roche가 중국 Hansoh Pharma와 여러 ADC를 함께 개발하는 두 번째 계약을 맺었다. Upfront $400M, 1주년에 $110M을 내고 개발, 허가, 상업화 마일스톤은 $15B을 넘는다. 단계별 로열티도 있다. 대상은 Hansoh의 전임상 ADC 2개와 Roche가 제안하는 타겟의 새 ADC들이며, 중화권 권리는 Hansoh가 갖는다.",
+"Hansoh가 글로벌 1a상까지 개발하고 이후 중화권 밖은 Roche가 맡는다. Hansoh는 최대 2개 프로그램의 개발에 비용을 대고 미국 판매 이익을 더 받을 선택권도 있다. 타겟, 암종, 약물의 종류는 공개되지 않았다."
+],
+"bg": [
+"Roche의 사업개발 책임자 Boris Zaïtra는 차세대 ADC가 항암에서 가장 유망한 분야 가운데 하나라고 말했다. 2025년 10월에는 이미 1상에 있던 Hansoh의 CDH17 ADC HS-20110을 Upfront $80M에 도입했다. 이번에는 사람에게 쓰기 전 단계부터 들어가면서 타겟도 직접 고른다. 한 물질로 협력을 시험한 뒤, 상대의 초기 개발 능력을 자사 항암 파이프라인의 공급원으로 삼은 것으로 보인다. Roche는 최근 1상 위주로 물질 9개를 정리해 새 후보를 채울 필요도 있었다.",
+"확정된 돈은 1년 안에 받는 $510M이다. 앱에 수록된 전임상 ADC 라이선스의 중앙값은 Upfront $52.5M(12건), Total $991M(27건)이다. Total이 유독 큰 것은 여러 프로그램의 마일스톤을 모두 더했기 때문이므로, 다른 거래와는 확정 금액으로 비교하는 편이 맞다. 확정 금액은 Total의 약 3%다.",
+"J.P. Morgan 집계에서 2025년 대형 제약사가 Upfront $50M 이상을 낸 라이선스의 39%가 중국 자산이었다. AstraZeneca와 CSPC, BMS와 Hengrui, Pfizer와 Innovent도 2026년에 $600M~$1.2B의 Upfront로 계약했다. 타겟 이름과 첫 1a상 시점이 공개돼야 이 묶음의 질을 평가할 수 있을 것으로 보인다."
+],
+"src": [
+[
+"BioPharm International",
+"https://www.biopharminternational.com/view/roche-hansoh-sign-second-adc-pact-covering-preclinical-and-roche-selected-targets"
+],
+[
+"Drug Discovery and Development",
+"https://www.drugdiscoverytrends.com/roche-picks-cancer-targets-hansoh-builds-the-adcs-in-deal-with-400-million-upfront/"
+],
+[
+"Pharmaceutical Technology(Roche 실적과 파이프라인)",
+"https://www.pharmaceutical-technology.com/news/roches-pharma-sales-grow-7-but-pipeline-trimmed-down/"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-022": {
+"deal": [
+"독일 Merck KGaA가 런던의 siRNA 회사 Silence Therapeutics를 주식예탁증서 하나당 $20.00 현금에 인수한다. 지분 가치는 약 $1.3B, 보유 현금을 뺀 기업가치는 $1.1B이다. 발표 직전 종가보다 130% 높은 값이다. 주주 투표와 영국 법원 승인 등을 거쳐 2027년 1분기 종결이 목표다.",
+"주력 divesiran은 간에서 TMPRSS6 유전자를 침묵시켜 철분 조절 호르몬 헵시딘을 늘린다. 골수로 가는 철분을 줄여 적혈구가 지나치게 많아지는 진성적혈구증가증을 치료하는 원리다. FDA 패스트트랙과 희귀의약품 지정을 받았다. 회사는 2상 자료가 계열 내 최고가 될 가능성을 보였다고 설명한다."
+],
+"bg": [
+"Kai Beckmann CEO는 표적 전문의약품과 희귀질환 환자를 돕는 역량이 강해진다고 말했다. 2025년 SpringWorks 인수에 이어, 전문성이 높고 치료 수단이 부족한 분야로 파이프라인을 바꿔 가며 외부 혁신도 계속 들여오겠다는 설명이다. 이번 인수로 희귀 혈액질환의 후기 물질과 siRNA 기술을 함께 얻는다. 두 해 연속 바이오텍을 통째로 사들여, 자체 개발만으로 시간이 걸리는 희귀질환 사업을 빠르게 갖추려는 것으로 보인다.",
+"Silence의 Iain Ross 회장은 경쟁 매각 절차를 거친 결과라고 밝혔다. 130%라는 높은 프리미엄에는 이 경쟁이 반영된 것으로 보인다. 같은 TMPRSS6를 겨냥한 거래로는 2025년 3월 Ono가 Ionis의 2상 물질 sapablursen을 Upfront $280M, Total $940M에 도입한 사례가 있다. 이번에는 조건부 지급 없이 회사 전체를 사므로 3상 위험을 Merck KGaA가 진다.",
+"약 14%의 의결권을 가진 주주가 찬성을 약속했으나 최종 투표가 남아 있다. 종결 뒤에는 3상 설계와 시작 시점이 핵심이다. 같은 타겟의 sapablursen과 경쟁하게 되므로, 계열 내 최고라는 회사 설명을 대조 임상에서 입증해야 할 것으로 보인다."
+],
+"src": [
+[
+"Silence, Merck KGaA 공동 보도자료(SEC)",
+"https://www.sec.gov/Archives/edgar/data/0001479615/000119312526424695/d172259dex991.htm"
+],
+[
+"Life Science Daily(2026년 M&A 현황)",
+"https://lifesciencedaily.news/?p=8691"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-029": {
+"deal": [
+"Lilly가 METiS TechBio와 원하는 조직에 약물을 보내는 차세대 지질나노입자(LNP)를 개발하기로 했다. Upfront는 $10M대 초반이고 개발, 허가, 상업화 마일스톤은 약 $1.1B 이상이다. 순매출에 한 자릿수 단계별 로열티가 붙는다. 대상 질환과 프로그램은 공개되지 않았다.",
+"METiS의 AiLNP는 AI로 이온화 지질을 설계하고 고르는 플랫폼이다. 회사는 2017년 MIT에서 나온 아이디어로 시작해 2021년까지 시리즈 A로 $86M을 모았으며 현재 홍콩에 본사를 둔다. METiS가 전달체를 만들고 Lilly가 발굴, 개발, 상업화 경험을 보탠다."
+],
+"bg": [
+"Lilly 측 설명은 읽은 기사에 없어 추정이다. Lilly는 2026년 Orna와 Kelonia를 인수해 몸속에서 CAR-T를 만드는 기술을 확보했고, 단일 약보다 여러 약을 만들 수 있는 플랫폼을 선호한다고 알려져 있다. RNA를 원하는 세포에 정확히 보내는 전달 기술은 이런 약의 공통 부품이다. 인수한 치료 기술의 활용 범위를 넓히려는 거래로 보인다. METiS의 Chris Lai CEO는 약의 형태가 복잡해질수록 전달이 성패를 가른다고 말했다.",
+"확정에 가까운 금액은 Total의 1% 남짓이다. 앱에 수록된 비슷한 전달 플랫폼 계약의 중앙값은 Upfront $40M(11건), Total $740M(19건)이다. Upfront는 낮고 성공 조건부 금액은 높아, 적은 돈으로 기술을 먼저 시험하는 설계로 읽힌다.",
+"11월 말에는 Biogen도 근육을 겨냥한 LNP로 METiS와 $515M 규모 계약을 맺어 플랫폼 수요가 확인됐다. 다만 두 계약 모두 물질과 자료가 공개되지 않았다. 어떤 조직을 겨냥하는지, 다른 조직에 쌓이는 양을 얼마나 줄였는지가 나와야 기술의 우위를 평가할 수 있을 것으로 보인다."
+],
+"src": [
+[
+"PharmExec",
+"https://www.pharmexec.com/view/metis-collaboration-eli-lilly-generation-tissue-specific-lnp-delivery-technologies"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/biogen-follows-lillys-lead-penning-515m-lnp-deal-chinas-metis-techbio"
+],
+[
+"News Tribune(Lilly 인수 전략)",
+"https://www.newstribune.com/news/2026/may/27/lilly-goes-on-20-billion-buying-spree-as-company/"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-012": {
+"deal": [
+"AstraZeneca가 insitro와 대사이상 지방간염(MASH)과 심근병증의 신약을 AI로 찾기로 했다. Upfront $40M에 마일스톤이 최대 약 $1.46B이고 Total은 약 $1.5B이다. 전 세계 매출에 한 자릿수 로열티가 붙는다. 고른 프로그램의 전 세계 독점권과 임상, 허가, 판매는 AstraZeneca가 맡는다.",
+"insitro는 Daphne Koller가 창업해 이끈다. 사람과 세포의 대규모 자료를 묶은 Virtual Human 플랫폼으로 병의 원인을 찾으며, 지금까지 $750M이 넘는 자금을 모았다. AstraZeneca가 지정한 타겟을 개발 후보물질 단계까지 끌고 가는 계약이다. 타겟 수와 일정, 지급 시기는 공개되지 않았다."
+],
+"bg": [
+"AstraZeneca의 바이오의약품 연구개발 책임자 Sharon Barr는 연구개발에서 가장 중요한 결정이 올바른 타겟을 고르는 일이라며, AI로 병의 근본 원인을 찾겠다고 설명했다. 회사는 2030년 매출 $80B을 목표로 하고 있다. MASH와 심근병증은 진단명이 하나여도 환자마다 원인이 달라 치료가 어려웠던 질환이다. 판매 제품을 사는 대신 다음 세대 심혈관대사 타겟을 먼저 확보하려는 거래로 보인다.",
+"앱에 수록된 발굴 플랫폼 협력의 중앙값은 Upfront $32.5M(32건), Total $1,041M(68건)이다. 이 거래는 둘 다 조금 높고, Upfront 비중 2.7%는 중앙값 2.4%와 비슷하다. insitro는 BMS, Lilly, Gilead와도 협력하고 있어, 특별한 조건이라기보다 시장의 일반적인 플랫폼 계약에 가깝다.",
+"MASH에서는 2024년 3월 resmetirom이 허가를 받아, 새 타겟은 이 약보다 나은 점이나 다른 환자군을 찾아야 한다. insitro의 자체 간 질환 프로그램은 2027년 초 임상 진입이 예상된다. 이 플랫폼이 고른 타겟이 사람에게서도 맞는지를 보여 줄 첫 자료가 될 것으로 보인다."
+],
+"src": [
+[
+"PharmExec",
+"https://www.pharmexec.com/view/astrazeneca-insitro-ai-mash-billion"
+],
+[
+"BioXconomy",
+"https://www.bioxconomy.com/partnering/az-and-insitro-ink-ai-collaboration-to-target-mash-and-cardiomyopathies"
+],
+[
+"AstraZeneca ERS 2026 발표 자료",
+"https://www.astrazeneca.com/content/dam/az/Investor_Relations/events/AZN-2026-ERS-presentation-20260908.pdf"
+]
+],
+"at": "2026-12-23"
 }
 },
 "skip": {}
