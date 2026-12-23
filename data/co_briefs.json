@@ -359,6 +359,547 @@
 ]
 ],
 "at": "2026-12-23"
+},
+"Erasca": {
+"facts": [
+[
+"본사",
+"미국 샌디에이고"
+],
+[
+"경영진",
+"공동 창업자, 회장 겸 CEO Jonathan E. Lim"
+],
+[
+"집중 분야",
+"RAS/MAPK 경로 암"
+],
+[
+"현금",
+"$947.8M(2026년 9월 말)"
+],
+[
+"다음 일정",
+"2027년 상반기 폐암 등록 임상과 1차 췌장암 3상 개시"
+]
+],
+"co": [
+"Erasca는 RAS/MAPK 경로로 생기는 암에만 집중하는 임상 단계 회사다. pan-RAS 분자접착제 ERAS-0015를 중심에 두고, pan-KRAS 억제제 ERAS-4001과 PRMT5 억제제 ERAS-182를 병용 상대로 갖췄다.",
+"2026년 9월 말 현금은 $947.8M으로 2025년 말 $341.8M에서 크게 늘었다."
+],
+"asset": [
+"ERAS-0015는 야생형을 포함한 RAS 신호를 막는 경구 분자접착제다. 1상 AURORAS-1의 32mg 1일 1회 단독 투여에서 확정 객관적 반응률은 KRAS G12X 췌장암 2차 이상 44%(25명), 면역항암제와 백금 치료 후 폐암 60%(5명)였다. 같은 용량 54명에서 투약 중단은 없었고 감량은 16.7%였다. 24mg에서는 5등급 폐렴 사망이 1건 있었다. 2026년 8월 전이성 췌장암으로 Fast Track 지정을 받았다.",
+"ERAS-182는 Apeiron Therapeutics에서 전 세계 독점권을 도입한 MTA 협동형 PRMT5 억제제로, MTAP 결손 고형암이 대상이며 200명 넘게 투여됐다. 조건은 선급 현금 $80M, 주식 $170M, 개발 마일스톤 $20M, 허가 마일스톤 최대 $150M, 매출 마일스톤 $100M과 한 자릿수 중반 로열티다."
+],
+"src": [
+[
+"Erasca 2026년 3분기 실적(BioSpace)",
+"https://biospace.com/press-releases/erasca-reports-third-quarter-2026-business-updates-and-financial-results"
+],
+[
+"ERAS-0015 1상 결과(Finviz)",
+"https://finviz.com/news/425694/erasca-reports-broad-and-robust-phase-1-clinical-efficacy-and-favorable-safety-data-for-pan-ras-molecular-glue-eras-0015"
+],
+[
+"ERAS-182 도입(Finviz)",
+"https://finviz.com/news/433355/erasca-announces-exclusive-worldwide-license-for-clinical-stage-next-generation-prmt5-inhibitor-eras-182"
+]
+],
+"at": "2026-12-24"
+},
+"Dianthus Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 뉴욕, 매사추세츠주 Waltham"
+],
+[
+"경영진",
+"CEO Marino Garcia"
+],
+[
+"현금",
+"약 $1.2B(2026년 9월 말), 2030년까지 운영"
+],
+[
+"투여",
+"300mg 자가 주사, 2주 간격(4주 간격도 시험)"
+],
+[
+"다음 일정",
+"2027년 MMN 3상 개시, 2027년 말 CIDP 3상 Part A"
+]
+],
+"co": [
+"Dianthus는 중증 자가면역질환 치료제를 개발하는 회사로, 보체 고전 경로를 막는 항체 claseprubart 하나를 신경근육 질환 세 가지에 동시에 개발하고 있다.",
+"후속으로는 중국 Leads Biolabs와 관련된 이중 기능 물질 DNTH212(BDCA2와 BAFF/APRIL 억제)가 중국 1상에 있고, claseprubart에 TACI를 붙인 자체 물질 DNTH312가 2027년 말 1상 준비를 목표로 한다."
+],
+"asset": [
+"claseprubart는 활성형 C1s만 막는 단일클론항체로 반감기를 늘리는 변이를 넣었다. 다초점 운동신경병증(MMN) 2상 MoMeNtum은 46명을 17주간 치료했다. 악력이 8kPa 이상 좋아진 환자는 300mg군 3분의 2, 600mg군 4분의 3이었고 위약군은 없었다. 악화로 면역글로불린을 다시 쓴 환자는 위약군 15명 중 9명, 600mg군 16명 중 1명, 300mg군 0명이었다.",
+"만성 염증성 탈수초성 다발신경병증(CIDP) 3상 CAPTIVATE는 Part A를 마친 첫 40명의 반응률이 75%로 목표 50%를 넘었다. 전신 중증근무력증 3상 EMERGE는 2026년 6월 시작했고 2028년 하반기 결과가 예정돼 있다."
+],
+"src": [
+[
+"Dianthus 2026년 3분기 실적(Finviz)",
+"https://finviz.com/news/415760/dianthus-therapeutics-highlights-recent-business-achievements-and-reports-q3-2026-financial-results"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/dianthus-passes-phase-2-test-rare-nerve-disease-sneaking-argenx"
+],
+[
+"RTTNews(Nasdaq)",
+"https://www.nasdaq.com/articles/dianthus-rockets-25-after-phase-3-win-cidp"
+]
+],
+"at": "2026-12-24"
+},
+"Celldex Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 뉴저지주 Hampton"
+],
+[
+"경영진",
+"공동 창업자, 사장 겸 CEO Anthony Marucci"
+],
+[
+"현금",
+"$650.3M(2026년 9월 말), 2028년까지 운영"
+],
+[
+"다음 일정",
+"2027년 만성 자발성 두드러기 허가 신청"
+]
+],
+"co": [
+"Celldex는 비만세포를 겨냥한 항체를 개발하는 회사다. 선두 물질 barzolvolimab의 만성 자발성 두드러기 3상 두 건이 성공해 허가 신청과 미국 출시를 준비하는 단계로 넘어가고 있다.",
+"후속 물질 CDX-622는 줄기세포인자(SCF)와 TSLP를 함께 막는 이중특이항체로, 경증에서 중등증 천식 환자에서 기전 확인 1상을 진행하고 있다."
+],
+"asset": [
+"barzolvolimab은 비만세포 기능에 핵심인 KIT 수용체를 막는 인간화 항체다. 3상 EMBARQ-CSU1과 CSU2에서 1차와 주요 2차 평가변수를 모두 충족했다. 12주 시점에 증상이 완전히 사라진 환자는 CSU1에서 150mg 42.4%, 300mg 42.1%, 위약 9.3%, CSU2에서 45.7%, 44%, 12.6%였다. 24주까지 내약성이 양호했고 두 시험은 52주까지 이어진다.",
+"한랭 두드러기와 증상성 피부묘기증은 3상 환자를 모집하고 있다. 아토피피부염 2상은 등록을 마쳤고, 결절성 양진 2상은 중단했다."
+],
+"src": [
+[
+"Celldex 2026년 3분기 실적(BioSpace)",
+"https://www.biospace.com/press-releases/celldex-reports-third-quarter-financial-results-and-provides-corporate-update"
+],
+[
+"Clinical Trials Arena",
+"https://www.clinicaltrialsarena.com/news/celldexs-anti-kit-antibody-meets-endpoints-in-two-phase-iii-csu-trials/"
+],
+[
+"Dealroom",
+"https://dealroom.co/news/180785-celldex-raises-251m-to-fund-barzolvolimab-launch-after-phase-3-wins/"
+]
+],
+"at": "2026-12-24"
+},
+"ProKidney": {
+"facts": [
+[
+"본사",
+"미국 노스캐롤라이나주 Winston-Salem"
+],
+[
+"설립",
+"2015년"
+],
+[
+"경영진",
+"CEO Bruce Culleton"
+],
+[
+"현금",
+"$141.9M(2026년 9월 말), 2027년 중반까지 운영"
+],
+[
+"다음 일정",
+"2027년 1분기 3상 등록 완료, 2분기 eGFR 기울기 결과"
+]
+],
+"co": [
+"ProKidney는 환자 자신의 세포로 만든 신장 세포치료제 rilparencel 하나에 집중하는 회사다. 제2형 당뇨병을 동반한 진행성 만성신장병에서 신장 기능 저하를 늦추는 것이 목표다.",
+"임상과 함께 상업용 제조시설을 준비하고 있어 자금 소요가 크다. 2026년 3분기에만 현금이 $181.6M에서 $141.9M으로 줄었다."
+],
+"asset": [
+"rilparencel은 양쪽 신장에 한 번씩 최대 두 번, 피부를 통해 주사하는 자가 세포치료제로 FDA의 RMAT 지정을 받았다.",
+"3상 PROACT 1(REGEN-006)은 모의 시술과 1 대 1로 비교하는 눈가림 시험이다. 등록 규모를 470명에서 500명 이상으로 늘렸고 유효성 분석 대상은 약 320명이다. 신장 기능 지표인 eGFR 기울기로 가속승인을 신청하고, eGFR 40% 이상 감소, 투석이나 이식, 사망을 묶은 복합 평가변수로 효과를 확증하는 구조다. 복합 평가변수 결과는 2029년 하반기로 예정돼 있다."
+],
+"src": [
+[
+"ProKidney 2026년 3분기 실적(BioSpace)",
+"https://biospace.com/press-releases/prokidney-reports-third-quarter-2026-financial-results-and-business-highlights"
+],
+[
+"RTTNews",
+"https://www.rttnews.com/3722154/prokidney-prok-prices-105-million-stock-offering-to-support-kidney-disease-program.aspx"
+],
+[
+"2024년 6월 공모 보도자료(BioSpace)",
+"https://www.biospace.com/prokidney-announces-pricing-of-its-upsized-130-million-public-offering-of-class-a-ordinary-shares-and-concurrent-registered-direct-offering"
+]
+],
+"at": "2026-12-24"
+},
+"Enara Bio": {
+"facts": [
+[
+"본사",
+"영국 옥스퍼드"
+],
+[
+"경영진",
+"사장 겸 CEO Kevin Pojasek"
+],
+[
+"플랫폼",
+"EDAPT(항원 발굴), EnTiCE(치료제 설계)"
+],
+[
+"협력사",
+"Boehringer Ingelheim(2021년부터)"
+],
+[
+"다음 일정",
+"2026년 4분기 IND 신청, 2027년 초 1상 첫 투여"
+]
+],
+"co": [
+"Enara Bio는 이른바 「다크 게놈」에서 나온 암 특이 항원을 찾아 T세포 인게이저로 만드는 영국 회사다. 항원 발굴 플랫폼 EDAPT와 치료제 설계 플랫폼 EnTiCE를 함께 쓴다.",
+"Boehringer Ingelheim과는 2021년부터 협력하고 있으며, Boehringer는 암 치료 백신에 쓸 Enara의 항원에 대해 여러 차례 옵션을 행사했다. 이번 라운드 전까지 조달한 금액은 약 $75M이다."
+],
+"asset": [
+"ENA101은 FOXM1과 관련된 암 특이 폴리펩타이드 DARKFOX를 겨냥한 이중특이 T세포 인게이저다. 이 항원은 정상 조직에는 거의 나타나지 않는 것으로 소개됐고, 동물 시험에서 여러 고형암 모델의 종양이 완전히 사라졌다.",
+"1상은 편평 비소세포폐암, 삼중음성유방암, 두경부 편평세포암이 대상이다. HLA-A*03:01 양성 환자만 치료할 수 있다."
+],
+"src": [
+[
+"Enara Bio 보도자료(GlobeNewswire)",
+"https://www.globenewswire.com/news-release/2026/12/09/3417986/0/en/enara-bio-announces-117-million-series-c-financing-to-advance-first-in-class-darkfox-targeting-bispecific-t-cell-engager-into-clinical-development.html"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/enara-spelunks-dark-genome-117m-series-c-upcoming-early-stage-trial"
+],
+[
+"BioPharma Dive",
+"https://www.biopharmadive.com/news/enara-t-cell-engager-dark-genome-series-c/876701/"
+]
+],
+"at": "2026-12-24"
+},
+"Vivace Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 캘리포니아주 San Mateo(보도자료 발신지)"
+],
+[
+"경영진",
+"CEO Craig Gibbs"
+],
+[
+"창업자",
+"Sofie Qiao"
+],
+[
+"지정",
+"중피종 FDA 희귀의약품, Fast Track"
+],
+[
+"다음 일정",
+"2026년 12월 3상 sTEADfast 개시"
+]
+],
+"co": [
+"Vivace는 Hippo 신호 경로의 전사 조절 단백질 TEAD를 겨냥한 항암제를 개발한다. 선두 물질 VT3989로 중피종에서 먼저 허가를 받고, 앞선 치료 단계와 다른 암으로 넓히는 전략이다."
+],
+"asset": [
+"VT3989는 TEAD의 팔미토일화를 막아 YAP의 전사 활성을 차단하는 경구 저분자다. 1/2상에는 중피종 135명을 포함해 172명이 참여했다. 최적화한 용량으로 치료한 중피종 환자 47명의 객관적 반응률은 26%였다. 소변 알부민 기준까지 적용한 22명에서는 객관적 반응률 32%, 질병 조절률 86%, 무진행생존기간 중앙값 10개월이었다.",
+"이상반응은 대부분 1~2등급으로 단백뇨, 말초 부종, 피로가 많았다. 단백뇨는 용량을 조절하면 회복됐다. 3상 sTEADfast(NCT07824986)는 진행성 상피형 흉막 중피종 환자를 대상으로 하는 무작위 공개 시험이다."
+],
+"src": [
+[
+"Nature Medicine 논문 초록(PMID 41111090)",
+"https://pubmed.ncbi.nlm.nih.gov/41111090/"
+],
+[
+"Clinical Trials Arena",
+"https://www.clinicaltrialsarena.com/news/vivace-140m-steadfast-mesothelioma-study/"
+],
+[
+"Vivace 보도자료(PR Newswire)",
+"https://www.prnewswire.com/news-releases/vivace-therapeutics-closes-oversubscribed-140-million-series-e-financing-to-advance-vt3989-into-phase-3-development-for-mesothelioma-and-to-fund-opportunities-for-indication-expansion-302960007.html"
+]
+],
+"at": "2026-12-24"
+},
+"Epana": {
+"facts": [
+[
+"본사",
+"미국 샌프란시스코"
+],
+[
+"설립",
+"2024년"
+],
+[
+"경영진",
+"공동 창업자 겸 CEO Danny Wells(Immunai, Santa Ana Bio 공동 창업)"
+],
+[
+"플랫폼",
+"GAIA(자가면역 유발 세포 발굴 AI)"
+],
+[
+"다음 일정",
+"1~2년 안 첫 임상 진입 목표"
+]
+],
+"co": [
+"Epana는 자가면역질환을 일으키는 세포를 찾아 그 세포만 겨냥하는 약을 만들려는 회사다. 수학자 출신인 Danny Wells가 Marko Spasic, Ricardo Grieshaber-Bouyer와 함께 세웠다. Grieshaber-Bouyer는 자가면역질환에 T세포 인게이저를 쓴 첫 임상 연구를 이끈 의사다.",
+"AI 플랫폼 GAIA는 120개가 넘는 자가면역 적응증에서 모은 5조 건 이상의 측정값을 바탕으로 한다고 회사는 설명한다."
+],
+"asset": [
+"표적과 후보물질은 공개하지 않았다. 류마티스, 소화기, 피부 질환을 대상으로 항체를 먼저 개발하며 T세포 인게이저도 검토한다. 항체 발굴은 Alloy Therapeutics와 협력한다.",
+"CAR-T처럼 면역계 전체를 비우지 않고 문제 세포만 골라 면역을 재설정하는 것이 목표다."
+],
+"src": [
+[
+"MedCity News",
+"https://medcitynews.com/2026/12/autoimmune-disease-startup-epana-immunology-inflammation-immune-reset/"
+],
+[
+"BioPharma Dive",
+"https://www.biopharmadive.com/news/epana-immune-disease-precision-medicine-launch/876584/"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/lilly-backed-autoimmune-biotech-epana-launches-118m"
+]
+],
+"at": "2026-12-24"
+},
+"JeYou Pharmaceutical": {
+"facts": [
+[
+"본사",
+"중국 상하이"
+],
+[
+"설립",
+"2018년 Jemincare에서 분사"
+],
+[
+"경영진",
+"사장 Ting Li"
+],
+[
+"허가 제품",
+"sosimerasib(KRAS G12C, 2026년 2월 중국)"
+],
+[
+"생산",
+"항저우, 우시"
+]
+],
+"co": [
+"JeYou는 중국 제약사 Jemincare의 혁신 신약 조직이 2018년 분사해 만들어진 회사다. 종양, 신장, 자가면역 분야에 40개가 넘는 후보물질이 있다. 임상 단계 물질 수는 출처에 따라 10여 개에서 19개로 다르다.",
+"자체 개발과 기술이전을 함께 한다. 2021년 11월 이후 네 건의 권리를 넘겼고 상대방에는 Orion, Roche 계열 Genentech, RAPT가 있다. 식품 알레르기 항체 ozureprubart를 가져간 RAPT는 이후 GSK에 $2.2B에 인수됐다."
+],
+"asset": [
+"sosimerasib는 KRAS G12C 억제제로 2026년 2월 중국에서 한 차례 이상 전신 치료를 받은 진행성 비소세포폐암에 허가됐다. 회사가 직접 개발해 허가받은 첫 제품이며, 11월 국가 급여 목록에 올라 2027년 1월부터 급여가 적용된다.",
+"임상 단계에는 부종과 신장질환용 V2 수용체 길항제, 고인산혈증용 인산 흡수 억제제, IgE 항체가 있다."
+],
+"src": [
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/chinas-jeyou-picks-255m-series-b"
+],
+[
+"10jqka(중국어)",
+"https://news.10jqka.com.cn/20261211/c682807468.shtml"
+],
+[
+"pharmaphorum",
+"https://pharmaphorum.com/news/chinas-jeyou-pharma-raises-255m-and-other-financings"
+]
+],
+"at": "2026-12-24"
+},
+"CatalYm": {
+"facts": [
+[
+"본사",
+"독일 뮌헨, 미국 샌프란시스코"
+],
+[
+"설립",
+"2016년"
+],
+[
+"경영진",
+"CEO Scott Clarke"
+],
+[
+"다음 일정",
+"2027년 중반 악액질 2상 초기 결과"
+]
+],
+"co": [
+"CatalYm은 종양이 면역 공격을 피하는 데 쓰는 단백질 GDF-15를 막는 항체 visugromab 하나에 집중하는 회사다. 면역항암제 내성 극복과 암 악액질이라는 두 시장을 같은 물질로 겨냥한다."
+],
+"asset": [
+"visugromab은 GDF-15 중화 항체다. 항PD-1 치료에 듣지 않게 된 고형암 환자 90명에게 Opdivo와 함께 투여한 GDFATHER 시험에서 객관적 반응률은 16.7%였고 완전 관해가 4명 나왔다. 폐암 환자의 평균 반응 지속기간은 15개월을 넘었고 반응의 77%가 이어지고 있었다(2024년 ASCO 기준).",
+"현재 1차와 2차 비편평 비소세포폐암, 2차 간세포암, 암 악액질에서 네 개의 중기 임상을 진행하고 있다. 악액질 시험은 2/3상으로 설계됐고 1차 완료는 2029년 말로 예정돼 있다."
+],
+"src": [
+[
+"Fierce Biotech(2026년)",
+"https://www.fiercebiotech.com/biotech/catalym-raises-153m-race-pfizer-oncology-opportunity"
+],
+[
+"Kos 보도자료(PR Newswire)",
+"https://www.prnewswire.com/news-releases/kos-biotechnology-partners-invests-in-catalym-140-8m-153m-series-e-302957136.html"
+],
+[
+"Fierce Biotech(2024년)",
+"https://www.fiercebiotech.com/biotech/early-stage-data-catalyzes-150-million-series-d-german-biotech-catalym"
+]
+],
+"at": "2026-12-24"
+},
+"Alterome Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 샌디에이고"
+],
+[
+"설립",
+"2021년"
+],
+[
+"경영진",
+"CEO Jung Choi"
+],
+[
+"플랫폼",
+"Kraken(구조 기반 기계학습, 2024년 자료)"
+]
+],
+"co": [
+"Alterome는 암 유발 변이를 겨냥한 저분자 표적치료제를 개발하는 회사다. 2024년에는 AKT1과 KRAS 두 프로그램을 함께 내세웠으나, AKT1 E17K 억제제는 임상 활성은 있었지만 후속 개발 기준에 미치지 못해 중단했다. 지금은 KRAS 억제제 ALTA3263이 회사의 중심이다."
+],
+"asset": [
+"ALTA3263은 HRAS와 NRAS는 건드리지 않고 KRAS만 직접 막는 경구 억제제다. 회사는 KRAS의 켜진 상태와 꺼진 상태에 모두 작용하며 KRAS 변이의 약 90%에 쓸 수 있다고 설명한다.",
+"대장암과 췌장관선암에서 1/1b상을 진행하고 있다. 전이성 대장암에서 cetuximab과 병용한 예비 결과는 객관적 반응률 31%, 질병 조절률 94%였다. 읽은 자료에는 환자 수가 나오지 않았다."
+],
+"src": [
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/alterome-picks-140m-series-c-carry-kras-candidate-past-early-stages"
+],
+[
+"BioPharma Dive",
+"https://www.biopharmadive.com/news/alterome-kras-drugs-cancer-series-c-rasonque-revmed/876030/"
+],
+[
+"2024년 Series B 보도자료(Business Wire)",
+"https://www.businesswire.com/news/home/20240403342221/en/Alterome-Therapeutics-Raises-132-Million-in-Series-B-Financing-Led-by-Goldman-Sachs-Alternatives"
+]
+],
+"at": "2026-12-24"
+},
+"Crescent Biopharma": {
+"facts": [
+[
+"본사",
+"미국 매사추세츠주 Waltham"
+],
+[
+"경영진",
+"CEO Joshua Brumm"
+],
+[
+"협력사",
+"Kelun(중국, CR-001과 CR-003)"
+],
+[
+"현금",
+"$289.4M(2026년 9월 말), 2028년 하반기까지 운영"
+],
+[
+"다음 일정",
+"2027년 1분기 CR-001 단독요법 결과"
+]
+],
+"co": [
+"Crescent는 PD-1과 VEGF를 함께 막는 이중특이항체를 중심에 두고, 여기에 항체약물접합체(ADC)를 병용하는 전략을 쓰는 항암제 회사다.",
+"중국 Kelun과 물질을 맞바꾼 협력이 개발 속도를 높인다. Kelun은 중화권에서 CR-001의 독점권을 갖고 자사 ADC sac-TMT와의 병용 2상을 진행하며, Crescent는 Kelun의 ITGB6 ADC를 중화권 밖에서 CR-003으로 개발한다."
+],
+"asset": [
+"CR-001은 PD-1/VEGF 이중특이항체다. 글로벌 1/2상 ASCEND는 2026년 10월 용량 증량을 마쳤고 미국, 유럽, 한국에서 125명 넘게 투여했다. 2027년 1분기에 1차 비소세포폐암 최대 12명을 포함한 단독요법 결과가, 2027년 중반에 항암화학요법 병용 결과가 예정돼 있다. 첫 3상은 2028년 초가 목표다.",
+"CR-002는 PD-L1을 표적으로 토포이소머라제 억제제를 붙인 ADC로 2026년 11월 1/2상 첫 투여를 했다. CR-003은 Kelun의 중국 1/2상 개념입증 자료가 2027년 1분기에 나올 예정이다."
+],
+"src": [
+[
+"Crescent 2026년 3분기 실적(BioSpace)",
+"https://biospace.com/press-releases/crescent-biopharma-reports-third-quarter-2026-financial-results-and-recent-business-highlights"
+],
+[
+"2026년 12월 공모 보도자료(Finviz)",
+"https://finviz.com/news/429485/crescent-biopharma-announces-pricing-of-250-million-public-offering-of-ordinary-shares"
+],
+[
+"2025년 12월 사모 기사(Tiger Brokers)",
+"https://www.itiger.com/news/2588886694"
+]
+],
+"at": "2026-12-24"
+},
+"Ritzey Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 메릴랜드주 Towson(보도자료 발신지)"
+],
+[
+"경영진",
+"창업자, 회장 겸 CEO Sharon Mates"
+],
+[
+"기술 원천",
+"프랑스 Perha Pharmaceuticals에서 인수"
+],
+[
+"다음 일정",
+"다운증후군 2상"
+]
+],
+"co": [
+"Ritzey는 Caplyta를 만든 Intra-Cellular Therapies의 창업자 Sharon Mates가 옛 경영진과 함께 세운 회사다. Intra-Cellular는 2025년 J&J에 $14.6B에 인수됐다.",
+"프랑스 Perha Pharmaceuticals의 DYRK1A 억제제 프로그램을 여러 개 인수해 출발했고, Perha 연구진도 합류한다."
+],
+"asset": [
+"선두 물질은 1일 1회 먹는 DYRK1A 억제제로 1상을 마쳤으며, 1상 결과는 공개되지 않았다. DYRK1A는 21번 염색체에 있는 인산화효소로 베타세포의 증식과 기능을 억제한다. 다운증후군에서는 이 효소가 과도하게 만들어져 인슐린 부족, 인지 기능 저하, 타우 단백질 과인산화와 관련된다.",
+"전임상 당뇨 모델에서는 이 효소를 막자 베타세포 기능과 혈당이 좋아졌고 투약을 멈춘 뒤에도 효과가 이어졌다. 2상은 다운증후군 환자의 베타세포 기능과 타우 병리를 살피고, 일반 제1형과 제2형 당뇨병으로도 넓힐 계획이다."
+],
+"src": [
+[
+"Ritzey 보도자료(GlobeNewswire)",
+"https://www.globenewswire.com/news-release/2026/11/23/3408203/0/en/ritzey-therapeutics-launches-to-develop-medicines-for-the-treatment-of-chronic-metabolic-and-neurologic-conditions.html"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/led-founders-jj-acquired-intra-cellular-ritzey-debuts-112m"
+]
+],
+"at": "2026-12-24"
 }
 },
 "inv": {
@@ -405,8 +946,101 @@
 ],
 "ic8f10328": [
 "2025년 12월 주당 $23.00에 $160M을 조달했다. 앱에 수록된 3상 단계 후속공모 중앙값 $250.3M(52건)보다 작은 규모로, 1년 뒤 $504M 공모와 비교하면 주요 3상 결과가 모두 나오기 전의 평가 수준을 보여 준다."
+],
+"ic86181e5": [
+"주당 $16.50에 추가 배정까지 $460M을 조달했다. 앱에 수록된 1상 단계 후속공모 중앙값 $150M(9건)의 약 3배다. ERAS-182 도입을 같은 날 발표해, 선급 현금 부담을 메우면서 2027년에 겹쳐 시작하는 등록 임상과 3상 자금을 확보하려는 목적으로 보인다.",
+"폐암과 담도암 반응률은 환자가 5명 안팎이라 확대 시험에서 재현돼야 한다. 항암화학요법 병용의 효능 자료도 아직 없어, 1차 췌장암 3상 전에 확인할 핵심 항목으로 보인다."
+],
+"ib1ad9724": [
+"주당 $17.50에 추가 배정까지 $632.5M을 조달했다. 앱에 수록된 1상 단계 후속공모 중앙값 $150M(9건)의 약 4.2배다. 자금 용도는 연구개발과 핵심 임상 가속이며, 이후 1차 췌장암 3상 개시를 2027년 상반기로 앞당겼다."
+],
+"i7f2a6e0a": [
+"주당 $10.00에 $225M을 조달했다. 앱에 수록된 1상 단계 후속공모 중앙값 $150M(9건)의 1.5배다. 여섯 달 뒤 공모가가 $17.50으로 올라, ERAS-0015에 대한 시장 평가가 2026년 상반기에 높아진 것으로 보인다."
+],
+"i299db6f9": [
+"2022년 12월 주당 $6.50에 $100M을 조달했다. 2021년 7월 IPO 공모가 $16의 절반에 못 미치는 가격이다."
+],
+"i819fcd3a": [
+"2021년 7월 주당 $16에 1,875만 주를 발행해 $300M을 조달한 IPO다. 앱에 수록된 같은 시기 단계 미상 IPO 중앙값 $167M(32건)의 약 1.8배다."
+],
+"if02c6d17": [
+"MMN 2상 결과를 발표한 다음 날 당초 $300M을 늘려 주당 $90.00에 가격을 정했고, 추가 배정까지 $402.5M으로 마감했다. 앱에 수록된 3상 단계 후속공모 중앙값 $250M(47건)의 1.6배다. 이미 약 $1.2B의 현금이 있어, 운영비보다 여러 3상을 동시에 진행할 여력을 더하려는 조달로 보인다.",
+"MMN에서는 argenx의 empasiprubart가 악력을 1차 평가변수로 한 3상에 먼저 성공했다. 같은 C1s 표적의 Sanofi riliprubart는 효능 부족으로 2026년 6월 3상이 중단됐다. 같은 표적의 실패 사례가 있는 만큼 CAPTIVATE의 최종 결과가 남은 과제로 보인다."
+],
+"i7703bd6b": [
+"CIDP 3상 중간 결과 발표 직후 주당 $81.00에 $625M을 조달했다. 추가 배정까지 포함한 종결 금액은 $719M이다. 가격 결정 금액 기준으로 앱에 수록된 3상 단계 후속공모 중앙값 $250M(47건)의 2.5배다. 여섯 달 전 공모가 $33.00의 약 2.5배 가격이다."
+],
+"idcfb1d28": [
+"2025년 9월 주당 $33.00에 $251M을 조달했다. 앱에 수록된 2상 단계 후속공모 중앙값 $217.5M(44건)을 조금 웃돈다. 자금 용도는 전임상과 임상 개발이었다."
+],
+"id7479cd1": [
+"2024년 1월 주당 $12.00의 사모 방식으로 $230M을 조달했다. 앱에 수록된 단계 미상 PIPE 중앙값 $177.5M(22건)의 약 1.3배다. Bain Capital Life Sciences, RA Capital, Fairmount 등 바이오 전문 투자자가 참여했다. 이후 공모가는 $33.00, $81.00, $90.00으로 올랐다."
+],
+"icf60f670": [
+"주당 $28.00에 $250.6M을 조달했다. 앱에 수록된 3상 단계 후속공모 중앙값 $250M(48건)과 같은 수준이다. 자금은 만성 자발성 두드러기 미국 출시 준비에 우선 쓴다. 2026년 4월에도 $300M 규모 공모가 있었다고 보도됐다.",
+"3상 성공 뒤인데도 공모가가 2024년 2월의 $47.00보다 낮다. 임상 위험보다 출시 비용과 시장 경쟁에 대한 평가가 가격에 반영된 것으로 보인다. 52주 안전성 자료와 2027년 허가 신청이 다음 확인 지점이다."
+],
+"i63389c87": [
+"2024년 2월 주당 $47.00에 $400.4M을 조달했다. 앱에 수록된 같은 시기 단계 미상 후속공모 중앙값 $175M(124건)의 약 2.3배다. barzolvolimab 개발과 이중항체 플랫폼 확대에 쓴다고 밝혔으며, 이 자금이 이후 3상 진행의 바탕이 된 것으로 보인다."
+],
+"i57e851dd": [
+"2023년 11월 주당 $27.00에 $200.5M을 조달했다. 앱에 수록된 같은 시기 단계 미상 후속공모 중앙값 $166.8M(154건)의 약 1.2배다. 석 달여 뒤 공모가는 $47.00으로 올랐다."
+],
+"i57f48a6c": [
+"2021년 7월 주당 $42.00에 추가 배정까지 $287.5M을 조달했다. 앱에 수록된 1상 단계 후속공모 중앙값 $148M(9건)의 약 1.9배다. 자금 용도는 CDX-0159와 전임상, 임상 개발, 이중항체 플랫폼 확장이었다."
+],
+"if8cdb4ef": [
+"공모와 등록직접공모를 합쳐 주당 $1.18에 약 $105M을 조달했다. 앱에 수록된 3상 단계 후속공모 중앙값 $250.6M(47건)의 절반에 못 미친다. 기존 현금으로는 2027년 중반까지만 버틸 수 있어, 2027년 2분기 결과 발표를 앞두고 자금 공백을 막으려는 조달로 보인다.",
+"공모가는 2024년 6월 $2.42의 절반 이하다. 물질이 하나뿐이라 eGFR 기울기 결과가 가속승인 신청과 다음 조달 조건을 함께 좌우할 것으로 보인다."
+],
+"if520dd5f": [
+"2024년 6월 주당 $2.42에 공모와 등록직접공모를 합쳐 $140M을 조달했다. 앱에 수록된 3상 단계 후속공모 중앙값 $250.3M(60건)을 크게 밑돈다. 자금 용도는 임상시험비와 연구개발, 제조시설을 포함한 상업화 준비였다."
+],
+"i5c213115": [
+"$117M은 앱에 수록된 전임상 단계 Series C 중앙값 $106.6M(7건)보다 약간 많고, 2024년 Series B $32.5M의 3.6배다. Novartis Venture Fund와 Schroders Capital이 공동으로 주도했고 KB인베스트먼트와 LG테크놀로지벤처스도 새로 참여했다. RA Capital은 고유한 표적 생물학과 임상에서 검증된 치료 방식을 투자 이유로 들었다.",
+"아직 사람에게 투여한 자료가 없다. 새 표적의 안전성과 효능을 처음 확인해야 하고 특정 HLA 유형 환자로 대상이 한정되는 점이 남은 과제로 보인다."
+],
+"i9bcb2939": [
+"Frazier Life Sciences가 주도한 $140M 초과 청약 라운드다. 기존 투자자 RA Capital과 Canaan도 다시 참여했다. 자금은 3상 진행, 앞선 치료 단계의 중피종 2상 확대, KRAS와 panRAS 억제제 병용(대장암, 췌장암) 탐색에 쓴다. 비교할 만한 2상 단계 Series E가 2건뿐이라 금액 수준은 평가하지 않았다.",
+"사람에서 반응이 확인된 TEAD 억제제라는 점이 투자의 근거로 보인다. 무진행생존기간 10개월은 22명에서 나온 값이어서 3상에서 재현돼야 하며, 단백뇨 관리도 확인할 항목이다."
+],
+"i4b9d2dcd": [
+"출범과 함께 총 $118M을 공개했다. Series A는 Dimension Capital, Perceptive Advisors, Hummingbird Ventures가 주도했고 Lilly는 앞선 시드에도 참여했다. 라운드별 금액은 밝히지 않았고 비교할 발굴 단계 투자도 2건뿐이라 금액 수준은 평가하지 않았다.",
+"후보물질이 없는 단계여서 창업진의 이력과 데이터 규모가 투자 판단의 중심이었던 것으로 보인다. 면역 재설정에는 T세포 인게이저와 생체 내 세포치료제 등 경쟁 접근이 많아, 첫 표적 공개와 임상 진입이 플랫폼의 가치를 가를 것으로 보인다."
+],
+"i1598ab53": [
+"Vivo Capital이 주도한 17억 위안(약 $255M) 라운드다. 2026년 1월 Series A 18.5억 위안에 이어 한 해에 두 번째로 받은 대형 투자다. 상하이와 우시의 국유 자본도 새로 참여했다. 비교할 만한 허가 단계 Series B가 앱에 없어 금액 수준은 평가하지 않았다.",
+"첫 제품의 급여 등재와 기술수출 실적이 투자의 근거가 된 것으로 보인다. 다만 KRAS G12C는 이미 허가 제품이 여럿인 표적이어서 sosimerasib의 매출보다 후속 물질의 수출 가능성이 더 중요할 것으로 보인다. 기업가치와 상장 계획은 공개되지 않았다."
+],
+"i9c48ab91": [
+"Pacific Bridge NY가 주도하고 Forbion과 Gilde Healthcare가 공동으로 이끈 €140.8M($153M) 라운드다. 2024년 Series D $150M과 비슷한 규모이며, visugromab 후기 개발에 쓴다. 비교할 만한 2상 단계 Series E가 2건뿐이라 금액 수준은 평가하지 않았다.",
+"악액질에서는 Pfizer의 ponsegromab이 앞서 2/3상을 진행하고 있어 2028년 초 끝날 수 있다. CatalYm의 시험은 그보다 늦지만 대상 암종이 다르다. 허가된 악액질 치료제가 없어 시장성을 의심하는 분석도 있는 만큼, 2027년 중반의 초기 결과가 두 적응증의 우선순위를 정할 것으로 보인다."
+],
+"i5f2c9d36": [
+"2024년 7월 Canaan Partners와 Bioqube Ventures가 주도한 $150M 라운드다. 2022년 말 Series C 약 $49M의 3배이지만, 앱에 수록된 2상 단계 Series D 중앙값 $287M(7건)에는 못 미친다. ASCO에서 발표한 GDFATHER 결과가 투자의 근거가 됐고, 자금은 앞선 치료 단계로 2b상을 넓히는 데 썼다."
+],
+"iffdd75b9": [
+"Boxer Capital, Goldman Sachs Alternatives, Nextech가 함께 주도한 최대 $140M 라운드다. 앱에 수록된 1상 단계 Series C 중앙값 $121M(12건)을 조금 웃돈다. 대장암 병용의 예비 결과가 나온 직후여서 이 자료가 투자의 근거가 된 것으로 보인다.",
+"경쟁은 빠르게 심해지고 있다. Revolution Medicines의 Rasonque가 2026년 8월 췌장암으로 허가됐고, Verastem과 Erasca도 3상을 준비한다. 정상 RAS를 남겨 두는 KRAS 선택성이 내약성과 병용에서 실제 이점으로 이어지는지가 남은 과제로 보인다."
+],
+"i8ac9cdfc": [
+"2024년 4월 Goldman Sachs Alternatives가 주도한 $132M 라운드다. 앱에 수록된 전임상 단계 Series B 중앙값 $120M(41건)보다 약간 많다. AKT1과 KRAS 프로그램의 임상 진입 자금이었으며, 이 가운데 AKT1은 이후 중단됐다."
+],
+"i464d4398": [
+"주당 $22.00에 $250M을 조달했다. 앱에 수록된 1상 단계 후속공모 중앙값 $237.5M(10건)과 비슷하다. 다섯 달 전 공모가 $14.50보다 약 52% 높다. 발표문에 자금 용도는 나오지 않지만, 2027년 결과 발표가 몰리기 전에 2028년 3상 비용을 미리 확보하려는 것으로 보인다.",
+"CR-001의 효능 수치는 아직 공개되지 않았다. 2027년 1분기 결과도 폐암 환자는 최대 12명이라, 표준 항암화학요법과 병용한 중반 자료가 3상 진입을 판단할 근거가 될 것으로 보인다."
+],
+"ieb06b2e6": [
+"2026년 7월 보통주 $14.50에 $125M을 조달했다. 앱에 수록된 1상 단계 후속공모 중앙값 $237.5M(10건)의 절반 수준이다. 회사가 밝힌 이 공모의 순유입액은 $133.4M으로, 추가 배정 물량이 포함된 금액으로 보인다."
+],
+"ib1e9fed9": [
+"2025년 12월 사모로 약 $185M을 조달했다. 앱에 수록된 1상 단계 PIPE 중앙값 $142.5M(6건)의 약 1.3배다. Forbion, Fairmount, BVF, Venrock 등이 참여했고, 회사는 당시 2028년까지 운영할 수 있다고 밝혔다."
+],
+"icc7b3be2": [
+"Vida Ventures가 주도한 $112.5M Series A로, 앱에 수록된 1상 단계 Series A 중앙값 $130M(12건)보다 약간 적다. 1상을 마친 물질을 인수해 2상부터 시작하는 구조이고, 신약을 허가받아 회사를 매각한 경영진의 이력이 투자를 이끈 것으로 보인다.",
+"1상 결과가 공개되지 않아 안전성과 표적 억제 정도를 외부에서 확인할 수 없다. 증식을 억제하는 효소를 오래 막는 방식인 만큼 장기 안전성이 확인할 과제로 보인다."
 ]
 },
 "skip": {},
-"updated": "2026-12-23"
+"updated": "2026-12-24"
 }
