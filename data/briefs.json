@@ -7600,6 +7600,28 @@
 ]
 ],
 "at": "2026-12-23"
+},
+"d202601-029": {
+"deal": [
+"Smith+Nephew가 미국 Integrity Orthopaedics를 최대 $450M에 인수했다. Upfront는 현금 $225M이고, 앞으로 5년간 성과에 따라 최대 $225M을 더 낸다. 2026년 1월 계약을 발표하고 같은 달 21일 인수를 마쳤다.",
+"Integrity는 어깨 회전근개 봉합 장치 Tendon Seam을 파는 초기 상업화 단계 회사다. 하나로 이어진 실을 여러 지점의 미세 고정물에 묶어 힘줄을 뼈에 붙인다. 2023년 FDA 510(k) 허가를 받았고 지금은 미국에서만 판매한다. 회사는 초기 임상에서 재파열률이 낮고 수술과 보조기 착용 시간이 짧았다고 설명했다. 신약이 아닌 의료기기 거래다."
+],
+"bg": [
+"Smith+Nephew의 Scott Schaffer 스포츠의학 사장은 이번 인수로 어깨 분야에서 경쟁사가 따라오기 힘든 제품군을 갖췄다고 말했다. 이 회사는 2017년 Rotation Medical을 인수해 힘줄 재생을 돕는 Regeneten을 확보했고, 지금까지 10만 건 넘는 수술에 쓰였다. 여기에 힘줄을 단단히 고정하는 Tendon Seam을 더해 고정과 생물학적 보강을 한 회사 제품으로 묶으려는 전략이다.",
+"대금의 절반이 5년간의 성과에 걸려 있어, 아직 매출이 작은 제품의 확산 위험을 매도자와 나눴다. Rotation Medical의 초기 지급액 $125M과 비교하면 이번 Upfront는 1.8배다. 당시 인수에 참여한 인력이 Integrity에도 있어 통합 경험을 다시 활용할 수 있다. 앱의 비교 거래는 대부분 신약 회사 인수라 중앙값 비교는 뺐다.",
+"회사가 인용한 자료로는 미국에서 해마다 약 50만 건의 회전근개 수술이 이뤄지고, 기존 방식의 구조적 실패율은 평균 20~40%다. 개선 여지는 크지만 Tendon Seam의 근거는 아직 초기 자료다. 기존 봉합과 직접 비교해 재파열을 줄이는지 보여 줘야 한다. 미국 밖으로 넓힐 근거를 쌓는 일과, 2028년부터 이익률에 기여하겠다는 목표의 달성 여부가 다음 확인 지점이다."
+],
+"src": [
+[
+"MassDevice(Integrity 인수)",
+"https://www.massdevice.com/smithnephew-pay-450m-integrity-orthopaedics/"
+],
+[
+"Smith+Nephew(인수 완료 발표)",
+"https://orthotw.com/2026/01/smithnephew-completes-acquisition-of-integrity-orthopaedics-establishes-unrivalled-portfolio-for-shoulder-repair"
+]
+],
+"at": "2026-12-23"
 }
 },
 "skip": {}
