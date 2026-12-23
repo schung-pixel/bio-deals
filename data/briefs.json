@@ -6490,17 +6490,21 @@
 "d202602-017": {
 "deal": [
 "Gilead Sciences는 협력사 Arcellx를 주당 현금 $115에 인수하기로 했다. 여기에 조건부 지급권이 한 주에 하나씩 붙으며, 정해진 누적 매출을 달성하면 $5를 더 준다. 종결 때 지급할 지분가치는 $7.8B이다. 앱 자료로는 2029년 말까지 anito-cel 누적 매출이 $6.0B에 이르는 것이 추가 지급 조건이며, 거래는 2026년 4월 28일 종결됐다.",
-"핵심 자산 anito-cel은 환자 자신의 T세포가 다발골수종 세포의 BCMA를 찾아 공격하게 만든 CAR-T 치료제다. Gilead의 자회사 Kite가 2022년부터 Arcellx와 공동개발해 왔다. 1상과 허가용 2상 iMMagine-1을 근거로 4차 이상 치료 허가를 신청했고, 미국 FDA의 심사 기한은 2026년 12월 23일로 잡혔다. Arcellx는 D-Domain이라는 자체 결합 도메인 기술도 갖고 있다."
+"핵심 자산 anito-cel은 환자 자신의 T세포가 다발골수종 세포의 BCMA를 찾아 공격하게 만든 CAR-T 치료제다. Gilead의 자회사 Kite가 2022년부터 Arcellx와 공동개발해 왔다. 1상과 허가용 2상 iMMagine-1을 근거로 4차 이상 치료 허가를 신청한 상태에서 인수가 발표됐다. Arcellx는 D-Domain이라는 자체 결합 도메인 기술도 갖고 있다."
 ],
 "bg": [
 "Gilead는 인수로 anito-cel을 완전히 통제하고, 이익 배분과 마일스톤, 로열티를 없애 개발과 판매를 앞당길 수 있다고 밝혔다. Daniel O'Day CEO는 anito-cel이 더 이른 치료 단계까지 넓혀 갈 수 있는 기반 치료제가 될 수 있고, BCMA 결합 기술은 몸 안에서 CAR-T를 만드는 연구에도 중요하다고 말했다. 이미 함께 키운 자산의 나머지 경제적 권리를 허가 전에 사들인 거래다.",
 "2036년까지 큰 독점권 만료가 없는 Gilead는 항암과 염증으로 사업을 넓히고 있다. Arcellx를 시작으로 Ouro와 Tubulis까지 사들여 2026년 세 건에 약 $13B을 썼다. 비슷한 거래가 앱에 5건에 못 미쳐 중앙값 비교는 뺐다. 같은 BCMA 표적에서는 Lilly가 2026년 4월 체내 CAR-T 회사 Kelonia를 Upfront $3,250M, Total $7,000M에 인수했다. Arcellx는 허가 심사 중인 자산이어서 확정 지급액이 더 크다.",
-"인수 발표 시점의 관건은 FDA 결정과 출시였다. 장기적으로는 더 이른 치료 단계에서도 깊고 오래가는 반응과 관리 가능한 안전성을 보여야 한다. 몸 안에서 CAR-T를 만드는 방식이 발전하면 환자 세포를 꺼내 제조하는 기존 방식의 경쟁력도 시험받게 된다."
+"FDA는 2026년 12월 22일 anito-cel을 Zenddmya라는 이름으로 가속 승인했다. 세 차례 이상 치료한 뒤 병이 진행한 환자가 대상이며 1회 정가는 $618,000이다. 경쟁약은 먼저 자리 잡은 J&J와 Legend의 Carvykti다. 허가 문서의 완전반응률은 61%로 Carvykti의 약 80%보다 낮아 효과의 지속성에 의문이 남는다. 대신 심한 신경계 부작용이 적고 제조 기간이 짧다는 점이 강점이어서, 이 장점으로 의료진을 얼마나 설득하는지가 인수 성과를 좌우할 것으로 보인다."
 ],
 "src": [
 [
 "Gilead(인수 발표)",
 "https://www.gilead.com/news/news-details/2026/gilead-sciences-to-acquire-arcellx-to-maximize-long-term-potential-of-anito-cel"
+],
+[
+"BioPharma Dive(Zenddmya 승인)",
+"https://www.biopharmadive.com/news/fda-approves-gilead-multiple-myeloma-zenddmya-anito-cel/886551/"
 ],
 [
 "Labiotech(2026년 2월 거래)",
@@ -6891,6 +6895,342 @@
 [
 "GSK(Nuvalent 인수 발표)",
 "https://www.gsk.com/en-gb/media/press-releases/gsk-enters-agreement-to-acquire-nuvalent-inc/"
+]
+],
+"at": "2026-12-23"
+},
+"d202602-009": {
+"deal": [
+"Asahi Kasei Pharma는 일본 Alchemedicine이 찾은 저분자 화합물군을 전 세계에서 연구, 개발, 생산, 판매할 독점 권리를 얻었다. Alchemedicine은 Upfront와 개발, 허가, 판매 마일스톤을 합쳐 최대 413억 엔(약 $270M)을 받고 매출에 따른 로열티도 받는다. Upfront는 따로 밝히지 않았다. 계약은 2월 3일 맺고 같은 달 발표했다.",
+"화합물들은 하나의 비공개 표적을 겨냥하며 아직 비임상 단계다. Alchemedicine은 새로운 중심 구조 3만 5천여 개와 컴퓨터 설계 도구를 묶은 HiSAP 기술로 약효와 안전성을 빠르게 개선한다고 설명한다. 표적의 작용으로 볼 때 여러 자가면역질환에 쓸 가능성이 있지만 정확한 적응증은 Asahi Kasei가 추가 평가 후 정한다."
+],
+"bg": [
+"Asahi Kasei의 Kazunobu Konishi 연구소장은 외부 발굴 기술과 자사 개발 역량을 합쳐 미충족 수요에 맞는 후보를 만들겠다고 말했다. 회사는 자가면역질환에 강한 글로벌 전문 제약사로 바뀌는 과정에 있고 2030년 의약품 매출 $3B을 목표로 한다. 직접 찾은 물질만으로는 부족할 수 있어 비임상 후보를 외부에서 채우는 전략이 드러난다.",
+"두 회사는 2022년 6월에도 계약을 맺었고, 그 물질 AK1960은 최근 1상에 들어가기로 했다. 첫 협력의 성과가 두 번째 계약으로 이어진 셈이다. 같은 유형의 전임상 저분자 독점 라이선스 49건의 Total 중앙값은 $618M이어서, 이번 최대 금액은 그 약 44%다. 표적이 하나이고 최종 후보를 아직 고르지 않은 초기 단계라는 점이 영향을 준 것으로 보인다.",
+"우선 화합물군에서 최종 후보를 골라 독성과 용량을 확인해야 한다. 표적을 공개하지 않아 경쟁 약과 비교할 수 없고, 자가면역질환 가운데 무엇부터 시작할지도 정하지 않았다. 후보의 구조적 차별점이 실제 환자에서 효과나 안전성의 차이로 이어지는지는 임상에 들어간 뒤에야 판단할 수 있다."
+],
+"src": [
+[
+"Asahi Kasei(계약 발표)",
+"https://www.asahi-kasei.com/news/2026/e260217"
+],
+[
+"Indian Pharma Post(계약 기사)",
+"https://www.indianpharmapost.com/news/asahi-kasei-secures-global-rights-to-novel-alchemedicine-preclinical-compounds-19221"
+]
+],
+"at": "2026-12-23"
+},
+"d202601-020": {
+"deal": [
+"AstraZeneca는 중국 CSPC에서 비만과 2형 당뇨병 프로그램 최대 8개의 중국권 밖 권리를 도입했다. Upfront는 현금 $1.2B이고, 연구개발 마일스톤이 최대 $3.5B, 판매 마일스톤이 최대 $13.8B이다. Total은 최대 $18.5B이며 로열티가 별도로 붙는다. CSPC는 중국 본토와 홍콩, 마카오, 대만의 권리를 유지한다.",
+"가장 앞선 SYH2082는 GLP-1과 GIP에 함께 작용하는 주사제로, Lilly의 Zepbound와 비슷한 방식이며 1상 진입을 앞두고 있었다. 두 회사는 AI로 설계한 후보 4개부터 개발하고, 다른 4개도 함께 찾는다. AstraZeneca는 한 달에 한 번 이상으로 투여 간격을 늘리는 CSPC의 LiquidGel 기술을 자사 약에도 쓸 수 있다."
+],
+"bg": [
+"AstraZeneca의 Sharon Barr 바이오의약품 연구개발 책임자는 이 기술이 비만 치료를 오래 이어 가지 못하는 문제와 투여 불편을 줄일 수 있다고 말했다. 회사는 비만 후보 3개를 2상에서 시험하고 있지만 Lilly와 Novo Nordisk보다 뒤처져 있다. 매출 $80B을 목표로 한 2030년 이후까지 성장할 새 영역을 키우기 위해, 다음 세대인 월 1회 주사로 경쟁의 기준을 바꾸려는 전략으로 읽힌다.",
+"$18.5B은 BioPharma Dive 집계로 2025년 이후 같은 종류의 라이선스 가운데 가장 컸다. 그러나 Upfront는 Total의 6.5%이고 상한의 약 4분의 3은 판매 목표를 이뤄야 받는 돈이다. 여러 단계의 후보를 묶은 거래라 앱에 비교할 만한 거래가 5건에 못 미쳐 중앙값 비교는 뺐다. Pfizer가 Metsera를 약 $10B에 인수한 것과 비교하면, 훨씬 적은 초기 비용으로 여러 후보를 확보했다.",
+"선두 물질도 1상 전이어서 이미 판매 중인 Wegovy, Zepbound와의 시간 차가 크다. 월 1회 투여에서도 체중 감소와 내약성이 유지되는지, 다른 기전의 후보가 추가 이점을 내는지가 관건이다. AstraZeneca는 같은 시기 2030년까지 중국에 $15B을 투자하겠다고 발표해, 중국 연구 역량과의 결합을 더 깊게 가져가고 있다."
+],
+"src": [
+[
+"BioPharma Dive(CSPC 계약)",
+"https://www.biopharmadive.com/news/astrazeneca-obesity-deal-china-cspc-ai/810942/"
+],
+[
+"Labiotech(2026년 1월 거래)",
+"https://www.labiotech.eu/trends-news/biotech-deals-january-2026/"
+],
+[
+"AstraZeneca(2026년 실적)",
+"https://www.astrazeneca.com/content/dam/az/Investor_Relations/events/AZN-2026-ERS-presentation-20260908.pdf"
+]
+],
+"at": "2026-12-23"
+},
+"d202601-019": {
+"deal": [
+"Eli Lilly는 Repertoire Immune Medicines와 자가면역질환에서 면역반응을 정상으로 되돌리는 치료제를 함께 찾기로 했다. Upfront는 $85M이고 개발과 상업화 마일스톤은 최대 $1.84B으로, Total은 약 $1.93B이다. 매출에는 단계별 로열티가 붙는다. 대상 질환과 프로그램 수는 공개되지 않았다.",
+"Repertoire의 DECODE는 T세포가 어떤 항원을 알아보고 결합하는지 찾아내는 기술이다. 병을 일으키는 특정 면역반응만 줄이는 약을 만들어, 전체 면역을 약하게 하지 않으면서 병을 오래 가라앉히는 것이 목표다. Repertoire가 최종 후보를 정할 때까지 연구하고, 이후 임상과 생산, 허가, 판매는 Lilly가 맡는다."
+],
+"bg": [
+"Lilly가 별도로 설명한 도입 이유는 확인한 자료에 나오지 않아 추정이다. 이 계약은 1월 초 NLRP3 저분자 회사 Ventyx를 $1.2B에 인수한 데 이어 같은 달 나온 두 번째 면역질환 거래다. 매출의 약 3분의 2를 비만과 당뇨병 약에서 얻는 Lilly가 먹는 염증약과 항원별 면역조절이라는 서로 다른 접근을 함께 확보해 면역 사업을 넓히려는 것으로 보인다.",
+"같은 유형의 발굴 플랫폼 거래 68건의 Total 중앙값은 $1,041M, Upfront 중앙값은 $32.5M(32건)이다. 이번 거래는 각각 약 1.8배와 2.6배로 초기 지급도 큰 편이다. DECODE를 찾은 대형사는 Lilly가 세 번째다. Bristol Myers Squibb이 2024년 최대 $1.8B, Genentech이 2025년 최대 $765M 규모로 먼저 계약해 플랫폼의 관심을 확인해 줬다.",
+"면역관용 치료는 병을 일으키는 항원을 정확히 고르고, 환자마다 다른 면역 특성에도 효과를 내야 한다. 연구 단계의 계약이어서 아직 임상 자료가 없다. Lilly가 정할 첫 질환과 후보의 형태, 치료를 멈춘 뒤에도 병이 다시 나빠지지 않는지를 보여 줄 임상 지표가 다음 확인 지점이다."
+],
+"src": [
+[
+"BioSpace(Repertoire 계약)",
+"https://www.biospace.com/deals/lilly-establishes-up-to-2-7b-repertoire-deal-in-second-immune-play-of-2026"
+],
+[
+"Labiotech(Lilly 전략)",
+"https://www.labiotech.eu/top-pharma-strategy/eli-lilly-pipeline-2026/"
+]
+],
+"at": "2026-12-23"
+},
+"d202601-018": {
+"deal": [
+"미국 Formation Bio는 중국 Chia Tai Fenghai의 FHND5032를 중국권 밖에서 개발할 권리를 샀다. Upfront와 개발, 허가, 판매 마일스톤을 합쳐 최대 $500M이며 로열티도 있다. Upfront만의 금액은 공개되지 않았다. 물질은 새 자회사 Kenmare Bio에 담고, Chia Tai Fenghai가 이 회사의 소수지분을 받는다.",
+"FHND5032는 염증을 줄이는 작은 RNA인 miR-124를 늘리는 먹는 저분자 물질이다. 여러 염증질환에서는 miR-124 수준이 낮아진다고 알려져 있어 이를 높이면 면역반응의 여러 경로를 조절할 수 있다. 임상시험 신청 단계이며 2026년에 첫 임상을 시작할 계획이었다. 구체적인 첫 적응증은 발표하지 않았다."
+],
+"bg": [
+"Formation의 David Steinberg 최고사업책임자는 같은 기전이 다른 회사의 염증성 장질환 3상에서 이미 검증됐고, 개발 중인 후보가 적어 차별화할 기회가 있다고 설명했다. 초기 발굴 대신 후보를 도입해 AI 개발 체계 Forge로 적응증과 환자군을 고르고 임상을 빠르게 진행하는 것이 회사의 사업 방식이다. FHND5032는 이 모델에 맞는 임상 직전 자산이다.",
+"같은 유형의 전임상 저분자 독점 라이선스 49건의 Total 중앙값은 $618M으로, 이번 최대 금액은 그 약 81%다. Chia Tai Fenghai는 신설 회사 지분을 받아 임상 가치가 오를 때 함께 이익을 볼 수 있다. Formation은 2025년 12월에도 Lynk의 면역 프로그램을 약 $600M 규모로 들여와 염증질환 자산을 모으고 있다.",
+"같은 기전의 앞선 약이 있다는 점은 개발 위험을 낮추지만, 후발 물질은 더 나은 효과나 편의를 보여야 한다. 첫 임상에서 miR-124가 충분히 늘고 원치 않는 면역 억제가 없는지 확인해야 한다. Forge가 실제로 적응증 선택과 환자 모집 시간을 줄이는지도 이번 과제에서 검증할 부분이다."
+],
+"src": [
+[
+"Formation Bio(계약 발표)",
+"https://www.formation.bio/press/formation-bio-licenses-mir-124-activator-for-autoimmune-diseases-from-ctfh"
+],
+[
+"Labiotech(2026년 1월 거래)",
+"https://www.labiotech.eu/trends-news/biotech-deals-january-2026/"
+]
+],
+"at": "2026-12-23"
+},
+"d202601-017": {
+"deal": [
+"Eli Lilly는 독일 Seamless Therapeutics와 유전성 난청 치료제를 개발하기로 했다. Seamless가 난청 관련 유전자의 변이를 고치는 재조합효소를 설계하고, Lilly는 이를 독점 도입해 전임상과 임상, 판매를 맡는다. Seamless는 확정 Upfront와 연구비를 받으며, 마일스톤까지 합친 금액은 $1.12B을 넘는다. 이 금액에 단계별 로열티는 포함되지 않는다. Upfront는 비공개다.",
+"Seamless는 원하는 위치의 DNA를 넣거나 바꾸고, 뒤집거나 제거하도록 재조합효소를 설계한다. 큰 DNA 조각도 정확하게 다룰 수 있고 세포가 스스로 DNA를 고치는 경로에 기대지 않는다는 점을 강조한다. 아직 유전자 이름과 난청 유형은 공개하지 않았으며 발굴 단계의 협력이다."
+],
+"bg": [
+"Seamless는 Lilly가 유전성 청각질환 개발 경험을 갖고 있고 유전질환의 새 치료법에 투자하고 있다는 점을 협력 배경으로 들었다. Lilly는 이른 단계의 플랫폼을 선호하고, 비만과 당뇨병 약이 매출의 약 3분의 2를 차지해 성장 분야를 넓히고 있다. 기존 유전자 교정 방식으로 다루기 어려운 큰 변이까지 시도할 기술을 미리 확보한 것으로 보인다.",
+"같은 유형의 발굴 단계 유전자 교정 거래 17건의 Total 중앙값은 $1.3B이다. 이번 공개 금액은 하한이 $1.12B이므로 비슷한 범위로 볼 수 있다. Upfront 중앙값은 $40.5M(12건)이지만 이번에는 금액을 밝히지 않았다. Seamless는 연구비까지 확정으로 받아 첫 후보를 만들 때까지의 부담을 덜 수 있다.",
+"난청에 쓰려면 설계한 효소를 귀 안의 필요한 세포에 충분히 전달하고, 다른 위치의 DNA는 건드리지 않아야 한다. DNA를 직접 바꾸는 방식인 만큼 장기 안전성 확인이 중요해 보인다. 회사가 표적 유전자를 정한 뒤 동물에서 청력을 얼마나 되찾고 효과가 오래 이어지는지를 보이면 플랫폼의 첫 검증이 된다."
+],
+"src": [
+[
+"BioSpace(Seamless 보도자료)",
+"https://www.biospace.com/press-releases/seamless-therapeutics-announces-global-research-collaboration-with-lilly-to-develop-programmable-recombinase-based-therapeutics-for-hearing-loss"
+],
+[
+"Labiotech(2026년 1월 거래)",
+"https://www.labiotech.eu/trends-news/biotech-deals-january-2026/"
+],
+[
+"Labiotech(Lilly 전략)",
+"https://www.labiotech.eu/top-pharma-strategy/eli-lilly-pipeline-2026/"
+]
+],
+"at": "2026-12-23"
+},
+"d202601-026": {
+"deal": [
+"Halozyme Therapeutics는 고농도 피하주사 기술 회사 Surf Bio를 인수했다. Upfront는 $300M이고 개발과 허가 성과에 따라 최대 $100M을 추가로 낸다. Total은 $400M이다. 거래는 2025년 12월 말 이뤄졌고, 2026년 1월 28일 매출 전망을 높이면서 함께 공개했다.",
+"Surf의 기술은 특별한 고분자와 분무 건조를 이용해 단백질을 조밀하고 안정한 입자로 만든다. 항체와 저분자를 최대 500 mg/mL의 농도로 담아, 병원이나 집에서 자동주사기로 맞는 작은 용량의 주사제를 목표로 한다. 아직 사람 대상 시험에는 들어가지 않았으며 2027년 말이나 2028년 초 첫 임상을 예상한다."
+],
+"bg": [
+"Halozyme의 Helen Torley CEO는 Surf와 앞서 산 Elektrofi가 더 다양한 표적과 약물로 협력을 넓히고, 2040년대 중반까지 오래가는 로열티 수입을 만들 수 있다고 말했다. 기존 Enhanze의 미국 핵심 특허는 2027년에 끝난다. 큰 용량을 병원에서 피하로 투여하는 기술에 더해, 2 mL 이하를 스스로 맞는 기술을 확보해 다음 매출원을 준비하는 것이다.",
+"Halozyme은 직전 Elektrofi에도 현금 $750M과 최대 $150M을 약속했다. Elektrofi 기술이 먼저 임상에 들어가고 Surf가 뒤를 잇는 순서여서 두 인수는 개발 시점이 겹치지 않는다. 비슷한 거래가 앱에 5건에 못 미쳐 중앙값 비교는 뺐다. Surf에 지급한 금액의 75%가 Upfront라, 아직 임상 전인 기술의 위험을 Halozyme이 상당 부분 먼저 부담한다.",
+"제약사가 두 고농도 기술 가운데 하나를 고를 수 있다는 점은 장점이지만, 기능이 비슷해 역할을 분명히 나눠야 한다. 고농도에서도 단백질이 뭉치지 않고 생산량과 주사 압력, 흡수가 일정해야 상용화할 수 있다. 첫 고객사 제품이 언제 임상에 들어가는지와 새 기술에서 실제 로열티가 언제 나오는지가 관건이다."
+],
+"src": [
+[
+"Fierce Biotech(Surf Bio 인수)",
+"https://www.fiercebiotech.com/pharma/halozyme-catches-ma-wave-snap-surf-bio-delivery-tech-deal-worth-400m"
+],
+[
+"pharmaphorum(Surf Bio 인수)",
+"https://pharmaphorum.com/news/halozyme-diversifies-drug-delivery-surf-bio-buy"
+]
+],
+"at": "2026-12-23"
+},
+"d202601-016": {
+"deal": [
+"Boehringer Ingelheim은 중국 Simcere Pharmaceutical의 SIM0709를 중국권 밖에서 개발하고 판매할 권리를 얻었다. 공개된 최대 금액은 EUR 1.058B(약 $1.26B)이며 중국권 밖 순매출에 로열티가 붙는다. 앱 자료의 Upfront는 $50M이지만 여기서 읽은 기사들은 Upfront 금액을 밝히지 않았다. Simcere는 중국권 권리를 유지한다.",
+"SIM0709는 TL1A와 IL-23을 한꺼번에 막는 장기지속형 이중항체로, 염증성 장질환이 대상이다. 회사는 전임상에서 두 경로를 따로 막거나 약 두 개를 함께 쓴 경우보다 큰 상승 효과를 보였다고 설명했다. 사람에게 투여하기 전 단계이고 첫 임상 일정은 확인한 자료에 나오지 않았다."
+],
+"bg": [
+"Boehringer가 직접 밝힌 도입 이유는 확인한 자료에 나오지 않아 추정이다. 회사는 2025년 매출의 약 32%를 Jardiance에서 얻고 파이프라인의 절반가량을 외부 협력으로 채운다. 염증성 장질환의 서로 다른 두 경로를 한 약으로 막는 후보를 일찍 확보해 면역질환을 새 성장축으로 키우려는 선택으로 보인다. 2월에도 Sitryx의 먹는 면역질환 물질을 도입했다.",
+"같은 유형의 전임상 다중특이항체 거래 35건의 Total 중앙값은 $888M, Upfront 중앙값은 $25M(25건)이다. 이번 거래는 앱 자료 기준으로 각각 약 1.4배와 2배다. TL1A 물질을 둘러싼 거래도 이어졌다. Qyuns는 11월 전임상 이중항체를 신설 회사 Caldera에 Upfront $30M, Total $780M에 넘겼다.",
+"동물에서 확인한 상승 효과가 환자의 장 점막 회복과 오래가는 관해로 이어지는지 보여야 한다. 두 면역 경로를 오래 막을 때 감염 같은 위험이 늘지 않는지도 확인해야 할 것으로 보인다. 투여 간격을 늘리면서도 효과를 유지한다면 기존 주사제와 구별될 수 있어, 첫 임상의 약물 지속시간과 안전성 자료가 중요하다."
+],
+"src": [
+[
+"PharmaShots(SIM0709 계약)",
+"https://pharmashots.com/31134/boehringer-ingelheim-and-simcere-pharmaceutical-1-26b-deal-to-develop-sim0709/"
+],
+[
+"Labiotech(2026년 1월 거래)",
+"https://www.labiotech.eu/trends-news/biotech-deals-january-2026/"
+],
+[
+"Labiotech(Boehringer 전략)",
+"https://www.labiotech.eu/top-pharma-strategy/boehringer-ingelheim-pipeline-2026/"
+]
+],
+"at": "2026-12-23"
+},
+"d202601-014": {
+"deal": [
+"Bristol Myers Squibb은 Janux Therapeutics의 종양 활성화 치료제 프로그램 하나를 전 세계 독점으로 도입했다. Janux는 Upfront와 Near-term 마일스톤을 합쳐 최대 $50M을 받고, 개발과 허가, 판매 성과에 따라 약 $800M을 더 받을 수 있다. Total은 약 $850M이고 로열티가 별도다. 일부 월간 집계 기사는 Upfront $90M으로 적었지만, 여기서는 회사 발표 기준을 썼다.",
+"Janux는 T세포를 암세포에 연결하는 항체가 종양 안에서만 활성화되도록 만드는 기술을 갖고 있다. 이번 물질은 여러 고형암에 흔한 검증된 항원을 겨냥하지만 항원 이름은 공개하지 않았다. Janux가 임상시험 신청까지 연구하고 이후 개발과 판매는 Bristol이 맡으며, Janux는 1상을 돕는다."
+],
+"bg": [
+"Bristol은 Opdivo와 Eliquis의 특허 만료를 앞두고 있다. Christopher Boerner CEO는 1월 JP모건 헬스케어 콘퍼런스에서 최근 2년의 거래가 매출 부담을 덜어 줄 것이라고 말했다. 항암은 회사가 집중하는 영역이고, 2024~2025년 거래 16건 가운데 7건이 항암과 관련됐다. 고형암에서 T세포 연결 항체의 독성을 낮출 기술을 확보하려는 거래로 보인다.",
+"같은 유형의 전임상 다중특이항체 거래 35건의 Total 중앙값은 $920M으로, 이번 거래는 이와 비슷하다. Upfront 중앙값은 $27.5M(26건)이지만 공개된 $50M에는 Near-term 성과도 섞여 있어 그대로 비교할 수 없다. Janux는 임상 전 단계만 책임져 후기 개발비를 줄이고, Bristol은 사람 대상 시험부터 방향을 직접 결정한다.",
+"Janux의 전립선암 물질 JANX007은 2025년 12월 중간 결과를 낸 뒤 회사 주가가 50% 넘게 떨어졌다. 플랫폼에 대한 기대가 큰 만큼 시장의 눈높이도 높다는 뜻이다. 새 후보는 정상조직에서는 꺼져 있고 종양에서는 충분히 켜지는지, 반응이 오래가는지를 보여야 한다. 비공개 항원과 첫 임상 시점이 드러나면 경쟁 위치를 평가할 수 있다."
+],
+"src": [
+[
+"Pharmaceutical Technology(Janux 계약)",
+"https://www.pharmaceutical-technology.com/newsletters/bms-janux-therapeutics-850m-solid-tumour-oncology-licensing-deal"
+],
+[
+"Labiotech(2026년 1월 거래)",
+"https://www.labiotech.eu/trends-news/biotech-deals-january-2026/"
+]
+],
+"at": "2026-12-23"
+},
+"d202601-012": {
+"deal": [
+"Pfizer는 Novavax의 면역증강제 Matrix-M을 자사 제품에 쓸 비독점 권리를 얻었다. 최대 두 질환 분야에 적용할 수 있으며 분야는 공개하지 않았다. Upfront는 $30M이고 개발과 판매 마일스톤은 최대 $500M으로 Total은 $530M이다. Matrix-M이 들어간 제품 매출에는 한 자릿수 중후반의 단계별 로열티가 붙는다.",
+"면역증강제는 백신에 함께 넣어 몸의 면역반응을 키우는 물질이다. Matrix-M은 Novavax의 백신 기술 가운데 하나이며 이미 허가된 백신에도 쓰였다. Pfizer가 새 제품의 개발과 판매를 모두 책임지고 Novavax는 Matrix-M을 공급한다. 특정 백신 후보를 넘긴 것이 아니라 제품에 넣을 기술을 빌려 준 계약이다."
+],
+"bg": [
+"Pfizer가 밝힌 도입 이유는 확인한 자료에 나오지 않아 추정이다. Pfizer는 2026~2027년에 특허가 끝나는 제품의 2024년 매출이 $21.4B에 이른다. 이미 사람에게 쓰인 면역증강제를 활용하면 새 백신의 면역반응을 높이면서 증강제를 처음부터 개발하는 부담을 줄일 수 있다. 두 분야까지 선택권을 둔 점은 어떤 제품에 가장 잘 맞는지 비교하려는 의도로 보인다.",
+"Upfront는 Total의 약 6%로, 대부분은 Pfizer가 제품을 개발하고 팔아야 지급된다. 비슷한 거래가 앱에 5건에 못 미쳐 중앙값 비교는 뺐다. 비독점이므로 Novavax는 같은 기술을 다른 회사에도 제공할 수 있다. John Jacobs CEO도 Pfizer와의 계약이 새 제품 개발에 Matrix-M을 쓸 수 있다는 근거라고 강조했다. Pfizer는 12월에 두 번째 분야도 확정해 협력을 넓혔다.",
+"아직 어떤 백신에 쓰는지 알 수 없어 경쟁 제품과 비교하기 어렵다. Matrix-M을 더한 백신이 더 강하거나 오래가는 보호 효과를 내고, 열이나 통증 같은 반응은 감당할 수준인지 확인해야 한다. Pfizer가 첫 제품을 공개하고 임상을 시작하면 $500M 마일스톤의 실현 가능성도 구체적으로 볼 수 있다."
+],
+"src": [
+[
+"Novavax(계약 발표)",
+"https://ir.novavax.com/press-releases/2026-01-20-Novavax-Announces-Entering-into-a-License-Agreement-with-Pfizer"
+],
+[
+"Labiotech(2026년 1월 거래)",
+"https://www.labiotech.eu/trends-news/biotech-deals-january-2026/"
+],
+[
+"Labiotech(Pfizer 전략)",
+"https://www.labiotech.eu/in-depth/pfizer-pipeline-strategy/"
+]
+],
+"at": "2026-12-23"
+},
+"d202601-024": {
+"deal": [
+"GSK는 면역질환 회사 RAPT Therapeutics를 주당 현금 $58, 총 $2.2B에 인수하기로 했다. GSK가 제시한 초기 투자액은 약 $1.9B이다. 핵심 자산은 음식 알레르기 예방 후보 ozureprubart이며, GSK는 중국 본토, 홍콩, 마카오, 대만을 뺀 전 세계 권리를 확보한다.",
+"Ozureprubart는 알레르기 반응을 일으키는 IgE에 결합하는 장기지속형 항체다. 음식 알레르기 환자를 대상으로 단독 투여하는 2b상 prestIgE를 진행 중이며 결과는 2027년에 나올 예정이다. 기존 항체는 2~4주마다 맞지만 이 물질은 12주에 한 번 투여하는 것을 목표로 한다. 만성 자발성 두드러기와 천식에서도 개발하고 있다."
+],
+"bg": [
+"GSK의 Tony Wood 최고과학책임자는 검증된 표적에서 미충족 수요가 큰 자산을 산다는 회사 원칙에 맞는다고 말했다. IgE를 막는 효과는 이미 확인됐으므로 투여 횟수를 줄여 차별화하는 전략이다. 기존 치료를 쓸 수 없는 환자 약 25%에게도 기회를 줄 수 있고, 알레르기 전문의에게 갖춘 GSK의 판매망도 활용할 수 있다.",
+"같은 유형의 2상 항체 회사 인수 8건의 Total 중앙값은 $1,862.5M으로 이번 금액은 약 1.2배다. 성과에 따른 추가 지급 없이 주주에게 전액 현금을 지급해 2b상 실패 위험을 GSK가 진다. GSK는 다음 달 35Pharma도 $950M에 인수하기로 해, 기전이 확인된 임상 자산에서 투여 방법이나 안전성을 개선하는 거래를 이어 갔다.",
+"미국에서 음식 알레르기를 진단받은 사람은 1,700만 명이 넘고, 심한 반응을 겪는 환자는 130만 명 이상으로 제시됐다. 시장은 크지만 환자 다수가 어린이여서 오랜 기간 안전하게 쓸 수 있어야 한다. 12주 간격으로도 실수로 먹은 음식에 대한 보호 효과가 유지되는지, 이후 어른과 어린이 3상에서 같은 결과가 나오는지가 핵심이다."
+],
+"src": [
+[
+"PharmExec(RAPT 인수)",
+"https://www.pharmexec.com/view/gsk-enters-2-billion-definitive-agreement-acquire-rapt-therapeutics"
+],
+[
+"Labiotech(2026년 1월 거래)",
+"https://www.labiotech.eu/trends-news/biotech-deals-january-2026/"
+]
+],
+"at": "2026-12-23"
+},
+"d202601-027": {
+"deal": [
+"Shionogi는 HIV 전문회사 ViiV Healthcare가 새로 발행하는 주식에 $2.125B을 투자하기로 했다. ViiV는 이 돈으로 Pfizer가 가진 지분 11.7%를 없애고 $1.875B을 지급한다. Shionogi 지분은 10%에서 21.7%로 늘고, GSK는 78.3%를 유지하면서 특별배당 $250M을 받는다. 약물 권리를 사고파는 계약이 아니라 주주를 바꾸는 거래다.",
+"ViiV는 2009년 GSK와 Pfizer가 만든 회사다. Shionogi는 2012년 HIV 자산을 넘기면서 지분을 얻었고, dolutegravir와 cabotegravir를 발굴하는 데 참여했다. 지금도 3세대 인테그라제 억제제 VH4524184 같은 새 물질을 라이선스해 ViiV의 연구를 이어 주고 있다. Shionogi가 이사회에서 갖는 자리는 한 석으로 그대로다."
+],
+"bg": [
+"Shionogi의 John Keller 연구개발 책임자는 HIV가 회사의 가장 중요한 연구 영역 가운데 하나라며 GSK, ViiV와의 관계를 더 깊게 하겠다고 말했다. 이미 발굴한 약의 성공에서 얻는 몫을 늘리고, 새 장기지속형 치료제와 예방약의 성과도 더 많이 나누려는 투자다. Pfizer는 2026년 매출이 줄어들 것으로 예상한 가운데 핵심이 아닌 지분을 현금으로 바꿨다.",
+"Shionogi가 $2.125B을 내고 Pfizer가 $1.875B, GSK가 $250M을 받아 전체 금액이 맞아떨어진다. 단계별 마일스톤이나 로열티를 거는 신약 거래와 구조가 달라 앱의 거래 중앙값과 비교하지 않았다. 주주 구성은 단순해졌지만 GSK가 여전히 경영을 주도한다. Shionogi는 의결 구조를 바꾸기보다 경제적 지분을 늘린 셈이다.",
+"GSK의 HIV 매출은 2024년 71억 파운드였지만 Gilead의 $19.6B보다는 작았다. dolutegravir의 독점권이 2028~2030년에 끝나는 만큼 Shionogi가 늘린 지분의 가치는 장기지속형 약으로 환자를 얼마나 빨리 옮기는지에 달려 있다. 후속 인테그라제 억제제의 임상과 새 예방약 판매가 다음 확인 지점이다."
+],
+"src": [
+[
+"GSK(ViiV 지분 발표)",
+"https://www.gsk.com/en-gb/media/press-releases/gsk-pfizer-and-shionogi-agree-on-changes-to-viiv-healthcare-shareholding/"
+],
+[
+"Fierce Pharma(ViiV 지분 거래)",
+"https://www.fiercepharma.com/pharma/pfizer-sells-its-stake-gsks-viiv-19b-shionogi-upping-its-ante-hiv-focused-company"
+],
+[
+"GSK(Nuvalent 인수 발표)",
+"https://www.gsk.com/en-gb/media/press-releases/gsk-enters-agreement-to-acquire-nuvalent-inc/"
+]
+],
+"at": "2026-12-23"
+},
+"d202601-028": {
+"deal": [
+"AstraZeneca는 AbelZeta가 갖고 있던 CAR-T 치료제 C-CAR031의 중국 권리를 사들였다. Upfront와 개발, 허가, 판매 마일스톤을 합쳐 최대 $630M이며 세부 비중은 공개하지 않았다. pharmaphorum은 로열티도 있다고 전했다. AstraZeneca는 중국 밖 권리와 중국 권리의 절반을 이미 갖고 있었고, 이번에 나머지를 확보해 전 세계 권리를 모두 갖게 됐다.",
+"C-CAR031(AZD7003)은 간암 세포의 GPC3를 겨냥하는 CAR-T다. 고형암 주변에서 면역세포를 억누르는 TGF-beta 신호를 견디도록 AstraZeneca의 보강 기술을 적용했다. 2024년 공개한 첫 임상에서 여러 치료를 받은 진행성 간세포암 환자의 56.5%가 반응했고 최고 용량에서는 75%였다. 심한 3등급 사이토카인 방출 증후군은 4%였다."
+],
+"bg": [
+"AbelZeta의 Tony Liu CEO는 이번 거래로 C-CAR031을 더 넓은 지역에 개발할 수 있다고 말했다. AstraZeneca는 같은 표적의 자체 후보 AZD5851을 2025년에 중단했지만 C-CAR031은 직접 이끌기로 했다. 이미 환자 자료를 낸 물질에 집중하고, 중국의 권리 분담을 없애 임상과 상업화를 한 방향으로 진행하려는 선택으로 보인다.",
+"새 물질을 처음 들여온 계약이 아니라 이미 가진 권리의 나머지를 산 거래다. 이 때문에 같은 조건의 비교 거래가 앱에 5건에 못 미쳐 중앙값 비교는 뺐다. AstraZeneca는 Gracell을 $1.2B, 몸 안에서 CAR-T를 만드는 EsoBiotec을 $1B에 인수하는 등 세포치료 기반을 넓혀 왔다. 이번 거래는 그 가운데 고형암 쪽을 강화한다.",
+"간암에서 높은 초기 반응률을 보였지만, 더 많은 환자에서 효과가 오래가는지 확인해야 한다. C-CAR031은 두 차례 이상 전신 치료를 받은 환자에게 1/2상을 진행하고 있다. 고형암에서는 치료 뒤 세포가 충분히 살아남는지와 환자마다 만드는 공정이 과제다. 중국 자료를 글로벌 후기 임상으로 얼마나 빨리 이어 가는지가 거래 가치를 좌우한다."
+],
+"src": [
+[
+"Fierce Biotech(C-CAR031 권리)",
+"https://www.fiercebiotech.com/biotech/astrazeneca-pens-630m-pact-secure-remaining-rights-armored-car-t"
+],
+[
+"pharmaphorum(C-CAR031 권리)",
+"https://www.pharmaphorum.com/news/astrazeneca-pays-630m-get-full-control-abelzeta-car-t"
+]
+],
+"at": "2026-12-23"
+},
+"d202601-023": {
+"deal": [
+"Boston Scientific은 혈전 제거 기기 회사 Penumbra를 주당 $374에 인수하기로 했다. 기업가치는 약 $14.5B, 주식가치는 약 $15B이다. Penumbra 주주는 현금 또는 Boston Scientific 주식 3.8721주를 고를 수 있고, 전체 대금은 약 73%가 현금이다. 현금 약 $11B은 보유 자금과 새 차입으로 마련한다.",
+"Penumbra는 컴퓨터가 흡입을 돕는 Lightning Bolt와 Lightning Flash로 혈관의 핏덩이를 제거한다. 폐색전증, 심부정맥혈전증, 급성 사지 허혈, 뇌졸중 등에 쓰는 기기를 갖고 있고, 출혈을 막거나 혈관을 닫는 색전 제품도 판매한다. 2025년 예상 매출은 약 $1.4B으로 전년보다 17% 넘게 늘었다. 신약이 아닌 의료기기 거래다."
+],
+"bg": [
+"Boston Scientific의 Mike Mahoney CEO는 Penumbra를 통해 혈관 치료의 새 성장 시장에 들어가고 매출과 이익률을 높일 수 있다고 말했다. 회사는 기계적 혈전 제거와 신경혈관 분야에 이미 규모를 갖춘 사업으로 진입하게 된다. 두 회사의 의료기관 영업망을 합쳐 심혈관 환자를 치료하는 제품을 더 넓게 제공하려는 전략이다.",
+"공개된 기업가치는 2025년 예상 매출의 약 10배다. 앱의 신약 회사 인수와 매출, 성장 구조가 달라 중앙값 비교는 뺐다. 현금뿐 아니라 주식을 섞어 Boston Scientific이 한꺼번에 조달할 금액을 줄였고, Penumbra 주주는 합친 회사의 성장에도 참여할 수 있다. Adam Elsesser CEO는 종결 뒤 Boston Scientific 이사회에 합류할 예정이다.",
+"규모가 큰 만큼 규제 심사와 겹치는 제품의 정리가 필요하다. MedTech Dive는 Boston Scientific이 말초혈관 색전 코일 사업을 Merit Medical에 팔기로 했으며, 이 거래가 Penumbra 인수를 뒷받침할 것으로 전했다. 종결 뒤에는 Penumbra의 두 자릿수 성장을 유지하면서 차입 부담과 통합 비용을 관리하는지가 관건이다."
+],
+"src": [
+[
+"Boston Scientific(인수 발표)",
+"https://news.bostonscientific.com/2026-01-15-Boston-Scientific-announces-agreement-to-acquire-Penumbra,-Inc"
+],
+[
+"Fierce Biotech(Penumbra 인수)",
+"https://www.fiercebiotech.com/medtech/boston-scientific-snap-thrombectomy-specialist-penumbra-deal-valued-145b"
+],
+[
+"MedTech Dive(2026년 의료기기 M&A)",
+"https://www.medtechdive.com/news/medtech-ma-starts-off-strong-in-2026/813228/"
+]
+],
+"at": "2026-12-23"
+},
+"d202601-011": {
+"deal": [
+"Novartis는 미국 메릴랜드의 SciNeuro Pharmaceuticals에서 알츠하이머병 항체 프로그램을 전 세계 권리로 도입했다. Upfront는 $165M이고 개발, 허가, 판매 마일스톤은 최대 $1.5B이다. Total은 $1.665B이며 연구비와 단계별 로열티가 더해질 수 있다. 계약은 미국 반독점 심사를 거쳐 2026년 상반기에 끝낼 예정이었다.",
+"SciNeuro가 새로 찾은 항체는 알츠하이머병 환자의 뇌에 쌓이는 아밀로이드 베타를 겨냥한다. 여기에 항체가 혈액뇌장벽을 지나 뇌로 들어가도록 돕는 운반 기술을 붙였다. 두 회사가 초기 개발을 함께 관리하고 이후 개발과 판매는 Novartis가 맡는다. 확인한 자료에는 사람 대상 시험 결과가 나오지 않았다."
+],
+"bg": [
+"Novartis의 Robert Baloh 신경과학 연구 책임자는 아밀로이드 베타를 안전하고 효과적으로 겨냥할 SciNeuro의 독자 기술을 협력 이유로 들었다. 신경질환은 Novartis의 4대 집중 영역 가운데 하나다. 2030년대 초중반 주요 제품의 매출이 줄어들 전망이어서, Avidity 인수와 함께 신경질환의 다음 세대 기술을 미리 채우는 거래로 읽힌다.",
+"같은 유형의 전임상 항체 거래 21건의 Total 중앙값은 $630M, Upfront 중앙값은 $25M(13건)이다. 이번 거래는 각각 약 2.6배와 6.6배로, 특히 초기 지급이 크다. 같은 표적과 뇌 전달 분야에서는 Novartis가 2025년 8월 BioArctic과 Upfront $30M, Total $802M 계약을 맺었다. 이번에는 이미 만든 항체와 운반 기술을 함께 확보한 값이 더해진 것으로 보인다.",
+"뇌로 들어가는 항체를 늘리면 적은 용량으로도 아밀로이드를 제거할 가능성이 있지만, 안전성도 함께 살펴야 한다. 경쟁 약보다 인지 기능 저하를 더 늦추는지는 장기 임상으로만 확인할 수 있다. 첫 임상의 뇌 약물 농도와 안전성, 그리고 투여 간격이 경쟁력을 보여 줄 초기 지표다."
+],
+"src": [
+[
+"Pharmaceutical Technology(SciNeuro 계약)",
+"https://www.pharmaceutical-technology.com/news/scineuro-novartis-global-licensing-deal/"
+],
+[
+"Labiotech(2026년 1월 거래)",
+"https://www.labiotech.eu/trends-news/biotech-deals-january-2026/"
+],
+[
+"Fierce Pharma(Novartis 전망)",
+"https://www.fiercepharma.com/pharma/novartis-staring-down-167b-post-2030-patent-cliff-cuts-mid-term-growth-forecast"
 ]
 ],
 "at": "2026-12-23"
