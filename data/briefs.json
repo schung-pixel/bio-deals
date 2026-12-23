@@ -1,0 +1,228 @@
+{
+"updated": "2026-12-23",
+"items": {
+"d202612-101": {
+"deal": [
+"AstraZeneca가 SpliSense의 전임상 단계 흡입형 ASO 프로그램을 최대 $440M에 도입했다. 전 세계 독점 개발, 생산, 상업화 권리이며, Upfront 금액과 타겟, 세부 적응증은 공개되지 않았다.",
+"SpliSense는 폐 조직에서 RNA processing과 유전자 발현을 조절하는 흡입형 RNA 치료제를 개발하는 이스라엘 회사다. 주력 물질 SPL84는 CFTR 3849+10kb C→T 변이의 비정상 splicing을 교정하는 낭성섬유증 ASO로, 2026년 9월 임상 2b상을 시작했다."
+],
+"bg": [
+"AstraZeneca는 흡입 복합제 Symbicort와 Breztri, TSLP 항체 Tezspire, IL-5Rα 항체 Fasenra를 보유하고 있다. IL-33 항체 tozorakimab은 2027년 1분기 FDA 결정을 앞두고 있으며, 2026년 7월에는 Sino Biopharm의 PDE3/4 저해제 TQC3721을 최대 $2.1B(Upfront $200M)에 도입했다.",
+"호흡기 포트폴리오에 ASO 모달리티를 더한 거래다. Ionis와 eplontersen 등을 함께 개발하며 쌓은 ASO 경험을 활용할 여지가 있어 보인다."
+],
+"src": [
+[
+"SpliSense 보도자료",
+"https://www.prnewswire.com/news-releases/splisense-announces-exclusive-global-licensing-agreement-with-astrazeneca-302973449.html"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/astrazeneca-pens-440m-license-splisense-respiratory-oligonucleotide"
+],
+[
+"SPL84 2b상 보도자료",
+"https://www.prnewswire.com/il/news-releases/splisense-initiates-phase-2b-trial-of-spl84-in-cystic-fibrosis-302880256.html"
+],
+[
+"pharmaphorum(tozorakimab)",
+"https://pharmaphorum.com/news/fda-starts-review-azs-copd-blockbuster-hope"
+],
+[
+"pharmaphorum(TQC3721)",
+"https://pharmaphorum.com/news/az-pays-200m-upfront-sino-bio-copd-drug"
+]
+],
+"at": "2026-12-23"
+},
+"d202612-013": {
+"deal": [
+"AstraZeneca가 희귀 비만 치료제 회사 Rhythm Pharmaceuticals를 주당 현금 $128, 지분가치 약 $10.1B에 인수한다. 특정 규제 마일스톤을 달성하면 주당 최대 $14(약 $1.1B)를 더 주는 CVR이 붙는다. 현금 대가는 11월 3일 종가 대비 48% 프리미엄이며, 종결은 2027년 상반기로 예상된다.",
+"Rhythm은 MC4R 경로 이상으로 과식증과 중증 비만이 생기는 희귀질환에 집중하는 보스턴 소재 상업화 단계 회사다. 주력 제품 Imcivree(setmelanotide)는 미국에서 후천성 시상하부 비만과 BBS, POMC/PCSK1/LEPR 결핍에 허가돼 있다. 후속 물질로 경구제 bivamelagon과 피하주사제 RM-718을 개발하고 있다."
+],
+"bg": [
+"AstraZeneca는 이 자산을 희귀질환 사업부 Alexion에 편입해 희귀 비만 프랜차이즈를 추가한다고 밝혔다. 회사는 core EPS가 2029년까지 한 자릿수 초중반 % 희석되고 2030년부터 증가할 것으로 안내했다.",
+"보체 중심이던 Alexion의 영역을 이미 매출이 나는 대사 희귀질환으로 넓힌 거래로 보인다. 적응증을 넓힐 여지는 Prader-Willi 증후군 등에서 개발 중인 bivamelagon과 RM-718의 결과에 달려 있어 보인다."
+],
+"src": [
+[
+"AstraZeneca, Rhythm 보도자료(SEC)",
+"https://www.sec.gov/Archives/edgar/data/0001649904/000110465926137100/tm2631842d1_ex99-1.htm"
+],
+[
+"Pharmaceutical Executive",
+"https://www.pharmexec.com/view/astrazeneca-acquires-rhythm-erasca-licenses-prmt5-inhibitor-pfizer-second-field-option-novavax-"
+]
+],
+"at": "2026-12-23"
+},
+"d202612-016": {
+"deal": [
+"GSK가 TSLP와 IL-33을 동시에 막는 이중항체 CMT-133을 보유한 Clement Therapeutics를 최대 $1.4B에 인수한다. Upfront와 개발, 허가, 상업화 마일스톤을 합한 금액이며 Upfront 규모는 공개되지 않았다. 판매 연동 지급이 추가될 수 있다.",
+"Clement는 샌프란시스코 TCG Labs Soleil이 세운 단일 자산 회사다. CMT-133은 반감기를 늘려 투여 간격을 줄이려는 피하주사제로, 건강한 성인 대상 1상(NCT07926737)이 진행 중이다. COPD나 천식 환자의 유효성 자료는 아직 없다."
+],
+"bg": [
+"GSK는 IL-5 항체 Nucala와 2025년 천식에 허가된 Exdensur를 보유하고 있다. 2026년에는 Nuvalent($10.6B), Rapt Therapeutics($2.2B), Siran Biotechnology($1B), 35Pharma($950M)를 인수했다.",
+"IL-5 다음 단계로 상위 염증 신호 두 개를 한 분자로 막는 자산을 확보한 거래로 보인다. 같은 표적 조합은 Roche RG6981이 1상에 있고, Sanofi lunsekimig과 Pfizer tilrekimig 등 다중항체가 2상에 있어 환자 자료에서의 차별화가 관건으로 보인다."
+],
+"src": [
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/gsk-caps-2026-ma-run-14b-respiratory-bispecific-deal"
+],
+[
+"BioPharm International",
+"https://www.biopharminternational.com/view/gsk-adds-tslp-x-il-33-bispecific-antibody-cmt-133-in-up-to-1-4-billion-clement-deal"
+]
+],
+"at": "2026-12-23"
+},
+"d202612-007": {
+"deal": [
+"Bristol Myers Squibb이 Halia Therapeutics를 종결 시 현금 $1.8B에 인수한다. 상업화 마일스톤을 포함한 추가 지급 조건이 있으나 금액은 공개되지 않았다. HSR 심사 대기 기간이 끝나야 종결된다.",
+"Halia는 NLRP3 inflammasome 조절 저분자를 개발하는 유타주 회사다. 주력 물질 ofirnoflast(HT-6184)는 경구 NEK7 알로스테릭 저해제로 inflammasome 조립을 막는다. 저위험 골수이형성증후군(LR-MDS) 단일군 2a상에서 평가 가능한 30명 중 67%가 혈액학적 개선을 보였고, 수혈 의존 환자 18명 중 10명이 8주 이상 수혈 없이 지냈다."
+],
+"bg": [
+"BMS는 LR-MDS 빈혈 치료 선택지를 더해 혈액질환 파이프라인을 보완한다고 설명했다. 2026년에 발표한 첫 인수이며, 2028년으로 예상되는 Eliquis와 Opdivo의 미국 독점권 만료를 앞둔 시점이다.",
+"NLRP3를 직접 겨냥하지 않고 NEK7을 통해 억제하는 기전에 2상 단계에서 $1.8B를 현금으로 지급한 점이 눈에 띈다. 근거가 단일군 소규모 자료이므로, 용량을 정하는 2b상 결과가 가치 검증의 첫 관문이 될 것으로 보인다."
+],
+"src": [
+[
+"BMS 보도자료 전재(INN)",
+"https://investingnews.com/bristol-myers-squibb-to-acquire-halia-therapeutics/"
+],
+[
+"Utah Business",
+"https://www.utahbusiness.com/industry/2026/12/14/bristol-myers-squibb-halia-therapeutics-lehi-utah-biotech-oral-drug-ofirnoflast/"
+]
+],
+"at": "2026-12-23"
+},
+"d202612-008": {
+"deal": [
+"Kiniksa가 AC Immune의 NLRP3 저해제 포트폴리오를 최대 $818M에 도입했다. 전 적응증 전 세계 독점 권리이며 Upfront CHF 48M(약 $56.4M), Near-term CHF 10.5M(약 $12.3M), 이후 마일스톤 최대 CHF 638.5M(약 $749.6M)이다. Royalty는 순매출의 최대 10%다.",
+"주력 물질 KPL-630(ACI-19764)은 뇌 투과성 경구 NLRP3 저해제다. 건강인 1상에서 용량 의존적 IL-1β 억제와 하루 한 번 투여가 가능한 반감기, 뇌척수액 노출을 확인했다. 심혈관 위험이 높은 대상자의 1b상 결과는 2027년에 나올 예정이다."
+],
+"bg": [
+"Kiniksa는 IL-1α와 IL-1β를 막는 주사제 Arcalyst로 2025년 순매출 $678M을 올렸다. AC Immune은 2025년 인력을 30% 줄였고, 이번 계약 이후 파킨슨병 후보 ACI-7104와 Eli Lilly, Johnson & Johnson, Takeda 협력 등 신경퇴행성 질환에 집중한다.",
+"IL-1 억제라는 같은 축에서 주사제를 경구제로 이어 가려는 거래로 보인다. Kiniksa는 허가된 IL-1 계열 약물이 없는 심혈관 적응증에서 2상 PoC를 계획하고 있어 Arcalyst와의 자기 잠식은 피하려는 것으로 보인다."
+],
+"src": [
+[
+"Kiniksa 보도자료",
+"https://www.globenewswire.com/news-release/2026/12/10/3418980/0/en/kiniksa-pharmaceuticals-announces-exclusive-global-in-licensing-agreement-with-ac-immune-for-nlrp3-inhibitor-portfolio.html"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/kiniksa-pays-818m-ac-immunes-anti-inflammatory-nlrp3-pipeline"
+]
+],
+"at": "2026-12-23"
+},
+"d202612-005": {
+"deal": [
+"Roche가 다발성경화증 수초 재생 약물을 개발하는 Progentos Therapeutics를 최대 $1.45B에 인수한다. Upfront와 마일스톤의 비중은 공개되지 않았다. 진행 중인 1상과 이후 개발은 Roche가 맡는다.",
+"Progentos는 2023년 설립된 매사추세츠주 케임브리지 소재 비상장사로, 2024년 Forbion 주도로 시리즈 A $65M을 조달했다. PRO-1562는 희소돌기아교세포 전구세포가 수초를 만드는 세포로 분화하도록 유도하는 경구 저분자다. 2026년 11월 위약 대조 단회 용량 증량 1상을 시작했으며 임상 자료는 아직 없다."
+],
+"bg": [
+"Roche는 CD20 항체 Ocrevus로 2026년 9개월 누적 CHF 5.3B의 매출을 올렸다. BTK 저해제 fenebrutinib은 재발형과 일차 진행형을 대상으로 2026년 9월 FDA에 허가를 신청했다.",
+"염증을 억제하는 기존 제품군에 손상된 수초를 복구하는 기전을 더한 거래다. Progentos 측도 Ocrevus와의 병용 가능성을 언급했다. 1상을 막 시작한 물질에 최대 $1.45B를 책정한 만큼 상당 부분이 마일스톤에 걸려 있을 것으로 보이나 확인된 내용은 아니다."
+],
+"src": [
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/roche-adds-ms-ledger-145b-early-stage-progentos-buy"
+],
+[
+"BioPharma Dive",
+"https://biopharmadive.com/news/roche-progentos-acquisition-deal-ms-biotech-drug/876781"
+]
+],
+"at": "2026-12-23"
+},
+"d202612-006": {
+"deal": [
+"Sobi가 Suzhou Ribo의 siRNA 프로그램 6개에 대한 옵션을 확보했다. Upfront는 $100M이고, 프로그램마다 옵션 유지에 최대 $15M, 행사에 최대 $20M을 지급한다. 6개 기준 총액은 $2.7B이며, 4개를 추가로 지명하면 10개 기준 약 $4.4B다. Royalty는 한 자릿수 초중반 %다.",
+"대상은 심혈관대사, 신장, 혈액질환 각 2개다. 물질명이 확인된 것은 ApoC3와 PCSK9을 함께 억제하는 1상 단계 SR122뿐이다. 옵션 행사 전까지 개발과 비용은 Ribo가 맡고, 심혈관대사 2개의 중화권 권리도 Ribo가 보유한다."
+],
+"bg": [
+"스웨덴 Sobi는 Doptelet, Altuviiio, Gamifant를 판매하는 희귀질환 전문 회사로 2025년 매출은 SEK 28B다. Ribo는 앞서 Madrigal과도 지방간질환 siRNA 6개에 대해 $4.4B 규모 계약을 맺었다.",
+"심혈관대사와 신장은 1상 이후, 혈액은 FDA의 IND 통과 이후 행사 여부를 정하는 구조로, Sobi가 초기 개발 위험을 덜고 siRNA에 진입한 거래로 보인다. 마일스톤 대부분이 판매 연동이라 총액보다 Upfront $100M과 옵션 비용이 실질 규모에 가까워 보인다."
+],
+"src": [
+[
+"Sobi 보도자료",
+"https://mb.cision.com/Main/14266/4435037/4412956.pdf"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/sobi-pens-44b-pact-ribo-could-span-10-programs-across-cardio-nephrology-and-hematology"
+]
+],
+"at": "2026-12-23"
+},
+"d202612-015": {
+"deal": [
+"Bayer가 Suzhou Ribo와 심장 표적 siRNA 접합체 공동연구 및 라이선스 계약을 맺었다. Upfront와 Near-term을 합해 EUR 34M(약 $36M), 초기 2개 프로그램의 개발, 허가, 상업화 마일스톤은 최대 EUR 1B다. Royalty는 한 자릿수에서 10%대 초반까지이며, 비슷한 조건으로 최대 6개를 추가할 수 있다.",
+"Ribo의 플랫폼은 siRNA를 심근으로 전달하는 것이 목표다. 아직 연구 단계로 타겟과 적응증, 심장 전달 자료는 공개되지 않았다. 회사의 임상 근거는 간 표적 FXI siRNA vortosiran에서 나왔으며, 2a상 400 mg 유지 투여군의 평균 최대 FXI 활성 감소율이 92%였다."
+],
+"bg": [
+"Bayer는 siRNA가 기존 치료 후에도 남는 심혈관 위험과 평생 복용 부담, 투여 빈도를 줄일 수 있다고 설명했다. Ribo 측에 따르면 Bayer가 간 외 조직 전달 siRNA에 진입하는 첫 사례다.",
+"간 표적에서 검증된 siRNA를 심근으로 넓히는 전달 기술에 투자한 거래로 보인다. Upfront 비중이 작고 전달 근거가 공개되지 않아 초기 기술 탐색 성격이 강해 보인다. Ribo로서는 같은 달 Sobi 계약에 이은 두 번째 기술수출이다."
+],
+"src": [
+[
+"Ribo 보도자료",
+"https://www.morningstar.com/news/pr-newswire/20261215cn21690/ribo-and-bayer-launch-strategic-heart-directed-sirna-collaboration"
+],
+[
+"BioPharm International",
+"https://www.biopharminternational.com/view/heart-directed-sirna-bayer-ribo-1-billion-deal"
+]
+],
+"at": "2026-12-23"
+},
+"d202612-011": {
+"deal": [
+"Erasca가 Apeiron Therapeutics의 PRMT5 저해제 ERAS-182(GTA182)를 최대 $520M에 도입했다. 전 세계 독점 권리이며 Upfront 현금 $80M과 Erasca 보통주 $170M, 마일스톤 최대 $270M으로 구성된다. Royalty는 순매출의 한 자릿수 중반 %다.",
+"ERAS-182는 MTA와 협력해 결합하는 뇌 투과성 경구 PRMT5 저해제로 MTAP 결손 고형암을 겨냥한다. ESMO Asia 2025에서 공개한 첫 임상 자료에서 MTAP 결손 비소세포폐암의 ORR은 57.1%였다."
+],
+"bg": [
+"Erasca는 RAS/MAPK 경로에 집중하는 항암제 회사다. pan-RAS 저해제 ERAS-0015는 KRAS G12X 췌장암 2차 치료에서 ORR 44%를 보였고, 2027년 상반기 1차 치료 3상을 앞두고 있다. 11월에는 BMS와 navlimetostat 병용 임상 협력을 맺었으며, 이번 도입과 함께 $400M 규모 공모를 진행했다.",
+"pan-RAS와 PRMT5 저해제를 한 회사가 모두 보유해 병용 개발을 직접 주도하려는 거래로 보인다. Rasonque로 먼저 허가받은 Revolution Medicines와 특허 분쟁 가능성이 있어, 병용 전략이 차별화 수단이 될 것으로 보인다."
+],
+"src": [
+[
+"Erasca 계약 요약(WilmerHale)",
+"https://www.wilmerhale.com/en/insights/news/20261216-erasca-announces-exclusive-worldwide-license-for-clinical-stage"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/erasca-advances-prmt5-ras-combo-strategy-520m-deal-apeiron-drug"
+]
+],
+"at": "2026-12-23"
+},
+"d202612-001": {
+"deal": [
+"Shionogi가 항진균제 olorofim을 개발한 영국 F2G의 지분 100%를 인수한다. Upfront $800M에 조건부 지급 최대 $750M이 붙으며, 여기에는 침습성 아스페르길루스증 첫 FDA 승인 시 $150M과 미국 순매출 마일스톤이 포함된다. 종결은 2027년 1월 중하순으로 예상된다.",
+"Olorofim은 DHODH를 저해하는 새로운 계열의 경구 항진균제다. 3상 OASIS에서 AmBisome 이후 표준치료 대비 비열등성을 입증했고, 42일 사망률은 23.8% 대 24.3%였다. 치료 관련 신장 이상사례는 1.3%로 대조군 22.2%보다 낮았다."
+],
+"bg": [
+"Shionogi는 2022년 5월 Upfront $100M에 olorofim의 유럽과 아시아 권리를 확보했다. FDA는 이듬해 보완요구서한(CRL)을 보냈고, 이후 3상 결과가 확보됐다. Shionogi는 이 거래 약 두 달 전에도 IntraBio를 $2B에 인수했다.",
+"지역 권리 파트너가 3상 성공을 확인한 뒤 미국을 포함한 전체 권리를 사들인 거래다. 항생제와 항바이러스제 중심의 감염질환 사업에 항진균제를 더해 미국 병원 시장 기반을 키우려는 것으로 보인다."
+],
+"src": [
+[
+"Shionogi 공시",
+"https://www.shionogi.com/global/en/news/2026/12/202612011.html"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/shionogi-buy-f2g-800m-doubling-down-late-stage-antifungal-candidate"
+]
+],
+"at": "2026-12-23"
+}
+},
+"skip": {}
+}
