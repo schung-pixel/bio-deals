@@ -2976,6 +2976,546 @@
 ]
 ],
 "at": "2026-12-24"
+},
+"넥스세라": {
+"facts": [
+[
+"설립",
+"2020년, 부산"
+],
+[
+"경영진",
+"대표 박세광"
+],
+[
+"핵심 기술",
+"단백질을 점안으로 눈 안에 넣는 약물전달 플랫폼"
+],
+[
+"대표 물질",
+"NT-101(PEDF 점안제, 습성 황반변성)"
+],
+[
+"누적 조달",
+"390억원"
+]
+],
+"co": [
+"넥스세라는 크기가 큰 단백질을 안약 형태로 눈 안에 전달하는 기술을 가진 회사다. 눈 안에 주사하는 기존 항VEGF 치료를 점안으로 바꾸는 것이 목표다."
+],
+"asset": [
+"NT-101의 주성분은 색소상피유래인자(PEDF)로, 회사는 눈 안의 PEDF가 늘면 VEGF가 줄어 항VEGF 효과가 난다고 설명한다. 미국 1/2a상의 첫 부분은 20명 대상이었고, 고용량군의 최대교정시력이 8주에 평균 6.2글자 좋아졌다. 시험약 관련 이상반응은 없었다.",
+"두 번째 부분은 위약 대조 시험으로 46명을 더해 총 66명으로 진행한다."
+],
+"src": [
+[
+"시리즈 B 기사(한국경제)",
+"https://www.hankyung.com/article/202609288541i"
+],
+[
+"임상 중간 결과 기사(한국경제)",
+"https://www.hankyung.com/article/202605069586i"
+]
+],
+"at": "2026-12-24"
+},
+"AusperBio": {
+"facts": [
+[
+"설립",
+"2019년"
+],
+[
+"경영진",
+"공동 창업자 겸 CEO Guofeng Cheng"
+],
+[
+"대표 물질",
+"AHB-137(안티센스 올리고뉴클레오타이드)"
+],
+[
+"적응증",
+"만성 B형간염"
+],
+[
+"단계",
+"중국 3상"
+],
+[
+"누적 조달",
+"2024년 이후 $340M 이상"
+]
+],
+"co": [
+"AusperBio는 만성 B형간염의 기능적 완치를 목표로 하는 올리고뉴클레오타이드 회사다. 안티센스와 siRNA 두 방식을 함께 개발한다."
+],
+"asset": [
+"AHB-137은 전달체를 붙이지 않은 안티센스 약으로, B형간염 바이러스의 단백질 생산과 DNA 복제를 줄이고 면역 반응을 되살리도록 설계했다. 2a상 단독 투여에서 72주 시점 기능적 완치율이 30%였고 약물 관련 중대한 이상반응은 없었다. 중국에서 후기 임상을 하고 있다.",
+"간으로 보내는 siRNA AHB-171도 최근 임상에 들어갔다. 경쟁 물질은 GSK의 안티센스 약 bepirovirsen으로 일본에서 승인됐다."
+],
+"src": [
+[
+"시리즈 C 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/ausperbio-adds-120m-advance-hepatitis-b-therapy-through-ph3-and-commercialization"
+],
+[
+"시리즈 C 기사(DealStreetAsia)",
+"https://www.dealstreetasia.com/stories/ausperbio-series-c-round-493578"
+]
+],
+"at": "2026-12-24"
+},
+"인제니아테라퓨틱스": {
+"facts": [
+[
+"본사",
+"미국 보스턴"
+],
+[
+"설립",
+"2018년"
+],
+[
+"경영진",
+"대표 한상열"
+],
+[
+"핵심 기술",
+"미세혈관 정상화 플랫폼 TIE-body, LCIDEC"
+],
+[
+"대표 물질",
+"IGT-303(만성신장질환), IGT-427(망막질환)"
+],
+[
+"상장",
+"코스닥(2026년 8월, 증권예탁증권)"
+]
+],
+"co": [
+"인제니아테라퓨틱스는 손상된 미세혈관을 회복시키는 방식으로 신장과 눈 질환 약을 개발하는 회사다. 미국 법인이 증권예탁증권 형태로 코스닥에 상장했다. MSD가 협력사다."
+],
+"asset": [
+"IGT-303은 만성신장질환과 당뇨병성 신장질환을 겨냥하며 호주, 뉴질랜드, 한국에서 2a상을 하고 있다. 회사는 2027년 효능 자료 확보와 글로벌 기술이전을 목표로 한다.",
+"망막질환 후보 IGT-427은 MSD와 임상을 진행 중이라고 보도됐고, 녹내장 후보 IGT-302는 MSD와 공동 연구 중이다. 확인한 자료에는 효능 수치가 없다."
+],
+"src": [
+[
+"상장 후 사업 기사(메디파나뉴스)",
+"https://www.medipana.com/news/articleView.html?idxno=417919"
+],
+[
+"공모가 확정 기사(한국경제)",
+"https://www.hankyung.com/article/202608030625i"
+],
+[
+"상장 첫날 기사(아이뉴스24)",
+"https://www.inews24.com/view/1995641"
+]
+],
+"at": "2026-12-24"
+},
+"Vaderis Therapeutics": {
+"facts": [
+[
+"본사",
+"스위스 바젤"
+],
+[
+"설립",
+"2019년"
+],
+[
+"경영진",
+"CEO Azmi Nabulsi"
+],
+[
+"대표 물질",
+"engasertib(경구 AKT1, AKT2 억제제)"
+],
+[
+"적응증",
+"유전성 출혈성 모세혈관확장증(HHT)"
+],
+[
+"단계",
+"3상 HEROIC 개시"
+]
+],
+"co": [
+"Vaderis는 유전성 출혈성 모세혈관확장증 치료제 하나에 집중하는 회사다. 약 3,800명 중 1명꼴로 생기는 질환이며 승인된 치료제가 없다."
+],
+"asset": [
+"engasertib은 하루 한 번 먹는 알로스테릭 AKT1, AKT2 억제제로, 비정상적인 혈관 신생을 정상으로 되돌리는 것이 목표다. 회사는 표적을 50~80%만 억제해도 충분하다고 설명한다. 초기 임상에서 코피가 줄었고, 개념 검증과 장기 연장 결과는 NEJM에 실렸다. 확인한 기사에는 구체적 수치가 없다.",
+"경쟁 물질로 Diagonal의 이중항체 DIAG723이 1상에, Atavistik의 AKT1 선택 억제제 ATV-1601이 1/2상에 있다."
+],
+"src": [
+[
+"시리즈 B 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/vaderis-lands-152m-squeeze-akt-inhibitor-through-phase-3-and-regulatory-approval"
+],
+[
+"시리즈 B 기사(European Biotechnology)",
+"https://european-biotechnology.com/latest-news/swiss-biotech-vaderis-raises-152m-to-take-first-hht-specific-therapy-into-phase-3/"
+]
+],
+"at": "2026-12-24"
+},
+"Xunming Biotech": {
+"facts": [
+[
+"다른 이름",
+"Aureka Biotechnologies(寻明生科)"
+],
+[
+"설립",
+"2023년"
+],
+[
+"경영진",
+"창업자 겸 CEO 赵伟安(Zhao Weian)"
+],
+[
+"핵심 기술",
+"항체 설계 플랫폼 AuraIDE, Lab-in-the-Loop"
+],
+[
+"누적 조달",
+"약 $200M"
+]
+],
+"co": [
+"Xunming Biotech는 생물 기반모델과 자동화 실험을 묶어 항체를 설계하는 중국 회사다. 단일세포 단위로 항체의 기능을 가려내고, 그 결과를 다시 모델 학습에 쓰는 순환 구조를 갖췄다.",
+"이름을 밝히지 않은 글로벌 제약사 여러 곳과 협력해 최근 2년 동안 수천만 USD의 매출을 냈다고 밝혔다."
+],
+"asset": [
+"GPCR처럼 항체로 겨냥하기 어려운 표적과 이중항체가 주력이다. 확인한 자료에 개별 후보물질이나 임상 단계는 나와 있지 않다."
+],
+"src": [
+[
+"시리즈 B 기사(투자계)",
+"https://news.pedaily.cn/202608/567524.shtml"
+],
+[
+"시리즈 B 소식(36Kr)",
+"https://eu.36kr.com/en/newsflashes/3934505219636610"
+],
+[
+"시리즈 A+ 소식(36Kr)",
+"https://eu.36kr.com/en/newsflashes/3785880066923520"
+]
+],
+"at": "2026-12-24"
+},
+"AbCellera Biologics": {
+"facts": [
+[
+"경영진",
+"창업자 겸 CEO Carl Hansen"
+],
+[
+"대표 물질",
+"ABCL635(NK3R 항체, 폐경기 안면홍조)"
+],
+[
+"현금",
+"현금과 유가증권 $790M 이상(2026년 3분기 발표)"
+],
+[
+"협력",
+"협력사 주도 프로그램 34개에 지분성 권리"
+],
+[
+"다음 일정",
+"2027년 ABCL635 후기 임상 개시"
+]
+],
+"co": [
+"AbCellera는 제약사에 항체를 찾아 주던 회사에서 자체 신약 회사로 바뀌고 있다. 협력사가 이끄는 34개 프로그램에서 앞으로 생길 수익의 일부를 받을 권리가 있고, 권리를 가진 물질 12개가 임상에 있다."
+],
+"asset": [
+"ABCL635는 시상하부 신경세포의 NK3R을 막는 비호르몬 항체다. 회사의 GPCR, 이온채널 플랫폼에서 나온 첫 임상 물질이다. 92명이 참여한 2상에서 600mg을 한 번 피하주사하자 4주간 안면홍조 중증도가 평균 58% 줄어 위약군 12%보다 컸다(p<.001).",
+"2027년에 폐경기 안면홍조 후기 임상과 유방암, 전립선암 호르몬 억제 환자 임상을 시작할 계획이다. OX40L 항체 ABCL575는 1상을 마쳤으나 이후 개발 계획은 없다."
+],
+"src": [
+[
+"2026년 3분기 실적(Morningstar)",
+"https://www.morningstar.com/news/business-wire/20261109441631/abcellera-reports-q3-2026-business-results"
+],
+[
+"2026년 8월 공모 기사(BioPharm International)",
+"https://www.biopharminternational.com/view/abcellera-200-million-public-offering-abcl635-pipeline"
+]
+],
+"at": "2026-12-24"
+},
+"Replimune": {
+"facts": [
+[
+"본사",
+"미국 매사추세츠주 Woburn"
+],
+[
+"경영진",
+"CEO Sushil Patel"
+],
+[
+"제품",
+"TUDRIQEV(옛 RP1, 종양 용해 바이러스)"
+],
+[
+"승인",
+"FDA 가속승인, PD-1 치료 후 진행된 흑색종"
+],
+[
+"현금",
+"$307.8M(2026년 9월 말)"
+]
+],
+"co": [
+"Replimune은 유전자를 바꾼 단순포진 바이러스로 암을 치료하는 회사로, 2026년 10월 첫 제품을 공급하며 판매 단계에 들어섰다."
+],
+"asset": [
+"TUDRIQEV는 종양을 녹이면서 GALV-GP R-와 GM-CSF를 만들어 면역 반응을 일으키는 바이러스다. nivolumab과 함께, PD-1 치료 중 나빠진 절제 불가능한 진행성 피부 흑색종에 쓴다. 반응률과 반응 지속 기간을 근거로 한 가속승인이어서 전체 생존을 보는 확증 3상 IGNYTE-3를 진행하고 있다.",
+"두 번째 물질 RP2는 포도막 흑색종 허가용 2/3상 REVEAL에서 환자를 모으고 있다."
+],
+"src": [
+[
+"2027 회계연도 2분기 실적(Finviz)",
+"https://finviz.com/news/409818/replimune-reports-fiscal-second-quarter-2027-financial-results-and-provides-corporate-update"
+],
+[
+"2026년 8월 공모 기사(RTTNews)",
+"https://www.rttnews.com/3678744/replimune-prices-150-million-underwritten-offering.aspx"
+]
+],
+"at": "2026-12-24"
+},
+"Silence Therapeutics": {
+"facts": [
+[
+"거점",
+"영국 런던"
+],
+[
+"핵심 기술",
+"siRNA"
+],
+[
+"대표 물질",
+"divesiran(TMPRSS6, 진성적혈구증가증)"
+],
+[
+"현금",
+"$247.7M(2026년 9월 말)"
+],
+[
+"인수",
+"Merck KGaA가 인수 합의(2026년 10월), 2027년 1분기 종료 예상"
+]
+],
+"co": [
+"Silence는 siRNA로 혈액과 심혈관 질환 약을 개발하는 회사다. 2026년 10월 19일 Merck KGaA가 인수하기로 합의했고, 주주와 영국 고등법원 승인이 남아 있다."
+],
+"asset": [
+"divesiran은 TMPRSS6를 낮추는 siRNA로, 석 달에 한 번 투여를 내세운다. 진성적혈구증가증 2상 SANRECO에서 긍정적 결과를 얻었다고 2026년 8월 발표했다. 확인한 자료에는 효능 수치가 없으며, 자세한 결과는 12월 미국혈액학회에서 구두로 발표하기로 했다.",
+"두 번째 물질 zerlasiran은 2025년에 3상 준비를 마쳤다."
+],
+"src": [
+[
+"2026년 3분기 실적(Finviz)",
+"https://finviz.com/news/421672/silence-therapeutics-highlights-recent-business-achievements-and-reports-third-quarter-2026-financial-results"
+],
+[
+"2026년 8월 공모 종료(Cooley)",
+"https://www.cooley.com/news/coverage/2026/2026-08-14-silence-therapeutics-announces-closing-of-upsized-$201-3-million-underwritten-public-offering"
+]
+],
+"at": "2026-12-24"
+},
+"Latigo Biotherapeutics": {
+"facts": [
+[
+"본사",
+"미국 캘리포니아주 Thousand Oaks"
+],
+[
+"경영진",
+"사장 겸 CEO Todd N. Smith"
+],
+[
+"대표 물질",
+"onzotrigine(LTG-001, 경구 NaV1.8 억제제)"
+],
+[
+"현금",
+"$401.2M(2026년 9월 말), 2029년까지 운영"
+],
+[
+"다음 일정",
+"2027년 하반기 건막류 절제술 3상 결과"
+]
+],
+"co": [
+"Latigo는 나트륨 통로 NaV1.8을 막아 마약성 진통제를 대신할 약을 만드는 회사다. 급성 통증과 만성 통증을 서로 다른 물질로 나눠 개발한다."
+],
+"asset": [
+"onzotrigine은 복부성형술 후 통증 환자 343명 시험에서 1차 지표인 48시간 통증 감소를 위약보다 뚜렷하게 충족했다. 24시간에 통증이 70% 넘게 줄어든 환자는 고용량군 36%, hydrocodone과 acetaminophen 복합제 24%, 위약 13%였다. 건막류 절제술 3상은 약 480명 규모다.",
+"만성 통증용 LTG-321의 2상 결과도 2027년 하반기에 나온다. 같은 기전의 선발 약은 Vertex의 Journavx(suzetrigine)다."
+],
+"src": [
+[
+"2026년 3분기 실적(Finviz)",
+"https://finviz.com/news/416636/latigo-biotherapeutics-reports-third-quarter-2026-financial-results-and-recent-business-highlights"
+],
+[
+"나스닥 상장 기사(Renaissance Capital)",
+"https://www.renaissancecapital.com/IPO-Center/News/120958/latigo-biotherapeutics-prices-upsized-ipo-at-18-the-high-end-of-the-range"
+],
+[
+"시리즈 B 기사(pharmaphorum)",
+"https://pharmaphorum.com/news/latigo-raises-150m-non-opioid-painkiller-push"
+]
+],
+"at": "2026-12-24"
+},
+"Braveheart Bio": {
+"facts": [
+[
+"본사",
+"미국 샌프란시스코"
+],
+[
+"경영진",
+"CEO Travis Murdoch, 이사회 의장 Chris Viehbacher"
+],
+[
+"대표 물질",
+"BHB-1893(경구 심근 미오신 억제제)"
+],
+[
+"도입처",
+"중국 항서제약(Hengrui)"
+],
+[
+"현금",
+"$503.5M(2026년 9월 말), 2029년까지 운영"
+],
+[
+"다음 일정",
+"2027년 하반기 3상 중간 결과"
+]
+],
+"co": [
+"Braveheart Bio는 항서제약이 만든 심근 미오신 억제제를 들여와 비후성 심근병증 약으로 개발하는 회사다. 도입 계약은 $65M으로 보도됐다. 이사회 의장은 Biogen CEO인 Chris Viehbacher가 맡고 있다."
+],
+"asset": [
+"BHB-1893은 폐쇄성 환자 42명의 52주 연장 투여에서 최대 산소섭취량을 2.7mL/kg/분, 삶의 질 점수(KCCQ-CSS)를 17.3점 높였다. 90%는 한 번 이상 좌심실 유출로 압력차가 기준치 30mmHg 아래로 내려갔다. 투여 중 중증이나 중대한 이상반응은 없었다.",
+"폐쇄성 3상 LIONHEART-HCM은 환자를 모으고 있고, 비폐쇄성 3상 NOBLEHEART-HCM은 2027년 상반기에 시작한다. 항서제약의 중국 3상 결과가 2027년 상반기에 먼저 나온다. 경쟁 약은 Bristol Myers Squibb의 Camzyos와 Cytokinetics의 aficamten이다."
+],
+"src": [
+[
+"2026년 3분기 실적(BioSpace)",
+"https://biospace.com/press-releases/braveheart-bio-reports-third-quarter-2026-financial-results-and-provides-business-update"
+],
+[
+"시리즈 A 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/braveheart-bio-mission-conquer-heart-disease-market-captures-185m-series"
+]
+],
+"at": "2026-12-24"
+},
+"Expedition Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 샌프란시스코"
+],
+[
+"경영진",
+"창업자 겸 CEO Yi Larson"
+],
+[
+"대표 물질",
+"EXPD-101(DPP1 억제제)"
+],
+[
+"적응증",
+"만성폐쇄성폐질환(COPD)"
+],
+[
+"도입처",
+"Fosun Pharma, 선급금 $17M, 중국 밖 권리"
+],
+[
+"단계",
+"글로벌 2상 투여 시작"
+]
+],
+"co": [
+"Expedition은 Fosun Pharma의 DPP1 억제제를 들여와 COPD 약으로 개발하는 회사다. 2025년 8월 도입한 뒤 1년 만에 두 차례에 걸쳐 $280M을 모았다."
+],
+"asset": [
+"EXPD-101은 호중구가 폐를 손상시키는 효소를 만들기 전 단계에서 DPP1을 막는다. 기도 기능을 지키고 급성 악화를 줄이는 것이 목표다. 글로벌 무작위 2상에서 첫 환자가 투여를 받았으며 결과 시점은 밝히지 않았다. 중국에서는 Fosun 쪽이 기관지확장증 2상을 하고 있다.",
+"같은 기전에서는 Insmed의 Brinsupri(brensocatib)가 기관지확장증으로 승인됐다. Insmed는 이 약을 COPD로 개발하지 않는다고 보도됐다."
+],
+"src": [
+[
+"시리즈 B 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/expedition-lands-115m-series-b-advance-phase-2-copd-trial"
+],
+[
+"시리즈 A 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/expedition-resupplies-phase-2-copd-voyage-165m-series"
+]
+],
+"at": "2026-12-24"
+},
+"Attovia Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 캘리포니아주 San Carlos"
+],
+[
+"경영진",
+"창업자 겸 CEO Tao Fu"
+],
+[
+"핵심 기술",
+"ATTOBODY 플랫폼"
+],
+[
+"대표 물질",
+"ATTO-1310(IL-31)"
+],
+[
+"현금",
+"$395.9M(2026년 9월 말), 2030년까지 운영"
+],
+[
+"다음 일정",
+"2027년 상반기 2상 두 건 개시"
+]
+],
+"co": [
+"Attovia는 2023년 Alamar Biosciences에서 분사한 면역질환 회사다. 자체 ATTOBODY 기술로 반감기가 긴 단백질 약을 만들며, 첫 표적으로 가려움을 일으키는 IL-31을 골랐다."
+],
+"asset": [
+"ATTO-1310은 IL-31을 막는 Fc 융합 단백질이다. 한 번 피하주사하면 12주까지 혈중 IL-31을 약 95% 억제했다. 1b상 만성 소양증 환자에서 가려움이 4점 이상 줄어든 비율이 82%로 위약 22%보다 높았다. 가려움이 심한 아토피피부염에서는 4주에 44% 대 25%였다.",
+"2027년 상반기에 두 질환의 2상을 시작한다. IL-31과 IL-13을 함께 막는 ATTO-2306, TL1A를 포함한 삼중특이 ATTO-1091도 같은 시기 1상에 들어간다."
+],
+"src": [
+[
+"2026년 3분기 실적(Finviz)",
+"https://finviz.com/news/419449/attovia-therapeutics-reports-third-quarter-2026-financial-results-and-provides-a-corporate-update"
+],
+[
+"나스닥 상장 기사(BioPharma Dive)",
+"https://www.biopharmadive.com/news/attovia-biotech-ipo-price-eczema-pruritis-drugs/827061/"
+]
+],
+"at": "2026-12-24"
 }
 },
 "inv": {
@@ -3452,6 +3992,68 @@
 ],
 "i68b04c33": [
 "전환우선주 50만 주를 주당 25,000원에 배정해 125억원을 모은 제3자배정이다. 투자자는 큐어바이오 등이며, 전환 기간은 2026년 12월까지였다."
+],
+"ibf580e2f": [
+"우리벤처파트너스가 앵커로 나선 220억원 시리즈 B다. 유안타인베스트먼트와 미래에셋증권이 새로 들어왔다. 5월까지의 누적 조달액 171억원보다 많은 돈을 한 번에 모았으며, 1/2a상을 마치고 상장을 준비하는 자금으로 보인다.",
+"6.2글자는 고용량군의 소규모 결과여서 위약과 비교하는 두 번째 부분에서 통계적으로 확인해야 한다. 회사가 견주는 Eylea의 5.7글자는 별도 시험의 12주 수치라 직접 비교하기 어렵다. 이 결과가 기술이전 협상과 상장 심사의 핵심 근거가 될 것으로 보인다."
+],
+"if7a6ab3a": [
+"RA Capital이 이끌고 HanKang Capital, Qiming, YuanBio, CDH가 참여한 $120M 라운드다. 2024년 $37M 시리즈 A와 $186M 시리즈 B에 이어 2년 남짓에 $340M 넘게 모았다. 3상부터 판매 준비까지의 비용과 AHB-171에 쓴다.",
+"GSK가 먼저 시장에 들어간 만큼 완치율과 투여 편의에서 차이를 보여야 한다. 확인한 자료에서 3상은 중국에서만 진행돼, 중국 밖 개발은 제휴로 풀 여지가 있어 보인다."
+],
+"idef72f0d": [
+"희망 범위 하단인 12,000원에 증권예탁증권 500만 주를 팔아 약 600억원을 조달했다. 수요예측 경쟁률은 50.4대 1, 일반 청약은 3.09대 1로 낮았다. 임상 효능 자료가 없는 해외 법인이라는 점이 수요를 눌렀던 것으로 보인다.",
+"조달 자금은 임상 가속과 후보물질 확대에 쓴다. MSD와의 협력이 기술을 뒷받침하지만, 회사가 권리를 쥔 IGT-303의 2027년 효능 자료가 기업가치를 가를 것으로 보인다."
+],
+"ia66afb44": [
+"Goldman Sachs Alternatives와 TCGX가 함께 이끈 $152M 라운드로, 앱에 수록된 3상 단계 시리즈 B 중앙값 $170M(5건)보다 조금 적다. 3상과 허가 절차까지 쓸 자금이다. 2020년 약 $22M을 모은 뒤 사람 자료를 확인하고 나서 큰돈이 들어온 순서다.",
+"승인 약이 없는 질환이라 3상이 성공하면 첫 약이 될 수 있다. 뒤따르는 두 회사가 아직 초기 임상이어서 시간 여유는 있지만, 유전질환이라 오래 먹을 약인 만큼 장기 안전성이 중요한 평가 항목으로 보인다."
+],
+"i87026d24": [
+"첫 번째 자금은 Granite Asia가 단독으로 넣었고 이후 산업계 투자자와 Honghui Fund가 뒤따라 모두 $100M이 됐다. 넉 달 전 시리즈 A+ $35M의 약 3배다. 자금은 다음 세대 기반모델의 연구와 대규모 학습, 실험 자동화에 쓴다.",
+"후보물질이 아니라 모델과 자료에 투자한 라운드로 보인다. 제약사 협력 매출이 있다는 점은 강점이나, 협력사 이름과 계약 조건이 공개되지 않아 기술의 우위는 첫 임상 후보가 나와야 가늠할 수 있어 보인다."
+],
+"if2667b39": [
+"2상 결과를 발표한 다음 날 $200M 공모를 냈다. 앱에 수록된 2상 단계 후속공모 중앙값 $228M(42건)보다 조금 적다. 이미 현금이 넉넉한 회사여서, 후기 임상을 제휴 없이 시작할 여력을 더한 것으로 보인다.",
+"4주 결과만 나온 상태여서 효과가 얼마나 오래가는지와 안전성을 더 큰 시험에서 확인해야 한다. 오래 작용하는 비호르몬 주사라는 점이 차별점이 될 수 있어 보인다. 성공하면 항체로 GPCR을 겨냥하는 플랫폼 전체의 근거가 된다."
+],
+"i98930281": [
+"주당 $12.06에 보통주와 선납 워런트로 약 $150M을 조달했다. 앱에 수록된 허가 단계 후속공모 중앙값 $211M(13건)의 약 71%다. 첫 공급을 두 달 앞둔 시점이어서 출시 비용과 확증 3상을 함께 치를 자금으로 보인다.",
+"분기 순손실이 $57.1M이고 회사가 밝힌 운영 기간은 12개월 이상이다. 초기 매출이 느리면 추가 조달이 필요할 수 있어, 새 제품이 병원에서 얼마나 빨리 자리 잡는지가 관건으로 보인다."
+],
+"i9ffb699a": [
+"2상 결과 발표 직후 ADS를 $13.50에 팔아 옵션까지 $201.3M을 조달했다. 앱에 수록된 2상 단계 후속공모 중앙값 $228M(42건)보다 조금 적다. 3상 자금을 스스로 마련해 협상력을 갖춘 상태에서, 약 두 달 뒤 Merck KGaA의 인수 합의로 이어진 것으로 보인다."
+],
+"i40c3aa7f": [
+"물량을 1,600만 주에서 1,920만 주로 늘리고 범위 상단인 $18에 팔아 $346M을 조달했다. 앱에 수록된 단계 미상 IPO 중앙값 $128M(22건)의 약 2.7배다. 마약성 진통제 복합제보다 높은 감소 비율을 보인 점이 수요를 끌어낸 것으로 보인다.",
+"Journavx가 먼저 시장에 있어 3상에서는 위약보다 나은 것만으로는 부족하고, 효과가 나타나는 속도와 진통 폭의 차이가 필요해 보인다. 시장이 더 큰 만성 통증에서는 LTG-321의 2상이 첫 시험대다."
+],
+"ieee35c79": [
+"Blue Owl Capital이 이끌고 Sanofi Ventures, 카타르투자청 등이 참여한 $150M 라운드다. 앱에 수록된 1상 단계 시리즈 B 중앙값 $122M(19건)보다 많다. 급성 통증 2상을 앞둔 조달이었고 약 1년 5개월 뒤 상장했다."
+],
+"i161522cb": [
+"Westlake Village BioPartners, 5AM Ventures, Foresite Capital이 이끈 $135M 출범 라운드다. 앱에 수록된 1상 단계 시리즈 A 중앙값 $125M(13건)과 비슷하다."
+],
+"i07abf5ba": [
+"주당 $18에 팔아 기본 물량 $382.5M, 옵션까지 $439.9M을 조달했다. 앱에 수록된 단계 미상 IPO 중앙값 $128M(22건)의 약 3배다. 같은 계열의 선발 약이 있고 중국 환자 자료가 쌓여 있어 임상 위험이 낮다고 본 투자로 보인다.",
+"뒤따르는 물질이므로 안전성과 투여 편의가 앞선 두 약보다 나은지가 상업성을 정할 것으로 보인다. 비폐쇄성 환자에서도 효과를 보이면 차별점이 더 커진다."
+],
+"i2aca5a73": [
+"Forbion, OrbiMed, a16z, Frazier 등이 참여한 $185M 출범 라운드다. 앱에 수록된 단계 미상 시리즈 A 중앙값 $145M(20건)보다 많다. 중국에서 검증된 물질의 해외 권리를 사서 곧바로 후기 임상으로 가는 방식이며, 아홉 달 뒤 상장했다."
+],
+"i28f2a3e5": [
+"General Atlantic이 이끌고 RA Capital, Vivo Capital이 새로 들어온 $115M 라운드다. 앱에 수록된 2상 단계 시리즈 B 중앙값 $135M(11건)보다 적다. COPD 2상을 마치고 다른 후보를 찾는 데 쓴다.",
+"기전은 기관지확장증에서 승인으로 확인됐지만 COPD에서는 아직 근거가 없다. 2상에서 급성 악화가 줄어드는지가 회사 가치를 사실상 결정할 것으로 보인다."
+],
+"ifb3e9b98": [
+"Sofinnova와 Novo Holdings가 이끈 $165M 라운드로, 앱에 수록된 2상 단계 시리즈 A 중앙값 $180M(12건)과 비슷하다. 선급금 $17M으로 들여온 물질에 열 배 가까운 개발비를 댄 셈이어서, 도입보다 COPD 임상 자체에 돈이 드는 구조로 보인다."
+],
+"i333574aa": [
+"주당 $17에 1,700만 주를 팔아 $289M을 조달했고, 옵션까지 약 $332.4M이 됐다. 앱에 수록된 1상 단계 IPO 중앙값 $150M(13건)의 약 1.9배다. 소양증에서 위약과의 차이가 컸던 점과 뒤따르는 후보 두 개가 함께 평가된 것으로 보인다.",
+"아토피피부염에서는 위약과의 차이가 소양증보다 작았다. 2상에서 이 차이를 키우거나, IL-13까지 막는 ATTO-2306으로 넘어가야 큰 시장을 노릴 수 있을 것으로 보인다."
+],
+"i39721f80": [
+"Goldman Sachs Alternatives가 이끈 $105M 라운드로, 앱에 수록된 전임상 단계 시리즈 B 중앙값 $121M(41건)보다 적다. ATTO-1310의 초기 임상 자료까지 확보하는 자금이었고, 약 2년 3개월 뒤 상장했다."
 ]
 },
 "skip": {},
