@@ -1,0 +1,412 @@
+{
+"co": {
+"Airfield Bio": {
+"facts": [
+[
+"본사",
+"미국 매사추세츠주 Cambridge"
+],
+[
+"설립",
+"Mountainfield Venture Partners 설립(연도 미확인)"
+],
+[
+"경영진",
+"CEO Chip Baird(전 2seventy bio CEO), CMO René van der Merwe, CSO Mike Howell"
+],
+[
+"기술 원천",
+"Newsoara Biopharma(중국) 도입, 2026-09"
+],
+[
+"다음 일정",
+"1상 결과 2027년, 이후 COPD 2b상"
+]
+],
+"co": [
+"Airfield Bio는 신약회사 설립 전문 투자사 Mountainfield Venture Partners가 세운 면역, 염증 바이오텍이다. 중국 물질의 해외 권리를 새 회사에 담아 투자를 받는 NewCo 방식으로, 2026년 9월 Newsoara Biopharma에서 AB-6725의 중화권 외 전 세계 독점권을 도입하고 석 달 뒤 Series A를 발표했다. 도입 조건은 공개되지 않았다.",
+"CEO Chip Baird는 다발골수종 CAR-T Abecma를 판매하던 2seventy bio를 이끌다 2025년 BMS에 매각했다. CMO René van der Merwe는 장기 지속형 TSLP 항체 회사 Aiolos Bio(2024년 GSK 인수), CSO Mike Howell은 ZuraBio와 MedImmune 출신이다."
+],
+"asset": [
+"AB-6725는 TSLP와 IL-33을 동시에 막는 피하주사 이중항체다. 회사는 T2-high 환자에서는 TSLP 억제 효과를 높이고, T2-low 환자까지 대상을 넓힐 수 있다고 설명한다.",
+"건강인 대상 1상(NCT07262281, 등록명 HY6725)이 호주에서 진행 중이다. 74명에게 3~450mg을 투여하고 1차 평가 완료 예정은 2027년 3월이며, 임상 의뢰자는 Newsoara다. 사람 대상 자료는 아직 공개되지 않았다."
+],
+"src": [
+[
+"Airfield Bio 보도자료",
+"https://finance.yahoo.com/healthcare/articles/airfield-bio-launches-285-million-120000271.html"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/airfield-bio-lands-285m-series-pursuit-early-stage-copd-bispecific"
+],
+[
+"BioPharma Dive",
+"https://www.biopharmadive.com/news/airfield-bio-copd-drug-china-il33-tslp/886150/"
+],
+[
+"Pharmaceutical Technology",
+"https://finance.yahoo.com/news/j-j-backed-airfield-bio-143759282.html"
+],
+[
+"ClinicalTrials.gov",
+"https://clinicaltrials.gov/study/NCT07262281"
+]
+],
+"at": "2026-12-23"
+},
+"Terray Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 로스앤젤레스"
+],
+[
+"설립",
+"Jacob Berlin 공동 창업(연도 미확인)"
+],
+[
+"경영진",
+"CEO Jacob Berlin"
+],
+[
+"협력사",
+"BMS, Calico, Gilead, Odyssey Therapeutics"
+],
+[
+"누적 조달",
+"Series A $60M, B $120M, C $157M"
+]
+],
+"co": [
+"Terray Therapeutics는 자체 분자화학 실험 데이터와 AI로 저분자 신약을 설계하는 회사다. 2024년 발표에서 3년간 50억 건이 넘는 표적과 리간드의 상호작용을 측정했으며, 공개된 화학 데이터 전체의 약 50배라고 밝혔다. 2026년에는 에이전트형 AI와 스크리닝 도구 EMMI를 내세우며, 생물학적 표적의 90% 이상에서 새로운 화학 출발점을 찾았다고 주장한다.",
+"BMS, Calico와 다중 표적 공동연구를 하고 있고 Gilead도 협력사로 소개됐다. 계약 금액은 읽은 자료에 없다. 전략 자문으로 Alnylam 초대 CEO John Maraganore가 참여한다."
+],
+"asset": [
+"가장 앞선 자체 물질은 적응증을 밝히지 않은 중추신경계 치료제로 1상 진입을 앞두고 있다. Odyssey Therapeutics와 공동 개발하는 자가면역, 염증 프로그램은 전임상 단계다. 두 프로그램 모두 표적, 기전, 유효성 자료가 공개되지 않았다."
+],
+"src": [
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/nvidia-backed-terray-pulls-157m-fuel-ai-drug-discovery-efforts"
+],
+[
+"Terray Series B 보도자료",
+"https://www.biospace.com/press-releases/terray-therapeutics-closes-oversubscribed-120m-series-b-to-advance-its-generative-ai-pipeline-of-small-molecule-therapeutics-to-the-clinic"
+]
+],
+"at": "2026-12-23"
+},
+"Niroda Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 뉴욕"
+],
+[
+"설립",
+"2025년, Population Health Partners"
+],
+[
+"경영진",
+"CEO 겸 공동 창업자 Eshan Vasudeva"
+],
+[
+"기술 원천",
+"NaV1.7 억제제는 한국 아이엔테라퓨틱스에서 도입"
+],
+[
+"다음 일정",
+"급성 통증 2상, 2027년 만성 통증으로 확대"
+]
+],
+"co": [
+"Niroda Therapeutics는 비마약성 진통제를 개발하는 회사로, 생명과학 투자사 Population Health Partners가 2025년 세웠다. Population Health Partners는 비만 치료제 회사 Metsera를 공동 설립한 곳이며, 창립 파트너 Clive Meanwell이 Niroda 설립을 도왔다.",
+"NaV1.8과 NaV1.7 나트륨 채널을 각각 막는 물질을 확보해 단독요법과 병용요법을 함께 개발하는 것이 전략의 중심이다. NaV1.7 억제제는 2025년 말 대웅제약 자회사 아이엔테라퓨틱스에서 최대 $506M 조건으로 도입했다."
+],
+"asset": [
+"NR-2501은 경구와 정맥 제형을 갖춘 NaV1.8 억제제로 미국에서 급성 통증 2상 단계에 들어섰다. 1상에서는 한랭 통증 시험에서 용량에 따른 반응을 보였다고 전해졌으나 수치는 공개되지 않았다.",
+"NR-2507은 1상 단독 투여를 마친 NaV1.7 억제제로, 건강인에서 NR-2501과의 병용 1상이 진행 중이다. 회사는 사람 통증 신경세포에서 두 물질의 상승효과를 확인했다고 설명한다."
+],
+"src": [
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/niroda-debuts-195m-rival-vertex-and-lilly-non-opioid-pain-space"
+],
+[
+"BioPharma Dive",
+"https://www.biopharmadive.com/news/niroda-pain-sodium-ion-channels-clive-meanwell/876987/"
+],
+[
+"Business News Today",
+"https://business-news-today.com/niroda-therapeutics-launches-with-195m-to-challenge-the-opioid-pain-market/"
+]
+],
+"at": "2026-12-23"
+},
+"Damora Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 매사추세츠주 Waltham"
+],
+[
+"경영진",
+"CEO Jennifer Jarrett"
+],
+[
+"기술 원천",
+"Paragon Therapeutics 도입(DMR-001, DMR-002)"
+],
+[
+"현금",
+"$528.5M(2026년 9월 말, 이번 공모 전)"
+],
+[
+"다음 일정",
+"2027년 중반부터 DMR-001 개념입증 자료 2건"
+]
+],
+"co": [
+"Damora Therapeutics는 돌연변이 칼레티큘린(mutCALR)이 일으키는 골수증식종양을 겨냥한 항체 회사다. 주요 적응증은 본태성 혈소판증가증과 골수섬유증이다. DMR-001과 DMR-002는 Paragon Therapeutics에서 전 세계 독점권을 도입했으며 로열티를 지급하는 조건이다. 선급금과 요율은 읽은 자료에 없다.",
+"2026년 9월 말 현금과 유가증권은 $528.5M이고, 회사는 이번 공모 전 기준으로 2029년 하반기까지 운영할 수 있다고 밝혔다."
+],
+"asset": [
+"DMR-001은 CALR 변이 유형을 가리지 않고 결합하도록 만든 장기 지속형 항체로, 면역세포를 끌어들이는 Fc 기능을 없앴다. 1/1b상 CLARITY-101에서 월 1회 100mg 피하주사로 용량 증량을 시작했다. 전임상에서는 제1형이 아닌 CALR 변이 10종에서 비교 항체보다 증식 억제 효력이 평균 95배 높았다고 밝혔다.",
+"후속으로 Fc 기능을 강화한 DMR-002와 CD3 이중항체 DMR-003이 있다. 첫 임상 신청은 각각 2026년 4분기와 2027년으로 잡혀 있다."
+],
+"src": [
+[
+"Damora 2026년 3분기 실적",
+"https://biospace.com/press-releases/damora-therapeutics-reports-third-quarter-2026-financial-results-and-recent-corporate-highlights"
+],
+[
+"RTTNews",
+"https://www.rttnews.com/3723884/damora-therapeutics-dmra-prices-250-mln-public-offering.aspx"
+]
+],
+"at": "2026-12-23"
+},
+"Eledon Pharmaceuticals": {
+"facts": [
+[
+"본사",
+"미국 캘리포니아주 Irvine"
+],
+[
+"상장",
+"Nasdaq ELDN"
+],
+[
+"핵심 물질",
+"tegoprubart(항CD40L 항체, 정맥주사)"
+],
+[
+"개발 단계",
+"신장이식 3상, 췌도세포 이식 임상 계획"
+]
+],
+"co": [
+"Eledon Pharmaceuticals는 CD40L을 막아 면역 반응을 조절하는 항체 tegoprubart 하나에 집중하는 임상 단계 회사다. 신장이식 거부반응 예방이 주된 적응증이고 췌도세포 이식, 간이식, 이종이식, 루게릭병에서도 가능성을 보고 있다."
+],
+"asset": [
+"tegoprubart는 표준 면역억제제 tacrolimus를 대체하는 것을 목표로 한다. 신장이식 2상 BESTOW(NCT06126380)에서 12개월 추정 사구체여과율은 69 대 66 mL/min/1.73m²로 tacrolimus보다 높았지만 유의한 차이는 아니었다. 사망, 이식편 소실, 급성 거부반응을 합한 실패율은 22% 대 17%로 비열등 기준을 충족했다.",
+"안전성에서는 새로 생긴 당뇨병이 47명 중 1명으로 tacrolimus군의 약 6분의 1보다 적었고, 이식 관련 고혈압도 15.9% 대 25%로 낮았다. 정맥주사여서 경구제인 tacrolimus보다 편의성이 떨어진다는 지적이 있다."
+],
+"src": [
+[
+"Eledon 보도자료",
+"https://www.globenewswire.com/news-release/2026/12/18/3424426/0/en/eledon-pharmaceuticals-announces-pricing-of-110-million-public-offering.html"
+],
+[
+"Clinical Trials Arena",
+"https://www.yahoo.com/news/articles/eledon-takes-transplant-rejection-therapy-125320820.html"
+]
+],
+"at": "2026-12-23"
+},
+"MBX Biosciences": {
+"facts": [
+[
+"본사",
+"미국 인디애나주 Carmel(2024년 공시 기준)"
+],
+[
+"경영진",
+"CEO Kent Hawryluk(2024년 공시 기준)"
+],
+[
+"플랫폼",
+"Precision Endocrine Peptide(지속형 펩타이드 프로드럭)"
+],
+[
+"상장",
+"Nasdaq MBX, 2024년 9월 IPO"
+],
+[
+"다음 일정",
+"oPTimize 3상 26주 결과, 2027년 하반기 비만 2b상"
+]
+],
+"co": [
+"MBX Biosciences는 내분비, 대사 질환용 펩타이드 치료제를 개발한다. 자체 플랫폼 Precision Endocrine Peptide는 체내에서 활성 물질로 바뀌는 프로드럭을 이용해 약효 시간을 늘리고 최고 농도와 최저 농도의 차이를 줄이는 기술이다.",
+"희귀질환인 부갑상선기능저하증에서 허가를 먼저 받고, 같은 플랫폼으로 비만 시장에 들어가는 두 갈래 전략을 쓴다."
+],
+"asset": [
+"canvuparatide(MBX 2109)는 주 1회 투여하는 부갑상선호르몬 프로드럭으로 FDA 희귀의약품 지정을 받았다. 3상 oPTimize(NCT07699471)는 수술 후 만성 환자 160명을 3 대 1로 배정하며, 26주 시점에 칼슘 정상화와 활성형 비타민 D 중단을 함께 충족한 비율을 본다. 현재 환자를 모집하고 있다.",
+"비만에서는 GLP-1/GIP 이중 작용 프로드럭 MBX 4291이 2상에 있고 2b상은 2027년 하반기에 시작할 예정이다. amycretin 프로드럭 MBX 5765와 GLP-1/GIP/글루카곤 삼중 작용 프로드럭 MBX 6180은 임상 신청을 준비 중이다."
+],
+"src": [
+[
+"RTTNews",
+"https://www.rttnews.com/3722476/mbx-biosciences-prices-400-million-public-offering-to-support-clinical-development-programs.aspx"
+],
+[
+"HCPLive",
+"https://www.hcplive.com/view/canvuparatide-phase-3-trial-for-hypoparathyroidism-in-adults-opens-enrollment"
+],
+[
+"MBX 2024년 3분기 실적",
+"https://mbxbio.gcs-web.com/news-releases/news-release-details/mbx-biosciences-reports-third-quarter-2024-financial-results-and"
+]
+],
+"at": "2026-12-23"
+},
+"Oruka Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 캘리포니아주 Menlo Park"
+],
+[
+"상장",
+"Nasdaq ORKA"
+],
+[
+"핵심 물질",
+"ORKA-001(IL-23p19 항체, 반감기 연장)"
+],
+[
+"개발 단계",
+"판상 건선 2a상 52주 결과 확보"
+],
+[
+"다음 일정",
+"2027년 1분기 3상 개시, 하반기 EVERLAST-B 52주 결과"
+]
+],
+"co": [
+"Oruka Therapeutics는 판상 건선과 화농성 한선염 등 만성 피부질환용 항체를 개발하는 임상 단계 회사다. 이미 효능이 확인된 표적을 고르고 반감기를 늘려 연 1~2회만 투여하는 것을 목표로 한다."
+],
+"asset": [
+"ORKA-001은 IL-23의 p19를 막는 IgG1 항체로, Fc 부위 변형으로 체내 반감기를 늘렸다. 건강인 1상의 중간 분석에서 평균 반감기는 약 100일로, 같은 표적의 risankizumab보다 3배 이상 길었다.",
+"중등도 이상 판상 건선 환자 84명이 참여한 2a상 EVERLAST-A에서 52주 PASI 100은 71%, PASI 90은 90%였다. 28주에 PASI 100에 도달한 환자 가운데 이후 투여를 쉰 28명도 89%가 52주까지 유지했다. 28주에서 52주 사이 중대한 이상반응은 없었다. 회사가 발표한 값으로 동료 심사를 거치지 않았고 유지군의 환자 수가 적다."
+],
+"src": [
+[
+"Oruka 보도자료",
+"https://www.globenewswire.com/news-release/2026/12/17/3424058/0/en/oruka-therapeutics-announces-closing-of-upsized-920-million-underwritten-public-offering-including-full-exercise-of-underwriters-option-to-purchase-additional-shares.html"
+],
+[
+"BioPharm International",
+"https://www.biopharminternational.com/view/oruka-prices-800-million-offering-on-52-week-orka-001-psoriasis-data"
+]
+],
+"at": "2026-12-23"
+},
+"Kodiak Sciences": {
+"facts": [
+[
+"본사",
+"미국 캘리포니아주 Palo Alto"
+],
+[
+"상장",
+"Nasdaq KOD"
+],
+[
+"플랫폼",
+"ABC(항체와 바이오폴리머 접합)"
+],
+[
+"핵심 물질",
+"Zenkuda, tabirafusp-ted, Keyzelody"
+],
+[
+"다음 일정",
+"Zenkuda 여러 적응증 BLA 제출(시기 미공개)"
+]
+],
+"co": [
+"Kodiak Sciences는 망막질환 치료제만 개발하는 상업화 전 단계 회사다. 자체 플랫폼 ABC는 항체에 바이오폴리머를 붙여 눈 안에서 오래 머물게 하는 기술이다. 접합하지 않은 단백질을 함께 넣어 초기 효과도 확보하는 제형을 쓰며, 회사는 대부분의 환자에서 6개월 지속을 목표로 한다."
+],
+"asset": [
+"Zenkuda(tarcocimab tedromer)는 VEGF를 막는 유리체강 주사제다. 습성 황반변성 DAYBREAK와 DAYLIGHT, 당뇨망막병증 GLOW1과 GLOW2, 망막정맥폐쇄 BEACON까지 3상 다섯 건에서 1차 평가변수를 충족했다. BEACON에서는 환자의 75%가 후반 6개월 동안 추가 투여 없이 유지됐다.",
+"tabirafusp-ted(KSI-501)는 VEGF와 IL-6을 함께 막는 이중 작용 물질로 습성 황반변성 3상에서 1차와 주요 2차 평가변수를 충족했고, 당뇨황반부종 3상 ALTO가 환자를 모집 중이다. Keyzelody(KSI-101)는 염증성 황반부종 3상 PEAK의 첫 핵심 환자군에서 1차 평가변수를 충족했다."
+],
+"src": [
+[
+"Kodiak 보도자료",
+"https://www.prnewswire.com/news-releases/kodiak-sciences-announces-closing-of-504-million-public-offering-of-common-stock-and-full-exercise-of-underwriters-option-to-purchase-additional-shares-302972036.html"
+],
+[
+"Kodiak 파이프라인",
+"https://kodiak.com/our-pipeline/"
+],
+[
+"Kodiak 공모가 결정 보도자료",
+"https://finviz.com/news/434501/kodiak-sciences-announces-pricing-of-upsized-public-offering-of-common-stock"
+]
+],
+"at": "2026-12-23"
+}
+},
+"inv": {
+"i5a98c8b2": [
+"조달액 $285M은 앱에 수록된 2024년 이후 1상 단계 Series A 중앙값 $118.8M(12건)의 약 2.4배다. 자금은 COPD 2b상까지의 개발에 쓴다. 발표 전날 GSK가 같은 표적 조합의 Clement를 최대 $1.4B에 인수했고 Roche도 2025년 QX031N을 최대 $1,070M에 도입해, 대형 제약사의 수요가 확인된 표적이라는 점이 투자 규모를 뒷받침한 것으로 보인다.",
+"다만 단일 자산 회사이고 같은 조합의 경쟁 물질이 이미 1상에 있다. 반감기와 투여 간격의 우위, 단독 차단 대비 추가 효과가 남은 검증 과제로 보인다."
+],
+"i90812846": [
+"조달액 $157M은 앱에 수록된 전임상 단계 Series C 중앙값 $106.6M(7건)의 약 1.5배다. 자금은 AI 플랫폼 확장과 신약 개발에 쓴다. NVIDIA가 Series B에 이어 다시 투자했고, 임상 자료가 없는 단계에서 중앙값을 웃돈 점은 데이터 규모와 대형 제약사 협력에 대한 평가가 반영된 것으로 보인다.",
+"2024년에는 면역 질환 프로그램의 임상 진입을 내세웠으나 2026년 선두 물질은 중추신경계 치료제다. 우선순위가 바뀐 이유는 확인되지 않았다. 첫 임상 진입과 표적 공개가 플랫폼의 가치를 확인할 다음 근거로 보인다."
+],
+"i61029f96": [
+"2024년 10월 Bedford Ridge Capital과 NVIDIA의 투자 조직 NVentures가 주도한 초과 청약 라운드다. $120M은 앱에 수록된 전임상 단계 Series B 중앙값 $121M(41건)과 비슷하며, 당시 누적 지분 투자는 $200M을 넘었다. 자금 용도는 내부 프로그램의 임상 진입과 AI 플랫폼 tNova 확장이었다."
+],
+"i73e5813a": [
+"비공개로 진행한 Series A와 B를 합쳐 $195M을 공개했다. 라운드별 금액과 기업가치는 밝히지 않아 다른 라운드와 직접 비교하기 어렵다. 설립 약 1년 만에 임상 단계 물질 두 개를 확보한 점과 Population Health Partners의 회사 설립 경험이 투자 유치의 바탕이 된 것으로 보인다.",
+"NaV1.8에서는 Vertex의 Journavx가 2025년 1월 급성 통증으로 이미 허가됐고, Lilly도 SiteOne에서 확보한 물질의 2상을 마쳤다. Meanwell은 두 번째나 세 번째로 시장에 들어가는 것이 오히려 이점이라고 말했다. 후발 주자인 만큼 병용요법이 NaV1.8 단독보다 통증을 더 줄이는지가 핵심 검증 과제로 보인다."
+],
+"i8b46b4f6": [
+"주당 $30.00에 $250M을 조달했다. 앱에 수록된 1상 단계 후속공모 중앙값 $225M(11건)보다 약간 많다. 이미 2029년 하반기까지의 자금이 있는 상태에서 추가로 조달한 것이어서, 후속 항체 두 개의 임상 진입과 제조까지 병행하려는 목적으로 보인다.",
+"아직 사람 대상 유효성 자료가 없다. 기전이 다른 항체 세 개를 같은 표적에 투입하는 구조라 표적 위험이 한곳에 모여 있으며, 2027년 중반의 개념입증 자료가 회사 가치를 가를 것으로 보인다."
+],
+"i8383cf9d": [
+"보통주와 워런트를 묶어 주당 $1.25에 $110M을 조달했다. 앱에 수록된 3상 단계 후속공모 중앙값 $250.3M(48건)의 절반에 못 미친다. 워런트가 모두 현금으로 행사되면 약 $275M이 추가된다. 일부 워런트는 특정 임상 성과 발표 후 14일이 지나면 만료돼, 개발 성과에 맞춰 후속 자금이 들어오게 한 구조다.",
+"네 종류의 워런트를 함께 준 것은 투자자에게 유리한 조건이며, 2상에서 신장 기능의 우월성을 입증하지 못한 부담이 반영된 것으로 보인다. 3상에서 비열등성과 당뇨병, 고혈압 감소를 재현하는지가 남은 과제다."
+],
+"i6b893ede": [
+"주당 $76.00에 $400M을 조달해 앱에 수록된 3상 단계 후속공모 중앙값 $250M(48건)의 1.6배다. 2024년 9월 IPO의 $163.2M, 2025년 9월 공모의 $199.9M(주당 $18.00)보다 규모와 가격이 크게 올랐다. 3상과 비만 2b상을 함께 진행하고 제조시설을 포함한 상업화 준비까지 하려는 자금이다.",
+"비만 파이프라인의 진전이 기업가치 상승에 기여한 것으로 보이나, 읽은 자료에서 회사가 직접 밝힌 설명은 아니다. 26주 1차 평가 결과와 비만 물질의 용량별 자료가 다음 확인 지점이다."
+],
+"ib604462a": [
+"2025년 9월 주당 $18.00에 $199.9M을 조달했다. 같은 달 canvuparatide 2상의 1차 평가변수 충족을 발표한 직후로, 앱에 수록된 2상 단계 후속공모 중앙값 $227.5M(44건)보다 약간 적다."
+],
+"ib117f113": [
+"2024년 9월 IPO로 $163.2M을 조달했다. 앱에 수록된 2상 단계 IPO 중앙값 $199M(28건)을 밑돈다. 직전 Series C와 IPO를 합한 총액은 약 $251.2M이었고, 당시 회사는 2027년 중반까지 운영할 수 있다고 밝혔다."
+],
+"i21551b86": [
+"52주 결과 발표 직후 당초 제안한 $500M을 $800M으로 늘려 주당 $100에 가격을 정했고, 추가 배정까지 $920M으로 마감했다. 앱에 수록된 2상 단계 후속공모 중앙값 $217.5M(42건)의 약 4.2배다. 회사는 발표문에서 자금 용도를 밝히지 않았으나, 2027년 1분기에 시작할 3상 비용을 미리 확보한 것으로 보인다.",
+"연 1회 투여 가능성이 투자 수요를 끌어낸 핵심으로 보인다. 같은 표적에서는 Spyre의 SPY003이 반감기 약 85일로 뒤따르고 있다. 더 큰 3상에서 완전 관해율과 휴약 후 지속성을 재현하는지가 남은 과제다."
+],
+"id25e1059": [
+"주당 $126.00에 추가 배정까지 $504M을 조달해 앱에 수록된 3상 단계 후속공모 중앙값 $250M(47건)의 약 2배다. 1년 전 공모가 $23.00의 5.5배 가격이며, 그 사이 후기 임상 결과가 이어진 것이 상승의 배경으로 보인다. 발표문에 자금 용도는 확인되지 않는다.",
+"회사는 Zenkuda와 KSI-501의 목표 시장을 $15B 규모의 항VEGF 시장으로 제시한다. 비교약 aflibercept 대비 투여 간격의 이점이 허가 사항에 얼마나 반영되는지, 여러 적응증을 한 번에 제출하는 계획이 일정대로 진행되는지가 남은 과제로 보인다."
+],
+"ic8f10328": [
+"2025년 12월 주당 $23.00에 $160M을 조달했다. 앱에 수록된 3상 단계 후속공모 중앙값 $250.3M(52건)보다 작은 규모로, 1년 뒤 $504M 공모와 비교하면 주요 3상 결과가 모두 나오기 전의 평가 수준을 보여 준다."
+]
+},
+"skip": {},
+"updated": "2026-12-23"
+}
