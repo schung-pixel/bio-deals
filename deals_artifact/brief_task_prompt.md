@@ -38,4 +38,4 @@
 3. 아티팩트 반영: mcp__claude-artifacts__get_artifact(slug "92aaf04d-087b-400d-ad85-3ef8e5e86464")로 version, read, title 을 확인하고, mcp__claude-artifacts__publish_files 로 files 에 data/briefs.json 하나만(as "data/briefs.json", mode "patch"), base_version 과 shared_live, artifact_title 을 그 값으로 넣어 게시합니다. title, icon, contract 는 넘기지 않습니다. 버전 충돌이면 다시 읽고 한 번 더 시도합니다.
 
 ## 5. 보고
-평소에는 알림을 보내지 않고 "거래 N건 등록, 보류 N건, 해설 N건 추가, 남은 M건" 한 줄로 끝냅니다. push, 게시, DB 쓰기가 실패했을 때, 그리고 같은 후보가 사흘째 보류일 때만 한국어 경어체로 짧게 알립니다.
+평소에는 알림을 보내지 않고 "거래 N건 등록, 보류 N건, 해설 N건 추가, 남은 M건" 한 줄로 끝냅니다. push, 게시, DB 쓰기가 실패했을 때, 그리고 처음 판정한 날(cand_checked.json 의 since)부터 정확히 3일째 보류인 후보가 있을 때만 한국어 경어체로 짧게 알립니다.

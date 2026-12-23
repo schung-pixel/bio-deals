@@ -74,7 +74,7 @@ elif cmd == "add":
 elif cmd == "mark":
     for k, (r, why) in json.load(open(sys.argv[2], encoding="utf-8")).items():
         assert r in ("제외", "보류") and why and any(c["id"] == k for c in C), k
-        CK[k] = {"r": r, "why": why, "at": TODAY}
+        CK[k] = {"r": r, "why": why, "at": TODAY, "since": CK.get(k, {}).get("since", TODAY)}   # since: 처음 판정한 날
     flush(); print({r: sum(v["r"] == r for v in CK.values()) for r in ("등록", "제외", "보류")})
 elif cmd == "dbdoc":
     ym = sys.argv[2]; raw = open(sys.argv[3], encoding="utf-8").read().strip() if len(sys.argv) > 3 else ""
