@@ -7,8 +7,9 @@
 "SpliSense는 폐 조직에서 RNA processing과 유전자 발현을 조절하는 흡입형 RNA 치료제를 개발하는 이스라엘 회사다. 주력 물질 SPL84는 CFTR 3849+10kb C→T 변이의 비정상 splicing을 교정하는 낭성섬유증 ASO로, 2026년 9월 임상 2b상을 시작했다."
 ],
 "bg": [
-"AstraZeneca는 흡입 복합제 Symbicort와 Breztri, TSLP 항체 Tezspire, IL-5Rα 항체 Fasenra를 보유하고 있다. IL-33 항체 tozorakimab은 2027년 1분기 FDA 결정을 앞두고 있으며, 2026년 7월에는 Sino Biopharm의 PDE3/4 저해제 TQC3721을 최대 $2.1B(Upfront $200M)에 도입했다.",
-"호흡기 포트폴리오에 ASO 모달리티를 더한 거래다. Ionis와 eplontersen 등을 함께 개발하며 쌓은 ASO 경험을 활용할 여지가 있어 보인다."
+"AstraZeneca 측이 밝힌 도입 이유는 확인되지 않아 아래는 추정이다. 회사는 2026년 9월 ERS 발표에서 호흡기를 면역 사업의 성장축으로 꼽고 선도적 호흡기 프랜차이즈 구축을 목표로 제시했다. 기존 제품은 흡입 복합제 Symbicort와 Breztri, TSLP 항체 Tezspire, IL-5Rα 항체 Fasenra이고, 후기 자산으로 IL-33 항체 tozorakimab(2027년 1분기 FDA 결정 예정)과 2026년 7월 도입한 PDE3/4 저해제 TQC3721(최대 $2.1B, Upfront $200M)이 있다. 항체와 흡입 저분자는 갖췄으나 폐에서 RNA를 직접 조절하는 수단은 비어 있어 모달리티와 초기 단계 자산을 보완한 거래로 보인다. Ionis와 eplontersen 등을 개발하며 쌓은 ASO 경험을 호흡기로 넓힐 여지도 있다.",
+"회사 인수 대신 단일 프로그램의 라이선스를 택해 SPL84와 플랫폼은 SpliSense에 남았다. 전임상 위험을 한 물질로 제한한 구조로 보인다. 앱에 수록된 전임상 RNA 치료제 라이선스의 Total 중앙값은 $704.5M(14건), Upfront 중앙값은 $52.5M(10건)이다. 이 거래의 Total은 중앙값의 약 60%이며, Upfront가 비공개라 확정 대가 수준은 비교할 수 없다.",
+"SPL84가 2b상에 들어가 흡입 전달의 임상 경험은 일부 쌓였으나, 이번 물질은 타겟과 적응증이 공개되지 않아 경쟁 약물과 비교하기 어렵다. 폐 전달 효율, 반복 흡입 독성, 낭성섬유증이 아닌 폐질환에서의 재현성이 남은 검증 과제로 보인다."
 ],
 "src": [
 [
@@ -30,6 +31,10 @@
 [
 "pharmaphorum(TQC3721)",
 "https://pharmaphorum.com/news/az-pays-200m-upfront-sino-bio-copd-drug"
+],
+[
+"AstraZeneca ERS 2026 발표 자료",
+"https://www.astrazeneca.com/content/dam/az/Investor_Relations/events/AZN-2026-ERS-presentation-20260908.pdf"
 ]
 ],
 "at": "2026-12-23"
@@ -40,8 +45,9 @@
 "Rhythm은 MC4R 경로 이상으로 과식증과 중증 비만이 생기는 희귀질환에 집중하는 보스턴 소재 상업화 단계 회사다. 주력 제품 Imcivree(setmelanotide)는 미국에서 후천성 시상하부 비만과 BBS, POMC/PCSK1/LEPR 결핍에 허가돼 있다. 후속 물질로 경구제 bivamelagon과 피하주사제 RM-718을 개발하고 있다."
 ],
 "bg": [
-"AstraZeneca는 이 자산을 희귀질환 사업부 Alexion에 편입해 희귀 비만 프랜차이즈를 추가한다고 밝혔다. 회사는 core EPS가 2029년까지 한 자릿수 초중반 % 희석되고 2030년부터 증가할 것으로 안내했다.",
-"보체 중심이던 Alexion의 영역을 이미 매출이 나는 대사 희귀질환으로 넓힌 거래로 보인다. 적응증을 넓힐 여지는 Prader-Willi 증후군 등에서 개발 중인 bivamelagon과 RM-718의 결과에 달려 있어 보인다."
+"AstraZeneca는 Rhythm을 희귀질환 사업부 Alexion에 편입해 희귀 비만 프랜차이즈를 추가한다고 밝혔다. Alexion CEO Marc Dunoyer는 두 회사의 전문성이 상호 보완적이라고 설명했다. 희귀질환은 회사 매출의 약 16%를 차지한다. H.C. Wainwright는 Soliris 매출이 줄어드는 가운데 Rhythm이 두 번째 성장 동력이 된다고 평가했다. Jefferies는 2030년 매출 목표 $80B를 채우려는 거래가 아니라 그 이후의 성장을 위한 거래로 봤다. 보체 중심인 Alexion에 대사 희귀질환을 더하고, 희귀질환 영업 기반을 활용하려는 것으로 보인다.",
+"현금 $10.1B가 Total의 약 90%이고 규제 마일스톤에 연동된 CVR은 약 $1.1B다. 이미 판매 중인 제품과 조직을 확보하는 거래여서 확정 대가 비중이 높은 것으로 보인다. TD Cowen은 MC4R 프랜차이즈 매출이 2025년 $195M에서 2032년 $2.6B로 늘 것으로 추정했고, 인수가는 2025년 매출의 약 52배다. 현재 매출보다 후천성 시상하부 비만의 확대를 반영한 가격으로 보인다. 회사는 core EPS가 2029년까지 한 자릿수 초중반 % 희석되고 2030년부터 증가할 것으로 안내했다. 허가 단계 펩타이드 회사 인수는 비교할 거래가 부족해 금액 비교는 생략한다.",
+"Jefferies는 미국의 후천성 시상하부 비만 환자를 약 1만 명, 해당 적응증의 최대 매출을 약 $2B로 추정했다. 남은 과제는 적응증 확장이다. bivamelagon은 후천성 시상하부 비만 3상을 앞두고 있고, Rhythm은 2027년 Prader-Willi 증후군 허가용 임상을 시작할 계획이다. bivamelagon은 Rhythm이 2024년 LG화학에서 도입한 물질(당시 LB54640, Total $305M, Upfront $100M)로, 개발 주체가 바뀐 뒤의 3상 일정이 LG화학의 마일스톤 수령에도 영향을 줄 것으로 보인다."
 ],
 "src": [
 [
@@ -51,6 +57,14 @@
 [
 "Pharmaceutical Executive",
 "https://www.pharmexec.com/view/astrazeneca-acquires-rhythm-erasca-licenses-prmt5-inhibitor-pfizer-second-field-option-novavax-"
+],
+[
+"Fierce Pharma",
+"https://www.fiercepharma.com/pharma/astrazeneca-inks-101b-rhythm-buyout-rare-obesity-franchise"
+],
+[
+"interactive investor",
+"https://www.ii.co.uk/analysis-commentary/ii-view-astrazeneca-pays-11bn-us-obesity-firm-ii541189"
 ]
 ],
 "at": "2026-12-23"
@@ -61,8 +75,9 @@
 "Clement는 샌프란시스코 TCG Labs Soleil이 세운 단일 자산 회사다. CMT-133은 반감기를 늘려 투여 간격을 줄이려는 피하주사제로, 건강한 성인 대상 1상(NCT07926737)이 진행 중이다. COPD나 천식 환자의 유효성 자료는 아직 없다."
 ],
 "bg": [
-"GSK는 IL-5 항체 Nucala와 2025년 천식에 허가된 Exdensur를 보유하고 있다. 2026년에는 Nuvalent($10.6B), Rapt Therapeutics($2.2B), Siran Biotechnology($1B), 35Pharma($950M)를 인수했다.",
-"IL-5 다음 단계로 상위 염증 신호 두 개를 한 분자로 막는 자산을 확보한 거래로 보인다. 같은 표적 조합은 Roche RG6981이 1상에 있고, Sanofi lunsekimig과 Pfizer tilrekimig 등 다중항체가 2상에 있어 환자 자료에서의 차별화가 관건으로 보인다."
+"GSK는 2028~2030년 dolutegravir 독점권 만료를 앞두고 있다. 지난해 그룹 매출의 약 20%를 차지한 성분으로, 회사는 2031년 매출 £40B 이상이라는 목표를 유지하고 있다. CEO Luke Miels는 과학적 근거가 어느 정도 확립된 영역에서 $2B~$4B 규모의 볼트온 거래를 하겠다고 밝혔고, 2026년에만 Nuvalent($10.6B), Rapt Therapeutics($2.2B), Siran Biotechnology($1B), 35Pharma($950M)를 인수했다. 호흡기에서는 IL-5 항체 Nucala와 Exdensur가 성장하는 반면 Trelegy 매출은 2026년 2분기에 7% 줄었고 camlipixant는 3상에 실패했다. IL-5보다 상위에 있는 염증 신호를 막는 자산으로 호흡기 후속 제품을 보강하려는 것으로 보인다.",
+"Clement는 단일 자산 회사여서 인수가 곧 물질의 전체 권리 확보에 해당한다. Total $1.4B는 앱에 수록된 1상 다중항체 회사 인수의 중앙값 $1,265M(5건)보다 약간 높다. GSK가 2024년 장기 지속형 TSLP 항체 AIO-001을 얻기 위해 인수한 Aiolos Bio도 Total이 $1.4B였고 Upfront는 $1B였다. 이번에는 Upfront를 공개하지 않아 확정 대가는 알 수 없다. 같은 TSLP와 IL-33 조합인 Qyuns의 QX031N을 Roche는 Upfront $75M, Total $1,070M에 도입했다.",
+"같은 표적 조합은 Roche RG6981이 1상에 있고, Sanofi lunsekimig과 Pfizer tilrekimig 등 다른 조합의 다중항체가 2상에 있어 선두 자산은 아니다. 차별점은 반감기 연장에 따른 투여 간격이다. 환자 유효성 자료가 없으므로 TSLP나 IL-33 단독 차단 대비 이점, 그리고 이미 보유한 AIO-001과의 역할 구분이 남은 검증 과제로 보인다."
 ],
 "src": [
 [
@@ -72,6 +87,18 @@
 [
 "BioPharm International",
 "https://www.biopharminternational.com/view/gsk-adds-tslp-x-il-33-bispecific-antibody-cmt-133-in-up-to-1-4-billion-clement-deal"
+],
+[
+"PharmaBoardroom",
+"https://pharmaboardroom.com/articles/gsks-luke-miels-bets-big-on-oncology-can-growth-outpace-the-patent-cliff/"
+],
+[
+"GSK 2026년 2분기 실적",
+"https://www.gsk.com/media/jayh41pz/q2-2026-results-announcement.pdf"
+],
+[
+"GSK 보도자료(Aiolos)",
+"https://www.gsk.com/en-gb/media/press-releases/gsk-enters-agreement-to-acquire-aiolos-bio/"
 ]
 ],
 "at": "2026-12-23"
@@ -82,8 +109,9 @@
 "Halia는 NLRP3 inflammasome 조절 저분자를 개발하는 유타주 회사다. 주력 물질 ofirnoflast(HT-6184)는 경구 NEK7 알로스테릭 저해제로 inflammasome 조립을 막는다. 저위험 골수이형성증후군(LR-MDS) 단일군 2a상에서 평가 가능한 30명 중 67%가 혈액학적 개선을 보였고, 수혈 의존 환자 18명 중 10명이 8주 이상 수혈 없이 지냈다."
 ],
 "bg": [
-"BMS는 LR-MDS 빈혈 치료 선택지를 더해 혈액질환 파이프라인을 보완한다고 설명했다. 2026년에 발표한 첫 인수이며, 2028년으로 예상되는 Eliquis와 Opdivo의 미국 독점권 만료를 앞둔 시점이다.",
-"NLRP3를 직접 겨냥하지 않고 NEK7을 통해 억제하는 기전에 2상 단계에서 $1.8B를 현금으로 지급한 점이 눈에 띈다. 근거가 단일군 소규모 자료이므로, 용량을 정하는 2b상 결과가 가치 검증의 첫 관문이 될 것으로 보인다."
+"BMS는 2028년 Eliquis와 Opdivo의 미국 독점권 만료를 앞두고 있다. CEO Chris Boerner는 전문성이 깊은 영역에서 임상 단계 자산을 더해 장기 성장 동력을 확보하는 거래라고 설명했고, CMO Cristian Massacesi는 LR-MDS 빈혈 치료 선택지로 혈액질환 파이프라인을 보완한다고 밝혔다. William Blair는 적혈구 성숙 촉진제 Reblozyl을 보완하는 거래로 평가했다. 주사제 Reblozyl과 기전이 다른 경구제를 더해 같은 환자군과 처방의를 대상으로 기존 혈액질환 영업망을 활용하려는 것으로 보인다.",
+"종결 시 현금 $1.8B에 상업화 마일스톤이 붙지만 임상과 허가 단계의 지급 조건은 알려지지 않았다. 공개된 내용대로라면 개발 실패 위험의 대부분을 BMS가 진다. 앱에 수록된 2상 저분자 회사 인수의 Total 중앙값은 $1.2B(15건)이고, Eli Lilly가 2026년 1월 NLRP3 저해제 회사 Ventyx를 인수한 금액도 $1.2B여서 이번 거래는 이보다 50% 높다. 인수를 택한 것은 비상장 회사의 주력 물질을 전 적응증에 걸쳐 확보하고 Royalty 부담을 피하려는 것으로 보인다.",
+"NLRP3를 직접 막지 않고 NEK7을 통해 억제하는 점이 차별화 요소다. Novartis도 2023년 자체 NLRP3 저해제로 MDS 1상을 시작해 inflammasome 접근의 경쟁은 이미 있다. 근거가 평가 가능 환자 30명의 단일군 자료이므로 2b상에서의 용량 확정과 수혈 비의존 효과의 재현이 첫 관문이며, Reblozyl 이후 또는 병용에서의 위치도 정해야 할 것으로 보인다."
 ],
 "src": [
 [
@@ -93,6 +121,14 @@
 [
 "Utah Business",
 "https://www.utahbusiness.com/industry/2026/12/14/bristol-myers-squibb-halia-therapeutics-lehi-utah-biotech-oral-drug-ofirnoflast/"
+],
+[
+"GEN",
+"https://www.genengnews.com/topics/cancer/bms-to-acquire-halia-therapeutics-for-1-8b-expanding-blood-cancer-pipeline/"
+],
+[
+"Pharmaceutical Technology",
+"https://www.pharmaceutical-technology.com/newsletters/bms-strikes-first-ma-of-the-year-with-1-8bn-halia-takeover"
 ]
 ],
 "at": "2026-12-23"
@@ -103,8 +139,9 @@
 "주력 물질 KPL-630(ACI-19764)은 뇌 투과성 경구 NLRP3 저해제다. 건강인 1상에서 용량 의존적 IL-1β 억제와 하루 한 번 투여가 가능한 반감기, 뇌척수액 노출을 확인했다. 심혈관 위험이 높은 대상자의 1b상 결과는 2027년에 나올 예정이다."
 ],
 "bg": [
-"Kiniksa는 IL-1α와 IL-1β를 막는 주사제 Arcalyst로 2025년 순매출 $678M을 올렸다. AC Immune은 2025년 인력을 30% 줄였고, 이번 계약 이후 파킨슨병 후보 ACI-7104와 Eli Lilly, Johnson & Johnson, Takeda 협력 등 신경퇴행성 질환에 집중한다.",
-"IL-1 억제라는 같은 축에서 주사제를 경구제로 이어 가려는 거래로 보인다. Kiniksa는 허가된 IL-1 계열 약물이 없는 심혈관 적응증에서 2상 PoC를 계획하고 있어 Arcalyst와의 자기 잠식은 피하려는 것으로 보인다."
+"Kiniksa CEO Sanj Patel은 IL-1α와 IL-1β 억제 프랜차이즈를 보완하는 도입이며, 탄탄한 재무와 Arcalyst의 이익 성장이 투자 기반이라고 밝혔다. Arcalyst는 2025년 순매출 $678M을 올렸고 회사는 연초 2026년 매출을 $900M~$920M으로 제시했다. 주력 제품이 하나인 데다 후속 항체 KPL-387(월 1회)과 KPL-1161(분기 1회 목표)도 IL-1R1을 겨냥한 주사제다. 경구제와 재발성 심낭염 밖의 적응증이 비어 있어 이를 채우려는 거래로 보인다. 회사는 허가된 IL-1 계열 약물이 없는 심혈관 적응증에서 2상 PoC를 계획하고 있어 Arcalyst와의 자기 잠식도 피할 수 있다.",
+"Upfront는 Total의 6.9%로, 앱에 수록된 1상 저분자 라이선스의 비중 중앙값 6.1%(31건)와 비슷하다. Total $818M은 중앙값 $750M(39건)을 약간 웃돌고 Upfront $56.4M은 중앙값 $80M(31건)보다 낮다. 마일스톤 전액은 뇌 투과성 물질과 말초형 물질을 모두 개발해야 받을 수 있다. AC Immune은 2025년 인력을 30% 줄이고 신경퇴행성 질환에 집중하는 중이어서 협상 여건은 Kiniksa에 유리했을 것으로 보인다. 현금흐름 흑자를 유지하려는 회사로서는 회사 인수보다 부담이 작은 방식이다.",
+"NLRP3 저해제는 Eli Lilly가 Ventyx를 $1.2B에 인수해 2상 자산을 확보했고 Novo도 2022년 Ventus의 전임상 물질을 도입해 자금력이 큰 경쟁사가 앞서 있다. KPL-630은 하루 한 번 10 mg 이하에서 IC90을 넘는 노출을 보였으나 환자 유효성 자료는 없다. 2027년 1b상 결과와 공개되지 않은 심혈관 적응증의 선택이 가치를 좌우할 것으로 보인다."
 ],
 "src": [
 [
@@ -114,6 +151,10 @@
 [
 "Fierce Biotech",
 "https://www.fiercebiotech.com/biotech/kiniksa-pays-818m-ac-immunes-anti-inflammatory-nlrp3-pipeline"
+],
+[
+"Kiniksa 2026년 1월 사업 현황",
+"https://www.globenewswire.com/news-release/2026/01/12/3216753/0/en/kiniksa-pharmaceuticals-provides-corporate-update.html"
 ]
 ],
 "at": "2026-12-23"
@@ -124,8 +165,9 @@
 "Progentos는 2023년 설립된 매사추세츠주 케임브리지 소재 비상장사로, 2024년 Forbion 주도로 시리즈 A $65M을 조달했다. PRO-1562는 희소돌기아교세포 전구세포가 수초를 만드는 세포로 분화하도록 유도하는 경구 저분자다. 2026년 11월 위약 대조 단회 용량 증량 1상을 시작했으며 임상 자료는 아직 없다."
 ],
 "bg": [
-"Roche는 CD20 항체 Ocrevus로 2026년 9개월 누적 CHF 5.3B의 매출을 올렸다. BTK 저해제 fenebrutinib은 재발형과 일차 진행형을 대상으로 2026년 9월 FDA에 허가를 신청했다.",
-"염증을 억제하는 기존 제품군에 손상된 수초를 복구하는 기전을 더한 거래다. Progentos 측도 Ocrevus와의 병용 가능성을 언급했다. 1상을 막 시작한 물질에 최대 $1.45B를 책정한 만큼 상당 부분이 마일스톤에 걸려 있을 것으로 보이나 확인된 내용은 아니다."
+"Roche는 CD20 항체 Ocrevus로 2026년 9개월 누적 CHF 5.3B의 매출을 올렸다. Pharmaceutical Technology는 2025년 기사에서 Ocrevus의 미국과 유럽 특허가 2028년 만료될 것으로 봤다. 후속 자산인 BTK 저해제 fenebrutinib은 재발형과 일차 진행형을 대상으로 2026년 9월 FDA에 허가를 신청했다. 두 약물 모두 면역 반응을 조절하는 기전이어서 이미 손상된 수초를 복구하는 약물은 비어 있다. 다발성경화증 사업을 Ocrevus 이후까지 유지하면서 재발 억제 다음의 미충족 수요인 신경 기능 회복을 노린 거래로 보인다.",
+"Upfront와 마일스톤의 비중은 공개되지 않았다. 앱에 수록된 1상 저분자 회사 인수의 Total 중앙값은 $1.0B(9건), Upfront 중앙값은 $225M(6건)으로, 이번 Total은 중앙값보다 45% 높다. 같은 수초 재생 계열에서는 Janssen이 2023년 M1 길항제 PIPE-307을 Upfront $50M, Total 약 $1.05B에 라이선스로 도입했다. 단회 투여 1상을 막 시작한 물질이므로 상당 부분이 마일스톤에 걸려 있을 것으로 보이나 확인된 내용은 아니다. 인수를 택한 데에는 Ocrevus, fenebrutinib과의 병용을 직접 설계하려는 목적이 있어 보인다.",
+"현재 다발성경화증 약물은 재발과 염증을 관리하는 데 머물러 있어 수초 재생은 아직 새로운 영역이며, 전임상의 재생 효과가 환자의 기능 개선으로 이어지는지가 가장 큰 불확실성으로 보인다. Progentos는 전임상 모델에서 강한 재생 가능성을 확인했다고 밝혔으나 임상 자료는 아직 없다. 재생 효과를 측정할 바이오마커와 평가변수, 기존 항염증 약물 위에서의 추가 효과를 입증하는 것이 과제로 보인다."
 ],
 "src": [
 [
@@ -135,6 +177,14 @@
 [
 "BioPharma Dive",
 "https://biopharmadive.com/news/roche-progentos-acquisition-deal-ms-biotech-drug/876781"
+],
+[
+"Pharmaceutical Technology",
+"https://www.pharmaceutical-technology.com/news/roche-1-45bn-progentos-takeover-ms-pro-1562/"
+],
+[
+"Pharmaceutical Technology(2025, Ocrevus)",
+"https://www.pharmaceutical-technology.com/newsletters/roche-bids-to-broaden-ms-pipeline-and-strengthen-ocrevus-influence"
 ]
 ],
 "at": "2026-12-23"
@@ -145,8 +195,9 @@
 "대상은 심혈관대사, 신장, 혈액질환 각 2개다. 물질명이 확인된 것은 ApoC3와 PCSK9을 함께 억제하는 1상 단계 SR122뿐이다. 옵션 행사 전까지 개발과 비용은 Ribo가 맡고, 심혈관대사 2개의 중화권 권리도 Ribo가 보유한다."
 ],
 "bg": [
-"스웨덴 Sobi는 Doptelet, Altuviiio, Gamifant를 판매하는 희귀질환 전문 회사로 2025년 매출은 SEK 28B다. Ribo는 앞서 Madrigal과도 지방간질환 siRNA 6개에 대해 $4.4B 규모 계약을 맺었다.",
-"심혈관대사와 신장은 1상 이후, 혈액은 FDA의 IND 통과 이후 행사 여부를 정하는 구조로, Sobi가 초기 개발 위험을 덜고 siRNA에 진입한 거래로 보인다. 마일스톤 대부분이 판매 연동이라 총액보다 Upfront $100M과 옵션 비용이 실질 규모에 가까워 보인다."
+"Sobi의 사업개발 책임자 Rankin은 외부 혁신을 통해 핵심 프랜차이즈 세 곳에서 전략적 선택권을 만드는 거래라고 설명했다. 회사는 2026년 2월 매출을 2025년 SEK 28B에서 2030년 SEK 55B로 늘리겠다는 목표를 내놓았고, 그 근거로 Altuvoct, Gamifant, Aspaveli, Tryngolza 등 주요 출시 6건을 들었다. 2030년까지의 성장은 이미 확보한 제품에 기대고 있어, 그 이후를 채울 초기 파이프라인을 보강하려는 것으로 보인다. SR122의 표적 가운데 ApoC3는 Tryngolza와 같아 심혈관대사 영역에서 이미 준비한 처방 기반을 이어 갈 수 있다.",
+"옵션 방식을 택해 행사 전까지 개발과 비용은 Ribo가 맡고, Sobi는 adjusted EBITA에 미치는 영향이 중립적이라고 밝혔다. 심혈관대사와 신장은 1상 이후, 혈액은 FDA의 IND 통과 이후 행사 여부를 정한다. 연구개발비를 매출의 11~14%로 유지하겠다는 방침과 맞는 구조로 보인다. Upfront $100M은 10개 기준 Total의 2.3%, 6개 기준 3.7%이고 마일스톤 대부분이 판매 연동이므로 총액보다 Upfront와 옵션 비용이 실질 규모에 가깝다. 복수 단계 RNA 묶음 계약은 비교할 거래가 부족해 중앙값 비교는 생략한다.",
+"물질명과 단계가 확인된 것은 1상의 SR122뿐이고 나머지는 표적도 공개되지 않았다. ApoC3에서는 Sanofi가 2025년 3상 siRNA plozasiran의 중화권 권리를 Visirna에서 Upfront $130M에 도입하는 등 개발이 앞선 약물이 있다. ApoC3와 PCSK9을 함께 억제하는 이점을 환자에서 입증하는 것, 그리고 희귀질환 중심인 Sobi가 환자가 많은 심혈관대사 시장에서 상업화 역량을 갖추는 것이 과제로 보인다."
 ],
 "src": [
 [
@@ -156,6 +207,10 @@
 [
 "Fierce Biotech",
 "https://www.fiercebiotech.com/biotech/sobi-pens-44b-pact-ribo-could-span-10-programs-across-cardio-nephrology-and-hematology"
+],
+[
+"Sobi Capital Markets Day 2026",
+"https://www.inderes.dk/en/releases/swedish-orphan-biovitrum-ab-sobi-capital-markets-day-2026-bringing-brilliant-ideas-to-life-and-building-the-next-chapter-with-ambition-to-deliver-sek-55bn-by-2030"
 ]
 ],
 "at": "2026-12-23"
@@ -166,8 +221,9 @@
 "Ribo의 플랫폼은 siRNA를 심근으로 전달하는 것이 목표다. 아직 연구 단계로 타겟과 적응증, 심장 전달 자료는 공개되지 않았다. 회사의 임상 근거는 간 표적 FXI siRNA vortosiran에서 나왔으며, 2a상 400 mg 유지 투여군의 평균 최대 FXI 활성 감소율이 92%였다."
 ],
 "bg": [
-"Bayer는 siRNA가 기존 치료 후에도 남는 심혈관 위험과 평생 복용 부담, 투여 빈도를 줄일 수 있다고 설명했다. Ribo 측에 따르면 Bayer가 간 외 조직 전달 siRNA에 진입하는 첫 사례다.",
-"간 표적에서 검증된 siRNA를 심근으로 넓히는 전달 기술에 투자한 거래로 보인다. Upfront 비중이 작고 전달 근거가 공개되지 않아 초기 기술 탐색 성격이 강해 보인다. Ribo로서는 같은 달 Sobi 계약에 이은 두 번째 기술수출이다."
+"Bayer의 사업개발 책임자 Eckhardt는 siRNA가 기존 치료 후에도 남는 심혈관 위험과 평생 복용 부담, 투여 빈도를 줄일 수 있다고 설명했다. 회사는 심혈관 분야의 글로벌 선도를 목표로 내세우지만 Xarelto 매출은 제네릭 영향으로 2025년 33% 줄어 EUR 2.34B였고 2026년에도 35~40% 감소를 예상한다. 이를 메울 Kerendia(2025년 EUR 829M, 79% 증가)와 3상에 성공한 FXIa 저해제 asundexian은 모두 경구 저분자다. Ribo 측에 따르면 Bayer가 간 외 조직 전달 siRNA에 진입하는 첫 사례로, 심혈관 후속 세대에 필요한 모달리티와 초기 자산을 보완한 거래로 보인다.",
+"Upfront와 Near-term을 합한 EUR 34M은 Total의 약 3.5%다. 앱에 수록된 연구 단계 RNA 라이선스의 Total 중앙값 $1,035M(23건), Upfront 중앙값 $32.5M(14건)과 거의 같은 수준이다. 타겟과 전달 자료가 공개되지 않은 단계에서 2개로 시작해 최대 6개를 추가하는 방식은 확정 비용을 낮추고 플랫폼을 시험해 보려는 것으로 보인다. Bayer는 2026년을 회복 전 마지막 해로 보고 소송 비용으로 잉여현금흐름 적자를 예상하고 있어, 초기 비용이 작은 구조가 재무 여건에도 맞는다.",
+"Ribo의 임상 근거는 간 표적 siRNA에서 나온 것이며 심근 전달은 별개의 과제다. 사람 심근에서의 전달 효율과 지속성, 골격근과 간 등 다른 조직으로의 분포, 심장 안전성을 확인해야 한다. 비임상 단계에서 심장 전달 자료를 공개하는 시점이 첫 검증 지점이 될 것으로 보인다. Ribo로서는 같은 달 Sobi 계약에 이은 두 번째 기술수출이다."
 ],
 "src": [
 [
@@ -177,6 +233,14 @@
 [
 "BioPharm International",
 "https://www.biopharminternational.com/view/heart-directed-sirna-bayer-ribo-1-billion-deal"
+],
+[
+"Fierce Pharma(Bayer 2025년 실적)",
+"https://www.fiercepharma.com/pharma/bayer-looking-one-more-year-resilience-growth-kicks-behind-nubeqa-kerendia"
+],
+[
+"Bayer 보도자료(2026년 1월)",
+"https://www.bayer.com/media/en-us/bayer-accelerates-pharma-growth-on-high-value-portfolio/"
 ]
 ],
 "at": "2026-12-23"
@@ -187,8 +251,9 @@
 "ERAS-182는 MTA와 협력해 결합하는 뇌 투과성 경구 PRMT5 저해제로 MTAP 결손 고형암을 겨냥한다. ESMO Asia 2025에서 공개한 첫 임상 자료에서 MTAP 결손 비소세포폐암의 ORR은 57.1%였다."
 ],
 "bg": [
-"Erasca는 RAS/MAPK 경로에 집중하는 항암제 회사다. pan-RAS 저해제 ERAS-0015는 KRAS G12X 췌장암 2차 치료에서 ORR 44%를 보였고, 2027년 상반기 1차 치료 3상을 앞두고 있다. 11월에는 BMS와 navlimetostat 병용 임상 협력을 맺었으며, 이번 도입과 함께 $400M 규모 공모를 진행했다.",
-"pan-RAS와 PRMT5 저해제를 한 회사가 모두 보유해 병용 개발을 직접 주도하려는 거래로 보인다. Rasonque로 먼저 허가받은 Revolution Medicines와 특허 분쟁 가능성이 있어, 병용 전략이 차별화 수단이 될 것으로 보인다."
+"Erasca CEO Jonathan Lim은 RAS와 PRMT5 억제를 결합하는 전략에 맞는 도입이며, pan-RAS와 PRMT5 저해제의 전 세계 독점권을 모두 가진 첫 회사가 될 수 있다고 밝혔다. 주력 물질은 pan-RAS 분자접착제 ERAS-0015로, KRAS G12X 췌장암 2차 치료에서 ORR 44%를 보였고 2027년 상반기 1차 치료 3상을 앞두고 있다. 그동안 PRMT5 병용은 BMS의 navlimetostat, Tango의 vopimetostat 등 다른 회사 물질과의 임상 협력에 의존했다. 병용 상대를 직접 보유해 개발 순서와 적응증, 병용 제품의 수익을 스스로 결정하려는 거래로 보인다.",
+"현금 $80M에 보통주 $170M을 더하면 계약 시 대가는 $250M으로 Total의 48%다. 앱에 수록된 1상 저분자 라이선스의 Upfront 중앙값은 $70M(31건), Total 중앙값은 $780M(39건)이다. 현금만 보면 중앙값 수준이지만 주식까지 합하면 Upfront 중앙값의 약 3.6배이고 Total은 오히려 낮다. 이미 200명 넘게 투여한 물질의 확정 대가를 높이고 마일스톤을 줄인 구조로 보인다. 주식을 활용해 현금 지출을 줄였고, 같은 시기 $400M 공모로 병용 개발 자금도 마련했다.",
+"MTAP 결손 비소세포폐암 ORR 57.1%는 Apeiron이 낸 자료로 Erasca는 독자적으로 검증하지 않았다고 밝혔다. BMS와 Tango도 MTAP 결손 암에서 PRMT5 저해제를 개발하고 있어 단독요법만으로는 우위를 주장하기 어려워 보인다. 미국 1상 PRISMATIC-1에서 확인할 병용의 내약성과 추가 효과가 핵심이다. 먼저 허가받은 Rasonque의 개발사 Revolution Medicines와 ERAS-0015를 둘러싼 특허 분쟁 가능성도 남아 있다."
 ],
 "src": [
 [
@@ -198,6 +263,10 @@
 [
 "Fierce Biotech",
 "https://www.fiercebiotech.com/biotech/erasca-advances-prmt5-ras-combo-strategy-520m-deal-apeiron-drug"
+],
+[
+"Erasca 보도자료 전재(Finviz)",
+"https://finviz.com/news/433355/erasca-announces-exclusive-worldwide-license-for-clinical-stage-next-generation-prmt5-inhibitor-eras-182"
 ]
 ],
 "at": "2026-12-23"
@@ -208,8 +277,9 @@
 "Olorofim은 DHODH를 저해하는 새로운 계열의 경구 항진균제다. 3상 OASIS에서 AmBisome 이후 표준치료 대비 비열등성을 입증했고, 42일 사망률은 23.8% 대 24.3%였다. 치료 관련 신장 이상사례는 1.3%로 대조군 22.2%보다 낮았다."
 ],
 "bg": [
-"Shionogi는 2022년 5월 Upfront $100M에 olorofim의 유럽과 아시아 권리를 확보했다. FDA는 이듬해 보완요구서한(CRL)을 보냈고, 이후 3상 결과가 확보됐다. Shionogi는 이 거래 약 두 달 전에도 IntraBio를 $2B에 인수했다.",
-"지역 권리 파트너가 3상 성공을 확인한 뒤 미국을 포함한 전체 권리를 사들인 거래다. 항생제와 항바이러스제 중심의 감염질환 사업에 항진균제를 더해 미국 병원 시장 기반을 키우려는 것으로 보인다."
+"Shionogi CEO Isao Teshirogi는 감염질환 사업 기반을 강화하는 전략적 투자라고 밝혔다. 그는 2026년 8월 감염질환과 희귀질환에 집중하는 미국, 일본, 유럽 회사를 대상으로 인수를 적어도 3건 검토하고 있다고 말했고, 이 거래 약 두 달 전에는 희귀질환 회사 IntraBio를 $2B에 인수했다. 항생제와 항바이러스제를 갖춘 감염질환 포트폴리오에서 항진균제가 비어 있었고, olorofim은 유럽과 아시아 권리만 보유한 상태였다. 미국 권리를 확보해 후기 자산을 직접 판매하고 해외 매출을 키우려는 거래로 보인다.",
+"Shionogi는 2022년 5월 Upfront $100M에 유럽과 아시아 권리를 도입했고, FDA의 보완요구서한(CRL)을 거쳐 3상 결과가 나온 뒤 회사를 인수했다. 라이선스로 위험을 나눈 다음 성공을 확인하고 전체 권리를 산 순서다. 단일 주력 물질 회사여서 인수가 미국 권리를 얻고 자사 지역의 Royalty와 마일스톤 부담까지 없애는 방법이었던 것으로 보인다. 앱에 수록된 3상 저분자 회사 인수의 Upfront 중앙값은 $942.5M(18건), Total 중앙값은 $1,337.5M(20건)이다. 이번 Upfront $800M은 중앙값보다 15% 낮고 Total $1.55B는 16% 높다. Upfront 비중도 52%로 중앙값 72%보다 낮아, FDA 승인과 미국 매출의 불확실성을 조건부 지급으로 나눈 구조로 보인다.",
+"대조약 AmBisome 대비 신장 독성이 낮고 경구 투여가 가능한 점이 차별화 요소다. 다만 3상은 우월성이 아닌 비열등성을 입증한 시험이다. CRL 이후의 FDA 재심사 결과와 허가 적응증의 범위가 첫 관문이며, 환자 수가 제한된 침습성 진균 감염에서 미국 매출 마일스톤을 채울 만큼 1차 치료나 장기 투여로 쓰임을 넓힐 수 있는지가 상업적 과제로 보인다."
 ],
 "src": [
 [
@@ -219,6 +289,14 @@
 [
 "Fierce Biotech",
 "https://www.fiercebiotech.com/biotech/shionogi-buy-f2g-800m-doubling-down-late-stage-antifungal-candidate"
+],
+[
+"BioXconomy",
+"https://www.bioxconomy.com/partnering/from-collaboration-to-acquisition-shionogi-to-buy-f2g-for-up-to-1-55bn"
+],
+[
+"Bloomberg Government",
+"https://news.bgov.com/mergers-and-acquisitions/shionogi-ceo-pursues-drug-deals-mulls-expanded-us-production"
 ]
 ],
 "at": "2026-12-23"
