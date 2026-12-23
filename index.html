@@ -5805,9 +5805,18 @@ document.querySelectorAll(".psum").forEach(ps=>{const src=$(ps.dataset.src);if(!
 /* 업데이트 기준일: 가장 최근 업데이트 기록의 실행일 */
 
 /* ===== 새 소식: 매일 자동 수집한 미확인 후보(data/candidates.json) ===== */
+/* 이미 목록에 등록된 거래, 투자의 기사면 true: 발표 전후 21일 안에서 라이선서 이름이 나오고, 라이선시 이름이나 같은 금액도 나올 때(투자는 회사 이름과 금액) */
+function nbKnown(c){
+  const tx=" "+(c.title+" "+(c.desc||"")).toLowerCase().replace(/[’']s\b/g,"").replace(/[^a-z0-9가-힣&]+/g," ")+" ",day=d=>Date.parse(String(d||"").slice(0,10))/864e5,cd=day(c.date);
+  const has=n=>String(n||"").split(/[\/;(]/).some(p=>{const w=p.toLowerCase().replace(/[^a-z0-9가-힣&]+/g," ").trim().replace(/( (therapeutics|pharmaceuticals?|pharma|biosciences?|biotech|biopharma|bio|sciences|medicines|inc|corp|ltd|holdings))+$/,"");return w.length>2&&tx.includes(" "+w+" ")});
+  const near=d=>{const g=cd-day(d);return g>=-3&&g<=21},amt=(...v)=>c.amount_musd>0&&v.some(x=>x>0&&Math.abs(x-c.amount_musd)<=x*.03);
+  if(/^deal/.test(c.kind))return ALL.some(d=>near(d.date)&&has(d.licensor)&&(has(d.licensee)||amt(d.total,d.upfront,d.total_headline)));
+  if(c.kind==="invest"||c.kind==="ipo")return INV.some(a=>near(a.date)&&has(a.company)&&amt(a.amount_usd));
+  return false}
 function drawNews(cands,runs){try{
   const last=(runs||[]).map(r=>String(r.run_at||"").slice(0,10)).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort().pop()||"";
-  const recent=(cands||[]).filter(c=>c&&c.title&&String(c.found||c.date||"")>last);
+  const seenT=new Set(),recent=(cands||[]).filter(c=>{if(!c||!c.title||!(String(c.found||c.date||"")>last)||nbKnown(c))return false;
+    const t=c.kind==="fda_cber"?c.title+c.date:c.title.toLowerCase().replace(/[^a-z0-9가-힣]/g,"");if(seenT.has(t))return false;seenT.add(t);return true});
   const map={deals:["deal","deal_kr","deal_filing"],inv:["invest","ipo"],fda:["fda_cber"]},ids={deals:"nbDeals",inv:"nbInv",fda:"nbFda"};
   let col=false;try{col=localStorage.getItem("dealbook-news-collapsed")==="1"}catch(e){}
   for(const pg in map){const el=document.getElementById(ids[pg]);if(!el)continue;
@@ -5832,13 +5841,14 @@ useHistory=true;
   FDAPI_LOADER=async()=>{const r=await fetch("data/fdapi.json");if(!r.ok)throw new Error(r.status);return (await r.json()).items||[]};
   try{
     const [dRes,rRes,fRes]=await Promise.all([fetch("data/deals.json"),fetch("data/runs.json").catch(()=>null),fetch("data/fda.json").catch(()=>null)]);
-    fetch("data/invest.json").then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>setInv(j.items||[])).catch(e=>invFailed("투자 사례를 불러오지 못했습니다 ("+e+")."));
+    const invP=fetch("data/invest.json").then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>setInv(j.items||[])).catch(e=>invFailed("투자 사례를 불러오지 못했습니다 ("+e+")."));
     if(!dRes||!dRes.ok)throw new Error("deals");
     const d=await dRes.json(); let runs=[];
     try{if(rRes&&rRes.ok)runs=(await rRes.json()).runs||[]}catch(e){}
     setRuns(runs);
-    fetch("data/candidates.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>j&&drawNews(j.items||[],runs)).catch(()=>{});
     setData(d.deals||[]);
+    /* 등록된 거래, 투자와 겹치는 후보를 빼려면 두 목록이 먼저 있어야 함 */
+    Promise.all([fetch("data/candidates.json",{cache:"no-store"}).then(r=>r.ok?r.json():null),invP]).then(([j])=>j&&drawNews(j.items||[],runs)).catch(()=>{});
     try{if(fRes&&fRes.ok){const fi=(await fRes.json()).items||[];let si=[];try{const r=await fetch("data/fda_suppl.json");if(r.ok)si=(await r.json()).items||[]}catch(e){}setFda(fi.concat(si))}else fdaFailed("FDA 승인 데이터를 불러오지 못했습니다 ("+(fRes?fRes.status:"네트워크")+").")}catch(e){fdaFailed("FDA 승인 데이터를 읽지 못했습니다: "+(e&&e.message||e))}
     if(!navigator.onLine)$("stamp").insertAdjacentHTML("beforeend",'<span class="offline">오프라인 · 저장된 데이터</span>');
   }catch(e){loadFailed("거래 데이터를 불러오지 못했습니다. 인터넷에 연결한 뒤 앱을 다시 열어 주세요.")}
