@@ -1072,6 +1072,202 @@
 ]
 ],
 "at": "2026-12-23"
+},
+"d202610-009": {
+"deal": [
+"Pfizer가 Enodia Therapeutics와 Sec61을 겨냥한 저분자를 여러 타겟에 걸쳐 찾기로 했다. 비공개 Upfront와 연구, 개발, 매출 마일스톤을 합친 규모가 $500M을 넘고, 순매출 단계별 로열티가 붙는다. 타겟과 질환 영역은 공개되지 않았다. 협력 기간이 끝나면 임상, 생산, 허가, 상업화는 Pfizer가 맡는다.",
+"Enodia는 Institut Pasteur의 연구를 바탕으로 Argobio Studio가 만든 회사이며 Yves Ribeill CEO가 이끈다. Sec61은 세포가 새로 만든 단백질을 내보내거나 막에 꽂을 때 지나는 통로다. 이 통로에서 특정 단백질만 막으면 항체로 붙잡기 전에 생산 단계에서 없앨 수 있다. 자체 프로그램은 모두 전임상이다."
+],
+"bg": [
+"Pfizer 측 설명은 보도자료에 없어 추정이다. Pfizer는 2026~2027년에 특허가 끝나는 제품들이 2024년 매출의 약 3분의 1을 차지했던 만큼 다음 파이프라인을 폭넓게 채워야 한다. 최근 큰 투자는 항암과 비만에 몰렸다. Sec61 저해는 항체가 겨냥하던 분비 단백질과 막 단백질을 경구약으로 줄일 수 있는 방법이어서, 주사 위주의 영역을 저분자로 바꿀 초기 선택지를 확보한 것으로 보인다.",
+"앱에 수록된 발굴 단계 저분자 협력의 Total 중앙값은 $816M(61건)이다. 이 거래에서 공개된 $500M은 하한이고 Upfront는 비공개라 수준을 단정하기 어렵다. Enodia는 2026년 3월 Kezar의 Sec61 프로그램을 Upfront $1M, Total $128M에 사들여 물질과 자료를 늘렸고, 7개월 뒤 Pfizer 계약으로 이어졌다.",
+"Lilly도 Gate Bioscience와 같은 통로를 이용하는 협력을 넓히고 있어 대형 제약사 간 경쟁이 시작됐다. Sec61은 모든 세포가 쓰는 통로여서, 원하는 단백질만 골라 막고 나머지 분비를 건드리지 않는 선택성이 안전성을 좌우한다. 첫 개발 후보와 그 타겟이 공개되는 시점이 확인 지점으로 보인다."
+],
+"src": [
+[
+"Enodia 보도자료",
+"https://via.tt.se/pressmeddelande/4594181/enodia-therapeutics-announces-research-collaboration-and-license-agreement-with-pfizer-to-develop-sec61-targeting-small-molecules?lang=en"
+],
+[
+"BioXconomy",
+"https://www.bioxconomy.com/partnering/pfizer-joins-sec61-race-with-enodia-deal-worth-more-than-500m"
+],
+[
+"Labiotech(Pfizer 전략)",
+"https://www.labiotech.eu/in-depth/pfizer-pipeline-strategy/"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-001": {
+"deal": [
+"Roche가 Rona Therapeutics의 ALK7 표적 RNA 간섭 비만 치료제를 전 세계 독점으로 도입했다. Upfront와 단기 마일스톤이 합쳐 최대 $100M이고, 개발, 허가, 상업화 마일스톤이 최대 $1.06B이다. Total은 최대 $1.16B이며 순매출 단계별 로열티가 붙는다. Upfront만의 금액은 공개되지 않았다.",
+"ALK7(ACVR1C)은 지방세포에서 지방 분해를 억제하는 수용체다. Rona는 간이 아닌 조직으로 siRNA를 보내는 플랫폼을 써서 지방세포의 ALK7을 줄인다. 2021년 설립된 이 회사는 Stella Shi가 창업해 이끌고 있다. 물질의 코드명과 임상 단계, 사람 자료는 공개되지 않았다."
+],
+"bg": [
+"Roche의 사업개발 책임자 Boris Zaïtra는 비만에는 차별화된 치료가 필요하다고 설명했다. Roche는 비만에서 세계 3위 안에 들겠다는 목표로 2026년에 신물질 5개를 개발하고 있다. 기존 후보는 식욕을 줄이는 인크레틴과 아밀린 계열이 중심이다. ALK7 siRNA는 지방 자체를 줄여 근육을 지키고 투여 횟수도 적을 수 있어, 병용이나 유지요법으로 제품군을 완성하려는 거래로 보인다.",
+"단기에 확정될 수 있는 금액이 전체의 8.6% 이하다. 같은 타겟에서 GSK는 2026년 5월 SiranBio의 1상 물질을 Upfront $55M, Total $1,005M에 도입했다. 두 거래의 상한이 비슷해 ALK7 siRNA의 시장 가격이 만들어지는 모습이다. 앱에 비슷한 조건의 거래가 5건이 되지 않아 중앙값 비교는 하지 않았다.",
+"경쟁은 이미 빠르다. Arrowhead는 2026년 1월 한 번 투여로 8주 뒤 내장지방이 위약 대비 14.1% 줄었다고 발표했고, Alnylam도 1상 후보를 갖고 있다. Novo 역시 ALK7 자산을 보유한다. 내장지방 감소가 체중과 심혈관 위험 감소로 이어지는지, 인크레틴과 함께 썼을 때 이득이 더해지는지가 과제로 보인다."
+],
+"src": [
+[
+"Rona 보도자료",
+"https://www.prnewswire.com/news-releases/rona-therapeutics-enters-into-global-license-agreement-with-roche-for-alk7-targeting-rnai-therapy-for-obesity-and-metabolic-diseases-302905730.html"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/roche-inks-116b-rona-deal-enter-emerging-obesity-race"
+],
+[
+"Clinical Trials Arena(Roche 전략)",
+"https://finance.yahoo.com/news/jpm26-roche-rejuvenation-strategy-oncology-014038018.html"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-028": {
+"deal": [
+"Ono Pharmaceutical이 Biohaven의 IgG 분해제 3개를 아시아 일부 지역에서 개발, 판매할 권리를 얻었다. 종결 때 $80M, 12개월 안에 예상되는 마일스톤 $20M으로 Total은 $100M이고 순매출의 약 20%를 로열티로 낸다. 일본, 한국, 대만, 아세안이 대상이며 미국, 유럽, 중국 권리는 Biohaven에 남는다.",
+"주력 BHV-1300은 질병을 일으키는 IgG 항체를 간으로 끌고 가 없애는 저분자로 그레이브스병 3상에 있다. 1상에서 피하 투여로 총 IgG를 최대 87% 낮췄고, 면역 방어에 쓰이는 IgG3는 덜 건드리도록 설계됐다. 후속 물질 BHV-1310과 BHV-1320도 포함된다. 기술은 예일대 Spiegel 연구실에서 나왔다."
+],
+"bg": [
+"Ono의 타키노 토이치 COO는 면역과 염증이 회사의 핵심 집중 분야 가운데 하나라고 말했다. Ono는 2024년 Shattuck과 융합단백질 계약을 맺었고, Vertex의 IgA 신증 약 povetacicept의 일본 권리도 갖고 있다. 항암에 쏠린 사업을 자가면역으로 넓히면서 3상 자산을 지역 권리로 확보해 출시 시점을 앞당기려는 거래로 보인다.",
+"Upfront 비중이 80%로 매우 높고 마일스톤은 적지만, 로열티율이 약 20%로 높다. 가까운 시일의 현금이 필요한 Biohaven과 위험이 낮아진 자산을 원하는 Ono의 이해가 맞은 구조다. Biohaven은 2026년 3월 연구개발비를 줄였고 8월에는 뇌전증 약 opakalim을 SK바이오팜에 넘겼다. 핵심 시장은 지키면서 주변 권리를 현금으로 바꾸는 흐름이다.",
+"IgG를 낮추는 방법으로는 argenx의 Vyvgart 같은 FcRn 저해제가 이미 자리를 잡았다. 저분자 분해제는 스스로 주사하기 쉽고 더 깊게 낮출 수 있다는 점을 3상에서 증명해야 한다. 총 IgG를 크게 줄일 때의 감염 위험과, 지역 허가에 필요한 일본인 자료 확보가 남은 과제로 보인다."
+],
+"src": [
+[
+"Pharmaceutical Technology",
+"https://www.pharmaceutical-technology.com/news/biohaven-ono-100m-igg-degrader-deal/"
+],
+[
+"Fierce Biotech",
+"https://fiercebiotech.com/biotech/ono-pays-80m-regional-rights-trio-biohaven-igg-degraders-including-phase-3-graves-asset"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-008": {
+"deal": [
+"Roche가 중국 Defand와 분자접착 분해제를 함께 연구하기로 했다. AWP 통신이 인용한 Endpoints 보도에 따르면 Upfront는 $10M 미만이고, 마일스톤을 모두 받으면 약 $1B에 이른다. 소식통을 근거로 한 금액이며 두 회사가 공식 조건을 확인한 것은 아니다.",
+"Defand는 2023년 설립된 회사로 약 200개 단백질을 분해 대상으로 연구하고 있으며, 이 가운데 약 120개가 암과 관련된다. 분자접착제는 원래 만나지 않는 분해 효소와 질병 단백질을 붙여 세포가 스스로 그 단백질을 없애게 한다. 임상에 들어간 물질은 아직 없다. 협력은 항암과 면역 타겟부터 시작한다."
+],
+"bg": [
+"Roche가 밝힌 이유는 보도되지 않아 추정이다. Roche는 판매 약과 연구 파이프라인의 약 60%가 외부 협력에서 나온다고 밝힌 회사이고, 2026년 10월에는 1상 위주로 9개 물질을 정리했다. 비워 낸 초기 파이프라인을 외부 아이디어로 다시 채우는 과정으로 보인다. 분자접착제는 결합 부위가 없어 약으로 만들기 어려운 단백질도 다룰 수 있어, 기존 저분자와 항체로 닿지 않는 타겟을 보완한다.",
+"Upfront가 1% 안팎으로 아주 낮다. 앱에 수록된 비슷한 발굴 단계 분해제 계약의 중앙값은 Upfront $40M(13건), Total $1,440M(25건)이다. 물질이 아니라 발굴 능력을 시험하는 소액 계약이고, 성과가 나올 때마다 돈을 더 거는 방식으로 해석된다. Endpoints에 따르면 Roche가 7주 동안 중국 회사와 맺은 네 번째 협력이다.",
+"분해 대상의 수를 많이 제시하는 것과 실제로 골라 분해하는 약을 만드는 것은 다르다. 의도하지 않은 단백질까지 분해하는지, 경구로 충분히 흡수되는지를 확인해야 한다. 조건이 공식 발표되고 첫 타겟이 정해지기 전까지는 약 $1B이라는 숫자를 참고 수준으로만 보는 것이 맞다."
+],
+"src": [
+[
+"cash.ch(AWP)",
+"https://www.cash.ch/news/top-news/roche-kooperiert-mit-chinesischem-biotech-defand-im-bereich-proteinabbau-975159"
+],
+[
+"Pharmaceutical Technology(Roche 실적과 파이프라인)",
+"https://www.pharmaceutical-technology.com/news/roches-pharma-sales-grow-7-but-pipeline-trimmed-down/"
+],
+[
+"Clinical Trials Arena(Roche 전략)",
+"https://finance.yahoo.com/news/jpm26-roche-rejuvenation-strategy-oncology-014038018.html"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-k00": {
+"deal": [
+"노벨티노빌리티가 c-Kit을 겨냥한 ADC NN3201의 전 세계 독점 권리를 미국 바이오텍에 이전했다. 규모는 $553M(원화 공시 7,443억원)이다. 상대 회사 이름과 Upfront, 마일스톤 구분은 공개되지 않았다. 상업화 마일스톤과 로열티는 이 금액과 별도로 받는다. 계약은 2026년 9월 30일 체결돼 10월 6일 발표됐다.",
+"NN3201은 암세포 표면의 c-Kit 바깥쪽에 붙어 약물을 전달한다. 유전자 변이가 어디에 생겼는지와 상관없이 작용하도록 설계했다. 미국에서 c-Kit이 많이 나타나는 고형암 환자를 대상으로 1상을 진행하고 있으며, 읽은 자료에 효능과 안전성 수치는 나오지 않는다."
+],
+"bg": [
+"박상규 대표는 지속적인 성장의 기반을 마련한 계약이라고 말했다. 도입사는 혈액암, 특히 급성골수성백혈병에 개발을 집중할 계획이다. 재발하거나 약이 듣지 않는 환자에게 쓸 약이 적다는 점이 이유다. 회사가 고형암에서 확인한 물질을 혈액암으로 옮겨 새 가치를 만들겠다는 구상이다. 도입사가 익명이어서 포트폴리오와의 관계는 분석할 수 없다.",
+"앱에 수록된 비슷한 단계 ADC 라이선스의 중앙값은 Total $1,000M(27건), Upfront $55M(13건)이다. 다만 이 거래의 $553M에는 상업화 마일스톤이 빠져 있어 다른 거래의 Total보다 작게 보이는 면이 있다. Upfront가 비공개인 만큼 회사가 실제로 확보한 현금은 후속 공시나 재무제표에서 확인해야 한다.",
+"c-Kit을 막는 저분자 약은 특정 변이에만 듣거나 내성이 생기는 한계가 있어 ADC의 차별성이 있다. 반면 c-Kit은 정상 조혈모세포에도 있어 혈구 감소가 용량을 제한할 수 있다. 백혈병에서는 이 독성과 효능의 경계가 더 좁다. 상대 회사의 자금력과 백혈병 임상 시작 시점이 마일스톤 실현을 가늠할 기준으로 보인다."
+],
+"src": [
+[
+"한국경제",
+"https://www.hankyung.com/article/202610064627i"
+],
+[
+"바이오스펙테이터",
+"https://www.biospectator.com/news/view/30003"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-006": {
+"deal": [
+"Lilly가 Gate Bioscience와의 분자 게이트 협력을 넓혔다. 새 타겟 하나를 추가하고 두 번째 타겟을 고를 옵션도 가졌다. Upfront, 두 번째 타겟 선정 대가, 연구비, 마일스톤을 합친 추가 규모는 $870M을 넘는다. 2025년 7월 첫 계약의 $856M과 합치면 잠재 규모가 약 두 배다. Upfront와 타겟은 공개되지 않았다.",
+"Gate는 2021년 샌프란시스코만 지역에서 설립된 비상장사로 2023년 $60M, 2025년 $65M을 조달했고 두 번째 투자에는 Lilly도 참여했다. 분자 게이트는 단백질이 세포 밖으로 나가는 SEC61 통로에서 특정 질병 단백질만 막는 저분자다. 가장 앞선 자체 프로그램은 프리온 질환을 겨냥한다."
+],
+"bg": [
+"Lilly 측 발언은 기사에 없다. Jordi Mata-Fink CEO는 이번 확장을 플랫폼에 대한 신뢰의 표시라고 설명했다. 첫 계약 후 1년 남짓 만에 타겟을 늘린 것은 초기 연구 결과가 긍정적이었음을 뜻하는 것으로 보인다. Lilly는 경구 비만약 Foundayo에서 보듯 주사제를 먹는 약으로 바꾸는 데 힘을 쏟고 있고, 항체가 맡던 분비 단백질을 경구약으로 줄이는 이 기술은 그 방향과 맞는다.",
+"지분 투자, 첫 협력, 확장으로 단계적으로 관계를 키운 사례다. 앱에 수록된 발굴 단계 저분자 협력의 Total 중앙값은 $812M(61건)으로 이 확장분과 비슷하다. 타겟이 한두 개뿐이라는 점을 고려하면 타겟당 상한은 높은 편이다. 확정 대가는 알 수 없다.",
+"Pfizer도 며칠 뒤 Enodia와 같은 SEC61 통로를 겨냥한 협력을 발표해 경쟁이 본격화됐다. 단백질 분비 통로는 모든 세포가 쓰므로 다른 단백질의 분비까지 막지 않는 선택성이 핵심이다. 아직 사람에게서 확인된 자료가 없어, 자체 선도 프로그램의 임상 진입이 플랫폼 전체의 첫 검증이 될 것으로 보인다."
+],
+"src": [
+[
+"Fierce Biotech",
+"https://fiercebiotech.com/biotech/gate-secures-870m-vote-confidence-eli-lilly"
+],
+[
+"Labiotech(Lilly 전략)",
+"https://www.labiotech.eu/top-pharma-strategy/eli-lilly-pipeline-2026/"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-005": {
+"deal": [
+"Roche 그룹 Genentech이 Alector의 파킨슨병 후보 AL050을 전 세계 독점으로 도입했다. Upfront $100M에 개발, 허가, 상업화 마일스톤이 최대 $1.17B이고 Total은 $1.27B이다. 순매출 로열티는 한 자릿수에서 두 자릿수까지 단계별로 붙는다. 이후 개발과 생산, 상업화는 Genentech이 모두 맡는다.",
+"AL050은 뇌에서 부족한 효소 GCase를 보충하는 단백질이다. Alector Brain Carrier라는 운반체를 붙여 혈액뇌장벽을 넘도록 만들었다. GCase 부족은 GBA1 유전자 변이가 있는 파킨슨병 환자에게서 특히 뚜렷하다. 전임상 단계이며, 샌프란시스코 남부의 나스닥 상장사 Alector는 2026년 5월 이 물질의 2027년 임상 신청 계획을 접은 바 있다."
+],
+"bg": [
+"Roche의 사업개발 책임자 Boris Zaïtra는 병의 진행을 늦추거나 멈추는 것이 협력의 목표라고 밝혔다. Roche는 신경질환을 핵심 분야로 두고 다발성경화증 약 Ocrevus로 큰 매출을 올리지만, 이 약의 특허는 2028년 만료가 예상된다. 유전적 원인이 분명한 환자군을 고를 수 있는 파킨슨병 물질로 다음 세대 신경질환 약을 준비하는 거래로 보인다.",
+"전임상 물질인데도 Upfront가 $100M이다. 앱에 수록된 전임상 단백질 치료제 라이선스의 Upfront 중앙값은 $25M(5건), Total 중앙값은 $752.4M(8건)이다. 뇌 투과 기술의 가치가 반영된 것으로 보인다. Alector는 9월 말 현금 $138.7M에 이 대금을 더해 자금 여력을 2029년까지 늘렸다. 플랫폼 권리와 나머지 파이프라인은 그대로 갖는다.",
+"같은 원인을 겨냥한 거래로 2023년 Neurocrine이 Voyager의 GBA1 유전자치료제 등에 Upfront $136M을 낸 사례가 있다. 효소 단백질은 반복해서 맞아야 하지만 용량을 조절할 수 있다는 점이 다르다. 사람의 뇌에 충분히 들어가 쌓인 지질을 줄이는지가 첫 확인 지점이다. Alector는 받은 마일스톤의 일부를 원천 기술사 Spur에 나눠야 한다."
+],
+"src": [
+[
+"Alector 보도자료(SEC)",
+"https://www.sec.gov/Archives/edgar/data/0001653087/000119312526413090/alec-ex99_01.htm"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/genentech-pays-alector-100m-preclinical-parkinsons-prospect"
+],
+[
+"Pharmaceutical Technology(Roche 실적과 파이프라인)",
+"https://www.pharmaceutical-technology.com/news/roches-pharma-sales-grow-7-but-pipeline-trimmed-down/"
+]
+],
+"at": "2026-12-23"
+},
+"d202609-007": {
+"deal": [
+"Roche가 Dualitas Therapeutics와 면역, 염증 질환용 이중항체를 찾기로 했다. Upfront는 $36.5M이고 연구, 개발, 상업화 마일스톤까지 합친 Total은 최대 $1B이며 단계별 로열티가 붙는다. 후보가 정해지면 전임상 개발부터 허가, 생산, 상업화까지 Roche가 맡는다.",
+"Dualitas는 2023년 설립됐다. DualScreen 기술로 30만 개가 넘는 이중항체 조합을 만들어 실제 기능이 나타나는지를 직접 시험한다. 두 항원을 세포 표면에서 가까이 붙였을 때 생기는 새로운 작용을 찾는 방식이다. 자체 후보로 자가면역과 알레르기를 겨냥한 DTX-101, DTX-102, DTX-103이 있다."
+],
+"bg": [
+"Roche의 사업개발 책임자 Boris Zaïtra는 이중항체가 여러 질환에서 Roche 포트폴리오 전략의 중심이라고 말했다. Roche는 Hemlibra와 Vabysmo로 이중항체를 큰 매출로 연결한 경험이 있고 두 약은 모두 회사의 5대 성장 제품이다. 이 강점을 상대적으로 제품이 적은 면역, 염증 분야로 넓히려는 거래로 보인다. 알려진 타겟 두 개를 이어 붙이는 방식이 아니라 기능으로 조합을 찾는 점이 자체 연구를 보완한다.",
+"앱에 수록된 발굴 단계 다중 특이 항체 협력의 중앙값은 Upfront $55.5M(14건), Total $1,125M(21건)이다. 이 거래는 둘 다 조금 낮지만 Upfront 비중은 약 3.7%로 중앙값과 거의 같다. 같은 달 Roche 그룹의 Genentech은 Earendil과 항암 이중항체를 Upfront $55M, Total $1.5B에 계약해 질환별로 다른 플랫폼을 나눠 쓰고 있다.",
+"Dualitas의 자체 파이프라인은 2027년 처음 임상에 들어갈 예정이다. 기능 시험에서 찾은 조합이 사람의 조직에서도 같은 작용을 하는지, 새로운 작용이 예상하지 못한 면역 반응을 부르지 않는지가 과제다. 자체 물질의 첫 임상이 Roche 협력의 가능성도 간접적으로 보여 줄 것으로 보인다."
+],
+"src": [
+[
+"Pharmaceutical Technology",
+"https://www.pharmaceutical-technology.com/news/roche-dualitas-1bn-bispecific-antibody-research/"
+],
+[
+"Pharmaceutical Technology(Roche 실적과 파이프라인)",
+"https://www.pharmaceutical-technology.com/news/roches-pharma-sales-grow-7-but-pipeline-trimmed-down/"
+],
+[
+"Clinical Trials Arena(Roche 전략)",
+"https://finance.yahoo.com/news/jpm26-roche-rejuvenation-strategy-oncology-014038018.html"
+]
+],
+"at": "2026-12-23"
 }
 },
 "skip": {}
