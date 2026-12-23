@@ -13808,6 +13808,2340 @@
 ]
 ],
 "at": "2026-12-24"
+},
+"RayThera": {
+"facts": [
+[
+"본사",
+"미국 샌디에이고"
+],
+[
+"경영진",
+"공동창업자 겸 CEO Qing Dong"
+],
+[
+"기술",
+"면역질환 저분자 신약"
+],
+[
+"단계",
+"선두 과제 1상 진입(2026년 7월)"
+],
+[
+"현재 상태",
+"Biogen이 인수 완료(2026년 8월)"
+]
+],
+"co": [
+"RayThera는 염증과 면역질환에 쓸 저분자 약을 여러 개 만드는 회사다. Qing Dong과 의사 출신 Gene Hung이 함께 세웠다. 2026년 6월 Biogen이 인수 계약을 발표했고 8월 6일 마쳤다."
+],
+"asset": [
+"회사와 Biogen 모두 선두 과제의 이름과 표적을 공개하지 않았다. 이 과제는 2026년 7월 1상에 들어갔다. 앞으로 개발과 생산, 전 세계 판매는 Biogen이 맡는다."
+],
+"src": [
+[
+"인수 계약 보도자료(BioSpace)",
+"https://www.biospace.com/press-releases/biogen-expands-immunology-pipeline-with-agreement-to-acquire-raythera-inc"
+],
+[
+"인수 완료 보도자료(BioSpace)",
+"https://www.biospace.com/press-releases/biogen-completes-acquisition-of-raythera-inc"
+]
+],
+"at": "2026-12-24"
+},
+"Neurona Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 캘리포니아주"
+],
+[
+"대표 물질",
+"NRTX-1001(rezanecel, 동종 중간뉴런 세포치료제)"
+],
+[
+"적응증",
+"약물저항성 내측두엽간질"
+],
+[
+"단계",
+"1/2상"
+],
+[
+"현재 상태",
+"UCB가 인수 완료(2026년 6월 2일)"
+]
+],
+"co": [
+"Neurona는 억제성 신경전달물질 GABA를 내는 세포를 뇌에 한 번 넣어 간질을 치료하려는 회사다. 2026년 4월 UCB가 인수를 발표해 6월에 마쳤다."
+],
+"asset": [
+"NRTX-1001은 최소 침습 수술로 뇌 안에 한 번 투여한다. 한쪽 또는 양쪽 내측두엽간질 환자의 1/2상에서 투여 7~12개월 뒤 심한 발작이 중앙값으로 최대 89% 줄었다. 이 자료는 2025년 12월에 나왔고, 등록된 1차 완료 시점은 2027년 6월이다."
+],
+"src": [
+[
+"인수 기사(BioSpace)",
+"https://www.biospace.com/deals/ucb-elevates-epilepsy-expertise-with-up-to-1-15b-neurona-takeover"
+],
+[
+"UCB 인수 완료 보도자료",
+"https://www.ucb.com/sites/default/files/press_files/871af391fff43828.pdf"
+]
+],
+"at": "2026-12-24"
+},
+"Atsena Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 노스캐롤라이나주 더럼"
+],
+[
+"창업자",
+"최고과학책임자 Shannon Boye"
+],
+[
+"대표 물질",
+"ATSN-201(X-연관 망막층간분리증)"
+],
+[
+"단계",
+"1/2/3상 LIGHTHOUSE의 허가용 파트 C 모집"
+],
+[
+"다음 일정",
+"파트 C 모집 완료 2027년 1분기, 허가 신청 2028년"
+]
+],
+"co": [
+"Atsena는 유전성 망막질환 유전자치료제를 만드는 회사다. 주사한 자리에서 옆으로 퍼지는 캡시드 AAV.SPR로 망막 중심부의 광수용체까지 유전자를 보낸다."
+],
+"asset": [
+"ATSN-201은 승인된 약이 없는 X-연관 망막층간분리증이 대상이다. 환자는 미국과 유럽연합에 남성 약 3만 명이다. 2026년 5월 자료에서 투여 성인 6명 중 4명의 중심와 갈라짐이 닫혔고 치료하지 않은 3명에서는 없었다.",
+"2026년 10월 18명 자료에서는 절반이 미세시야검사 반응 기준을 채웠고, 3상 용량에서는 9명 중 6명이 반응했다. 76명을 모집하는 파트 C는 52주 미세시야검사가 1차 평가변수이며 FDA, EMA와 합의했다. 1형 레버 선천성 흑암시용 ATSN-101은 Nippon Shinyaku와 협력한다."
+],
+"src": [
+[
+"LIGHTHOUSE 결과 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/atsenas-lighthouse-gene-therapy-readout-illuminates-eye-disease-efficacy"
+],
+[
+"파트 B 중간 결과 보도자료(BioSpace)",
+"https://www.biospace.com/press-releases/atsena-presents-positive-interim-six-month-results-from-part-b-of-phase-1-2-3-lighthouse-trial-evaluating-atsn-201-in-patients-with-x-linked-retinoschisis"
+]
+],
+"at": "2026-12-24"
+},
+"AIRNA": {
+"facts": [
+[
+"본사",
+"미국 케임브리지, 연구는 독일 튀빙겐"
+],
+[
+"경영진",
+"CEO Todd Bazemore"
+],
+[
+"대표 물질",
+"AIR-001(RNA 편집)"
+],
+[
+"적응증",
+"알파-1 항트립신 결핍증"
+],
+[
+"단계",
+"1상(2026년 4월 첫 투여)"
+]
+],
+"co": [
+"AIRNA는 DNA를 건드리지 않고 RNA 한 글자를 고치는 약을 만든다. 튀빙겐대 Thorsten Stafforst와 스탠퍼드대 Jin Billy Li가 공동 창업했다."
+],
+"asset": [
+"AIR-001은 피하주사하는 GalNAc 올리고핵산이다. 몸 안의 ADAR 효소를 불러 SERPINA1 mRNA의 PiZ 변이를 고친다. 생쥐에서 한 번 투여해 간 RNA의 59%를 편집했고 7일째 정상형 단백질이 40µM을 넘었다.",
+"1상 RepAIR1은 PiZZ형 성인 약 54명에게 공개로 투여한다. 11개국 20곳 정도에서 진행할 계획이고 투여 간격은 8~12주로 예상한다. FDA 희귀의약품 지정을 받았다."
+],
+"src": [
+[
+"1상 첫 투여 보도자료(BusinessWire)",
+"https://www.businesswire.com/news/home/20260407617665/en/"
+],
+[
+"전임상 자료 기사(CRISPR Medicine News)",
+"https://crisprmedicinenews.com/news/airnas-rna-editor-sidesteps-dna-in-aatd-correction/"
+]
+],
+"at": "2026-12-24"
+},
+"부광약품": {
+"facts": [
+[
+"경영진",
+"대표 이제영"
+],
+[
+"대표 과제",
+"CP-012(파킨슨병 아침 무동증)"
+],
+[
+"단계",
+"미국과 유럽 2상"
+],
+[
+"실적",
+"2026년 3분기 매출 580억원, 영업이익 22억원"
+],
+[
+"주력 품목",
+"라투다(누적 매출 200억원 돌파)"
+],
+[
+"다음 일정",
+"CP-012 2상 주요 결과 2028년 1분기"
+]
+],
+"co": [
+"부광약품은 의약품 판매와 신약 개발을 함께 하는 OCI 그룹 계열 상장사다. 2026년 1~9월 매출은 1,627억원으로 17.8% 늘었지만 연구개발비가 169억원으로 29.5% 늘어 영업이익은 47억원으로 22.2% 줄었다.",
+"덴마크 자회사 콘테라파마가 신약을 개발한다. RNA 연구 부문은 쓰리포인트 테라퓨틱스로 떼어 내는 중이고, 룬드벡과 공동연구도 한다."
+],
+"asset": [
+"CP-012는 카르비도파와 레보도파를 늦게 방출하는 약으로 자기 전에 먹어 아침 증상을 막는다. 1상에서 방출 시작 중앙값은 5.75시간, 최고 농도 도달 시간은 5.76시간이었다. 2상은 미국과 유럽 25곳에서 80명을 위약과 비교하며 비용은 2년간 약 200억원이다."
+],
+"src": [
+[
+"2026년 3분기 실적 기사(데일리팜)",
+"https://dailypharm.com/user/news/343730"
+],
+[
+"CP-012 2상 기사(머니투데이)",
+"https://www.mt.co.kr/article/2026102313324726278"
+]
+],
+"at": "2026-12-24"
+},
+"다임바이오": {
+"facts": [
+[
+"경영진",
+"대표 김정민"
+],
+[
+"대표 물질",
+"DM5167(PARP1 선택적 억제제)"
+],
+[
+"단계",
+"국내 1상 파트 2, 미국 2상 계획 승인"
+],
+[
+"협력",
+"엑세쏘 바이오파마(경구 단백질 분해제)"
+],
+[
+"다음 일정",
+"뇌전이와 선양낭성암 임상, 기술이전"
+]
+],
+"co": [
+"다임바이오는 저분자 항암제를 만드는 비상장사다. DM5167 외에 엑세쏘 바이오파마와 먹는 표적단백질 분해 플랫폼을 함께 개발하며 PARP1 선택적 분해제를 만들 계획이다."
+],
+"asset": [
+"DM5167은 PARP1만 골라 막는 2세대 억제제다. 회사 전임상 자료에서 PARP1 선택성은 AstraZeneca saruparib의 2.4배, 1세대 약의 4.3배 이상이었다. 뇌 투과 지표 Kp,uu는 1.18이다.",
+"ESMO 2026에서 공개한 고형암 1상은 25~200mg을 하루 한 번 먹였다. BRCA2 변이 유방암 2명에서 부분반응이 나왔고 선양낭성암에서 확정 전 부분반응이 1건 있었다. 혈액 독성은 경쟁 약보다 낮았지만 QTc 연장이 보고됐다."
+],
+"src": [
+[
+"미국 2상 승인 보도자료(한국경제)",
+"https://www.hankyung.com/article/202605195318P"
+],
+[
+"ESMO 1상 결과 기사(바이오스펙테이터)",
+"https://www.biospectator.com/news/view/30299"
+]
+],
+"at": "2026-12-24"
+},
+"Curevo Vaccines": {
+"facts": [
+[
+"대표 물질",
+"amezosvatein(대상포진 서브유닛 백신)"
+],
+[
+"기술",
+"합성 면역증강제"
+],
+[
+"단계",
+"2상 완료, 3상 준비"
+],
+[
+"현재 상태",
+"Eli Lilly 인수 계약(2026년 5월, 최대 $1.5B)"
+]
+],
+"co": [
+"Curevo는 수두대상포진바이러스 백신을 만드는 미국 임상 단계 회사다. 2026년 5월 Lilly가 백신 회사 세 곳을 한꺼번에 사들이면서 함께 인수 대상이 됐다."
+],
+"asset": [
+"amezosvatein은 바이러스 단백질에 차세대 합성 면역증강제를 붙인 백신이다. 표준 백신과 직접 비교한 2상에서 모든 1차 평가변수의 면역 반응이 대등했다. 활동을 제한하는 피로, 오한, 접종 부위 통증은 절반 넘게 줄었다."
+],
+"src": [
+[
+"Lilly 인수 보도자료(BioSpace)",
+"https://www.biospace.com/press-releases/lilly-announces-three-acquisitions-to-build-infectious-disease-portfolio"
+],
+[
+"거래 분석(Goodwin)",
+"https://www.goodwinlaw.com/en/insights/blogs/2026/05/eli-lilly-expands-vaccine-portfolio-by-acquiring-three-developers"
+]
+],
+"at": "2026-12-24"
+},
+"카리스바이오": {
+"facts": [
+[
+"경영진",
+"대표 윤영섭"
+],
+[
+"기술",
+"iPSC 유래 혈관내피세포"
+],
+[
+"적응증",
+"말초동맥질환, 관상동맥질환"
+],
+[
+"단계",
+"국내 1상"
+],
+[
+"협력",
+"미국 Cellino"
+],
+[
+"다음 일정",
+"2027~2028년 미국 임상 진입 목표"
+]
+],
+"co": [
+"카리스바이오는 환자 혈액으로 만든 유도만능줄기세포(iPSC)를 혈관내피세포로 키워 막힌 혈관을 되살리려는 회사다. 서울 가산에 제조시설이 있다."
+],
+"asset": [
+"환자 본인 세포를 쓰는 자가 치료제이며 중증 하지허혈을 포함한 말초동맥질환이 첫 대상이다. 2024년 6월 임상 계획을 승인받았고, 회사는 iPSC 유래 내피세포로는 첫 임상이라고 설명한다.",
+"2025년 4월에는 미국 Cellino와 제휴해 iPSC 제조 플랫폼 Nebula를 쓰기로 했다. 당시 계획은 2025년 1상 완료, 2026년 2상 진입이었으나 2026년 2월에도 1상이 진행 중이었다."
+],
+"src": [
+[
+"회사 소개 기사(한국경제)",
+"https://www.hankyung.com/article/202602253998i"
+],
+[
+"Cellino 제휴 기사(더구루)",
+"https://www.theguru.co.kr/mobile/article.html?no=85984"
+]
+],
+"at": "2026-12-24"
+},
+"Callio Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 시애틀, 싱가포르"
+],
+[
+"경영진",
+"공동창업자 겸 CEO Piers Ingram"
+],
+[
+"대표 물질",
+"CLIO-8221(HER2 이중 페이로드 ADC)"
+],
+[
+"단계",
+"1상(호주, 미국 모집)"
+],
+[
+"기술 도입",
+"Hummingbird Bioscience"
+]
+],
+"co": [
+"Callio는 항체 하나에 서로 다른 약물 두 가지를 붙이는 ADC를 만드는 회사다. 기술은 Hummingbird Bioscience에서 지분, 단계별 지급, 로열티 조건으로 들여왔다."
+],
+"asset": [
+"CLIO-8221은 HER2를 찾아가 토포이소머라제 1 억제제 exatecan과 ATR 억제제 berzosertib을 함께 전달한다. 영장류에서 부작용이 없던 최고 용량은 70mg/kg으로, 회사는 trastuzumab deruxtecan보다 훨씬 높다고 설명한다. 사람 자료는 아직 없다.",
+"이중 페이로드 ADC는 Adcoris, Sutro, CrossBridge도 개발한다."
+],
+"src": [
+[
+"ASCO 2026 임상 설계 보도자료(BioSpace)",
+"https://www.biospace.com/press-releases/callio-therapeutics-to-present-phase-1-trial-design-of-clio-8221-novel-dual-payload-adc-at-asco-2026"
+],
+[
+"시리즈 A 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/frazier-arms-callio-187m-series-fly-hummingbirds-her2-dual-adc-clinic"
+]
+],
+"at": "2026-12-24"
+},
+"Solid Biosciences": {
+"facts": [
+[
+"본사",
+"미국 매사추세츠주 찰스타운"
+],
+[
+"경영진",
+"CEO Bo Cumbo"
+],
+[
+"대표 물질",
+"SGT-003(듀센 근이영양증 유전자치료제)"
+],
+[
+"단계",
+"1/2상 53명 투여, 3상 진행"
+],
+[
+"다음 일정",
+"SGT-212 첫 자료 2027년 1분기"
+],
+[
+"현금",
+"$348.9M(2026년 9월 말, 2028년 상반기까지)"
+]
+],
+"co": [
+"Solid는 근육과 심장 질환용 유전자치료제를 만드는 회사다. 자체 캡시드 POLARIS-101을 다른 기관에도 내주어 사용 계약이 50건을 넘는다."
+],
+"asset": [
+"SGT-003은 듀센 근이영양증 1/2상에서 53명에게 투여했고 내약성이 대체로 좋았다고 회사는 밝혔다. 3상은 2026년 2분기에 투여를 시작했고, 가속승인 경로를 두고 4분기 말 FDA와 회의를 잡았다.",
+"프리드라이히 운동실조증용 SGT-212는 1b상에서 5명에게 투여했다. 카테콜라민성 다형성 심실빈맥용 SGT-501은 2026년 말 첫 투여, 2027년 상반기 첫 안전성 자료가 목표다."
+],
+"src": [
+[
+"2026년 3분기 실적(BioSpace)",
+"https://biospace.com/press-releases/solid-biosciences-reports-third-quarter-2026-financial-results-and-provides-business-updates"
+],
+[
+"2026년 3분기 요약(Quartr)",
+"https://quartr.com/events/solid-biosciences-inc-sldb-q3-2026_FkM93Yby"
+]
+],
+"at": "2026-12-24"
+},
+"Oculis Holding": {
+"facts": [
+[
+"본사",
+"스위스 추크"
+],
+[
+"경영진",
+"CEO Riad Sherif"
+],
+[
+"대표 물질",
+"privosegtor(시신경염), licaminlimab(안구건조증)"
+],
+[
+"단계",
+"두 물질 모두 허가용 임상"
+],
+[
+"다음 일정",
+"PREDICT-1 주요 결과 2026년 말 전후"
+],
+[
+"현금",
+"CHF 210.3M(2026년 9월 말, 2029년 하반기까지)"
+]
+],
+"co": [
+"Oculis는 눈과 시신경 질환 약을 만드는 회사로 미국, 아이슬란드, 스위스에서 운영한다. 2026년에는 Accure Therapeutics에서 privosegtor와 후속 물질 ACT-02의 자산을 사들였다."
+],
+"asset": [
+"licaminlimab은 TNFα를 막는 안약이다. 유전형으로 환자를 고르는 안구건조증 임상 PREDICT-1에 176명을 배정했고, 약 3분의 2가 반응이 좋을 것으로 보는 TNFR1 변이를 가졌다.",
+"privosegtor는 신경을 보호하는 약으로 시신경염 허가용 임상 PIONEER-1을 진행한다. FDA 획기적 치료제와 유럽 PRIME 지정을 받았고 다발성경화증 급성 재발로도 넓힌다."
+],
+"src": [
+[
+"2026년 3분기 실적(Finviz)",
+"https://finviz.com/news/414714/oculis-reports-q3-2026-financial-results-and-builds-momentum-toward-multiple-upcoming-pipeline-catalysts"
+],
+[
+"2026년 3분기 기사(RTTNews)",
+"https://www.rttnews.com/3709171/oculis-q3-loss-widens-predict-1-dry-eye-data-due-around-year-end.aspx"
+]
+],
+"at": "2026-12-24"
+},
+"Abcuro": {
+"facts": [
+[
+"본사",
+"미국 매사추세츠주 뉴턴"
+],
+[
+"경영진",
+"CEO Alex Martin"
+],
+[
+"대표 물질",
+"ulviprubart(ABC008, 항KLRG1 항체)"
+],
+[
+"적응증",
+"봉입체근염"
+],
+[
+"단계",
+"2/3상 1차 평가변수 미충족, 새 임상 준비"
+],
+[
+"최근 조달",
+"시리즈 D $66M(2026년 8월)"
+]
+],
+"co": [
+"Abcuro는 근육을 공격하는 세포독성 T세포를 항체로 없애 자가면역질환을 치료하려는 회사다. 표적은 이 세포 표면의 KLRG1이다."
+],
+"asset": [
+"ulviprubart는 봉입체근염 환자 272명의 2/3상 MUSCLE에서 76주 기능 점수라는 1차 평가변수와 주요 2차 평가변수를 채우지 못했다. 미리 정해 둔 덜 심한 환자군에서는 악화 속도가 50% 늦어졌고 안전성 문제는 없었다.",
+"회사는 이 환자군만 대상으로 허가에 쓸 수 있는 새 임상을 2026년 4분기에 시작한다. 주요 결과는 2028년 하반기에 나온다."
+],
+"src": [
+[
+"MUSCLE 결과 보도자료(BioSpace)",
+"https://www.biospace.com/press-releases/abcuro-announces-topline-results-from-the-muscle-study-of-ulviprubart-in-patients-with-inclusion-body-myositis"
+],
+[
+"시리즈 D 보도자료(BusinessWire)",
+"https://www.businesswire.com/news/home/20260818606071/en/"
+]
+],
+"at": "2026-12-24"
+},
+"Aligos Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 사우스샌프란시스코"
+],
+[
+"경영진",
+"CEO Lawrence Blatt"
+],
+[
+"대표 물질",
+"pevifoscorvir sodium(ALG-000184, 만성 B형간염)"
+],
+[
+"단계",
+"2상 B-SUPREME 모집 완료"
+],
+[
+"다음 일정",
+"주요 결과 2027년 3분기 말"
+],
+[
+"현금",
+"$31.1M(2026년 9월 말, 2027년 1분기까지)"
+]
+],
+"co": [
+"Aligos는 만성 B형간염 약을 만드는 회사다. 중국의 Amoytop과 손잡아 ASO 후보 ALG-170675의 중국 개발비를 상대가 내고 중화권 권리를 갖게 했다."
+],
+"asset": [
+"pevifoscorvir는 바이러스의 캡시드 조립을 조절하는 저분자 약이다. 2상 B-SUPREME에 e항원 양성 131명, 음성 114명이 들어왔고 70명이 48주를 마쳤다. ALG-170675의 중국 1상 결과는 2027년 중반에 나온다."
+],
+"src": [
+[
+"2026년 3분기 실적(BioSpace)",
+"https://biospace.com/press-releases/aligos-therapeutics-reports-recent-business-progress-and-third-quarter-2026-financial-results"
+],
+[
+"2026년 3분기 요약(Quartr)",
+"https://quartr.com/events/aligos-therapeutics-inc-algs-q3-2026_FkMg7Fze"
+]
+],
+"at": "2026-12-24"
+},
+"Sionna Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 월섬"
+],
+[
+"경영진",
+"CEO Mike Cloonan"
+],
+[
+"대표 물질",
+"SION-451과 SION-2222(galicaftor) 병용"
+],
+[
+"적응증",
+"낭포성섬유증"
+],
+[
+"단계",
+"2상 2027년 1분기 시작"
+],
+[
+"현금",
+"$249.8M(2026년 9월 말, 2029년 하반기까지)"
+]
+],
+"co": [
+"Sionna는 낭포성섬유증의 원인 단백질 CFTR에서 NBD1이라는 부분을 안정시키는 약을 만든다. 2026년 9월 인력을 약 46% 줄였다."
+],
+"asset": [
+"SION-719를 Trikafta에 더한 2a상은 핵심 활성 평가변수를 채우지 못했다. 약을 제대로 먹지 않은 3명을 뺀 사후 분석에서는 땀 염화물이 위약보다 최대 8.6mmol/L 더 줄었다.",
+"회사는 SION-451과 galicaftor 두 약의 병용으로 방향을 잡았다. 건강인 1상을 마쳤고, 2상 AscenSION CF에서 Trikafta를 끊고 28일간 갈아타 땀 염화물을 본다."
+],
+"src": [
+[
+"2026년 3분기 실적(BioSpace)",
+"https://biospace.com/press-releases/sionna-therapeutics-reports-third-quarter-2026-financial-results"
+],
+[
+"2026년 3분기 분석(24/7 Wall St)",
+"https://247wallst.com/cards/sionna-therapeutics-q3-2026-earnings-sion-01m72nz25ynxya4d40k65yhvqq"
+]
+],
+"at": "2026-12-24"
+},
+"Tectonic Therapeutic": {
+"facts": [
+[
+"본사",
+"미국 워터타운"
+],
+[
+"경영진",
+"CEO Alise Reicin"
+],
+[
+"대표 물질",
+"TX45(릴랙신 융합단백질), TX2100(APJ 길항 항체)"
+],
+[
+"단계",
+"TX45 2상 모집 완료"
+],
+[
+"다음 일정",
+"APEX 2상 주요 결과 2027년 1월 말까지"
+],
+[
+"현금",
+"$234.7M(2026년 9월 말, 2029년 1분기까지)"
+]
+],
+"co": [
+"Tectonic은 G단백질 연결 수용체(GPCR)를 겨냥한 단백질과 항체를 만드는 회사다. 플랫폼 GEODe의 권리는 하버드대에서 들여왔다."
+],
+"asset": [
+"TX45는 릴랙신에 항체 Fc를 붙인 약이다. 심부전에 따른 폐고혈압 2상 APEX는 2026년 6월 모집을 마쳤다. 간질성 폐질환에 따른 폐고혈압 2a상은 10월에 첫 환자가 들어왔고 최대 25명이다.",
+"TX2100은 유전성 출혈성 모세혈관확장증 약으로 FDA 패스트트랙 지정을 받았다. 건강인 1상에서 중대한 이상반응과 약물 항체가 없었고, 환자 약 20명의 1b상과 2상이 이어진다."
+],
+"src": [
+[
+"2026년 3분기 실적(Finviz)",
+"https://finviz.com/news/417570/tectonic-therapeutic-announces-third-quarter-2026-financial-results-and-recent-business-highlights"
+],
+[
+"2026년 3분기 요약(Panabee)",
+"https://www.panabee.com/news/tectonic-therapeutic-earnings-q3-2026"
+]
+],
+"at": "2026-12-24"
+},
+"Metsera": {
+"facts": [
+[
+"대표 물질",
+"MET-097i(PF-08653944, 월 1회 GLP-1)"
+],
+[
+"후속",
+"MET-233i(월 1회 아밀린), 경구 GLP-1"
+],
+[
+"단계",
+"주 1회 제형 3상 시작"
+],
+[
+"현재 상태",
+"Pfizer가 인수 완료(2025년 11월 13일)"
+],
+[
+"출시 목표",
+"2028년"
+]
+],
+"co": [
+"Metsera는 한 달에 한 번 맞는 비만 주사를 만들던 회사다. Novo Nordisk와의 인수 경쟁 끝에 Pfizer가 샀다."
+],
+"asset": [
+"MET-097i는 주 1회와 월 1회 투여를 모두 개발하는 GLP-1 작용제다. 약 250명의 2b상 VESPER-3에서 28주째 체중이 위약보다 저용량 10%, 중간 용량 12.3% 더 줄었다. 월 1회 저용량과 중간 용량군에서 10명이 이상반응으로 중단했다.",
+"주 1회 투여 자료에서는 최대 14.1%까지 줄었다. Guggenheim은 28주 기준 경쟁 약의 감량을 9~13%로 본다. Pfizer는 2026년에 3상 9건을 더 시작할 계획이다."
+],
+"src": [
+[
+"2b상 결과 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/pfizers-10b-monthly-glp-1-bet-generates-competitive-weight-loss-phase-2b"
+],
+[
+"인수 완료 보도자료(Pfizer)",
+"https://www.pfizer.com/news/press-release/press-release-detail/pfizer-completes-acquisition-metsera"
+]
+],
+"at": "2026-12-24"
+},
+"89bio": {
+"facts": [
+[
+"본사",
+"미국 샌프란시스코"
+],
+[
+"대표 물질",
+"pegozafermin(FGF21 유사체)"
+],
+[
+"적응증",
+"대사이상 지방간염(MASH)"
+],
+[
+"단계",
+"3상"
+],
+[
+"다음 일정",
+"3상 결과 2027년 상반기"
+],
+[
+"현재 상태",
+"Roche가 인수 완료(2025년 10월 30일)"
+]
+],
+"co": [
+"89bio는 간과 대사를 조절하는 호르몬 FGF21을 본뜬 약을 만들던 회사다. 2025년 9월 Roche가 인수를 발표해 다음 달 마치고 나스닥에서 상장폐지했다."
+],
+"asset": [
+"pegozafermin은 중등도 이상 섬유화 환자와 간경변 환자에서 각각 MASH 3상을 하고 있다. 결과는 2027년 상반기에 나온다.",
+"이 병에는 Madrigal의 Rezdiffra가 2024년 처음 승인됐고 Novo의 Wegovy도 승인됐다. 같은 FGF21 계열로는 Akero의 efruxifermin이 있다."
+],
+"src": [
+[
+"인수 발표 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/roche-becomes-mash-player-35b-deal-89bio-and-its-phase-3-drug"
+],
+[
+"인수 완료 공시 기사(Investing.com)",
+"https://ng.investing.com/news/sec-filings/roche-holdings-completes-acquisition-of-89bio-and-delists-company-from-nasdaq-93CH-2174374"
+]
+],
+"at": "2026-12-24"
+},
+"Ascentage Pharma Group International": {
+"facts": [
+[
+"본사",
+"미국 록빌(보도자료 기준)"
+],
+[
+"경영진",
+"회장 겸 CEO Dajun Yang"
+],
+[
+"승인 품목",
+"olverembatinib(백혈병), lisaftoclax(림프종)"
+],
+[
+"단계",
+"중국 판매, 글로벌 3상 9건"
+],
+[
+"실적",
+"2026년 상반기 매출 $44.5M"
+],
+[
+"현금",
+"$279.4M(2026년 6월 말)"
+]
+],
+"co": [
+"Ascentage는 혈액암 약을 중국에서 팔면서 전 세계 허가를 노리는 회사다. 홍콩과 나스닥에 함께 상장돼 있고 Takeda, AstraZeneca, Merck, Pfizer, Innovent와 협력한다."
+],
+"asset": [
+"olverembatinib은 중국에서 처음 승인된 3세대 BCR-ABL1 억제제로 POLARIS 3상 세 건을 진행한다. lisaftoclax는 BTK 억제제를 쓴 뒤의 만성 림프구성 백혈병에 중국에서 승인된 Bcl-2 억제제이고, 급성 골수성 백혈병과 골수이형성증후군까지 GLORA 3상 네 건을 한다.",
+"BTK 분해제 APG-3288은 2026년 초 미국과 중국에서 임상 계획을 승인받았다."
+],
+"src": [
+[
+"2026년 상반기 실적(Finviz)",
+"https://finviz.com/news/383911/ascentage-pharma-reports-2026-interim-unaudited-financial-results-and-provides-business-updates"
+],
+[
+"상반기 실적 기사(Tiger)",
+"https://www.itiger.com/news/1112049675"
+]
+],
+"at": "2026-12-24"
+},
+"큐어버스": {
+"facts": [
+[
+"본사",
+"서울 성북구"
+],
+[
+"설립",
+"2021년, KIST 연구 기반"
+],
+[
+"경영진",
+"대표 조성진"
+],
+[
+"대표 물질",
+"CV-01(Keap1/Nrf2 활성화, 알츠하이머병)"
+],
+[
+"단계",
+"국내 1상 완료, 유럽 1b상"
+],
+[
+"다음 일정",
+"2027년 상반기 코스닥 상장 목표"
+]
+],
+"co": [
+"큐어버스는 KIST 연구에서 나온 저분자 신약 회사다. 2024년 Angelini Pharma에 CV-01을 최대 $370.5M에 기술이전했다."
+],
+"asset": [
+"CV-01은 하루 한 번 먹는 알츠하이머병 약이다. Keap1/Nrf2 경로를 켜는 방식이다. 성인과 고령자 110명의 서울대병원 1상에서 중대한 이상반응이 없었고, Angelini와 유럽 1b상을 진행한다.",
+"CV-02는 다발성경화증과 염증성 장질환용 S1P1 작용제, CV-03은 고형암용 DDR1 억제제다."
+],
+"src": [
+[
+"프리IPO 기사(딜사이트)",
+"https://dealsite.co.kr/articles/173312"
+],
+[
+"기술성평가와 투자 기사(메디게이트)",
+"https://www.medigatenews.com/news/1605519569"
+]
+],
+"at": "2026-12-24"
+},
+"Umoja Biopharma": {
+"facts": [
+[
+"본사",
+"미국 시애틀"
+],
+[
+"출범",
+"2020년"
+],
+[
+"경영진",
+"CEO Andrew Scharenberg"
+],
+[
+"대표 물질",
+"UB-VV400(CD22 체내 CAR-T)"
+],
+[
+"단계",
+"1상, 2027년 1/2상 확대 예정"
+],
+[
+"협력",
+"AbbVie(UB-VV111)"
+]
+],
+"co": [
+"Umoja는 세포를 꺼내지 않고 몸 안에서 CAR-T를 만드는 회사다. 렌티바이러스 VivoVec으로 유전자를 넣고, rapamycin에 반응하는 스위치로 CAR-T만 늘린다."
+],
+"asset": [
+"UB-VV400은 중국 1상에서 미만성 거대B세포림프종 12명 중 50%가 반응했고 33%가 완전반응이었다. 최고 용량에 rapamycin을 더한 6명 중 5명이 반응했고 4명은 완전반응이 6개월 유지됐다.",
+"사이토카인 방출 증후군은 3명에게 1등급으로만 나왔다. 다만 용량을 제한하는 4등급 주입 반응이 1건 있었고, rapamycin을 쓴 8명 중 3명이 3등급 이상의 이상반응을 겪었다. 골수종용 UB-VV500, 루푸스 신염용 UB-VV410도 있다."
+],
+"src": [
+[
+"체내 CAR-T 임상 결과 기사(Inside Precision Medicine)",
+"https://www.insideprecisionmedicine.com/topics/oncology/umoja-reports-promising-results-for-lymphoma-in-vivo-car-t-cell-therapy/"
+],
+[
+"시리즈 C 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/umoja-secures-100m-series-c-bring-more-car-ts-clinic"
+]
+],
+"at": "2026-12-24"
+},
+"Tune Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 더럼, 시애틀"
+],
+[
+"출범",
+"2021년(시리즈 A $40M)"
+],
+[
+"경영진",
+"회장 겸 CEO John McHutchison"
+],
+[
+"대표 물질",
+"TUNE-401(만성 B형간염)"
+],
+[
+"단계",
+"1b/2a상"
+],
+[
+"다음 일정",
+"2상 이르면 2026년 말"
+]
+],
+"co": [
+"Tune은 DNA를 자르지 않고 유전자의 스위치만 켜고 끄는 후성유전체 편집 회사다. 듀크대 Charles Gersbach의 연구에서 출발했고 전달용 지질나노입자는 Acuitas에서 들여왔다."
+],
+"asset": [
+"TUNE-401은 정맥으로 넣어 간세포 속 B형간염 바이러스 DNA에 메틸기를 붙여 잠재운다. 세포핵에 남는 cccDNA와 사람 유전체에 끼어든 바이러스 DNA를 모두 겨냥한다.",
+"2~4단계 용량에서는 모든 참가자의 바이러스 지표가 줄었다. 3~4단계에서 e항원 음성 7명 중 4명의 pgRNA가 사라졌고, 양성 5명 중 3명의 e항원이 사라졌다. 한 번 투여한 효과가 17개월까지 이어졌다. 주입 반응과 일시적인 간수치 상승이 있었다."
+],
+"src": [
+[
+"EASL 2026 결과 보도자료(BusinessWire)",
+"https://www.businesswire.com/news/home/20260530052195/en/"
+],
+[
+"시리즈 B 기사(BioPharma Dive)",
+"https://www.biopharmadive.com/news/tune-series-b-epigenetic-editing-hepatitis-b/737052/"
+]
+],
+"at": "2026-12-24"
+},
+"리스큐어바이오사이언스": {
+"facts": [
+[
+"설립",
+"2018년 12월"
+],
+[
+"경영진",
+"대표 진화섭"
+],
+[
+"대표 물질",
+"LB-P8(원발성 경화성 담관염 생균치료제)"
+],
+[
+"플랫폼",
+"ExoPN-101(세포외소포 기반 뇌 전달)"
+],
+[
+"단계",
+"미국 2상"
+],
+[
+"다음 일정",
+"2027년 초 코스닥 예비심사 청구"
+]
+],
+"co": [
+"리스큐어는 장내 미생물 치료제와 뇌 전달 플랫폼을 함께 개발한다. 최대주주는 지분 32.24%를 가진 일곱나무다. 기술특례상장을 위한 기술성평가를 통과했다."
+],
+"asset": [
+"LB-P8은 미생물로 만든 간질환 약이다. 희귀의약품과 FDA 패스트트랙 지정을 받아 미국에서 2상을 한다.",
+"ExoPN-101은 항체 대신 세포외소포로 ASO, siRNA, 저분자를 뇌에 보낸다. 영장류에서 뇌 투과와 안전성을 확인했다고 회사는 설명한다. 글로벌 제약사를 포함한 국내외 5곳이 물질이전계약으로 평가하고 있다."
+],
+"src": [
+[
+"상장 준비 기사(머니투데이)",
+"https://www.mt.co.kr/en/thebio/2026/11/04/2026110415353161253"
+],
+[
+"플랫폼 평가 계약 기사(BioPharma APAC)",
+"https://biopharmaapac.com/news/83/7181/liscure-biosciences-secures-fourth-global-evaluation-partner-for-its-next-generation-bbb-shuttle-platform-exopn-101.html"
+]
+],
+"at": "2026-12-24"
+},
+"Timberlyne Therapeutics": {
+"facts": [
+[
+"설립 주체",
+"Mountainfield Venture Partners, Keymed Biosciences"
+],
+[
+"대표 물질",
+"CM313(항CD38 IgG1 항체)"
+],
+[
+"적응증",
+"면역성 혈소판감소증, 루푸스, 다발골수종"
+],
+[
+"단계",
+"1/2상"
+],
+[
+"권리",
+"중화권을 뺀 전 세계 독점"
+]
+],
+"co": [
+"Timberlyne은 중국 Keymed의 CD38 항체를 해외에서 개발하려고 만든 회사다. Keymed는 선급금과 단계별 지급, 로열티, 지분을 받고 중화권 권리를 갖는다."
+],
+"asset": [
+"CM313은 보체를 이용한 세포 제거 능력을 높인 항체다. 치료가 듣지 않던 면역성 혈소판감소증 환자의 1/2상에서 95%가 반응했고 이 결과는 NEJM에 실렸다. 전신홍반루푸스와 재발성 다발골수종에서도 임상을 했다."
+],
+"src": [
+[
+"출범 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/biotech-creator-and-chinas-keymed-launch-company-180m-series-cd38-targetting-antibody"
+],
+[
+"시리즈 A 기사(PharmaSource)",
+"https://pharmasource.global/content/biotech-news/timberlyne-therapeutics-secures-180m-series-a-to-best-in-class-anti-cd38-monoclonal-antibody/"
+]
+],
+"at": "2026-12-24"
+},
+"Ouro Medicines": {
+"facts": [
+[
+"출범",
+"2025년 1월"
+],
+[
+"경영진",
+"CEO Jaideep Dudani"
+],
+[
+"대표 물질",
+"gamgertamig(OM336, BCMA×CD3 이중항체)"
+],
+[
+"적응증",
+"자가면역 용혈성빈혈, 면역성 혈소판감소증"
+],
+[
+"단계",
+"2상"
+],
+[
+"현재 상태",
+"Gilead가 인수 완료(2026년)"
+]
+],
+"co": [
+"Ouro는 암 치료에 쓰던 T세포 인게이저를 자가면역질환에 쓰려고 GSK, Monograph Capital이 함께 세운 회사다. 물질은 중국 Keymed에서 들여왔다."
+],
+"asset": [
+"gamgertamig은 항체를 만드는 세포의 BCMA와 T세포의 CD3를 함께 잡아 병든 세포를 없앤다. 출범 당시 이미 골수종 환자 약 70명에게 투여한 경험이 있었다. 두 자가면역질환에서 FDA 희귀의약품과 패스트트랙 지정을 받았고, 허가용 임상은 이르면 2027년에 시작한다."
+],
+"src": [
+[
+"인수 완료 보도자료(Gilead)",
+"https://www.gilead.com/news/news-details/2026/gilead-sciences-and-lakefront-complete-acquisition-of-ouro-medicines-to-further-expand-inflammation-pipeline"
+],
+[
+"출범 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/gsk-backed-ouro-medicines-launches-t-cell-engager-space-115m-and-clinical-stage-asset"
+]
+],
+"at": "2026-12-24"
+},
+"Verdiva Bio": {
+"facts": [
+[
+"본사",
+"영국 런던, 미국 샌프란시스코"
+],
+[
+"경영진",
+"CEO Khurem Farooq"
+],
+[
+"대표 물질",
+"VRB-101(경구 주 1회 ecnoglutide)"
+],
+[
+"후속",
+"VRB-103(경구 아밀린)"
+],
+[
+"단계",
+"2b상 EVOLVE-2 투여 종료"
+],
+[
+"다음 일정",
+"주요 결과 2026년 말, 3상 2027년"
+]
+],
+"co": [
+"Verdiva는 일주일에 한 번 먹는 비만약을 만들려는 회사다. GLP-1 펩타이드 ecnoglutide를 자체 경구 제형에 담았다."
+],
+"asset": [
+"VRB-101은 GLP-1 수용체의 cAMP 신호에 치우치게 만든 펩타이드다. 1상 약동학 모델링에서는 주 1회 먹어도 semaglutide 주사와 같거나 높은 노출이 예상됐다. 체중 감량 자료는 아직 없다.",
+"2b상 EVOLVE-2는 206명에게 다섯 용량과 위약을 20주 투여했고 2026년 7월 끝났다. 반면 다른 약에서 갈아타는 유지요법 임상은 120명 목표에 8명만 모집한 채 9월에 중단했다. 회사는 시장 변화를 이유로 들었다."
+],
+"src": [
+[
+"임상 중단 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/deep-pocketed-verdiva-axes-glp-1-switching-trial-over-market-evolution"
+],
+[
+"2b상 모집 완료 보도자료(BusinessWire)",
+"https://www.businesswire.com/news/home/20260224056167/en/"
+]
+],
+"at": "2026-12-24"
+},
+"Aviceda Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 케임브리지"
+],
+[
+"경영진",
+"CEO Jeffrey Nau"
+],
+[
+"대표 물질",
+"AVD-104(시알산 코팅 나노입자)"
+],
+[
+"적응증",
+"지도형 위축증(황반변성)"
+],
+[
+"단계",
+"2b상 완료, 3상 준비"
+]
+],
+"co": [
+"Aviceda는 당 사슬로 면역세포를 진정시키는 나노입자를 만드는 비상장사다. 플랫폼 이름은 HALOS다."
+],
+"asset": [
+"AVD-104는 눈 속에 주사하며 SIGLEC-7, 9, 11에 붙는다. 300명의 2b상에서 병변 성장 속도가 비교약 avacincaptad pegol(Izervay)과 통계적으로 차이 나지 않아 1차 평가변수를 채우지 못했다.",
+"매월 투여군의 성장은 가짜 시술과 자연 경과 자료에 비해 약 31% 느렸다. 시력은 12개월에 0.6글자 좋아졌고 습성 황반변성으로 바뀐 비율은 2%였다. 약과 관련된 중대한 이상반응은 없었다. 회사는 가짜 시술과 비교하는 3상 두 건을 계획한다."
+],
+"src": [
+[
+"2b상 결과 보도자료(BusinessWire)",
+"https://www.businesswire.com/news/home/20251215245453/en"
+],
+[
+"시리즈 C 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/aviceda-raises-207m-series-c-take-geographic-atrophy-drug-through-phase-3"
+]
+],
+"at": "2026-12-24"
+},
+"진코어": {
+"facts": [
+[
+"경영진",
+"대표 김용삼"
+],
+[
+"기술",
+"TaRGET(초소형 Cas12f 유전자가위)"
+],
+[
+"적응증",
+"유전성 망막질환(LCA10, USH2A) 등"
+],
+[
+"협력",
+"Revvity, 삼양홀딩스"
+],
+[
+"단계",
+"연구 단계"
+]
+],
+"co": [
+"진코어는 기존 유전자가위보다 훨씬 작은 CRISPR 가위를 만드는 회사다. 효소 유전자가 1.7kb로 Cas9(4.1kb)의 절반이 안 돼, 유전자가위와 안내 RNA, 편집 도구를 AAV 하나에 담을 수 있다."
+],
+"asset": [
+"2024년 6월 Revvity와 LCA10, USH2A 두 안과질환의 체내 편집 연구 계약을 맺었다. Revvity의 AAV 캡시드를 쓰며, 성공하면 진코어가 후보물질을 개발하고 판매할 독점권을 넓힐 수 있다.",
+"같은 해 10월에는 삼양홀딩스의 전달체 SENS와 TaRGET을 결합하는 공동연구를 시작했다. 삼양이 먼저 가능성을 검증하는 조건이다. 신경계 유전자 교정 치료제도 계획하고 있다."
+],
+"src": [
+[
+"Revvity 계약 기사(바이오스펙테이터)",
+"https://www.biospectator.com/news/view/22262"
+],
+[
+"삼양홀딩스 공동연구 기사(데일리팜)",
+"https://www.dailypharm.com/Users/News/NewsView.html?ID=316738"
+]
+],
+"at": "2026-12-24"
+},
+"유빅스테라퓨틱스": {
+"facts": [
+[
+"설립",
+"2018년"
+],
+[
+"경영진",
+"대표 서보광"
+],
+[
+"플랫폼",
+"Degraducer(표적단백질 분해), DAC"
+],
+[
+"대표 물질",
+"UBX-303-1(BTK 분해제)"
+],
+[
+"단계",
+"1상(한국, 미국, 유럽)"
+],
+[
+"다음 일정",
+"코스닥 상장 추진"
+]
+],
+"co": [
+"유빅스는 병을 일으키는 단백질을 분해하는 약을 만드는 회사다. 제넥신과 JW중외제약 출신 서보광 대표가 세웠다. SK바이오팜, HK이노엔, 와이바이오로직스 등과 공동연구를 한다."
+],
+"asset": [
+"UBX-303-1은 재발성 B세포 림프종에서 BTK와 함께 HCK, LYN도 분해한다. 국내 회사의 단백질 분해제로는 처음으로 여러 나라에서 임상을 한다. SHP2 분해제 UBX-106은 전임상, UBX-306과 UBX-103은 초기 단계다.",
+"항체에 분해제를 붙인 DAC로 2026년 글로벌 팁스에 뽑혀 48개월간 약 50억원의 정부 연구비를 받는다."
+],
+"src": [
+[
+"상장 추진 기사(비즈워치)",
+"https://news.bizwatch.co.kr/article/healthcare/2026/01/09/0038"
+],
+[
+"글로벌 팁스 선정 기사(바이오스펙테이터)",
+"https://www.biospectator.com/news/view/30547"
+]
+],
+"at": "2026-12-24"
+},
+"지아이이노베이션": {
+"facts": [
+[
+"상장",
+"2023년 3월 코스닥"
+],
+[
+"대표 물질",
+"GI-101A, GI-102(면역항암 융합단백질)"
+],
+[
+"단계",
+"GI-101A 1상, GI-102 2상"
+],
+[
+"협력",
+"MSD 키트루다 병용, J&J 전립선암 병용"
+],
+[
+"다음 일정",
+"GI-102 정맥 제형 2상 자료 2027년 2월"
+]
+],
+"co": [
+"지아이이노베이션은 면역을 깨우는 융합단백질 항암제를 만드는 상장사다. GI-101A를 먼저 기술이전하고 GI-102를 이어 간다는 계획이다."
+],
+"asset": [
+"GI-101A는 키트루다와 함께 쓴 신장암에서 반응률 40%, 질병 조절률 70%를 보였다. 환자의 70%는 이미 면역항암제가 듣지 않던 상태였다. 방광암에서는 단독으로 완전반응이 나왔고 무진행 생존기간은 13.9개월이었다.",
+"GI-102는 피하주사 1상에서 고형암 환자 34명에게 0.12~0.65mg/kg을 투여했고 1.2mg/kg까지 올리고 있다. 정맥 제형 2상 자료는 2027년 2월 ASCO GU에서 나온다."
+],
+"src": [
+[
+"ASCO 2026 자료 기사(머니투데이)",
+"https://www.mt.co.kr/thebio/2026/05/26/2026052614220398115"
+],
+[
+"ESMO IO 발표 기사(파이낸스스코프)",
+"https://www.finance-scope.com/article/view/scp202610280001"
+]
+],
+"at": "2026-12-24"
+},
+"온코닉테라퓨틱스": {
+"facts": [
+[
+"상장",
+"2024년 12월 코스닥"
+],
+[
+"승인 품목",
+"자큐보(P-CAB, 2024년 10월 출시)"
+],
+[
+"후속",
+"네수파립(PARP, 탄키라제 이중저해, 췌장암)"
+],
+[
+"실적",
+"2026년 1~9월 매출 644억원, 영업이익 30억원"
+],
+[
+"판매",
+"국내 제일약품, 동아에스티"
+],
+[
+"해외",
+"28개국"
+]
+],
+"co": [
+"온코닉은 직접 개발한 위산분비억제제로 돈을 벌어 항암제를 개발하는 제일약품 자회사다. 2026년 1~9월 매출은 70% 늘었고 자큐보가 601억원을 차지했다. 연구개발비가 207억원으로 3.4배가 되면서 영업이익은 72% 줄었다."
+],
+"asset": [
+"자큐보는 국산 신약 37호다. 10월 처방액이 103억원이었고 비미란성 역류질환, 소염진통제 궤양 예방, 헬리코박터 3상을 진행한다. 중국 Livzon에서 받는 기술료는 중국 승인에 따른 $5M을 더해 누적 $34.5M이 됐다. 인도에서는 2026년 8월 승인됐다.",
+"네수파립은 ASCO 2026에서 췌장암 1b상 자료를 냈고 FDA 사전 상담을 준비한다. 비만약과 함께 쓸 근육 보존 물질 OCN-501도 있다."
+],
+"src": [
+[
+"2026년 3분기 실적 기사(비즈워치)",
+"https://news.bizwatch.co.kr/article/healthcare/2026/11/16/0036"
+],
+[
+"중국 기술료 기사(데일리팜)",
+"https://dailypharm.com/user/news/345263"
+]
+],
+"at": "2026-12-24"
+},
+"Ottimo Pharma": {
+"facts": [
+[
+"본사",
+"영국 런던, 미국 보스턴"
+],
+[
+"경영진",
+"CEO David Epstein(전 Seagen CEO)"
+],
+[
+"대표 물질",
+"jankistomig(OTP-01, PD-1/VEGFR2 이중기능 항체)"
+],
+[
+"단계",
+"고형암 1상 첫 투여(2026년 1월 보도)"
+]
+],
+"co": [
+"Ottimo는 면역관문과 혈관 신생을 항체 하나로 막는 항암제를 만드는 회사다. Novartis 항암 부문과 Seagen을 이끈 David Epstein이 맡고 있다."
+],
+"asset": [
+"jankistomig은 PD-1과 혈관 신생 수용체 VEGFR2를 함께 막는다. 정맥과 피하 제형을 함께 개발한다. FDA가 임상 계획을 승인해 미국과 호주에서 고형암 1상을 하며, 공개된 임상 자료는 아직 없다.",
+"같은 계열로는 Summit과 Akeso의 ivonescimab, BioNTech이 인수한 Biotheus의 물질, MSD가 최대 $2.7B에 들여온 LaNova 물질이 있다."
+],
+"src": [
+[
+"시리즈 A 기사(pharmaphorum)",
+"https://pharmaphorum.com/news/ottimo-raises-140m-its-pd-1vegf-cancer-drug"
+],
+[
+"1상 진입 기사(BioWorld)",
+"https://www.bioworld.com/articles/727745-ottimo-pharmas-otp-01-advances-into-clinic-for-solid-tumors"
+]
+],
+"at": "2026-12-24"
+},
+"온코크로스": {
+"facts": [
+[
+"상장",
+"2024년 12월 코스닥"
+],
+[
+"기술",
+"RAPTOR AI(전사체 기반 신약 발굴)"
+],
+[
+"대표 물질",
+"OC212e(췌장암 병용)"
+],
+[
+"임상",
+"1차 췌장암 40명, 전체 생존기간 14.8개월"
+],
+[
+"실적",
+"2026년 1~9월 매출 3억원, 영업손실 88억원"
+],
+[
+"현금",
+"약 160억원(2026년 3분기 말)"
+]
+],
+"co": [
+"온코크로스는 유전자 발현 자료로 약의 새 쓰임과 병용 조합을 찾는 AI 회사다. 단백체 자료를 더한 RAPTOR AI 2.0으로 넓혔고 대웅제약, 동화약품, JW중외제약, 보령 등과 연구 계약을 해 왔다."
+],
+"asset": [
+"OC212e는 표준 항암요법 mFOLFIRINOX와 함께 쓰는 췌장암 약이다. 국내 3개 병원 40명의 단일군 임상에서 반응률 39%, 질병 조절률 92.3%, 무진행 생존기간 7.4개월이었다. 전이 환자의 전체 생존기간은 13.9개월로, 기존 FOLFIRINOX의 11.1개월과 비교해 제시했다."
+],
+"src": [
+[
+"실적과 협력 기사(딜사이트)",
+"https://dealsite.co.kr/articles/173906"
+],
+[
+"ASCO 2026 발표 기사(머니투데이)",
+"https://www.mt.co.kr/article/2026060109095761558"
+]
+],
+"at": "2026-12-24"
+},
+"SiteOne Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 샌프란시스코 인근"
+],
+[
+"경영진",
+"공동창업자 겸 CEO John Mulcahy"
+],
+[
+"대표 물질",
+"STC-004(NaV1.8 억제제)"
+],
+[
+"적응증",
+"통증"
+],
+[
+"단계",
+"2상 진입 준비(인수 발표 당시)"
+],
+[
+"현재 상태",
+"Eli Lilly 인수 계약(2025년 5월)"
+]
+],
+"co": [
+"SiteOne은 통증 신호를 전하는 나트륨 통로를 막아 마약성 진통제를 대신하려는 회사다. 15년가량 이 분야만 연구했고 Vertex와는 NaV1.7 과제를 함께 했다."
+],
+"asset": [
+"STC-004는 NaV1.8을 막는 저분자 약이다. 인수 발표 당시 2상에 들어갈 준비를 마쳤으며, 읽은 자료에 임상 수치는 없었다. 기침과 안구 표면 통증 과제도 있다.",
+"같은 표적에서는 Vertex의 Journavx가 먼저 승인됐고 Latigo Biotherapeutics도 개발한다."
+],
+"src": [
+[
+"인수 보도자료(Eli Lilly)",
+"https://investor.lilly.com/node/52431"
+],
+[
+"인수 기사(BioPharma Dive)",
+"https://www.biopharmadive.com/news/lilly-siteone-acquisition-pain-drug-non-opioid-deal/749012/"
+]
+],
+"at": "2026-12-24"
+},
+"핀테라퓨틱스": {
+"facts": [
+[
+"경영진",
+"대표 조현선"
+],
+[
+"기술",
+"분자접착제 기반 단백질 분해(PinMARS)"
+],
+[
+"대표 물질",
+"PIN-5018(경구 CK1α 분해제)"
+],
+[
+"적응증",
+"선양낭성암"
+],
+[
+"단계",
+"국내 1a상"
+],
+[
+"협력",
+"대웅제약"
+]
+],
+"co": [
+"핀테라퓨틱스는 표적 단백질과 분해 효소를 붙여 없애는 분자접착제를 만드는 회사다. 공개하지 않은 새 E3 효소를 쓰는 플랫폼을 갖고 있고, 2026년 8월까지 화합물을 2,000개 넘게 설계해 500개 넘게 합성했다."
+],
+"asset": [
+"PIN-5018은 2025년 11월 첫 환자에게 투여했다. 2026년 8월까지 16명이 들어왔고 15명이 선양낭성암 환자다. 전임상에서는 환자 종양을 옮긴 동물에서 단독으로 종양을 줄였다.",
+"회사는 선양낭성암 가속승인을 노리며 1b/2a상 설계를 FDA와 협의한다. 개념 입증 목표는 2027년이다. pan-KRAS 분해제는 2026~2027년 제휴를 논의한다."
+],
+"src": [
+[
+"회사 발표 기사(한국경제)",
+"https://www.hankyung.com/article/202602254586i"
+],
+[
+"PIN-5018 임상 기사(바이오스펙테이터)",
+"https://www.biospectator.com/news/view/29679"
+]
+],
+"at": "2026-12-24"
+},
+"CG Oncology": {
+"facts": [
+[
+"본사",
+"미국 댈러스"
+],
+[
+"경영진",
+"회장 겸 CEO Arthur Kuan"
+],
+[
+"대표 물질",
+"cretostimogene(방광 내 종양용해 바이러스)"
+],
+[
+"적응증",
+"비근침윤성 방광암"
+],
+[
+"단계",
+"3상 성공, 허가 신청 진행"
+],
+[
+"현금",
+"$984.5M(2026년 9월 말, 2029년까지)"
+]
+],
+"co": [
+"CG Oncology는 방광을 떼어 내지 않고 방광암을 치료하는 약 하나에 집중한다. 지금까지 700명 넘는 환자가 임상에 참여했고, 2026년 10월 판매 책임자를 새로 뽑아 출시를 준비한다."
+],
+"asset": [
+"cretostimogene은 방광 안에 넣는 아데노바이러스 면역항암제다. 중간 위험군 367명의 3상 PIVOT-006에서 수술 뒤 경과만 본 환자보다 재발 위험을 68% 줄였다(위험비 0.32). 3등급 이상의 약물 관련 이상반응과 중단은 없었다.",
+"BCG가 듣지 않는 환자의 허가 신청은 2027년 3월 말까지, 중간 위험군은 2027년 2분기에 낸다. 앞의 적응증은 FDA 패스트트랙과 획기적 치료제 지정을 받았다."
+],
+"src": [
+[
+"PIVOT-006 결과 기사(Urology Times)",
+"https://www.urologytimes.com/view/cretostimogene-reduces-recurrence-risk-by-68-in-phase-3-pivot-006-trial-in-nmibc"
+],
+[
+"2026년 3분기 실적(BioSpace)",
+"https://biospace.com/press-releases/cg-oncology-reports-third-quarter-2026-financial-results-and-provides-business-updates"
+]
+],
+"at": "2026-12-24"
+},
+"ImmunityBio": {
+"facts": [
+[
+"경영진",
+"CEO Richard Adcock"
+],
+[
+"승인 품목",
+"ANKTIVA(IL-15 작용제, 방광암)"
+],
+[
+"단계",
+"판매, 적응증 확대 심사"
+],
+[
+"실적",
+"2026년 1~9월 제품 매출 $143.6M"
+],
+[
+"다음 일정",
+"BCG 첫 치료 환자 추가 신청"
+],
+[
+"현금",
+"$334.3M(현금과 유가증권, 2026년 9월 말)"
+]
+],
+"co": [
+"ImmunityBio는 방광암 약 ANKTIVA를 파는 회사다. 3분기 매출은 $48.7M으로 53% 늘었지만 시장 예상 $59.2M에 못 미쳤다. 1~9월 매출은 이미 2025년 한 해의 $113M을 넘었다."
+],
+"asset": [
+"ANKTIVA는 결핵균 백신 BCG와 함께 방광에 넣는다. 2026년 10월 FDA가 BCG가 듣지 않는 유두종형 방광암까지 허가를 넓혔다. 승인 지역은 35개국이고 유럽 판매는 4분기 초에 시작했다.",
+"BCG를 처음 쓰는 환자의 임상 QUILT-2.005는 1차 평가변수를 채웠고 2026년 4분기 추가 허가 신청을 계획했다."
+],
+"src": [
+[
+"2026년 3분기 실적 기사(Pulse 2.0)",
+"https://pulse2.com/immunitybio-q3-product-revenue-increases-53-to-48-7-million/"
+],
+[
+"2026년 3분기 분석(24/7 Wall St)",
+"https://247wallst.com/cards/immunitybio-q3-2026-earnings-ibrx-01m705c5jsxsxw0n7y6sjvtmg7"
+]
+],
+"at": "2026-12-24"
+},
+"NewAmsterdam Pharma Company": {
+"facts": [
+[
+"본사",
+"네덜란드 나르덴, 미국 마이애미"
+],
+[
+"경영진",
+"CEO Michael Davidson"
+],
+[
+"대표 물질",
+"obicetrapib(경구 CETP 억제제)"
+],
+[
+"단계",
+"유럽 승인(2026년 9월), 심혈관 사건 3상 진행"
+],
+[
+"다음 일정",
+"PREVAIL 결과 2027년 1분기"
+],
+[
+"현금",
+"$643.1M(2026년 9월 말)"
+]
+],
+"co": [
+"NewAmsterdam은 하루 한 번 먹는 콜레스테롤 약 하나를 키우는 회사다. 유럽 판매는 Menarini가 맡고 로열티와 최대 €817M의 추가 단계별 지급을 받는다. 3분기 매출 $19.2M도 대부분 라이선스 수입이다."
+],
+"asset": [
+"obicetrapib은 3상에서 LDL 콜레스테롤을 위약보다 최대 40%, ezetimibe와 함께 쓰면 약 50% 낮췄다. 유럽에서 단일제 Ubeslo와 복합제 Evlarco로 승인받았고 이는 세계 첫 승인이다.",
+"실제 심근경색 같은 사건을 줄이는지 보는 PREVAIL은 2026년 4분기 중간 분석, 2027년 1분기 결과가 예정돼 있다. 1,535명 분석에서 알츠하이머 지표 p-tau217도 위약보다 낮아졌다."
+],
+"src": [
+[
+"2026년 3분기 실적(Finviz)",
+"https://finviz.com/news/415306/newamsterdam-pharma-provides-corporate-update-and-reports-third-quarter-financial-results"
+],
+[
+"2026년 3분기 매출 기사(Kalkine)",
+"https://kalkine.ca/news/healthcare/what-lifted-newamsterdam-pharma-nasdaqnams-revenue-to-usd-192-million-in-q3"
+]
+],
+"at": "2026-12-24"
+},
+"Rocket Pharmaceuticals": {
+"facts": [
+[
+"본사",
+"미국 뉴저지주 크랜베리"
+],
+[
+"경영진",
+"CEO Gaurav Shah"
+],
+[
+"승인 품목",
+"KRESLADI(백혈구 부착 결핍증 1형)"
+],
+[
+"대표 과제",
+"RP-A501(다논병)"
+],
+[
+"다음 일정",
+"RP-A501 허가용 결과 2028년 중반"
+],
+[
+"현금",
+"$279.4M(2026년 9월 말, 2028년 3분기까지)"
+]
+],
+"co": [
+"Rocket은 희귀 심장병 유전자치료제에 집중하는 회사다. 렌티바이러스로 만든 KRESLADI를 2026년 10월부터 병원 두 곳에 공급할 준비를 마쳤지만 당분간 큰 매출은 기대하지 않는다."
+],
+"asset": [
+"RP-A501은 다논병의 고장 난 LAMP2 유전자를 심장에 넣는다. FDA와 합의한 허가용 2상은 12명이며, 12개월에 7명 이상이 단백질 발현과 좌심실 질량 기준을 함께 채워야 한다. 투여는 2027년 중반까지 마친다.",
+"BAG3 확장성 심근병증용 RP-A701은 1상 투여를 시작했다. PKP2 심근병증용 RP-A601은 허가용 임상 설계를 두고 FDA 의견을 기다린다."
+],
+"src": [
+[
+"2026년 3분기 실적(BioSpace)",
+"https://biospace.com/press-releases/rocket-pharmaceuticals-reports-third-quarter-2026-financial-results-and-highlights-recent-progress"
+],
+[
+"2026년 3분기 요약(Quartr)",
+"https://quartr.com/events/rocket-pharmaceuticals-inc-rckt-q3-2026_oCx67PZh"
+]
+],
+"at": "2026-12-24"
+},
+"Janux Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 샌디에이고"
+],
+[
+"경영진",
+"CEO David Campbell"
+],
+[
+"대표 물질",
+"JANX007(PSMA 표적 T세포 인게이저)"
+],
+[
+"플랫폼",
+"TRACTr, TRACIr, ARM"
+],
+[
+"단계",
+"전립선암 1b상"
+],
+[
+"현금",
+"$945.7M(2026년 9월 말)"
+]
+],
+"co": [
+"Janux는 TRACTr라는 T세포 인게이저 플랫폼으로 항암제와 자가면역질환 약을 만드는 회사다. Bristol Myers Squibb와 협력하며 후보물질 지정으로 $35M을 받기로 했다."
+],
+"asset": [
+"JANX007은 거세 저항성 전립선암 1b상에 있고 추가 자료는 2027년 상반기 학회에서 나온다. JANX008은 2026년 4월 개발을 그만뒀다.",
+"자가면역질환용 CD19 물질 JANX011은 건강인 25명의 1상에서 3mg을 맞은 5명 중 3명의 B세포가 42일까지 90% 넘게 줄었다. 사이토카인 방출 증후군은 1등급이었고 간수치가 3등급까지 일시적으로 오른 사람이 1명 있었다. 2027년 상반기 면역성 혈소판감소증 환자로 넘어간다."
+],
+"src": [
+[
+"2026년 3분기 실적(Finviz)",
+"https://finviz.com/news/417618/janux-therapeutics-reports-third-quarter-2026-financial-results-and-business-highlights"
+],
+[
+"JANX011 1상 기사(BioPharm International)",
+"https://www.biopharminternational.com/view/janux-s-janx011-t-cell-engager-shows-deep-b-cell-depletion-in-phase-1-healthy-volunteer-study"
+]
+],
+"at": "2026-12-24"
+},
+"Adcendo": {
+"facts": [
+[
+"본사",
+"덴마크 코펜하겐, 미국 보스턴"
+],
+[
+"대표 물질",
+"ADCE-T02(조직인자 ADC), ADCE-D01(uPARAP ADC)"
+],
+[
+"페이로드",
+"토포이소머라제 1 억제제"
+],
+[
+"단계",
+"세 물질 모두 1상"
+],
+[
+"최근 조달",
+"시리즈 C $75M(2026년 4월)"
+]
+],
+"co": [
+"Adcendo는 난치성 암을 겨냥한 항체-약물접합체(ADC)를 만드는 회사다. ADCE-T02의 중국 외 권리는 Multitude에서 들여왔고 계약 총액은 $1B이 넘는다."
+],
+"asset": [
+"ADCE-T02는 1상 Tiffany-01에서 두 용량을 무작위로 비교하는 확장군을 시작했다. ADCE-D01은 연부조직육종에 FDA 패스트트랙과 희귀의약품 지정을 받아 1상을 한다. 표적을 공개하지 않은 편평세포암용 ADCE-B05도 미국과 호주에서 첫 환자에게 투여했다. 공개된 효능 수치는 아직 없다."
+],
+"src": [
+[
+"개발 현황 보도자료(BioSpace)",
+"https://www.biospace.com/press-releases/adcendo-aps-provides-updates-on-pipeline-progress-and-recent-achievements-for-its-first-and-best-in-class-antibody-drug-conjugates"
+],
+[
+"시리즈 C 보도자료(BioSpace)",
+"https://www.biospace.com/press-releases/adcendo-aps-completes-75-million-series-c-financing-to-continue-advancing-first-and-best-in-class-clinical-adc-pipeline"
+],
+[
+"시리즈 B 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/novo-holdings-backed-adcendo-secures-135m-adc-pipeline"
+]
+],
+"at": "2026-12-24"
+},
+"Replimune Group": {
+"facts": [
+[
+"본사",
+"미국 매사추세츠주 워번"
+],
+[
+"경영진",
+"CEO Sushil Patel"
+],
+[
+"승인 품목",
+"TUDRIQEV(RP1, 흑색종)"
+],
+[
+"단계",
+"가속승인, 2026년 10월 초 판매 시작"
+],
+[
+"후속",
+"RP2(포도막 흑색종 2/3상)"
+],
+[
+"현금",
+"$307.8M(2026년 9월 말, 12개월 이상)"
+]
+],
+"co": [
+"Replimune은 헤르페스 바이러스를 고쳐 암세포를 터뜨리는 면역항암제를 만드는 회사다. 자체 공장이 있고 1년 넘게 쓸 재고를 확보했다."
+],
+"asset": [
+"TUDRIQEV는 PD-1 항체가 듣지 않는 진행성 흑색종에 nivolumab과 함께 쓴다. 임상 IGNYTE에서 반응률은 34%, 반응 지속 기간 중앙값은 24.8개월이었다. 2026년 4월 FDA가 승인을 거절해 회사가 인력과 생산을 줄였으나, 이후 반응률과 지속 기간을 근거로 가속승인을 받았다.",
+"생존기간을 보는 확증 3상 IGNYTE-3을 모집하고 있다. 출시 초기 15곳이 넘는 기관이 처방했다."
+],
+"src": [
+[
+"2027 회계연도 2분기 실적(Finviz)",
+"https://finviz.com/news/409818/replimune-reports-fiscal-second-quarter-2027-financial-results-and-provides-corporate-update"
+],
+[
+"보완요구서한 보도자료(BioSpace)",
+"https://www.biospace.com/press-releases/replimune-receives-complete-response-letter-from-the-fda-for-rp1-biologics-license-application-for-the-treatment-of-advanced-melanoma"
+]
+],
+"at": "2026-12-24"
+},
+"Trace Neuroscience": {
+"facts": [
+[
+"본사",
+"미국 사우스샌프란시스코"
+],
+[
+"출범",
+"2024년"
+],
+[
+"경영진",
+"공동창업자 겸 CEO Eric Green"
+],
+[
+"대표 물질",
+"TRCN-1023(UNC13A 복원 ASO)"
+],
+[
+"적응증",
+"루게릭병(ALS)"
+],
+[
+"단계",
+"1/2상(2026년 6월 첫 투여)"
+]
+],
+"co": [
+"Trace는 루게릭병 환자의 신경세포에서 사라지는 단백질 UNC13A를 되살리려는 회사다. 회사는 ALS의 97%에서 이 표적이 유전적으로 검증됐다고 설명한다."
+],
+"asset": [
+"TRCN-1023은 척수강에 넣는 안티센스 올리고핵산(ASO)이다. 북미와 유럽의 1/2상 FUNCTION ALS는 18~75세 약 30명을 위약과 비교하며 영국과 네덜란드에서 승인받았다. SOD1, FUS 변이 환자는 뺀다.",
+"중국에서는 Tenacia와 함께 약 25명의 연구자 주도 임상을 하고 2026년 6월 첫 투여를 했다. Lilly가 QurAlis에서 $45M에 들여온 ASO와 AcuraStem의 ASO가 같은 표적을 겨냥한다."
+],
+"src": [
+[
+"임상 개시 보도자료(BusinessWire)",
+"https://www.businesswire.com/news/home/20260622451252/en/"
+],
+[
+"시리즈 A 기사(Fierce Biotech)",
+"https://www.fiercebiotech.com/biotech/third-rock-backed-trace-uses-101m-series-go-after-same-als-target-lilly"
+]
+],
+"at": "2026-12-24"
+},
+"노벨티노빌리티": {
+"facts": [
+[
+"설립",
+"2017년"
+],
+[
+"경영진",
+"대표 박상규"
+],
+[
+"대표 물질",
+"NN3201(c-Kit ADC)"
+],
+[
+"단계",
+"미국 고형암 1상"
+],
+[
+"기술이전",
+"미국 바이오텍, 최대 $553M(2026년 9월)"
+],
+[
+"상장",
+"2025년 예비심사 철회, 재도전 준비"
+]
+],
+"co": [
+"노벨티노빌리티는 완전인간항체로 ADC와 이중항체를 만드는 회사다. 2026년 3월 최고과학책임자를 새로 뽑고 하나증권을 새 상장 주관사로 정했다."
+],
+"asset": [
+"NN3201은 암세포의 c-Kit을 찾아가는 ADC다. 미국에서 고형암 1상을 하며 급성 골수성 백혈병 같은 혈액암으로 넓힐 계획이다. 2026년 9월 30일 이름을 밝히지 않은 미국 바이오텍에 전 세계 독점권을 최대 $553M에 넘겼다.",
+"앞서 2022년 NN2802를 Valenza Bio에 최대 $733.25M에 넘겼으나, 상대 회사가 인수된 뒤 개발이 멈춰 2025년 권리를 돌려받았다."
+],
+"src": [
+[
+"기술이전 기사(딜사이트)",
+"https://dealsite.co.kr/articles/170576"
+],
+[
+"기술이전 분석 기사(비즈워치)",
+"https://news.bizwatch.co.kr/article/healthcare/2026/10/06/0032"
+]
+],
+"at": "2026-12-24"
+},
+"Travere Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 샌디에이고"
+],
+[
+"경영진",
+"CEO Bradley Campbell(2026년 12월 취임)"
+],
+[
+"승인 품목",
+"FILSPARI(sparsentan, 신장질환)"
+],
+[
+"실적",
+"2026년 3분기 미국 제품 매출 $220.2M"
+],
+[
+"후속",
+"pegtibatinase 3상, civorebrutinib"
+],
+[
+"현금",
+"$471.8M(2026년 9월 말)"
+]
+],
+"co": [
+"Travere는 희귀 신장질환 약을 파는 회사다. FILSPARI의 3분기 미국 매출이 $200.2M으로 한 해 전보다 120% 늘었다. 새로 처방을 시작한 환자는 1,932명이다."
+],
+"asset": [
+"FILSPARI는 IgA 신증에 이어 국소 분절 사구체경화증(FSGS)에도 쓴다. 신증후군이 없는 FSGS 환자 254명의 사후 분석에서 108주 단백뇨가 48% 줄어 irbesartan의 27%보다 컸다.",
+"호모시스틴뇨증용 pegtibatinase는 약 70명의 3상 HARMONY 결과가 2027년 하반기에 나온다. Everest Medicines에서 BTK 억제제 civorebrutinib도 들여왔고 관련 비용 $113.1M을 3분기에 반영했다."
+],
+"src": [
+[
+"2026년 3분기 실적(Finviz)",
+"https://finviz.com/news/413472/travere-therapeutics-reports-third-quarter-2026-financial-results"
+],
+[
+"2026년 3분기 요약(Quartr)",
+"https://quartr.com/events/travere-therapeutics-inc-tvtx-q3-2026_ozwBUnS6"
+]
+],
+"at": "2026-12-24"
+},
+"Beam Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 케임브리지"
+],
+[
+"대표",
+"John Evans"
+],
+[
+"기술",
+"염기편집, 지질나노입자 전달"
+],
+[
+"선두 물질",
+"risto-cel(옛 BEAM-101, 겸상적혈구병)"
+],
+[
+"다음 일정",
+"이르면 2026년 말 BLA 제출"
+],
+[
+"현금",
+"2026년 3분기 말 $1.04B"
+]
+],
+"co": [
+"염기편집 기술로 유전자 의약품을 만드는 나스닥 상장사이다. 환자 세포를 몸 밖에서 편집하는 혈액질환 치료제와 지질나노입자로 간에 직접 전달하는 유전질환 치료제를 함께 개발한다. 2026년 9개월 매출 $32.5M에는 Lilly 마일스톤 $25M이 들어 있고, 회사는 보유 자금으로 2029년 중반까지 운영할 수 있다고 밝혔다. 이 전망에는 Sixth Street에서 받을 예정인 $200M이 포함된다."
+],
+"asset": [
+"risto-cel은 환자 CD34 양성 세포의 BCL11A를 편집해 태아 헤모글로빈을 늘리는 자가 세포치료제이다. BEACON 임상은 2026년 11월 중간 분석에서 중증 혈관폐쇄위기가 12개월 이상 없는 환자 비율이라는 1차 평가변수를 충족했다. 10월 20일 기준 성인 39명과 청소년 10명이 투여받았고 31명이 평가 기간을 마쳤다. 다만 도달 비율과 안전성 세부 수치는 공개하지 않았고 2027년 학회에서 발표할 예정이다.",
+"BEAM-302는 알파-1 항트립신 결핍증 치료제로, 피벗 코호트 투여를 2027년 상반기에 마치고 18개월 추적한다. BEAM-301은 당원병 1a형에서 40mg 투여 3명 중 2명이 15시간 공복을 견뎠고, 페닐케톤뇨증 치료제 BEAM-304의 결과는 2027년 초로 예정돼 있다."
+],
+"src": [
+[
+"Finviz, 2026년 3분기 실적",
+"https://finviz.com/news/414055/beam-therapeutics-reports-third-quarter-2026-financial-results-and-highlights-clinical-progress-across-base-editing-portfolio"
+],
+[
+"BioSpace, BEACON 임상",
+"https://biospace.com/drug-development/beam-preps-fda-run-for-industry-first-base-edited-therapy-after-pivotal-sickle-cell-success"
+],
+[
+"Quartr, 2026년 3분기",
+"https://quartr.com/events/beam-therapeutics-inc-beam-q3-2026_ozsyiwBF"
+]
+],
+"at": "2026-12-24"
+},
+"알테오젠": {
+"facts": [
+[
+"상장",
+"코스닥"
+],
+[
+"기술",
+"ALT-B4(재조합 인간 히알루로니다제)"
+],
+[
+"주요 상대방",
+"MSD(Keytruda SC)"
+],
+[
+"매출",
+"2026년 9개월 2,602.8억원"
+],
+[
+"영업이익",
+"2026년 9개월 1,523.8억원"
+]
+],
+"co": [
+"정맥주사 항체를 피하주사로 바꾸는 효소 ALT-B4를 여러 제약사에 기술이전하는 회사이다. 2026년 3분기 매출은 1,197.9억원으로 전년 같은 기간 490.1억원의 2.4배였고 영업이익은 789억원이었다. 2026년에도 새 독점 라이선스 계약을 여러 건 맺었다."
+],
+"asset": [
+"ALT-B4를 적용한 Keytruda SC는 미국, 유럽, 캐나다, 한국에서 허가를 받았고 2026년 3분기 세계 매출은 $830M으로 직전 분기보다 79.3% 늘었다. MSD 계약은 2020년 선급금 $16M으로 시작해 2024년 pembrolizumab 독점 계약으로 바뀌었고 최대 계약 규모는 $4.317B이다. 판매 마일스톤은 최대 $1B 가운데 $25M을 받고 $40M을 청구해 누적 $65M이며, 기준 매출을 넘으면 순매출의 2%를 로열티로 받는다. 업계는 로열티 시작을 2028~2029년으로 본다.",
+"Eylea 바이오시밀러 ALT-L9는 유럽과 한국에서 허가를 받았다. MSD가 제기한 특허 무효 심판에서 미국 특허심판원은 Halozyme 특허 한 건의 다툰 청구항을 무효로 판단했고, 다른 특허 세 건도 심리를 시작했다."
+],
+"src": [
+[
+"데일리팜, Keytruda SC 마일스톤",
+"https://m.dailypharm.com/user/news/345131"
+],
+[
+"머니투데이, Halozyme 특허",
+"https://www.mt.co.kr/article/2026091413393345641"
+],
+[
+"Quartr, 2026년 3분기",
+"https://quartr.com/events/alteogen-inc-196170-q3-2026_FM08AbeC"
+]
+],
+"at": "2026-12-24"
+},
+"Nuvig Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 팔로알토"
+],
+[
+"대표",
+"David J. Woodhouse"
+],
+[
+"기술",
+"재조합 IgG1 Fc 면역조절제"
+],
+[
+"선두 물질",
+"NVG-2089"
+],
+[
+"진행 상황",
+"CIDP 2상 등록 중단, ITP 임상 지속"
+]
+],
+"co": [
+"정맥 면역글로불린(IVIg)의 면역조절 작용을 재조합 Fc 단백질로 대신하려는 회사이다. 2022년 $47M으로 출범했고 Novo Holdings와 Bristol Myers Squibb가 투자했다. NVG-2089 외의 파이프라인은 전임상 단계이다."
+],
+"asset": [
+"NVG-2089는 IVIg보다 10~20배 낮은 용량을 약 1시간에 주입하도록 설계했다. 1상에서는 40명이 단회, 16명이 반복 투여를 받았고 중대한 이상반응은 없었으며 반감기는 11~12일이었다.",
+"만성 염증성 탈수초성 다발신경병증(CIDP) 2상은 60명을 목표로 했으나 2025년 4월 이후 14명만 등록한 채 2026년 10월 등록을 멈췄다. 대표는 비용과 예상 등록 기간 때문이며 안전성 문제는 아니라고 설명했다. 면역성 혈소판감소증(ITP) 중간 단계 임상은 계속하고, 두 임상의 자료를 모두 공개할 예정이다. 수포성 유천포창에는 패스트트랙 지정을 받았다."
+],
+"src": [
+[
+"Fierce Biotech, CIDP 개발 중단",
+"https://www.fiercebiotech.com/biotech/big-pharma-backed-nuvig-halts-development-lead-fusion-protein-rare-autoimmune-disease"
+],
+[
+"Fierce Biotech, Series B",
+"https://www.fiercebiotech.com/biotech/nuvig-marches-lead-autoimmune-disease-drug-phase-2-armed-161m-series-b"
+],
+[
+"NeurologyLive, NVG-2089",
+"https://www.neurologylive.com/view/early-data-support-continued-development-nvg-2089-ivig-alternative-cidp"
+]
+],
+"at": "2026-12-24"
+},
+"현대바이오": {
+"facts": [
+[
+"설립",
+"2000년 5월"
+],
+[
+"대표",
+"진근우"
+],
+[
+"상장",
+"코스닥"
+],
+[
+"선두 물질",
+"제프티(niclosamide 경구제)"
+],
+[
+"단계",
+"베트남 뎅기열 등 2/3상"
+]
+],
+"co": [
+"화장품과 탈모 관련 제품을 판매하면서 신약을 개발하는 코스닥 상장사이다. 최근 개발의 중심은 범용 항바이러스제 제프티이며, 여러 바이러스가 함께 이용하는 숙주세포 경로를 막는다고 회사는 설명한다."
+],
+"asset": [
+"제프티는 코로나19 무작위 위약 대조 2상에서 바이러스 양을 유의하게 줄였고 결과가 Nature Communications에 실렸다. 사람 폐포 오가노이드 시험에서는 인플루엔자 A 바이러스 지표를 99.2% 억제했다.",
+"베트남 보건부 승인을 받은 DEN-201은 뎅기열 등을 대상으로 한 2/3상 통합 임상으로 하노이 국립열대질환병원 등에서 진행된다. 3상은 뎅기, 지카, 인플루엔자, 코로나19를 묶은 바스켓 설계이다. 눈가림 상태의 통합 안전성 분석에서 중대한 이상반응과 사망은 없었으나, 위약군과 투약군을 나누지 않은 자료라 결론을 내리기는 이르다."
+],
+"src": [
+[
+"머니투데이, 제프티 비임상",
+"https://www.mt.co.kr/stock/2026/07/30/2026073009330678888"
+],
+[
+"경북매일, IDWeek 2026 발표",
+"https://kbmaeil.com/article/20261026500311"
+]
+],
+"at": "2026-12-24"
+},
+"차바이오텍": {
+"facts": [
+[
+"상장",
+"코스닥"
+],
+[
+"사업",
+"세포, 유전자치료제, CDMO, 제대혈, 헬스케어"
+],
+[
+"임상 물질",
+"CordSTEM-ST(조기난소부전 1상)"
+],
+[
+"매출",
+"2026년 9개월 연결 9,016억원"
+],
+[
+"영업손익",
+"2026년 9개월 연결 831억원 손실"
+]
+],
+"co": [
+"세포, 유전자치료제 개발과 위탁개발생산, 제대혈 보관, 헬스케어 사업을 함께 하는 회사이다. 미국 자회사 Matica Biotechnology가 위탁개발생산을 맡는다. 2026년 3분기 연결 매출은 2,555억원으로 전년보다 19.8% 줄었고 영업손실은 242억원, 순손실은 466억원이었다. 판교에 66,115㎡의 Cell Gene Bioplatform을 짓고 있으며 완공을 앞두고 있다."
+],
+"asset": [
+"CordSTEM-ST는 중간엽줄기세포 치료제이다. 조기난소부전 1상에서 6명에게 투여했고 이상반응 21건은 모두 2등급 이하였다. 주입과 관련한 중대한 이상반응이 한 건 있었으나 1등급이었다. 2029년까지 5년간 추적한다.",
+"고형암 NK 세포치료제 CHANK-101은 간암 첨단재생의료 연구계획을 2025년 10월 제출했다. 난소암 종양침윤림프구 치료제 CHATIL-101은 2027년 승인을 목표로 하고, 특발성 폐섬유증 치료제 CHAGE-201은 국내 임상 신청을 준비하고 있다."
+],
+"src": [
+[
+"데일리메디, 2026년 3분기 실적",
+"https://dailymedi.com/news/news_view.php?wr_id=942875"
+],
+[
+"바이오스펙테이터, 2026년 3분기",
+"https://www.biospectator.com/news/view/30420"
+],
+[
+"머니투데이, 연구개발 계획",
+"https://www.mt.co.kr/thebio/2026/03/03/2026030315333568397"
+],
+[
+"디지털투데이, CordSTEM-ST 1상",
+"https://www.digitaltoday.co.kr/aigongsi/2820/cha-biotek-poi-cordstem-st-phase1-results"
+]
+],
+"at": "2026-12-24"
+},
+"Alentis Therapeutics": {
+"facts": [
+[
+"본사",
+"스위스 알슈빌"
+],
+[
+"대표",
+"Roberto Iacone"
+],
+[
+"표적",
+"Claudin-1(CLDN1)"
+],
+[
+"선두 물질",
+"lixudebart(ALE.F02)"
+],
+[
+"단계",
+"ANCA 연관 혈관염 신장 침범 2상"
+],
+[
+"제휴",
+"CSL, 최대 $1.6B"
+]
+],
+"co": [
+"Claudin-1을 표적으로 섬유증 항체와 고형암 항체약물접합체(ADC)를 함께 개발하는 회사이다. 2026년 10월 CSL과 lixudebart 공동 개발, 공동 판매 계약을 맺었다. 선급금은 $355M이고 이후 최대 $1.2B를 더 받을 수 있으며 이익은 CSL 55%, Alentis 45%로 나눈다."
+],
+"asset": [
+"lixudebart는 항CLDN1 항체로, ANCA 연관 혈관염에 따른 급속진행 사구체신염을 대상으로 RENAL 2상(NCT06047171)을 진행한다. 초점분절사구체경화증과 원발경화담관염 2상도 계획하며, CSL이 이들 임상과 혈관염 3상의 비용을 부담한다. FDA 희귀의약품 지정을 받은 특발성 폐섬유증은 CSL 계약에서 빠졌다.",
+"항암 쪽은 튜불린 억제제를 붙인 ALE.P02가 패스트트랙 지정을 받고 1/2상에 있으며, 토포이소머라제 I 억제제를 붙인 ALE.P03도 첫 인체 투여 임상(NCT07169734)에 들어갔다."
+],
+"src": [
+[
+"BioSpace, CSL 계약",
+"https://www.biospace.com/deals/csl-strikes-up-to-1-6b-deal-with-alentis-for-autoimmune-drug-with-broad-potential"
+],
+[
+"Fierce Biotech, Series D",
+"https://www.fiercebiotech.com/biotech/novo-holdings-orbimed-jeito-lead-181m-fundraise-adc-biotech"
+],
+[
+"Alentis, 파이프라인",
+"https://alentis.ch/pipeline/"
+]
+],
+"at": "2026-12-24"
+},
+"에이치이엠파마": {
+"facts": [
+[
+"대표",
+"지요셉"
+],
+[
+"상장",
+"코스닥(2024년 11월, 기술특례)"
+],
+[
+"기술",
+"마이크로바이옴 분석과 맞춤형 헬스케어"
+],
+[
+"신약 물질",
+"HEM-002(미생물 생균치료제)"
+],
+[
+"매출",
+"2026년 9개월 204억원"
+],
+[
+"영업손익",
+"2026년 9개월 78억원 손실"
+]
+],
+"co": [
+"장내 미생물 분석 자료 11만 건 이상을 바탕으로 맞춤형 건강기능식품과 신약을 개발하는 회사이다. 매출은 Amway와의 사업에서 주로 나온다. 2026년 5월 일본에 내놓은 my LAB PLUS는 사전 주문 9만 건, 약 93억원을 기록했고 2분기 서비스 매출의 73.3%가 일본에서 나왔다. 2026년 9개월 매출은 전년보다 119.4% 늘었다."
+],
+"asset": [
+"HEM-002는 원래 대장암 수술 뒤의 저위전방절제증후군을 겨냥해 호주에서 2a상 승인을 받은 생균치료제이다. 지금은 면역관문억제제가 일으키는 대장염으로 방향을 바꿔 Keytruda 병용 임상을 계획하고 있다. 근감소증과 만성폐쇄성폐질환 과제는 정부 연구비 55억원을 지원받아 임상 신청을 준비한다. 질병 예측 서비스 BiGNAL은 셀트리온과 시범 사업을 하고 있다."
+],
+"src": [
+[
+"Supple, 2026년 3분기 실적",
+"https://supple.kr/news/cmwsj4410l0bxkwp8442pss64"
+],
+[
+"머니투데이, 전환사채와 일본 사업",
+"https://www.mt.co.kr/article/2026082410471021557"
+],
+[
+"머니투데이, 신약 개발",
+"https://www.mt.co.kr/stock/2026/01/22/2026012110599634303"
+]
+],
+"at": "2026-12-24"
+},
+"Axonis Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 보스턴"
+],
+[
+"대표",
+"Joanna Stanicka"
+],
+[
+"표적",
+"KCC2"
+],
+[
+"선두 물질",
+"AXN-027(경구 저분자)"
+],
+[
+"단계",
+"1상 완료(호주, 건강인 83명)"
+]
+],
+"co": [
+"신경세포의 염소이온 수송체 KCC2 기능을 높여 약해진 억제 신호를 되살리는 경구 약을 개발하는 회사이다. 간질과 통증을 먼저 겨냥하고 정신질환과 신경발달질환으로 넓힐 계획이다. Series A 이전에 초기 자금으로 $34M 이상을 받았다."
+],
+"asset": [
+"AXN-027은 호주에서 건강한 성인을 대상으로 1상(ACTRN12624001294549)을 마쳤다. 2024년 12월부터 2025년 9월까지 83명이 등록했고, 단회 100~2,400mg과 하루 두 번 최대 1,800mg 반복 투여, 음식 영향을 평가했다. 1차 평가변수는 안전성과 내약성이며 등록 정보에 결과는 아직 올라와 있지 않다."
+],
+"src": [
+[
+"BioPharma Dive, Series A",
+"https://www.biopharmadive.com/news/axonis-neuroscience-psychiatry-fund-series-biotech-funding-venbio-cormorant/731418/"
+],
+[
+"Outsourcing-Pharma, 간질 치료제 투자",
+"https://outsourcing-pharma.com/Article/2024/10/31/axonis-raises-115-million-to-treat-epilepsy"
+],
+[
+"ANZCTR, AXN-027 1상",
+"https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=388456"
+]
+],
+"at": "2026-12-24"
 }
 },
 "inv": {
@@ -15732,6 +18066,301 @@
 ],
 "i0086e924": [
 "2023년 상반기의 시리즈 A로 산업은행, 스틱벤처스, GS벤처스 등이 참여했다. 발표일은 집계 기사로만 확인된다."
+],
+"i0211596c": [
+"Foresite Capital과 OrbiMed가 이끈 $110M이다. 앱에 수록된 단계 미상 시리즈 A 중앙값 $176.5M(20건)보다 적다. 선두 후보물질의 1상 완료까지 쓰기로 했다.",
+"1년 2개월 뒤 Biogen이 최대 $1B에 인수하기로 했다. 선급금은 공개되지 않았고 대부분이 임상과 허가 성과에 따른 지급이어서, 확정된 가치는 총액보다 훨씬 작을 수 있어 보인다. 1상 진입 전 저분자 면역 과제에도 대형사 수요가 있음을 보여 준 사례로 보인다."
+],
+"i7649cdc4": [
+"Fidelity, The Column Group, Soleus, Viking, Cormorant가 이끈 $102M이다. NRTX-1001 3상 EPIC 준비에 쓰기로 했다.",
+"1년 뒤 UCB가 선급 $650M, 성과 지급 최대 $500M을 합쳐 최대 $1.15B에 샀다. UCB의 벤처 조직은 이전부터 투자자였다. 전체의 절반이 넘는 금액을 선급으로 준 것은 발작 감소 폭과 1회 투여라는 장점을 높게 본 결과로 보인다."
+],
+"i578b8550": [
+"2024년 2월 Viking과 Cormorant가 이끈 $120M이다. 약물저항성 간질 임상과 후속 후보의 임상 진입에 썼다."
+],
+"i5345abbe": [
+"Bain Capital Life Sciences가 이끈 $150M이다. 앱에 수록된 2상 단계 시리즈 C 중앙값 $115M(15건)보다 많다. ATSN-201 개발과 전임상 과제, 캡시드 확장에 쓴다.",
+"승인 약이 없고 평가변수도 규제기관과 합의돼 개발 경로는 뚜렷한 편이다. 다만 투여 환자가 18명에 그쳐, 파트 C에서 같은 반응률이 나오는지가 가치를 정할 것으로 보인다. 자료는 2028년 상반기에 나온다."
+],
+"ie3447d7a": [
+"Venrock Healthcare Capital Partners와 Forbion Growth가 이끈 $155M이다. 앱에 수록된 전임상 단계 시리즈 B 중앙값 $120M(37건)보다 많다. AIR-001의 임상 진입과 심혈관, 대사질환 과제에 쓴다.",
+"같은 병을 Beam은 간의 DNA를 고치는 BEAM-302로 겨냥하며 허가용 환자군까지 가 있다. AIRNA는 DNA를 바꾸지 않고 피하로 놓는다는 점에서 구분된다. 사람에서 정상형 단백질이 동물만큼 오르는지가 첫 가치 판단 지점으로 보인다."
+],
+"i3f164921": [
+"1,000억원으로 결의했으나 주가가 내려 주당 2,955원에 893억원을 조달했다. 신약보다 제조설비 확장과 인수에 쓰는 비중이 컸다. 앱에 수록된 단계 미상 유상증자 중앙값 $31M(19건)의 두 배가 넘는다.",
+"이후 한국유니온제약을 인수해 부광유니파마로 이름을 바꾸고 위탁생산을 맡겼다. 생산 능력은 확보했고, 신약 가치는 2028년 CP-012 결과가 나와야 판단할 수 있어 보인다."
+],
+"ifee0ea1a": [
+"파트너스인베스트먼트 등이 참여한 $8.2M 규모다. 앱에 수록된 1상 단계 시리즈 A 중앙값 $135M(13건)은 해외 대형 라운드가 대부분이라 바로 비교하기 어렵다. DM5167 임상과 퇴행성 뇌질환 후보 DM3159의 비임상에 쓴다.",
+"2026년 5월 FDA가 전이성 희귀암 2상 계획을 승인해 회사는 가속승인을 노린다. 조달액이 작아 2상을 끝까지 끌고 가려면 기술이전이나 추가 투자가 필요해 보인다. QTc 연장을 관리할 수 있는지도 상대방 실사의 쟁점으로 보인다."
+],
+"ideef6dc5": [
+"Medicxi가 이끈 $110M이다. 앱에 수록된 2상 단계 시리즈 B 중앙값 $133.5M(12건)보다 조금 적다. 70세 이상을 포함해 640명을 더 모집하고 3상 용량을 정하는 데 썼다. GC Biopharma도 참여했다.",
+"1년 2개월 뒤 Lilly가 선급금과 한 번의 성과 지급을 합쳐 최대 $1.5B을 현금으로 제시했다. 효능은 비슷하고 부작용이 적다는 직접 비교 자료가 3상 전 인수를 이끈 것으로 보인다."
+],
+"i498748f3": [
+"산업은행, 프리미어파트너스 등이 참여한 $7.9M 규모다. 앱에 수록된 단계 미상 시리즈 B 중앙값 $111.5M(24건)은 해외 라운드가 많아 바로 비교하기 어렵다.",
+"자가 세포는 거부반응 부담이 적은 대신 환자마다 따로 만들어야 한다. Cellino와의 제휴는 이 제조 부담을 풀려는 선택으로 보인다. 1상 일정이 계획보다 늦어진 점은 확인이 필요해 보인다."
+],
+"id98029a7": [
+"2021년 7월 $9M 규모의 시리즈 A다. 앱에 수록된 단계 미상 시리즈 A 중앙값 $18.3M(20건)의 절반 수준이다."
+],
+"ic79c2e39": [
+"Frazier와 Jeito가 이끈 $187M이다. 앱에 수록된 전임상 단계 시리즈 A 중앙값 $120M(19건)의 1.6배다. HER2 ADC와 두 번째 ADC의 임상 개념 입증에 쓴다.",
+"비교 기준이 trastuzumab deruxtecan이어서, 두 번째 약물인 ATR 억제제가 효능을 얼마나 더해 주는지가 가치를 정할 것으로 보인다. 첫 사람 자료가 나오기 전까지는 플랫폼에 대한 기대가 값에 많이 반영된 라운드로 보인다."
+],
+"i4d180458": [
+"주당 $4.03에 $200M을 조달했다. 앱에 수록된 단계 미상 후속공모 중앙값 $182.4M(96건)과 비슷하다.",
+"2026년 3분기 순손실은 $53.9M이고 부채는 없다. FDA가 가속승인을 받아들이면 3상 완료 전에 허가를 신청할 수 있어, 4분기 말 회의 결과가 가장 큰 변수로 보인다."
+],
+"i75fd3056": [
+"2021년 3월 주당 $5.75에 초과배정을 포함해 $143.8M을 조달했다. 앱에 수록된 단계 미상 후속공모 중앙값 $150M(105건)과 비슷하다."
+],
+"i8439c83b": [
+"주당 $20.00에 $100M을 조달했다. 앱에 수록된 단계 미상 후속공모 중앙값 $194.9M(96건)의 절반 수준이다. privosegtor 임상을 앞당기는 데 쓴다.",
+"3분기 순손실이 CHF 18.2M으로 크지 않아 자금은 2029년까지 넉넉하다. 유전형으로 환자를 고른 안구건조증 임상이 성공하면 처방 방식 자체를 바꿀 수 있어, 연말 전후 결과가 첫 번째 가치 변곡점으로 보인다."
+],
+"iff9d6a07": [
+"New Enterprise Associates가 이끈 $200M이다. 앱에 수록된 2상 단계 시리즈 C 중앙값 $115M(15건)의 1.7배다. 2/3상 완료와 출시 준비, 생산 확대에 쓰기로 했다.",
+"1년 뒤 임상이 실패하면서 출시 준비 자금은 의미를 잃었다. 후속 시리즈 D는 New Leaf가 이끌었고 $66M으로 줄었다. 하위군 결과를 새 임상에서 재현해야 하므로 위험이 다시 초기로 돌아간 것으로 보인다."
+],
+"ice339b62": [
+"2023년 8월 Redmile과 Bain Capital Life Sciences가 이끈 $155M이다. 봉입체근염 2/3상과 T세포 백혈병 1/2상에 썼다."
+],
+"icf440d5b": [
+"주당 $26.0825에 $105M을 사모로 조달했다. 7년 만기 워런트가 붙었다. 앱에 수록된 단계 미상 PIPE 중앙값 $185M(21건)보다 적다. 2상 진행에 썼다.",
+"당시 자금은 2026년 하반기까지 쓸 규모였고 실제로 현금은 $31.1M만 남았다. 2상 결과가 나오기 두 분기 전에 자금이 끝나 계속기업 불확실성이 지적된다. 결과 전 불리한 조건의 증자가 불가피해 보인다."
+],
+"ic78fbd5e": [
+"주당 $18에 $191M을 모은 상장이고 초과배정까지 $219.2M이다. 앱에 수록된 단계 미상 상장 중앙값 $128.3M(24건)의 1.5배다.",
+"2a상 실패 뒤 시가총액은 $161M으로 보유 현금보다 낮아졌다. 시장이 후보물질에 값을 거의 매기지 않는 상태로 보이며, 2027년 병용 2상이 Trikafta를 끊고도 효과를 유지하는지가 회복 조건으로 보인다."
+],
+"i72fb3373": [
+"2024년 3월 Enavate Sciences가 이끈 $182M이다. 앱에 수록된 1상 단계 시리즈 C 중앙값 $130M(15건)보다 많고, 낭포성섬유증재단도 참여했다."
+],
+"i5a3d2c1a": [
+"투자 펀드는 주당 $50.00, 임원진은 $54.14에 참여해 $185M을 조달했다. 앱에 수록된 단계 미상 PIPE 중앙값 $180M(21건)과 비슷하다. TX45와 TX2100 임상에 쓴다.",
+"TX45 2상 결과를 한 달 안팎 앞두고 있고 자금은 2029년까지 간다. 심부전성 폐고혈압에서 효과가 나오면 후속 적응증 임상의 값도 함께 오르고, 실패하면 TX2100이 회사 가치를 떠받쳐야 하는 구조로 보인다."
+],
+"i9f72107f": [
+"주당 $18에 $275M을 모은 상장이다. 앱에 수록된 2상 단계 상장 중앙값 $198M(27건)의 1.4배다. MET-097i 3상에 쓰기로 했다.",
+"열 달 뒤 Pfizer는 주당 현금 $65.60, 기업가치 약 $7.0B에 조건부 지급 최대 $20.65를 더해 샀다. 현금만으로 공모가의 3.6배다. 비만 시장에서 월 1회 투여가 갖는 희소성이 경쟁 입찰을 부른 것으로 보인다."
+],
+"ida4af6f8": [
+"2024년 11월 Wellington과 Venrock이 이끈 $215M이다. 앱에 수록된 1상 단계 시리즈 B 중앙값 $122M(21건)의 1.8배다."
+],
+"i5b1ee8ba": [
+"2024년 4월 ARCH Venture Partners가 이끈 $290M의 출범 자금이다. 앱에 수록된 같은 묶음 중앙값 $36.1M(8건)을 크게 웃돈다."
+],
+"i20efb898": [
+"주당 $8.75에 $250M을 조달했다. 앱에 수록된 3상 단계 후속공모 중앙값 $250.6M(53건)과 같은 수준이다.",
+"여덟 달 뒤 Roche가 주당 현금 $14.50에 조건부 지급 최대 $6.00을 더해 총 $3.5B까지 제시했다. 직전 종가보다 79% 높다. 조건부 지급은 2030년 3월 전 간경변 환자 첫 판매에 묶여, 간경변 적응증이 값의 핵심이었던 것으로 보인다."
+],
+"i666969f9": [
+"2024년 11월 주당 $8.50에 $125M을 조달했다. $100M에서 늘렸지만 앱에 수록된 단계 미상 후속공모 중앙값 $175M(123건)보다 적다."
+],
+"i78f01209": [
+"2023년 12월 주당 $9.25에 $150M을 조달했다."
+],
+"i5fe694fb": [
+"2023년 3월 주당 $16.25에 $275M을 조달했다. 이후 공모가가 $8~9대로 내려가, Roche 인수가의 현금 부분도 이때 투자자에게는 원금에 못 미쳤다."
+],
+"i06444789": [
+"ADS당 $17.25에 $126.4M을 모은 나스닥 상장이다. 2019년부터 홍콩에 상장돼 있어 이중 상장에 해당한다. 앱에 수록된 단계 미상 상장 중앙값 $137.2M(24건)과 비슷하다.",
+"2026년 상반기 매출은 29.3% 늘었지만 순손실이 $120.4M으로 커졌고 현금은 반년 새 $73.8M 줄었다. 3상 9건을 끌고 가려면 글로벌 권리의 기술이전이나 추가 조달이 필요해 보인다."
+],
+"i309a920e": [
+"유스틱벤처스, KB증권 등이 참여한 $17.2M 규모다. 앱에 수록된 1상 단계 시리즈 B 중앙값 $135M(19건)은 해외 라운드가 많아 바로 비교하기 어렵다. 자가면역질환 후보의 미국 1상과 추가 기술이전에 쓰기로 했다.",
+"2026년 11월에는 230억원 규모의 프리IPO까지 마쳤고, 9월 기술성평가 두 곳에서 모두 A를 받았다. 이미 해외 기술이전 실적이 있어 사업성 입증은 유리해 보인다. 심사에서는 CV-01의 효능 자료가 아직 없다는 점이 쟁점이 될 것으로 보인다."
+],
+"i273feace": [
+"Double Point Ventures와 DCVC Bio가 이끈 $100M이다. 앱에 수록된 전임상 단계 시리즈 C 중앙값 $117M(9건)보다 조금 적다. UB-VV400의 항암, 자가면역 임상에 쓴다.",
+"투자 당시에는 동물 자료뿐이었으나 이제 6개월 유지된 완전반응이 나왔다. 환자 수가 적고 주입 반응이 과제이지만, 세포 제조가 없는 방식의 가능성을 사람에서 보여 추가 조달이나 제휴 조건이 좋아질 것으로 보인다."
+],
+"i818d5056": [
+"2021년 6월 $210M의 시리즈 B다. 앱에 수록된 단계 미상 시리즈 B 중앙값 $100M(38건)의 두 배가 넘는다."
+],
+"i42fcb0ae": [
+"New Enterprise Associates, Yosemite, Regeneron Ventures, Hevolution이 함께 이끈 $175M이다. 앱에 수록된 1상 단계 시리즈 B 중앙값 $122M(19건)의 1.4배다. TUNE-401 임상에 쓴다.",
+"같은 방식의 nChroma Bio보다 임상이 앞서 있다. 기존 항바이러스제를 끊고도 억제가 이어지는 기능적 완치가 입증되는지가 2상의 핵심이며, 투자 뒤 나온 자료는 그 가능성을 높인 것으로 보인다."
+],
+"i329b6d05": [
+"유안타인베스트먼트 등이 참여한 $13.7M 규모의 프리IPO다. 앱에 수록된 단계 미상 프리IPO 중앙값 $34.1M(13건)보다 적다. LB-P8 미국 2상과 뇌 전달 플랫폼 사업화에 쓴다.",
+"2026년 11월 현재 200억원 규모의 프리IPO를 추가로 진행하면서 예비심사 청구 전에 글로벌 기술이전을 맺겠다는 계획이다. 물질이전계약은 권리를 넘기는 단계가 아니어서, 본계약으로 이어지는지가 상장 심사의 관건으로 보인다."
+],
+"i2d0371d8": [
+"Abingworth, Bain Capital Life Sciences, Venrock이 이끈 $180M이다. 앱에 수록된 2상 단계 시리즈 A 중앙값 $172.5M(12건)과 비슷하다. CM313 개발에 쓴다.",
+"사람 자료가 이미 있는 중국 물질을 새 회사에 담아 초기 위험을 줄인 구조다. 같은 Keymed 물질로 출범한 Ouro Medicines가 2026년 Gilead에 팔린 점은 이 방식의 회수 가능성을 보여 준다. 중국 자료가 해외 환자에서도 재현되는지가 남은 과제로 보인다."
+],
+"ibe6a5b96": [
+"TPG, NEA, Norwest가 이끈 $120M이다. 앱에 수록된 2상 단계 시리즈 A 중앙값 $180M(12건)보다 적다. gamgertamig 임상과 후속 T세포 인게이저 연구에 썼다.",
+"출범 1년 반이 안 돼 Gilead가 선급 $1,675M, 성과 지급 최대 $500M에 샀다. 선급금은 Lakefront와 반씩 부담하고, Lakefront가 초기 임상을 맡으며 20~23% 로열티를 받는다. 중국에서 들여온 임상 물질의 가치가 짧은 기간에 크게 오른 대표 사례로 보인다."
+],
+"ia9907ffa": [
+"Forbion과 General Atlantic이 이끈 $411M이다. 앱에 수록된 단계 미상 시리즈 A 중앙값 $145M(20건)의 2.8배로, 2025년 비상장 바이오 라운드 가운데 세 번째로 컸다.",
+"Lilly의 매일 먹는 Foundayo가 이미 경쟁 상대다. 주 1회라는 편의만으로 차별화하려면 감량 폭도 비슷하게 나와야 한다. 연말 2b상 결과가 이 대형 투자의 성패를 가를 것으로 보인다."
+],
+"i6aee72bc": [
+"Omega Funds와 TCGX가 이끈 $207.5M이다. 앱에 수록된 2상 단계 시리즈 C 중앙값 $115M(15건)의 1.8배다. AVD-104를 허가용 임상까지 끌고 가는 데 쓴다.",
+"기존 약보다 낫다는 결과를 얻지 못해 값의 근거가 약해졌다. 31% 수치는 같은 임상 안의 대조군이 아니라 외부 자료와 비교한 것이다. 3상에서는 병변 억제와 함께 시력 개선을 보여야 차별점이 생길 것으로 보인다."
+],
+"i3ae95186": [
+"인터베스트가 투자한 $6.9M 규모의 브릿지다. 앱에 수록된 단계 미상 브릿지 중앙값 $34.1M(13건)보다 크게 적다. 희귀질환 유전자치료제 개발에 쓴다.",
+"작은 크기는 AAV 전달에서 뚜렷한 장점이지만 공개된 임상 후보가 아직 없다. 확인한 자료도 2024년 것이 마지막이다. 다음 정식 라운드에는 Revvity 과제의 동물 효능이나 기술이전 같은 외부 검증이 필요해 보인다."
+],
+"ifac2c612": [
+"솔리더스인베스트먼트, 에이티넘인베스트먼트 등이 참여한 $17.9M 규모의 프리IPO다. 앱에 수록된 1상 단계 프리IPO 중앙값 $68.6M(8건)의 4분의 1 정도다. UBX-303-1 임상과 기술이전에 쓴다.",
+"이후 상장을 추진했으나 2026년 11월에도 준비 중이다. 상장 자금은 선두 물질 임상과 DAC 연구에 쓸 계획이다. UBX-303-1의 임상 반응 자료와 해외 기술이전 여부가 심사의 핵심이 될 것으로 보인다."
+],
+"icdd7697a": [
+"2023년 상반기 $9.3M 규모의 시리즈 C다. 앱에 수록된 단계 미상 시리즈 C 중앙값 $120M(19건)은 해외 라운드가 많아 바로 비교하기 어렵다."
+],
+"i595b5ca1": [
+"주당 예정가 6,870원에 $55M 규모로 결정한 주주배정 유상증자다. 신주가 기존 주식의 26.3%였고 한국투자증권이 실권주를 모두 맡았다. 앱에 수록된 1상 단계 유상증자 중앙값 $50M(7건)과 비슷하다.",
+"이 자금으로 만든 임상 자료가 2026년 5월 공개되자 주가가 이틀간 40% 넘게 올랐다. 회사는 상대방 실사를 마치고 조건을 협의 중이라고 했으나 확인한 10월 자료까지 계약 소식은 없었다. 계약 체결이 다음 증자를 피하는 조건으로 보인다."
+],
+"ib667b271": [
+"주당 13,000원에 $20M을 모은 기술특례상장이다. 첫날 주가가 공모가보다 50% 올랐다. 앱에 수록된 2상 단계 상장 중앙값 $160M(26건)은 해외 상장이 많아 바로 비교하기 어렵다."
+],
+"id0f839d3": [
+"2021년 6월 $14.3M 규모의 프리IPO다. 앱에 수록된 단계 미상 프리IPO 중앙값 $41.8M(8건)보다 적다."
+],
+"i19252082": [
+"주당 13,000원에 $14.1M을 모은 기술특례상장이다. 희망 가격 16,000~18,000원에 못 미쳤다. 앱에 수록된 복수 단계 상장 중앙값 $153.8M(8건)은 해외 상장이 많아 바로 비교하기 어렵다.",
+"상장 이듬해 매출 534억원, 영업이익 126억원으로 흑자를 냈다. 다만 2026년 3분기에는 매출 170억원에 영업손실 43억원이었다. 제품 매출이 신약 연구비를 감당하는 구조가 유지되는지가 평가의 중심으로 보인다."
+],
+"ibd75aeb3": [
+"2021년 3월 $24.3M 규모의 시리즈 A다. 앱에 수록된 단계 미상 시리즈 A 중앙값 $17.2M(20건)보다 많다."
+],
+"i7012949f": [
+"OrbiMed, Avoro, Samsara가 이끈 $140M이다. 앱에 수록된 전임상 단계 시리즈 A 중앙값 $120M(21건)보다 조금 많다. jankistomig의 임상 진입과 후속 이중기능 항체에 쓴다.",
+"MSD가 비슷한 물질에 선급금만 $588M을 낸 직후의 투자여서 계열 전체의 기대가 값에 반영된 것으로 보인다. 첫 환자 투여가 늦은 편이어서, VEGFR2를 막는 방식이 안전성이나 효능에서 어떤 차이를 내는지가 관건으로 보인다."
+],
+"i5d28c16d": [
+"주당 7,300원에 $7.2M을 모은 기술특례상장이다. 희망 가격 하단 10,100원보다 27.7% 낮았다. 앱에 수록된 단계 미상 상장 중앙값 $128.3M(30건)은 해외 상장이 많아 바로 비교하기 어렵다.",
+"현금 160억원은 지금 손실 속도로 1년 남짓 쓸 규모다. OC212e 수치는 대조군이 없는 40명 자료를 과거 임상과 견준 값이어서 기술이전 협상에서 할인될 수 있어 보인다. 동아에스티 계열 앱티스 등과의 공동연구가 매출로 이어지는지도 살펴야 한다."
+],
+"id9d84163": [
+"Novo Holdings가 이끈 $100M이다. 앱에 수록된 단계 미상 시리즈 C 중앙값 $34.9M(14건)의 2.9배다. 이온 통로 약의 임상 개념 입증에 쓰기로 했다.",
+"다섯 달 뒤 Lilly가 최대 $1.0B을 현금으로 제시했다. 선급금은 공개하지 않았고 나머지는 허가와 판매 성과에 달려 있다. NaV1.8 계열이 승인으로 검증되자 2상 전 물질까지 값이 오른 것으로 보인다."
+],
+"i42ce5aea": [
+"$13.9M 규모의 시리즈 C다. 앱에 수록된 전임상 단계 시리즈 C 중앙값 $140M(11건)은 해외 라운드가 많아 바로 비교하기 어렵다.",
+"희귀암 하나에 환자를 몰아 적은 인원으로 신호를 확인하려는 임상 설계로 보인다. 환자 반응 자료가 아직 공개되지 않아, 2027년까지 나올 반응률이 기술이전 조건을 정할 것으로 보인다."
+],
+"i9f8677cb": [
+"2022년 1분기 대웅제약, 동구바이오제약 등이 참여한 $16.7M 규모의 시리즈 B다."
+],
+"i78b19dd9": [
+"2021년 3월 $12.6M 규모의 브릿지다. 앱에 수록된 같은 묶음 중앙값 $18.3M(20건)보다 적다."
+],
+"id9ff101e": [
+"주당 $28.00에 $238M을 조달했다. 초과배정을 모두 행사한 금액이다. 앱에 수록된 단계 미상 후속공모 중앙값 $175M(125건)보다 많다.",
+"그 뒤 중간 위험군 3상이 크게 성공해 대상 환자가 넓어졌다. 수술 뒤 경과만 보던 환자군에서 약을 쓸 근거를 만든 것이어서 매출 전망이 커진 것으로 보인다. 신청 마감이 2026년 4분기에서 2027년 3월로 밀린 점은 지켜볼 부분이다."
+],
+"i3c5ff8a0": [
+"2024년 1월 $380M을 모은 상장이다. 앱에 수록된 3상 단계 상장 중앙값 $235.8M(15건)의 1.6배다."
+],
+"i7e878390": [
+"2023년 8월 Foresite와 TCGX가 이끈 $105M의 상장 전 투자다. 3상 BOND-003 등 허가용 임상에 썼다."
+],
+"icfd8ee7b": [
+"주당 $3.00에 $100M을 조달했다. 앱에 수록된 단계 미상 후속공모 중앙값 $175M(125건)보다 적다.",
+"3분기 순손실은 특수관계인 전환사채와 워런트의 평가손실 $77.9M을 포함해 $184.6M이다. 자본은 약 $1.15B 마이너스다. BCG 첫 치료 환자로 넓어지면 시장이 커지지만, 특수관계인 부채가 주주 몫을 줄이는 구조는 남을 것으로 보인다."
+],
+"iacd122c9": [
+"주당 $24.50에 초과배정까지 $479M을 조달했다. 앱에 수록된 3상 단계 후속공모 중앙값 $250M(61건)의 1.9배다.",
+"이 자금으로 PREVAIL 결과까지 추가 증자 없이 온 것으로 보인다. 콜레스테롤을 낮추는 효과는 입증됐으므로, 심혈관 사건을 실제로 줄이는지가 미국 시장의 처방과 보험 등재를 정할 것으로 보인다."
+],
+"i76ab2950": [
+"주당 $12.50에 $165M을 조달했다. 앱에 수록된 복수 단계 후속공모 중앙값 $240M(23건)보다 적다.",
+"2026년에는 우선심사권을 팔아 $178.2M의 이익을 냈고 Hercules와 최대 $150M의 대출 계약도 맺었다. 주식을 더 찍지 않고 자금을 마련한 셈이다. 12명짜리 허가용 임상은 환자 한두 명의 결과에 성패가 갈릴 수 있어 보인다."
+],
+"i8c4afb31": [
+"2023년 9월 주당 $16.00에 $175M을 조달했다. 앱에 수록된 단계 미상 후속공모 중앙값 $172.5M(154건)과 비슷하다."
+],
+"i28743837": [
+"2022년 10월 주당 $14.75에 $100.3M을 조달했다."
+],
+"i64a1bae4": [
+"주당 $63.00에 초과배정까지 $402.5M을 조달했다. 앱에 수록된 단계 미상 후속공모 중앙값 $175M(124건)의 2.3배다.",
+"2년 가까이 지난 지금도 현금이 $945.7M이고 3분기 순손실은 $21.6M에 그친다. 자금은 충분하므로 JANX007의 추가 반응과 지속 기간, 자가면역으로의 확장이 값을 정할 것으로 보인다."
+],
+"i3fe76942": [
+"2024년 2월 말 목표 $175M을 늘려 $296.5M을 조달했다. 앱에 수록된 단계 미상 후속공모 중앙값 $175M(124건)의 1.7배다."
+],
+"iaa430180": [
+"2021년 6월 주당 $17에 $193.8M을 모은 상장이다. 앱에 수록된 전임상 단계 상장 중앙값 $222M(12건)보다 조금 적다."
+],
+"ie376913d": [
+"TCGX가 이끈 $135M이다. 앱에 수록된 1상 단계 시리즈 B 중앙값 $122M(21건)보다 조금 많다. ADC 후보들을 임상에 올리는 데 썼다.",
+"1년 반 뒤 Jeito Capital이 이끈 시리즈 C는 $75M이고 기존 투자자가 모두 참여했다. 과제 세 개가 모두 1상에 들어가 계획은 지켰다. 첫 효능 자료를 내기 전 임상을 이어 갈 자금으로 보인다."
+],
+"if7e97e0e": [
+"주당 $13.00에 $140M을 조달했다. 앱에 수록된 단계 미상 후속공모 중앙값 $175M(124건)보다 적다.",
+"그 뒤 승인 거절과 감원, 뒤늦은 승인까지 큰 굴곡을 겪었다. 2026년 8월에는 순수입 약 $141M의 공모를 다시 했다. 첫 분기 매출과 IGNYTE-3 결과가 가속승인을 유지하는 조건으로 보인다."
+],
+"i59b5dd39": [
+"2024년 6월 주당 $8.82에 $100M을 사모로 조달했다. 앱에 수록된 2상 단계 PIPE 중앙값 $120M(6건)보다 조금 적다. RP1 출시 준비에 썼다."
+],
+"i8b66faf7": [
+"2022년 12월 주당 $23.50에 약 $225M을 조달했다. 앱에 수록된 단계 미상 후속공모 중앙값 $166.8M(146건)보다 많다."
+],
+"i6713d8ca": [
+"Third Rock Ventures가 이끈 $101M이다. 앱에 수록된 전임상 단계 시리즈 A 중앙값 $130M(21건)보다 적다.",
+"1년 7개월 만에 임상에 들어가 Lilly 진영과 속도를 다툰다. 특정 변이가 아니라 대부분의 ALS 환자를 겨냥해 성공 시 시장은 넓다. 다만 30명 규모로는 병의 진행을 늦추는지 판단하기 어려워, 단백질 회복 지표가 먼저 평가될 것으로 보인다."
+],
+"ib3930fc6": [
+"신한벤처투자 등이 참여한 $16.7M 규모의 프리IPO다. 앱에 수록된 전임상 단계 시리즈 C 중앙값 $140M(11건)은 해외 라운드가 많아 바로 비교하기 어렵다. NN3201 임상에 썼다.",
+"두 달 뒤 청구한 예비심사를 2025년 6월 철회했다. 이번 기술이전은 재도전의 근거가 되지만 상대방과 선급금이 공개되지 않았다. 이전 계약이 반환된 이력이 있어 거래소가 상대의 개발 능력과 선급금을 확인하려 할 것으로 보인다."
+],
+"i51cce05d": [
+"2022년 4월 케이투인베스트먼트 등이 이끈 $24.1M 규모의 시리즈 B다. 300억원 이상으로 보도됐다."
+],
+"i3b4e3a31": [
+"주당 $16.00에 $125M을 조달했다. 앱에 수록된 단계 미상 후속공모 중앙값 $175M(124건)보다 적다.",
+"그 뒤 매출이 빠르게 늘었고 회사는 2033년까지 FILSPARI 연 매출 $3B 이상을 목표로 한다. 도입 비용을 빼면 3분기는 사실상 흑자였다. 이제 임상 단계 회사가 아니라 신장질환 전문 판매사로 평가받는 단계로 보인다."
+],
+"i3328f78c": [
+"2023년 2월 주당 $21.00에 $200M을 조달했다. 앱에 수록된 단계 미상 후속공모 중앙값 $172.5M(154건)보다 많다."
+],
+"i2d6ea611": [
+"2025년 3월 후속공모로 $500M을 조달했다. 앱에 수록된 여러 단계 자산 보유 회사의 후속공모 중앙값 $200M(23건)의 2.5배이다. 자금은 risto-cel의 허가 신청과 출시 준비, BEAM-302 피벗 임상에 쓰기로 했다.",
+"조달 이후 risto-cel이 1차 평가변수를 충족했고 BEAM-302도 피벗 단계로 넘어가, 당시 제시한 사용처가 일정대로 진행되고 있다. 같은 질환에는 CRISPR Therapeutics와 Genetix의 허가 제품이 이미 있어, 2027년에 나올 세부 자료가 차별성을 가를 것으로 보인다."
+],
+"i7168d803": [
+"2021년 1월 기관투자자 대상 사모로 주당 $93.00에 $260M을 받았다. 2025년 공모가 $28.48은 이 가격의 약 31% 수준이다."
+],
+"ibcb0789a": [
+"2025년 2월 상환전환우선주 43만4,848주를 주당 356,433원에 발행해 약 1,550억원을 조달했다. NH투자증권, DB금융투자, 키움증권 등 금융기관이 참여했다. 앱에 수록된 단계 미상 유상증자 중앙값 $31M(19건)보다 크지만, 회사마다 사업 규모가 달라 단순 비교에는 한계가 있다.",
+"주된 사용처는 피하주사 제형 생산시설이다. 회사는 이후 부지를 매입했고 Keytruda SC 매출도 빠르게 늘고 있어, 기술료 중심 구조에 직접 생산을 더하려는 투자로 보인다. 로열티 시작 시점과 특허 심판 결과가 회수 속도를 좌우할 것으로 보인다."
+],
+"id9aadfda": [
+"2024년 12월 Series B로 $161M을 받았다. 앱에 수록된 1상 단계 Series B 중앙값 $122M(21건)보다 약 30% 많다. Sanofi Ventures, Blue Owl, Norwest가 공동 주도했고 자금은 NVG-2089의 개념검증 임상에 배정했다.",
+"CIDP에는 2024년 argenx의 Vyvgart Hytrulo와 Takeda의 HyQvia가 허가를 받아 환자 모집 여건이 어려워진 것으로 보인다. 이 투자의 성과는 남은 ITP 임상 자료에 크게 달려 있다. 회사는 인력 감축 계획이 없다고 밝혔다."
+],
+"ic5468d29": [
+"2024년 11월 주주배정 유상증자를 결정했다. 예정 발행가 11,560원 기준 약 948억원이며 이 가운데 498억원을 연구개발과 임상에, 나머지를 채무 상환 등에 배정했다. 최대주주는 배정분을 모두 청약하기로 했다. 앱에 수록된 단계 미상 유상증자 중앙값 $42.6M(22건)보다 많다.",
+"절반 가까이가 채무 상환 등에 배정돼 신약 개발에 들어간 금액은 전체 규모보다 작게 보아야 한다. 이후 회사의 설명은 제프티의 적응증 확장에 맞춰져 있어, 뎅기열 임상의 눈가림 해제 결과가 투자 성과를 판단할 첫 기준이 될 것으로 보인다."
+],
+"ib7aa0571": [
+"2024년 12월 주주배정 유상증자를 2,500억원 규모로 신고했으나 2025년 3월 1,800억원으로 줄였다. 최초 신고서 기준으로 900억원은 자회사 차헬스케어 출자에 배정했다. 앱에 수록된 단계 미상 유상증자 중앙값 $42.6M(22건)보다 많지만, 연결 매출이 1조원 안팎인 복합 기업이라 신약 회사와 바로 비교하기는 어렵다.",
+"조달 뒤에도 연결 영업손실이 전년의 약 두 배로 늘어, 신약 개발보다 자회사 손익이 기업가치에 더 큰 영향을 주는 구조로 보인다. 세포치료제 임상은 아직 초기라 2027년을 목표로 한 CHATIL-101의 진행이 다음 확인 지점이다."
+],
+"i97acebd8": [
+"2024년 11월 Series D로 $181.4M을 받았다. OrbiMed, Novo Holdings, Jeito Capital이 공동 주도했고 자금은 ADC인 ALE.P02의 1/2상과 ALE.P03 개발에 배정했다.",
+"Series D의 명분은 항암 ADC였으나 2년 뒤 큰 계약은 섬유증 항체에서 나왔다. CSL 선급금은 이 라운드의 약 두 배이고 후기 임상 비용도 CSL이 맡아, 회사 자금을 ADC 임상에 집중할 여지가 커진 것으로 보인다."
+],
+"ibe722e8c": [
+"2023년 4월 Series C로 $105M을 받았다. 앱에 수록된 2상 단계 Series C 중앙값 $126.2M(14건)보다 적다. 당시 사용처는 lixudebart 2상과 항암 항체 ALE.C04의 1상이었다."
+],
+"i67e88f5d": [
+"2024년 11월 기술특례로 코스닥에 상장하며 공모가 23,000원에 약 $11.5M을 조달했다. 수요예측 경쟁률은 1,220.7대 1이었고 공모가 기준 시가총액은 약 1,601억원으로 예상됐다. 자금은 맞춤형 헬스케어와 생균치료제 연구, 해외 진출에 배정했다.",
+"2026년 8월에는 540억원 규모 전환사채를 전환가 43,912원에 발행했고 이 가운데 270억원을 세종 2공장에 쓴다. 공모 자금보다 훨씬 큰 돈이 생산시설로 들어가, 당분간 기업가치는 신약보다 일본 헬스케어 매출에 좌우될 것으로 보인다."
+],
+"i9166be44": [
+"2024년 10월 Series A로 $115M을 받았다. Cormorant와 venBio가 공동 주도했고 Sofinnova, MRL Ventures Fund, Perceptive가 참여했다. 자금은 간질과 통증에서 선두 물질의 효능을 확인하고 차세대 KCC2 화합물을 만드는 데 쓴다.",
+"앱에 수록된 단계 미상 Series A 중앙값 $192.5M(24건)보다는 적다. 1상은 끝났지만 KCC2 활성화가 환자의 발작이나 통증을 줄이는지는 확인되지 않아, 첫 환자 임상이 투자 근거를 검증하는 단계가 될 것으로 보인다."
 ]
 },
 "skip": {},
