@@ -2538,6 +2538,532 @@
 ]
 ],
 "at": "2026-12-23"
+},
+"d202610-030": {
+"deal": [
+"Astellas가 보스턴의 AI Proteins와 새로운 미니단백질 의약품을 찾는 공동연구, 라이선스 계약을 맺었다. AI Proteins는 Upfront와 마일스톤을 합해 $400M이 넘는 금액을 받을 수 있고, 제품이 팔리면 로열티도 받는다. Upfront 금액, 타겟, 적응증, 후보 개수는 밝히지 않았다. Astellas는 나온 후보의 전 세계 독점권을 갖고 개발, 허가, 상업화를 맡는다.",
+"AI Proteins는 컴퓨터로 단백질을 처음부터 설계하고 고속 실험으로 다듬는 회사다. 창업자 Chris Bahl CEO는 기존 바이오의약품이 자연에서 빌린 분자인 반면, 자사는 약이 해야 할 일을 먼저 정한 뒤 그에 맞는 분자를 만든다고 설명했다. 이번 계약은 발굴 단계이며 임상에 들어간 물질은 없다."
+],
+"bg": [
+"Astellas의 Morten Sogaard는 새로운 생물학과 차별화된 기술에 접근하는 제휴로 초기 연구 파이프라인을 강화하려는 전략이라고 밝혔다. Astellas는 지난해 매출 $6B인 전립선암 약 Xtandi의 특허 만료를 앞두고 있다. Naoki Okamura CEO는 당장의 매출 공백을 외부 제품으로 메우기보다 훨씬 긴 안목으로 투자하겠다고 말한 바 있다. 특정 질환이나 약 형태에 얽매이지 않는 회사여서 설계 플랫폼을 고른 것으로 보인다.",
+"앱에 있는 비슷한 발굴 단계 단백질 치료제 계약 7건의 Total 중앙값은 $650M이다. 이번 금액은 그보다 작지만 $400M은 하한으로 공개된 숫자라 바로 견주기는 어렵다. Upfront를 공개하지 않아 확정된 돈의 비중은 알 수 없다. 여러 타겟을 묶은 계약이므로 후보 하나에 걸린 금액은 이보다 작다.",
+"발표에는 후보별 자료와 투여 경로, 일정이 없다. 설계한 단백질이 몸속에서 안정하고 면역 반응을 일으키지 않는지는 앞으로 확인할 문제다. Astellas 입장에서는 Xtandi 이후를 바로 메워 줄 거래가 아니라, 여러 해 뒤의 후보를 싸게 확보하는 거래로 보는 것이 맞아 보인다."
+],
+"src": [
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/astellas-links-ai-proteins-400m-computational-discovery-deal"
+],
+[
+"Pharmacally",
+"https://pharmacally.com/ai-proteins-astellas-miniprotein-therapeutics-deal/"
+]
+],
+"at": "2026-12-23"
+},
+"d202610-024": {
+"deal": [
+"GE HealthCare가 PET 방사성의약품 위탁생산 회사 SOFIE Biosciences를 현금 $945M에 인수하기로 했다. 매도자는 Trilantic North America다. 종결은 규제 승인 등을 거쳐 2027년 상반기로 예상된다. 성과에 따라 나중에 주는 금액은 발표되지 않았다. SOFIE는 GE HealthCare의 제약 진단(PDx) 사업부에 들어간다.",
+"SOFIE는 미국에 위탁생산 시설 15곳을 두고 사이클로트론 21대를 운영한다. 치료와 진단을 겸하는 방사성의약품 전용 생산 시설도 한 곳 있다. 연구 자산으로는 여러 암의 영상 진단에 쓰는 F18 표지 FAPI-74가 있으며 3상 단계다. GE HealthCare는 이미 이 물질의 미국 외 권리를 갖고 있었고, 이번 인수로 미국 권리까지 확보한다."
+],
+"bg": [
+"F18은 반감기가 110분이라 환자 가까이에서 만들어 제때 보내는 능력이 곧 경쟁력이다. GE HealthCare는 이번 거래로 미국에서 공급의 마지막 구간을 직접 갖게 된다고 설명했다. Kevin O'Neill PDx CEO는 SOFIE가 두 자릿수 초반으로 성장할 것이며 방사성의약품 가치사슬 전체에 참여하게 된다고 말했다. 신약 물질보다 생산과 유통망을 산 거래다.",
+"전액 현금이고 조건부 지급이 없어 임상 단계 신약 인수와는 성격이 다르다. 비교할 만한 거래가 앱에 5건이 되지 않아 중앙값은 쓰지 않았다. GE HealthCare는 보유 첫해부터 매출 성장과 조정 주당순이익에 보탬이 된다고 밝혔다. BTIG의 Ryan Zimmerman 분석가는 늘어난 생산과 유통 능력이 방사성의약품 보급의 병목을 줄일 수 있다고 평가했다.",
+"SOFIE는 다른 회사 제품도 계속 만드는 독립 생산 파트너로 남는다고 한다. 경쟁사 물량을 맡기던 고객이 GE HealthCare 밑에서도 거래를 이어 갈지가 관건으로 보인다. FAPI-74는 허가를 받으면 새 매출원이 되지만 3상 결과가 먼저다."
+],
+"src": [
+[
+"BioPharma Dive",
+"https://www.biopharmadive.com/news/ge-healthcare-acquire-sofie-biosciences-radiopharmaceuticals/832182/"
+],
+[
+"Contract Pharma",
+"https://www.contractpharma.com/breaking-news/ge-healthcare-to-acquire-sofie-biosciences/"
+]
+],
+"at": "2026-12-23"
+},
+"d202609-021": {
+"deal": [
+"중국 Jiangsu Nhwa Pharmaceutical이 새로 만들어진 Somnivera에 수면장애 후보물질의 중국 외 권리를 넘겼다. Nhwa는 Upfront $10.5M을 받고 마일스톤으로 최대 $507M을 더 받을 수 있어 Total은 최대 $517.5M이다. 로열티와 재실시 수익의 일부, Somnivera 지분 15%도 받는다.",
+"후보물질은 오렉신 작용제로 임상 단계에 있다. 물질 이름과 정확한 임상 단계는 읽은 자료에 나오지 않는다. Somnivera는 ARCH Venture Partners, Population Health Partners, F-Prime Capital이 수면장애 치료제를 개발하려고 세운 회사다."
+],
+"bg": [
+"Somnivera는 이 물질을 개발하려고 세운 회사여서 도입 이유와 창업 이유가 같다. 투자사가 직접 회사를 만들고 중국 후보를 들여오는 방식은 같은 시기 다른 거래에서도 나타난다. ARCH와 Population Health Partners는 2026년 8월에도 중국 Haisco의 면역질환 후보를 들여오는 신설 회사 Sentivera를 함께 만들었다. 두 투자사가 중국의 이른 임상 자산을 미국 자본으로 키우는 방식을 되풀이하는 것으로 보인다.",
+"비슷한 저분자 계약의 앱 중앙값은 Total $495M(27건), Upfront $12M(19건)이고 Upfront 비중은 3.6%(19건)다. 이번 거래의 비중은 약 2%로 중앙값보다 낮지만 지분 15%가 따로 있다. 현금을 적게 받고 회사 가치가 오를 때의 몫을 택한 구조다. Haisco도 Sentivera 지분을 받아, 원개발사가 주주로 남는다는 점이 같다.",
+"신설 회사이므로 후속 투자를 받아야 개발이 이어진다. 마일스톤 $507M은 개발과 판매가 모두 성공해야 들어오는 돈이다. 물질과 임상 자료가 공개되지 않아 다른 오렉신 작용제와의 차이는 아직 판단할 수 없다. 다음 임상의 용량과 효능 자료가 나와야 가치를 견줄 수 있을 것으로 보인다."
+],
+"src": [
+[
+"Sidley Austin",
+"https://www.sidley.com/en/newslanding/newsannouncements/2026/09/sidley-represents-jiangsu-nhwa-pharmaceutical-in-its-us-517-million-licensing-transaction"
+],
+[
+"BioXconomy(Haisco, Sentivera 거래)",
+"https://www.bioxconomy.com/partnering/chinese-pharma-haisco-strikes-1-5bn-deal-with-us-biotech-venture"
+]
+],
+"at": "2026-12-23"
+},
+"d202609-017": {
+"deal": [
+"중국 MindRank AI가 비만약 후보 MDR-001의 중국 본토, 홍콩, 마카오 상업화를 3SBio의 자회사 Mandi와 Wansheng에 맡겼다. Upfront는 RMB 150M(약 $22.4M)이고 개발, 허가, 상업화 마일스톤은 최대 RMB 1.6B이다. Total은 최대 RMB 1.75B로 발표문 기준 약 $260M이다. 두 회사는 승인 뒤 모든 판매 채널을 독점으로 맡는다. 로열티 조건은 자료에 없다.",
+"MDR-001은 AI로 설계한 먹는 저분자 GLP-1 수용체 작용제다. 비만과 과체중을 대상으로 한 중국 3상 MOBILE이 2026년 2월 첫 환자를 등록했다. 2b상에서는 24주에 체중이 평균 8.2~10.3% 줄었고, 참가자의 34.5~48.1%가 체중의 10% 이상을 줄였다. 회사는 간 효소 수치 상승이 없었고 중단율이 0.8%였다고 밝혔다."
+],
+"bg": [
+"MindRank의 Zhangming Niu CEO는 Mandi가 탈모 제품으로 쌓은 브랜드, 디지털 판매, 유통망 역량과 3SBio의 GLP-1 시장 경험을 이유로 들었다. 3SBio 쪽에서 보면 소비자가 직접 찾는 비만약은 Mandi의 영업 방식과 맞는다. 개발 부담 없이 3상 단계 제품의 판매권을 얻은 것도 장점으로 보인다.",
+"MindRank는 허가 보유자 지위와 특허를 모두 유지하고 임상, 허가, 생산을 계속 맡는다. 권리를 넘기는 라이선스보다 판매 대행에 가까운 구조다. 3상 단계 거래의 앱 중앙값은 Total $534.5M(36건), Upfront $72.5M(32건)인데, 이번 금액이 작은 것은 지역이 중국으로 한정되고 권리도 상업화에 그치기 때문으로 보인다. 같은 GLP-1 계열인 Gan & Lee의 bofanglutide는 유럽 39개국 권리로 Upfront EUR 62M을 받았다.",
+"MindRank는 MDR-001의 연구개발비로 약 $23M을 썼고 4년 반 만에 3상에 들어갔다고 설명했다. 남은 과제는 3상에서 체중 감소와 간 안전성을 큰 규모로 다시 보이는 것이다. 중국 안에서도 비만약이 여럿 개발되고 있어 먹기 편한 약이라는 점만으로 충분할지는 가격과 판매력에 달린 것으로 보인다."
+],
+"src": [
+[
+"MedPath",
+"https://trial.medpath.com/news/mindrank-signs-3sbio-subsidiaries-to-commercialize-ai-designed-oral-glp-1-mdr-001-in-china"
+],
+[
+"American Pharmaceutical Review(Menarini, Gan & Lee 거래)",
+"https://www.americanpharmaceuticalreview.com/1315-News/627915-Menarini-Signs-Obesity-Deal-Worth-Up-to-849-Million-for-Bofanglutide/"
+]
+],
+"at": "2026-12-23"
+},
+"d202609-002": {
+"deal": [
+"Medicus Pharma가 Pfizer의 항체약물접합체(ADC) PF-08046031의 전 세계 독점 개발, 생산, 상업화 권리를 확보했다. Upfront로 $12M을 내고 계약 1주년에 $15M을 더 낸다. 개발, 허가, 판매 마일스톤은 합쳐 $1B이 넘을 수 있고 낮은 두 자릿수의 단계별 로열티도 있다. 거꾸로 Pfizer는 초기 개발비로 $2M을 보탠다.",
+"이 약은 흑색종 등에 나타나는 CD228(멜라노트랜스페린)을 겨냥하는 항체에 MMAE를 붙인 ADC다. 2023년 Pfizer가 약 $43B에 인수한 Seagen에서 나온 물질이다. 2025년 5월 흑색종 환자를 대상으로 1상을 시작했으나, Pfizer가 2026년 Seagen 과제를 다시 살피면서 중단했다. 폐암, 두경부암, 식도암 환자군도 계획에 있었다."
+],
+"bg": [
+"Medicus의 Raza Bokhari CEO는 정밀 항암제로 사업을 크게 넓히는 전환점이며, 바이오에서 가장 활발한 분야에 참여하게 됐다고 말했다. 큰 회사가 내려놓은 자산을 적은 돈으로 들여와 회사의 성장 축으로 삼으려는 선택이다. Pfizer는 특허 소유권을 유지하고 개발 계획과 예산을 검토하며, 허가용 임상이 시작되면 개발비를 대고 참여할 선택권도 갖는다.",
+"1년 안에 정해진 돈은 $27M으로 Total의 3%가 되지 않는다. 비슷한 ADC 계약의 앱 Total 중앙값은 $965M(6건)이어서 전체 금액은 비슷해 보인다. 하지만 대부분이 성과에 달린 금액이다. Pfizer로서는 추가 비용을 거의 들이지 않고, 약이 잘되면 돌아올 길을 남긴 거래로 보인다.",
+"가장 큰 질문은 Pfizer가 왜 멈췄는가이다. 기사는 Seagen 과제 재검토를 이유로 전할 뿐 1상 자료를 자세히 다루지 않았다. Medicus가 어떤 환자를 골라 어떤 용량으로 이어 갈지, 큰 임상을 치를 자금을 마련할지가 남은 과제다. Pfizer가 나중에 참여할 선택권을 남긴 만큼, 허가용 임상까지 끌고 가는 것이 첫 목표가 될 것으로 보인다."
+],
+"src": [
+[
+"BioPharm International",
+"https://www.biopharminternational.com/view/medicus-pharma-licenses-pfizer-s-discontinued-cd228-targeted-adc-in-deal-worth-over-1-billion"
+],
+[
+"American Pharmaceutical Review",
+"https://www.americanpharmaceuticalreview.com/1315-News/627916-Medicus-Pays-Pfizer-12M-Upfront-in-ADC-Deal-With-Over-1B-in-Milestones/"
+]
+],
+"at": "2026-12-23"
+},
+"d202609-022": {
+"deal": [
+"Medtronic이 수술로봇 회사 Cornerstone Robotics에 약 $700M을 투자하고 전략적 제휴를 맺었다. 투자에는 Cornerstone의 수술로봇 Sentire를 미국 밖의 일부 시장에서 유통할 권리가 들어 있다. 허가를 받은 나라에서만 판다. Medtronic이 갖게 되는 지분율과 유통 조건의 세부 내용은 공개하지 않았다.",
+"Sentire는 여러 개의 구멍을 뚫어 하는 복강경 수술용 로봇이다. 앱에 정리된 자료에 따르면 2026년 5월 유럽 CE 인증을 받았고 중국과 싱가포르에서도 허가를 받았다. 일반외과, 부인과, 흉부외과, 비뇨기과 수술이 대상이다. 신약이 아닌 의료기기 거래다."
+],
+"bg": [
+"Medtronic은 이미 Hugo라는 수술로봇을 갖고 있다. 그런데도 다른 회사 제품을 들인 이유로, 병원마다 다른 임상 환경과 수술 종류에 맞춰 선택의 폭을 넓히겠다고 설명했다. 전 세계 수술에서 로봇이 쓰이는 비율이 아직 한 자릿수여서 성장 여지가 크다는 점도 들었다. Hugo를 중심에 두고 Sentire로 제품군을 넓히는 전략이다.",
+"라이선스료나 마일스톤이 아니라 지분 투자가 중심이라 신약 거래와 금액을 견주기는 어렵다. 앱에도 비교할 거래가 5건이 되지 않는다. $700M은 단순 유통 계약금으로 보기에는 크다. 회사의 성장에 함께 올라타면서 판매권도 묶은 구조이며, 나중에 관계를 더 깊게 할 여지를 남긴 것으로 보인다.",
+"유통 지역에 미국은 들어 있지 않다. 따라서 미국 시장에서는 Hugo가 계속 Medtronic의 주력이다. 같은 영업 조직이 두 로봇을 함께 팔 때 제품끼리 부딪히지 않게 시장을 나누는 일이 과제로 보인다. 나라별 허가를 얼마나 빨리 늘리는지도 투자 성과를 가를 요인이다."
+],
+"src": [
+[
+"Medtronic 보도자료",
+"https://news.medtronic.com/2026-09-01-Medtronic-Announces-Strategic-Partnership-with-Cornerstone-Robotics-to-Further-Expand-Global-Access-to-Robotic-Assisted-Surgery"
+],
+[
+"Cleary Gottlieb",
+"https://www.clearygottlieb.com/news-and-insights/news-listing/medtronic-invests-700-million-in-cornerstone-robotics"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-024": {
+"deal": [
+"Lilly가 매사추세츠주 케임브리지의 Merida Biosciences를 최대 $2.875B에 인수하기로 했다. 전액 현금이며 Upfront와 마일스톤을 합한 금액이다. 두 금액의 비율은 공개하지 않았다. 종결은 2026년 4분기로 예상됐다.",
+"Merida는 병을 일으키는 자가항체만 골라 없애는 항체 설계 기술을 갖고 있다. 선도물질 MER511은 그레이브스병과 갑상선눈병증을 겨냥하며 1상 중이다. Lilly는 초기 1상에서 갑상선을 자극하는 항체가 뚜렷하게 줄었다고 밝혔다. 뒤이어 알레르기 항체 IgE를 겨냥하는 MER769와 원발성 막성 신병증 과제가 임상을 준비하고 있다. Merida는 2025년 $121M을 유치하며 공개됐다."
+],
+"bg": [
+"Lilly의 Francisco Ramírez-Valle는 Merida의 접근이 증상 아래쪽이 아니라 병의 경과 자체를 바꾸려는 Lilly의 방향과 맞는다고 설명했다. Leerink의 David Risinger 분석가는 비만 밖으로 파이프라인을 넓히려는 뜻이 다시 확인됐다고 봤다. Lilly는 2026년 상반기에만 사업개발에 $13.3B을 썼고, 2분기 매출은 48% 늘었다. 비만약에서 번 돈으로 면역질환의 새 기술을 산 거래다.",
+"1상 회사에 최대 $2.875B은 큰 금액이지만 일부는 성과에 달려 있다. 비교할 인수가 앱에 5건이 되지 않아 중앙값은 쓰지 않았다. Merida가 유치한 $121M과 견주면 20배가 넘는다. 약 하나보다 자가항체가 문제인 여러 병에 쓸 수 있는 플랫폼에 값을 매긴 것으로 보인다.",
+"그레이브스병에서는 argenx와 Immunovant의 FcRn 차단제, Sanofi의 rilzabrutinib이 개발되고 있다. Biohaven과 Lycia도 항체를 분해하는 약을 갖고 있다. MER511은 문제 항체만 골라 없앤다는 점이 다르지만, 그만큼 병마다 약을 따로 만들어야 할 것으로 보인다. 항체 감소가 갑상선 기능과 눈 증상의 호전으로 이어지는지가 다음 확인점이다."
+],
+"src": [
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/eli-lilly-inks-29b-merida-buyout-autoimmune-drugs-against-rogue-antibodies"
+],
+[
+"PYMNTS",
+"https://www.pymnts.com/cpi-posts/lilly-to-buy-merida-for-up-to-2-9-billion/"
+],
+[
+"Goodwin",
+"https://www.goodwinlaw.com/en/insights/blogs/2026/09/eli-lilly-to-acquire-merida-biosciences"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-011": {
+"deal": [
+"중국 DualityBio가 Roche 그룹의 Genentech와 차세대 항체약물접합체(ADC) 협력 계약을 맺었다. Upfront는 $45M이고 개발, 허가, 상업화 마일스톤은 여러 과제를 합쳐 $1B이 넘는다. 승인 제품의 순매출에 따른 단계별 로열티도 있다. Genentech는 자신이 고른 항암 타겟에 대한 ADC의 전 세계 독점권을 갖는다.",
+"협력에는 DualityBio의 DUPAC 플랫폼을 쓴다. 기존 토포이소머라제 억제제와 다른 방식으로 암세포를 죽이는 새 약물(페이로드)과 그에 맞는 링커를 모은 플랫폼이다. DUP5와 DUP9을 붙인 ADC는 토포이소머라제 억제제에 잘 듣지 않는 종양 모델에서 활성을 보였다. DualityBio가 발굴과 초기 임상을 맡고 1a상 뒤로는 Genentech가 이어받는다."
+],
+"bg": [
+"Roche의 Boris Zaïtra 사업개발 책임자는 미충족 수요가 있는 표적 항암제를 찾는 노력의 하나라고 설명했다. DualityBio의 John Zhu CEO는 토포이소머라제 계열 ADC가 앞선 치료로 옮겨 가면서, 그 약에 내성이 생긴 환자의 치료가 새 문제가 되고 있다고 말했다. Genentech는 이미 붐비는 1세대 경쟁 대신 그 다음 단계의 내성 시장을 노린 것으로 보인다.",
+"비슷한 발굴 단계 ADC 계약의 앱 중앙값은 Total $1,023M(27건), Upfront $25M(13건), Upfront 비중 1.7%(13건)다. 이번 거래의 전체 금액은 중앙값과 비슷하지만 Upfront는 그보다 많고 비중도 약 4.3%로 높다. 아직 후보가 정해지지 않은 단계임을 생각하면 플랫폼에 대한 신뢰를 보여 주는 조건이다.",
+"기사에 나온 근거는 종양 모델과 영장류 내약성 자료다. 새 페이로드는 사람에게서 어떤 독성이 나타날지 미리 알기 어렵다. 초기 임상을 DualityBio가 맡으므로 1a상 결과가 나온 뒤에야 Genentech의 본격적인 투자가 시작된다. 내성 환자에게서 실제로 종양이 줄어드는지가 이 협력의 값을 정할 것으로 보인다."
+],
+"src": [
+[
+"American Pharmaceutical Review",
+"https://www.americanpharmaceuticalreview.com/1315-News/627792-DualityBio-Genentech-Sign-ADC-Deal-Worth-Over-1-Billion-in-Milestones/"
+],
+[
+"Pharmaceutical Executive",
+"https://www.pharmexec.com/view/roundup-dualitybio-genentech-partnership-develop-adc-teva-acquire-igalmi-bioxcel"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-009": {
+"deal": [
+"중국 Haisco Pharmaceutical이 미국의 신설 회사 Sentivera에 전임상 면역질환 후보의 중화권 외 전 세계 권리를 넘겼다. Upfront 현금과 지분을 합쳐 $75.89M을 받는다. 앱 자료로는 현금이 약 $40M, 지분이 약 $36M(17.5%)이다. 마일스톤은 최대 $1.46B이고 중간 한 자릿수에서 낮은 두 자릿수의 단계별 로열티도 있다.",
+"후보는 제2형 염증 질환의 발생과 진행을 억제하도록 만든 물질이다. 타겟과 물질 이름은 밝히지 않았다. 계약한 달에 중국에서 임상시험 승인을 받았다. Sentivera는 Population Health Partners와 ARCH Venture Partners가 세운 회사다."
+],
+"bg": [
+"Sentivera는 이 물질을 바탕으로 출발한 회사라 도입이 곧 사업의 시작이다. Haisco는 해외 진출 전략에 맞고 지속적인 현금 흐름과 장기 투자 수익을 기대한다고 밝혔다. 큰 제약사에 권리를 모두 넘기는 대신 투자사가 세운 회사의 주주로 남아, 약의 가치가 오를 때 함께 이익을 얻는 길을 골랐다.",
+"비슷한 전임상 저분자 계약의 앱 중앙값은 Total $550M(49건), Upfront $17.5M(34건), Upfront 비중 3.7%(34건)다. 이번 Total은 약 $1.5B으로 세 배에 가깝다. 현금만 보아도 중앙값의 두 배가 넘는다. 전임상 물질로서는 좋은 조건이며, 제2형 염증이 큰 시장이라는 기대가 반영된 것으로 보인다.",
+"지분의 가치는 Sentivera가 다음 투자를 얼마나 잘 받는지에 달려 있다. 후보의 타겟이 공개되지 않아 기존 주사 항체와 무엇이 다른지도 아직 알 수 없다. 회사가 밝힌 강한 항염 효과와 안전성은 모두 동물 단계의 자료다. 중국에서 시작할 첫 임상의 결과가 전체 계약의 첫 시험대가 될 것으로 보인다."
+],
+"src": [
+[
+"BioXconomy",
+"https://www.bioxconomy.com/partnering/chinese-pharma-haisco-strikes-1-5bn-deal-with-us-biotech-venture"
+],
+[
+"Pharmaceutical Executive",
+"https://www.pharmexec.com/view/daily-haisco-licenses-immunology-asset--sentivera"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-022": {
+"deal": [
+"아이슬란드 Alvotech가 대만 Lotus Pharmaceutical에 바이오시밀러 후보 두 개의 미국과 아시아 일부 상업화 권리를 줬다. Alvotech는 Upfront와 마일스톤으로 최대 약 $150M을 받을 수 있고 제품 공급 매출도 얻는다. Upfront 금액은 따로 밝히지 않았다.",
+"대상은 항암제 Imfinzi(durvalumab)를 겨냥한 AVT34와 혈우병 약 Hemlibra(emicizumab)를 겨냥한 AVT87이다. 원조 약의 2025년 매출은 각각 약 $6.1B과 약 $5.8B이다. Alvotech는 개발, 미국 허가, 생산을 맡는다. Lotus는 한국, 대만, 태국 등 아시아 8개 시장에서 독점권을 갖고 현지 허가를 맡는다."
+],
+"bg": [
+"Lotus의 Petar Vazharov CEO는 미국 자회사 Alvogen의 판매망과 아시아 영업력을 결합해 글로벌 성장 전략을 앞당기겠다고 설명했다. 원조 약의 매출이 큰 제품 두 개를 개발 부담 없이 확보해 바이오시밀러 제품군을 채운 거래다. 직접 만드는 비용과 위험은 Alvotech에 남는다.",
+"눈에 띄는 점은 미국 조건이다. 미국에서는 Lotus가 독점이 아니라 Alvotech와 함께 팔 수 있는 준독점 권리를 받았다. Alvotech의 Lisa Graver CEO는 처음으로 미국 판매에 직접 참여해 자신이 만든 가치를 더 많이 가져갈 기회라고 말했다. 비교할 만한 거래가 앱에 5건이 되지 않아 금액 중앙값은 쓰지 않았다. 신약 계약과 달리 공급 매출이 수익의 큰 축이다.",
+"두 회사가 같은 제품을 미국에서 각각 팔면 서로 가격을 깎을 수 있다. 원조 약의 특허가 풀리는 시점과 먼저 나온 경쟁 제품의 수도 매출을 좌우한다. 앱에는 개발 단계를 전임상으로 적었지만 자료에 확인된 값은 아니다. 허가를 위한 비교 임상과 생산 시설의 심사 통과가 앞으로의 과제로 보인다."
+],
+"src": [
+[
+"Alvotech 보도자료(Finviz)",
+"https://finviz.com/news/384516/alvotech-announces-licensing-and-commercialization-agreement-with-lotus-pharmaceutical-for-proposed-biosimilars-to-durvalumab-and-emicizumab-in-the-us-and-selected-asian-markets"
+],
+[
+"Goodwin",
+"https://www.goodwinlaw.com/en/insights/blogs/2026/08/alvotech-and-lotus-enter-agreement-for-durvalumab-and-emicizumab-biosimilars"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-k01": {
+"deal": [
+"올릭스가 중국 한소제약 계열사에 짧은간섭 RNA(siRNA) 서열 두 개의 전 세계 개발, 상업화 권리를 넘겼다. 서로 다른 유전자 두 개를 하나씩 겨냥하는 서열이다. 반환 의무가 없는 Upfront와 단계별 마일스톤, 판매 로열티를 받는다. 금액은 공개하지 않았다. 다만 데일리팜은 총액이 올릭스 2025년 매출 147억원의 10% 이상이라는 공시를 근거로 15억원 이상으로 추산했다.",
+"올릭스는 RNA 간섭 기술로 신약을 만드는 코스닥 회사다. 두 회사는 지난 5년 동안 공동개발을 해 왔고, 이번 계약은 그와 별도로 맺은 새 계약이다. 대상 유전자와 질환은 밝히지 않았으며 발굴 단계 자산이다."
+],
+"bg": [
+"한소제약이 도입 이유를 직접 밝힌 내용은 없어 추정이다. 5년 동안 함께 연구해 올릭스 서열의 성능을 이미 알고 있었으므로, 새 회사를 찾기보다 검증된 상대에게서 필요한 서열만 산 것으로 보인다. 올릭스의 이동기 대표는 자사 플랫폼 서열의 경쟁력을 파트너가 다시 확인해 준 사례라고 말했다.",
+"계약의 특징은 유전자 전체가 아니라 특정 서열에만 독점권을 준 점이다. 올릭스는 같은 유전자를 겨냥하는 다른 서열을 스스로 개발하거나 다른 회사에 팔 수 있다. 한소제약은 필요한 후보에만 돈을 쓰는 셈이다. 비슷한 발굴 단계 RNA 계약의 앱 중앙값은 Total $1,035.5M(24건), Upfront $35M(15건)이다. 이번 거래는 금액이 비공개라 견줄 수 없고, 서열만 넘기는 계약이라 규모도 훨씬 작을 가능성이 있다.",
+"이 방식은 한 타겟으로 여러 번 계약할 수 있다는 장점이 있지만, 같은 유전자를 두고 나중에 파트너끼리 경쟁할 수도 있다. 서열을 고른 뒤에도 몸속 전달 기술과 독성 시험이 남아 있다. 올릭스에는 마일스톤이 실제로 들어오는지와 같은 구조의 후속 계약이 나오는지가 중요한 확인점으로 보인다."
+],
+"src": [
+[
+"한국경제",
+"https://www.hankyung.com/article/202608214840i"
+],
+[
+"데일리팜",
+"https://www.dailypharm.com/user/news/341683"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-k00": {
+"deal": [
+"네오이뮨텍이 미국 필라델피아의 Tolerance Bio에 NT-I7(efineptakin alfa)의 흉선 기능 저하 관련 적응증 권리를 넘겼다. 지역은 미주와 유럽이다. 계약금은 현금이 아니라 Tolerance Bio의 완전희석 기준 지분 4%로 받는다. 개발과 매출 마일스톤은 최대 $260M이고 단계별 로열티가 따로 있다. 면역항암 분야의 권리는 네오이뮨텍이 그대로 갖는다.",
+"NT-I7은 T세포를 늘리는 인터루킨-7(IL-7)을 오래 작용하도록 만든 융합단백질이다. 그동안은 주로 암에서 연구했다. Tolerance Bio는 HIV 치료를 받아도 면역이 충분히 돌아오지 않는 환자를 첫 대상 중 하나로 삼아 2상을 할 계획이다. 이번 계약은 네오이뮨텍이 2021년 코스닥에 상장한 뒤 처음 맺은 기술수출이다."
+],
+"bg": [
+"Tolerance Bio는 흉선을 지키고 되살려 면역질환을 치료하려는 회사다. Francisco Leon CEO는 NT-I7이 임상에서 특성이 충분히 밝혀졌고 안전성 자료가 쌓였으며, IL-7 계열이 흉선 기능을 높이는 것이 확인됐다고 설명했다. 2024년 $17.2M의 시드 투자로 출발한 회사가 이 도입 한 건으로 바로 임상 단계에 들어섰다. HIV 환자의 면역 저하를 면역 노화의 본보기로 삼아 다른 적응증으로 넓히려는 전략이다.",
+"비슷한 2상 단백질 계약의 앱 중앙값은 Total $938M(5건), Upfront $25M(5건)이다. 이번 금액은 그보다 훨씬 작고 당장 들어오는 현금도 없다. 적응증과 지역이 좁고 상대가 작은 비상장사라는 점이 반영된 것으로 보인다. 네오이뮨텍은 직접 하지 않는 영역을 떼어 파트너에게 맡기고 항암에 집중한다는 뜻을 밝혔다.",
+"지분 4%의 가치는 Tolerance Bio가 앞으로 투자를 받아야 드러난다. 이 회사의 창업진은 Provention Bio를 Sanofi에 약 $2.9B에 매각한 경험이 있어 그 점에 대한 기대가 담긴 거래다. IL-7은 2000년대 초에도 HIV와 암에서 임상을 했던 계열이다. 흉선 기능 수치의 개선이 감염이나 생존 같은 실제 이익으로 이어지는지를 2상에서 보여야 할 것으로 보인다."
+],
+"src": [
+[
+"한국경제",
+"https://www.hankyung.com/article/202608190245i"
+],
+[
+"데일리팜",
+"https://www.dailypharm.com/user/news/341683"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/tolerance-bio-jumps-phase-2-260m-deal-thymus-targeting-fusion-protein"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-007": {
+"deal": [
+"네오이뮨텍이 미국 필라델피아의 Tolerance Bio에 NT-I7(efineptakin alfa)의 흉선 기능 저하 관련 적응증 권리를 넘겼다. 지역은 미주와 유럽이다. 계약금은 현금이 아니라 Tolerance Bio의 완전희석 기준 지분 4%로 받는다. 개발과 매출 마일스톤은 최대 $260M이고 단계별 로열티가 따로 있다. 면역항암 분야의 권리는 네오이뮨텍이 그대로 갖는다.",
+"NT-I7은 T세포를 늘리는 인터루킨-7(IL-7)을 오래 작용하도록 만든 융합단백질이다. 그동안은 주로 암에서 연구했다. Tolerance Bio는 HIV 치료를 받아도 면역이 충분히 돌아오지 않는 환자를 첫 대상 중 하나로 삼아 2상을 할 계획이다. 이번 계약은 네오이뮨텍이 2021년 코스닥에 상장한 뒤 처음 맺은 기술수출이다."
+],
+"bg": [
+"Tolerance Bio는 흉선을 지키고 되살려 면역질환을 치료하려는 회사다. Francisco Leon CEO는 NT-I7이 임상에서 특성이 충분히 밝혀졌고 안전성 자료가 쌓였으며, IL-7 계열이 흉선 기능을 높이는 것이 확인됐다고 설명했다. 2024년 $17.2M의 시드 투자로 출발한 회사가 이 도입 한 건으로 바로 임상 단계에 들어섰다. HIV 환자의 면역 저하를 면역 노화의 본보기로 삼아 다른 적응증으로 넓히려는 전략이다.",
+"비슷한 2상 단백질 계약의 앱 중앙값은 Total $938M(5건), Upfront $25M(5건)이다. 이번 금액은 그보다 훨씬 작고 당장 들어오는 현금도 없다. 적응증과 지역이 좁고 상대가 작은 비상장사라는 점이 반영된 것으로 보인다. 네오이뮨텍은 직접 하지 않는 영역을 떼어 파트너에게 맡기고 항암에 집중한다는 뜻을 밝혔다.",
+"지분 4%의 가치는 Tolerance Bio가 앞으로 투자를 받아야 드러난다. 이 회사의 창업진은 Provention Bio를 Sanofi에 약 $2.9B에 매각한 경험이 있어 그 점에 대한 기대가 담긴 거래다. IL-7은 2000년대 초에도 HIV와 암에서 임상을 했던 계열이다. 흉선 기능 수치의 개선이 감염이나 생존 같은 실제 이익으로 이어지는지를 2상에서 보여야 할 것으로 보인다."
+],
+"src": [
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/tolerance-bio-jumps-phase-2-260m-deal-thymus-targeting-fusion-protein"
+],
+[
+"한국경제",
+"https://www.hankyung.com/article/202608190245i"
+],
+[
+"데일리팜",
+"https://www.dailypharm.com/user/news/341683"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-006": {
+"deal": [
+"덴마크 LEO Pharma가 일본 Tanabe Pharma에서 피부 희귀질환 약 dersimelagon의 전 세계 권리를 사들였다. Upfront와 근시일 마일스톤을 합해 최대 $435M을 낸다. 둘의 비율은 공개하지 않았다. 그 뒤의 마일스톤과 순매출에 따른 단계별 로열티는 별도이며 금액은 비공개다.",
+"Dersimelagon은 하루 한 번 먹는 MC1R 작용제다. 피부의 멜라닌을 늘려 햇빛이 스며드는 것을 줄인다. 햇빛을 쬐면 심한 통증과 화상이 생기는 유전질환 적혈구조혈 프로토포르피린증(EPP)과 X염색체 연관형(XLP)이 대상이다. 3상 INSPIRE에서 위약보다 햇빛을 견디는 시간이 평균 23분 길었고, 16주에는 차이가 29분이었다. 2026년 6월 미국에 허가를 신청했다."
+],
+"bg": [
+"LEO는 제휴와 인수로 피부과 전문의약품을 강화하고, 특히 희귀 피부질환을 중점 분야로 키운다고 밝혔다. 2025년 Boehringer Ingelheim과 Spevigo 제휴를 맺었고 최근에는 Replay의 유전자치료 플랫폼을 인수했다. 이번이 최근 세 번째 도입이다. 피부과 부문이 상반기에 12% 성장한 가운데 곧 팔 수 있는 희귀질환 약을 더한 셈이다. 기존 영업망에 얹기 좋은 제품으로 보인다.",
+"비슷한 허가 단계 저분자 계약의 앱 중앙값은 Total $350M(24건), Upfront $47M(20건)이다. 이번에는 Upfront와 근시일 금액만으로 $435M이어서 중앙값을 크게 웃돈다. 3상이 끝났고 허가 심사 중이라 남은 위험이 작기 때문으로 보인다. Tanabe는 확실한 현금을 앞당겨 받고 판매 뒤의 몫도 남겼다.",
+"허가되면 이 병의 첫 먹는 약이 된다. LEO는 2027년 출시를 목표로 준비하고 있다. 관건은 심사 결과와 함께 햇빛을 견디는 시간 20분 남짓의 차이를 보험자가 얼마나 가치 있게 보는지다. 환자가 적은 병이라 진단받지 않은 환자를 찾아내는 일도 매출을 좌우할 것으로 보인다."
+],
+"src": [
+[
+"BioSpace",
+"https://www.biospace.com/business/leo-adds-to-dermatology-portfolio-with-435m-deal-for-late-stage-rare-disease-drug"
+],
+[
+"BioSpectrum Asia",
+"https://www.biospectrumasia.com/index.php/news/50/28218/leo-pharma-buys-tanabes-rare-disease-drug-dersimelagon-for-435-m.html"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-021": {
+"deal": [
+"BioMarin이 네덜란드 비상장사 Alesta Therapeutics를 인수하기로 했다. Upfront로 현금 $275M을 내고 개발과 허가 성과에 따라 최대 $215M을 더 내 Total은 최대 $490M이다. 종결 전에 Alesta는 직원 전원과 다른 후보물질 하나를 새 회사로 떼어 낸다. 따라서 BioMarin은 사실상 선도물질 하나를 산다.",
+"그 물질 ALE1은 저인산효소증을 겨냥하는 먹는 저분자다. 이 병은 뼈에 무기질이 쌓이지 않아 골절, 치아 소실, 근력 저하가 생기는 유전질환이다. ALE1은 뼈의 광화를 막는 무기 피로인산의 농도를 새로운 타겟으로 낮춘다. 건강한 사람과 환자를 대상으로 1/2상을 하고 있다. Alesta는 2025년 초 시리즈 A로 6,500만 유로를 유치했다."
+],
+"bg": [
+"Alexander Hardy CEO는 ALE1이 BioMarin이 닿을 수 있는 가장 큰 환자군에 이를 잠재력이 있다고 말했다. BioMarin은 왜소증 약 Voxzogo와 그 후속 BMN 333, 뒤센 근이영양증 후보 BMN 351 등 뼈와 근육 질환을 키우고 있다. 앞서 $270M에 인수한 Inozyme의 약은 2026년 5월 임상에서 목표를 놓쳤다. 그 빈자리를 채우고 기존 뼈 질환 역량을 다시 쓰는 거래로 보인다.",
+"비슷한 1상 회사 인수의 앱 중앙값은 Total $1,125M(9건), Upfront $175M(5건)이고 Upfront 비중은 71.4%(5건)다. 이번 거래는 전체 금액이 절반에 못 미치지만 먼저 내는 돈은 중앙값보다 많다. 비중은 약 56%로 성과에 거는 몫이 더 크다. 자산이 하나뿐이고 아직 1/2상이라는 점이 반영된 것으로 보인다.",
+"저인산효소증은 먹는 약이 나오면 환자의 부담을 크게 줄일 수 있는 분야다. 다만 새 타겟이라 피로인산이 줄어도 뼈가 실제로 단단해지는지는 환자 자료로 봐야 한다. BioMarin은 앞으로도 임상 단계 자산을 계속 찾겠다고 했다. Inozyme의 실패를 겪은 뒤라 ALE1의 첫 환자 자료가 외부 도입 전략의 평가를 좌우할 것으로 보인다."
+],
+"src": [
+[
+"BioPharma Dive",
+"https://biopharmadive.com/news/biomarin-alesta-deal-acquisition-rare-disease-muscle-skeleton/828133"
+],
+[
+"BioMarin 8-K(SEC)",
+"https://www.sec.gov/Archives/edgar/data/0001048477/000119312526354780/d172628d8k.htm"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-005": {
+"deal": [
+"OmniAb가 Lilly와 이온채널을 겨냥하는 새 발굴 과제의 글로벌 협력, 라이선스 계약을 맺었다. OmniAb는 금액을 밝히지 않은 Upfront를 받고 연구, 개발, 상업화 마일스톤으로 최대 $370M을 더 받을 수 있다. 전 세계 순매출에 대한 단계별 로열티도 있다. Lilly는 나온 제품의 전 세계 독점권을 갖고 개발과 상업화를 이끈다.",
+"OmniAb는 사람 항체를 만드는 형질전환 동물과 선별 기술을 여러 제약사에 제공하는 회사다. 이온채널은 세포막에서 이온의 드나듦을 조절하는 단백질로 신경, 심혈관, 대사, 염증 질환의 타겟으로 연구돼 왔다. 이번 과제의 타겟과 질환, 일정은 공개하지 않았다. 약의 형태는 매체마다 설명이 다른데, 한 곳은 항체로 전했고 다른 곳은 비공개라고 전했다."
+],
+"bg": [
+"Lilly가 이유를 따로 밝힌 내용은 읽은 자료에 없어 추정이다. Lilly는 단일 제품보다 플랫폼과 이른 단계의 과제를 선호하며 매주 10건 이상을 검토한다고 알려져 있다. 매출의 약 3분의 2를 비만과 당뇨 약이 차지해 다음 성장 분야를 폭넓게 찾는 중이다. 이온채널처럼 다루기 까다로운 타겟을 전문 회사의 기술로 풀어 보려는 선택으로 보인다.",
+"비슷한 발굴 단계 항체 계약의 앱 중앙값은 Total $1,155M(9건), Upfront $42.5M(6건)이다. 이번 Total은 그 3분의 1 수준이다. 여러 타겟을 묶은 계약이 많은 가운데 이번에는 과제가 하나라는 점이 차이를 만든 것으로 보인다. OmniAb는 플랫폼 소유권을 그대로 갖고 있어 다른 회사와도 계속 계약할 수 있다.",
+"OmniAb의 사업은 이런 계약을 많이 쌓아 나중에 마일스톤과 로열티를 받는 구조다. 한 건의 성패보다 임상으로 넘어가는 과제의 수가 중요하다. 이번 과제는 후보물질도 정해지지 않은 단계여서 의미 있는 수익까지는 여러 해가 걸릴 것으로 보인다. 큰 제약사가 이온채널 기술을 골랐다는 점은 다음 계약에 도움이 될 수 있다."
+],
+"src": [
+[
+"Pharma Focus Europe",
+"https://www.pharmafocuseurope.com/news/omniab-announces-global-collaboration-and-licence"
+],
+[
+"American Pharmaceutical Review",
+"https://www.americanpharmaceuticalreview.com/1315-News/627496-OmniAb-Lilly-Partner-on-Ion-Channel-Drug-Program/"
+],
+[
+"Labiotech(Lilly 전략)",
+"https://www.labiotech.eu/top-pharma-strategy/eli-lilly-pipeline-2026/"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-020": {
+"deal": [
+"중국 Shanghai Henlius Biotech가 Sandoz와 바이오시밀러 협력 계약을 맺었다. 최대 10개 제품의 중국 외 허가와 상업화 독점권을 주는 틀이며 먼저 세 제품으로 시작한다. Upfront와 마일스톤, 돌려받지 않는 옵션료를 합쳐 최대 $322M이다. 2026년에 청구할 금액은 최대 $100.5M으로 예상된다.",
+"첫 세 제품은 Erbitux(cetuximab), Repatha(evolocumab), Benlysta(belimumab)의 바이오시밀러다. cetuximab 후보 HLX05-N은 중국에서 1상에 들어가 2026년 7월 첫 환자에게 투여했다. 나머지 둘은 전임상 단계다. 피하주사 제형에 쓰는 재조합 히알루로니다제의 옵션도 들어 있다. Henlius는 개발, 생산, 공급을 맡고 중화권 판매권을 유지한다."
+],
+"bg": [
+"Sandoz는 앞으로 10년 동안 바이오의약품 특허가 잇달아 풀리는 기회를 잡겠다는 전략의 하나로 설명했다. 바이오시밀러는 2025년 회사 매출의 30%를 차지했고 매출은 $3.3B으로 13% 늘었다. 개발 초기부터 함께 일하며 허가와 시장 전략을 정하고, 만드는 일은 Henlius에 맡기는 구조다. 두 회사는 2025년 4월에도 ipilimumab 바이오시밀러 계약을 맺은 적이 있다.",
+"전체 $322M 가운데 2026년에 청구할 수 있는 금액이 약 31%여서 앞쪽에 실린 돈이 많은 편이다. 비교할 바이오시밀러 거래가 앱에 5건이 되지 않아 중앙값은 쓰지 않았다. 제품 하나가 아니라 여러 제품을 묶은 금액이므로 신약 한 건의 계약과 나란히 놓고 보면 안 된다.",
+"초기 단계 제품이 많아 실제 매출까지는 시간이 필요하다. 원조 약의 특허 만료 시점에 맞춰 비교 임상과 허가를 끝내야 하고, 같은 약을 노리는 다른 회사도 있을 것이다. 히알루로니다제 옵션은 피하주사로 바꾼 원조 약에 대응하려는 준비로 보인다. 나머지 일곱 자리에 어떤 제품이 들어가는지도 지켜볼 대목이다."
+],
+"src": [
+[
+"Pharmaceutical Executive",
+"https://www.pharmexec.com/view/henlius-322-million-strategic-collaboration-sandoz"
+],
+[
+"Indian Pharma Post",
+"https://www.indianpharmapost.com/news/sandoz-strikes-multi-biosimilar-deal-with-chinas-shanghai-henlius-up-to-322-million-on-the-table-21440"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-019": {
+"deal": [
+"PTC Therapeutics가 파산 절차에 들어간 Sangamo Therapeutics의 경매에서 파브리병 유전자치료제 ST-920을 낙찰받았다. Upfront는 $111M이고 일부 허가를 받으면 최대 $100M을 더 내 Total은 최대 $211M이다. 회사 전체가 아니라 이 자산만 사는 거래다.",
+"ST-920은 한 번 투여하는 AAV 유전자치료제다. 파브리병 환자에게 부족한 효소를 몸속에서 오래 만들게 한다. 1/2상 STAAR 시험에서 52주 뒤 신장 기능 지표(eGFR)의 연간 변화가 평균적으로 좋아지는 방향이었다. 효소 보충 치료를 받던 참가자는 모두 그 치료를 끊었다. 가장 오래된 환자는 4년 반 동안 효소 활성이 유지됐다. 미국 환자는 약 11,000명으로 추정된다."
+],
+"bg": [
+"Matthew Klein CEO는 이미 갖춘 희귀질환 판매 조직에 제품을 얹어 가까운 시기의 매출 성장을 앞당기는 전략이라고 설명했다. 새로 개발이나 영업 조직을 만들 필요가 없고 2026년 현금흐름 손익분기 목표도 그대로라고 했다. 경영진에게 파브리병 약을 판매해 본 경험이 있다는 점도 이유로 들었다. 거의 완성된 약을 어려움에 빠진 회사에서 싸게 산 거래로 보인다.",
+"PTC는 가속 승인 신청을 2026년 4분기에 마치고 2027년 출시를 기대한다. 이런 단계의 자산에 Upfront $111M은 큰 부담이 아니다. 파산 경매라 판매자가 조건을 길게 협상하기 어려웠다는 점이 가격에 반영된 것으로 보인다. 비슷한 거래가 앱에 5건이 되지 않아 중앙값은 쓰지 않았다.",
+"남은 고비는 생산 자료다. 비임상과 임상 자료는 이미 냈지만 제조와 품질 자료는 4분기에 낼 예정이다. 가속 승인이므로 104주 자료로 효과를 다시 확인해야 한다. 평생 맞던 효소 주사를 한 번의 치료로 바꾸는 것이 장점이지만, 값을 어떻게 매기고 효과가 얼마나 오래가는지 설득하는 일이 상업화의 핵심으로 보인다."
+],
+"src": [
+[
+"PTC 보도자료(SEC)",
+"https://www.sec.gov/Archives/edgar/data/0001070081/000110465926095424/tmb-20260812xex99d1.htm"
+],
+[
+"American Pharmaceutical Review",
+"https://www.americanpharmaceuticalreview.com/1315-News/627404-PTC-to-Buy-BLA-Stage-Fabry-Gene-Therapy-ST-920-for-Up-to-211M/"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-004": {
+"deal": [
+"영국 Mereo BioPharma가 인도 Zydus의 미국 자회사 Sentynl Therapeutics에 alvelestat의 미국 상업화 독점 옵션을 줬다. Sentynl은 금액을 밝히지 않은 옵션료를 낸다. 옵션을 행사하면 Upfront와 연구개발비로 $40M을 내고 마일스톤으로 최대 $435M, 미국 순매출에 대한 두 자릿수 단계별 로열티를 지급한다. 전 세계 생산권도 Sentynl이 갖는다. 미국 밖의 판매권은 Mereo에 남는다.",
+"Alvelestat은 폐 조직을 파괴하는 호중구 엘라스타제를 막는 먹는 약이다. 대상은 알파-1 항트립신 결핍증 관련 폐질환으로 미국 환자가 5만~8만 명으로 추정된다. 2상 두 건에서 긍정적인 효능 자료를 얻었고 3상을 준비하고 있다. 3상은 이르면 2027년 초에 시작할 수 있다."
+],
+"bg": [
+"Zydus의 Sharvil P. Patel은 Sentynl의 희귀질환 전략에 중요한 전환점이라고 말했다. Sentynl의 Matt Heck CEO는 극희귀질환에서 쌓은 방식을 더 큰 희귀질환으로 넓힌다고 설명했다. 이미 있는 희귀질환 판매 조직에 환자가 훨씬 많은 질환의 약을 얹으려는 것이다. 옵션 기간에 3상 설계와 생산 준비를 함께 살핀 뒤 결정할 수 있어 부담도 작다.",
+"비슷한 3상 단계 계약의 앱 중앙값은 Total $534.5M(36건), Upfront $70M(33건), Upfront 비중 11.6%(32건)다. 이번 Total은 $475M으로 조금 작고, 행사 때 내는 $40M도 중앙값보다 적다. 미국 한 나라의 권리인 데다 3상을 시작하기 전이라는 점을 생각하면 무리 없는 수준으로 보인다. 행사하지 않으면 Mereo가 받는 돈은 옵션료뿐이다.",
+"지금의 표준 치료는 정맥주사로 단백질을 보충하는 방식이라 자주 맞아야 한다. 허가되면 첫 먹는 약이 된다는 점이 장점이다. 반면 폐 기능의 변화는 느려서 3상에서 효과를 보이려면 많은 환자와 긴 시간이 필요할 것으로 보인다. Mereo로서는 3상 비용을 누가 얼마나 댈지가 정해지는 옵션 행사 여부가 가장 중요하다."
+],
+"src": [
+[
+"Mereo 보도자료(SEC)",
+"https://www.sec.gov/Archives/edgar/data/0001719714/000119312526343482/mreo-ex99_1.htm"
+],
+[
+"Pharmaceutical Executive",
+"https://www.pharmexec.com/view/mereo-option-license-agreement-sentynl-alvelestat"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-003": {
+"deal": [
+"중국 Gan & Lee Pharmaceuticals가 이탈리아 Menarini에 비만약 후보 bofanglutide의 유럽 39개국 독점권을 줬다. Upfront는 EUR 62M이고 개발, 허가, 상업화 마일스톤은 최대 EUR 664M이다. Total은 최대 EUR 726M으로 앱에는 $839M으로 적었다. 두 자릿수 비율의 로열티는 별도다. 유럽연합 27개국과 영국, 스위스, 노르웨이, 발칸 국가가 들어 있다.",
+"Bofanglutide는 2주에 한 번 맞는 GLP-1 수용체 작용제다. 회사는 매주 맞는 약보다 주사 횟수를 절반으로 줄인다고 설명한다. 비만과 과체중 성인을 대상으로 한 중국 3상과 미국 2상이 모두 1차 목표를 이뤘다. Gan & Lee는 임상 개발과 생산, 공급을 맡고 Menarini는 허가 신청과 판매를 맡는다."
+],
+"bg": [
+"Menarini는 이번 계약으로 대사질환 사업을 넓힌다고 밝혔다. 140개국에서 영업하고 매출이 EUR 4.88B인 회사로, 유럽 영업망은 있지만 비만이라는 큰 시장에 내놓을 제품이 필요했던 것으로 보인다. 개발과 생산을 상대가 맡으므로 위험을 줄이면서 시장에 들어갈 수 있다. Gan & Lee는 유럽 시장으로 가는 길을 얻었다.",
+"Upfront가 Total에서 차지하는 비중은 약 8.5%다. 비슷한 2상 펩타이드 계약이 앱에 5건이 되지 않아 중앙값은 쓰지 않았다. 유럽만의 권리라는 점에서 작지 않은 금액이다. 같은 계열의 먹는 약 MDR-001이 중국 판매권으로 받은 Upfront RMB 150M(약 $22M)보다 세 배 넘게 많다.",
+"유럽 허가를 받으려면 앞으로 시작할 글로벌 3상이 필요하다. 중국 자료만으로는 부족하다고 본 것으로 보인다. 그사이 앞선 비만약들이 시장을 넓히고 투여 간격을 늘린 경쟁 약도 나올 수 있다. 2주 간격이라는 편의가 가격과 효능에서 얼마나 인정받을지, 큰 시장에 필요한 물량을 안정적으로 만들 수 있을지가 관건으로 보인다."
+],
+"src": [
+[
+"Gan & Lee 보도자료(Placera)",
+"https://www.placera.se/pressmeddelanden/gan-amp-lee-and-menarini-group-partner-to-advance-bofanglutide-in-europe-20260903"
+],
+[
+"American Pharmaceutical Review",
+"https://www.americanpharmaceuticalreview.com/1315-News/627915-Menarini-Signs-Obesity-Deal-Worth-Up-to-849-Million-for-Bofanglutide/"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-002": {
+"deal": [
+"스웨덴 Sobi가 프랑스 Innate Pharma의 피부 T세포 림프종 후보 lacutamab의 전 세계 상업화 독점권을 확보했다. 종결 때 $75M을 내고 세자리 증후군과 관련된 근시일 개발 마일스톤으로 최대 $40M을 낸다. 개발권 옵션과 허가, 판매 마일스톤은 최대 $465M이다. 합치면 약 $580M이고 두 자릿수 단계별 로열티가 따로 있다.",
+"Lacutamab은 암이 된 T세포에 많은 KIR3DL2를 겨냥하는 항체다. 2상 TELLOMAK에서 여러 치료를 거친 세자리 증후군 환자에게 오래가는 반응을 보였다. 이 자료로 가속 승인을 신청할 계획이다. 확증 3상 TELLOMAK-3은 Innate가 맡으며, 세자리 증후군과 더 흔한 균상식육종의 정식 승인을 목표로 한다."
+],
+"bg": [
+"Sobi는 희귀질환 환자에게 차별화된 치료를 전하기 위해 혁신 기업과 제휴하는 전략이라고 밝혔다. 회사는 2030년까지 매출 SEK 55B을 목표로 혈액, 면역, 전문의약품의 신제품을 늘리고 있다. 환자가 적은 혈액암은 이미 갖춘 희귀 혈액질환 영업망과 맞는다. 3상이 성공한 뒤에 개발권까지 가져올 수 있어 위험을 단계별로 나눴다.",
+"비슷한 3상 항체 계약의 앱 중앙값은 Total $645M(6건), Upfront $105M(6건), Upfront 비중 15.9%(6건)다. 이번 거래는 Total과 Upfront가 조금 작고 비중은 약 13%다. 환자가 적은 암이라는 점을 생각하면 무난한 조건으로 보인다. Innate는 이 돈으로 스스로 하기 어려웠던 확증 3상을 시작할 수 있게 됐다.",
+"이 병에는 Adcetris 등이 이미 쓰이고 있어 뒤 순서 치료에서 자리를 잡아야 한다. 가속 승인을 받으려면 확증 3상이 제때 시작돼야 한다는 점도 중요하다. Innate의 Jonathan Dickinson CEO는 3상 진입을 회사의 중대한 순간이라고 표현했다. 가속 승인 신청이 받아들여지는지와 3상 환자 모집 속도가 다음 확인점이다."
+],
+"src": [
+[
+"Sobi 보도자료(Placera)",
+"https://www.placera.se/pressmeddelanden/swedish-orphan-biovitrum-sobi-enters-strategic-partnership-with-innate-pharma-to-license-lacutamab-in-t-cell-lymphoma-20260810"
+],
+[
+"Pharmaceutical Technology",
+"https://www.pharmaceutical-technology.com/newsletters/sobi-innate-licensing-deal-phase-iii-lacutamab-ctcl"
+],
+[
+"Inderes(Sobi 자본시장 설명회)",
+"https://www.inderes.dk/en/releases/swedish-orphan-biovitrum-ab-sobi-capital-markets-day-2026-bringing-brilliant-ideas-to-life-and-building-the-next-chapter-with-ambition-to-deliver-sek-55bn-by-2030"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-000": {
+"deal": [
+"중국 Alphamab Oncology가 미국 Pathos AI에 이중특이 항체약물접합체(ADC) JSKN016의 중화권 외 전 세계 독점권을 넘겼다. Upfront는 $125M이고 개발과 상업화 마일스톤은 최대 $2.093B이다. 순매출에 대해 높은 한 자릿수에서 낮은 두 자릿수의 단계별 로열티도 받는다. 권리 지역의 개발비와 판매비는 모두 Pathos가 낸다.",
+"JSKN016은 암세포 표면의 TROP2와 HER3에 함께 붙는 항체에 토포이소머라제 I 억제제를 단 ADC다. 당사슬의 정해진 자리에 약물을 붙여 항체 하나에 약물이 네 개씩 고르게 달린다. 중국에서 삼중음성 유방암 3상이 진행 중이고 폐암 등 다른 고형암에서도 단독과 병용 임상을 하고 있다."
+],
+"bg": [
+"Pathos는 AI로 암 환자 자료를 분석해 약에 잘 들을 환자를 골라내는 회사다. Foundry라는 자체 플랫폼으로 임상 대상 환자를 정하겠다는 계획이다. 같은 주에 AstraZeneca의 유방암 후보 AZD4241도 들여와 선도물질이 세 개로 늘었다. 스스로 물질을 찾기보다 임상 자료가 있는 약을 사서 환자 선별로 성공 확률을 높이려는 전략으로 보인다.",
+"Upfront 비중은 약 5.6%다. 비슷한 3상 단계 이중특이 ADC 거래가 앱에 5건이 되지 않아 중앙값은 쓰지 않았다. Upfront $125M은 큰 제약사가 아닌 비상장 AI 회사가 낸 금액으로는 크다. 중국에서 3상까지 간 자산을 중화권 밖 권리로 산 것이어서 개발 초기의 위험은 많이 줄어 있다.",
+"하나의 약으로 둘을 함께 잡는 것이 단일 타겟 약보다 나은지를 보여야 한다. 중국 3상 자료만으로 다른 나라 허가를 받기는 어려워 글로벌 임상이 필요할 것으로 보인다. 그 비용을 모두 내야 하는 Pathos의 자금력과 AI 환자 선별이 실제로 반응률을 높이는지가 가장 중요한 확인점이다."
+],
+"src": [
+[
+"Pharmaceutical Executive",
+"https://www.pharmexec.com/view/ma-roundup-pathos-ai-licensing-agreements-astrazeneca-alphamab-curium-merger-lantheus"
+],
+[
+"Business Wire(Pathos AI 보도자료)",
+"https://secure.businesswire.com/news/home/20260803012674/en/Pathos-AI-Enters-Global-Licensing-Agreement-with-Alphamab-Oncology-on-JSKN016-a-First-in-Class-TROP2HER3-Bispecific-ADC"
+]
+],
+"at": "2026-12-23"
+},
+"d202608-014": {
+"deal": [
+"BWX Technologies(BWXT)가 의료 사업을 스웨덴 투자회사 Nordic Capital에 최대 $800M에 팔기로 했다. BWXT Medical과 Kinectrics의 안정 의료 동위원소 사업이 대상이다. 종결 때 받는 금액과 조건부 금액의 비율은 공개하지 않았다. BWXT는 소수 지분을 계속 갖고 동위원소와 방사화학 기술을 제공한다. 종결은 2026년 말로 예상됐다.",
+"이 사업은 진단 영상과 방사선 치료에 쓰는 방사성의약품과 동위원소를 개발, 생산, 공급한다. BWXT Medical은 캐나다 오타와와 밴쿠버에서 약 300명이 일한다. Kinectrics는 루테튬-177의 원료가 되는 이터븀-176을 만든다. BWXT는 2018년 의료 사업을 인수한 뒤 매출을 약 세 배로 늘렸다고 밝혔다."
+],
+"bg": [
+"Nordic Capital의 Christian Hedegaard는 방사성의약품이 제약과 생명과학의 접점에 있으며 사업을 키우고 치료 접근성을 넓힐 여지가 크다고 말했다. 신약의 성패에 직접 걸지 않고 여러 회사가 공통으로 필요로 하는 원료와 생산을 산 투자다. BWXT의 Rex D. Geveden CEO는 국가 안보용 원자력과 상업용 원전에 경영 자원과 자본을 모으겠다고 설명했다.",
+"사업부 매각이라 신약 라이선스와 금액을 견주기 어렵고 앱에도 비슷한 거래가 5건이 되지 않는다. BWXT는 2025년 1월 Kinectrics 전체를 $525M에 인수했다. 이번에는 그중 의료 동위원소 부분만 넘긴다. 파는 쪽이 지분과 기술 지원을 남긴 것은 사업의 연속성을 지키면서 나중에 가치가 오를 때의 몫을 확보하려는 뜻으로 보인다.",
+"방사성의약품은 반감기가 짧아 원료를 끊기지 않게 대는 일이 중요하다. 새 주인은 고객 회사들의 임상 성과에 따라 수요가 달라지는 위험을 안는다. 원자력 회사에서 떨어져 나온 뒤에도 원자로와 연결된 원료 생산을 안정적으로 이어 갈 수 있는지가 핵심이다. 투자회사의 특성상 몇 년 뒤 다시 매각할 가능성도 있어 보인다."
+],
+"src": [
+[
+"Nordic Capital 보도자료",
+"https://www.nordiccapital.com/insights/press-releases/bwxt-to-sell-medical-business-to-nordic-capital/"
+],
+[
+"World Nuclear News",
+"https://wnn.world-nuclear.org/articles/bwxt-sells-medical-business-for-usd800-million"
+]
+],
+"at": "2026-12-23"
 }
 },
 "skip": {}
