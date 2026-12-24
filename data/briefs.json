@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-24",
+"updated": "2026-12-25",
 "items": {
 "d202612-101": {
 "deal": [
@@ -7828,6 +7828,48 @@
 ]
 ],
 "at": "2026-12-24"
+},
+"d202612-108": {
+"deal": [
+"AstraZeneca가 Ionis와 공동개발해 온 TTR 안티센스 약물 Wainua(eplontersen)를 전 세계에서 단독으로 맡는 수정 계약을 맺었다. Ionis 자회사 Akcea가 공동개발에서 빠진(opt-out) 데 따른 후속 조건이다. AstraZeneca는 확정 금액 $374M을 $187M씩 2026년과 2027년 중반에 나눠 지급한다. 미국 심근병증 허가 시 $50M, 판매 마일스톤 최대 $575M과 순매출의 최대 한 자릿수 중반 Royalty가 붙는다. Total $999M은 이 세 금액을 더한 값으로 회사가 발표한 총액은 아니며, 그 밖에 수정된 개발, 허가 마일스톤 금액은 공개되지 않았다.",
+"Ionis는 안티센스 약물을 개발하는 미국 상장사로, 2026년 3분기 매출은 $243M이다. eplontersen은 간에서 TTR 단백질 생성을 줄이는 LICA 결합 안티센스로, 유전성 ATTR 다발신경병증에 20개국 이상에서 허가됐다. 2026년 3분기 전 세계 매출은 $68M이고 Ionis가 받은 Royalty는 $7M이었다. 심근병증 3상 CARDIO-TTRansform(1,432명)은 2026년 7월 1차 평가변수를 충족하지 못했다."
+],
+"bg": [
+"이 거래는 AstraZeneca가 먼저 제안한 도입이 아니라 Ionis의 opt-out에서 시작됐다. Ionis는 심근병증 3상 결과가 나오기 전인 2026년 6월에 권리를 행사했고 8월 1일 발효됐다. 두 회사가 밝힌 이유는 확인되지 않아 아래는 추정이다. Ionis는 신경계 약물의 독자 출시에 집중하고 현금흐름 흑자를 이루겠다고 밝혀 왔으므로, 비용 분담을 끝내고 확정 현금을 받는 쪽을 택한 것으로 보인다. AstraZeneca에서는 심혈관, 신장, 대사 사업 매출이 Farxiga 특허 만료 등으로 3분기에 18% 줄었다. Wainua는 같은 분기 다발신경병증 수요로 17% 성장했다. 이미 판매 중인 제품의 의사결정과 수익을 한곳에 모으고, 3상 단계의 TTR 제거 항체 cliramitug와 함께 ATTR 사업을 단독으로 운영하려는 것으로 보인다.",
+"새 물질의 도입이 아니라 기존 계약의 경제 조건을 다시 나눈 구조다. 2021년 계약은 Upfront $200M, 개발과 허가 마일스톤 최대 $485M, 판매 마일스톤 최대 $2.9B, Royalty 10%대 초반~20%대 중반이었다. 이번에 판매 마일스톤 상한은 $575M으로, Royalty는 최대 한 자릿수 중반으로 낮아졌다. AstraZeneca가 확정 지급을 늘리는 대신 장기 지급 부담을 줄이고, Ionis는 판매 성과에 따른 수익을 현금으로 바꾼 셈이다. $374M은 Total의 약 37%이며, 심근병증 허가에 걸린 금액은 $50M에 그쳐 이 적응증의 가치를 낮게 본 조건으로 보인다. 같은 구분의 RNA 치료제 비교 거래가 부족해 중앙값 비교는 생략한다.",
+"같은 TTR 생성 억제 기전에서는 Alnylam의 Amvuttra가, 안정화제에서는 Pfizer의 Vyndaqel이 경쟁 약물이다. CARDIO-TTRansform에서는 환자의 57%가 시작 시점에 안정화제를 쓰고 있었고, 이들에게서는 추가 효과가 없었다. 사전 지정한 단독 투여군에서는 명목상 유의한 차이가 있었으나 1차 평가변수가 실패해 허가 근거로는 약하다. 심근병증 허가 신청 여부와 다발신경병증 매출의 성장 폭이 이번 지급액의 회수를 좌우할 것으로 보인다. Ionis가 남은 임상과 업무 이관을 마쳐야 단독 체제가 완성된다."
+],
+"src": [
+[
+"Ionis 8-K",
+"https://www.sec.gov/Archives/edgar/data/874015/000114036126049478/ef20088499_8k.htm"
+],
+[
+"Ionis 2026년 3분기 10-Q",
+"https://ir.ionis.com/static-files/97a04977-cb53-462a-83fd-f4483d0dbbca"
+],
+[
+"Ionis 2026년 3분기 실적",
+"https://www.biospace.com/press-releases/ionis-reports-third-quarter-2026-financial-results-and-highlights-progress-on-key-programs"
+],
+[
+"Ionis 2021년 계약 보도자료",
+"https://ir.ionis.com/node/27991"
+],
+[
+"AstraZeneca CARDIO-TTRansform 발표",
+"https://www.astrazeneca.com/media-centre/press-releases/2026/update-cardio-ttransform-phase-iii-trial.html"
+],
+[
+"AstraZeneca 3분기 실적 발표 자료",
+"https://www.astrazeneca.com/content/dam/az/PDF/2026/9mq3/9M-and-Q3-2026-results-presentation.pdf"
+],
+[
+"Pharmaceutical Executive",
+"https://pharmexec.com/view/astrazeneca-shares-drop-following-wainua-failed-heart-disease-trial"
+]
+],
+"at": "2026-12-25"
 }
 },
 "skip": {}
