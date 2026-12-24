@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """투자 상세 회사 해설(data/co_briefs.json) 보조 도구. 회사 단위로 쓰고, 투자 의미만 투자 건마다 따로 쓴다.
-  python3 tools/co_todo.py list [개수]    해설 없는 신약 회사를 최근 투자 순으로 JSON 출력(투자 이력, 출처, 비교값 포함)
+  python3 tools/co_todo.py list [개수]    해설이 없거나 새 투자의 「투자 의미」가 빠진 신약 회사를 최근 투자 순으로 JSON 출력(투자 이력, 출처, 비교값 포함)
   python3 tools/co_todo.py add new.json   {회사 이름:{facts,co,asset,src,inv:{투자 id:[문단]}}} 또는 {회사 이름:{skip:사유}} 를 검사해 합침
   python3 tools/co_todo.py left           남은 회사 수
 """
@@ -15,7 +15,13 @@ by = {}
 for x in sorted(inv, key=lambda x: x["date"], reverse=True):
     if x.get("sector", "신약") == "신약" and x["date"] >= "2021":
         by.setdefault(x["company"], []).append(x)
-todo = [c for c in by if c not in B["co"] and c not in B["skip"]]
+
+
+def need(c):  # 회사 해설이 없거나, 뒤에 등록된 투자의 「투자 의미」가 없는 회사
+    return c not in B["skip"] and (c not in B["co"] or any(x["id"] not in B["inv"] for x in by[c]))
+
+
+todo = [c for c in by if need(c)]
 MIN_N = 5  # 비교 투자가 이보다 적으면 중앙값을 내지 않음
 
 
@@ -48,6 +54,9 @@ def view(c):
     r = by[c]
     v = {"company": c, **keep(r[0], CK)}
     v["rounds"] = [{**keep(x, RK), "comp": comp(x)} for x in r]
+    if c in B["co"]:  # 새 투자만 추가된 회사: 이미 쓴 해설을 함께 보여 줌
+        v["기존 해설"] = {**B["co"][c], "inv": {x["id"]: B["inv"][x["id"]] for x in r if x["id"] in B["inv"]}}
+        v["새 투자"] = [x["id"] for x in r if x["id"] not in B["inv"]]
     v["src"] = list(dict.fromkeys(u for x in r for u in (x.get("sources") or []) + (x.get("co_src") or [])))[:8]
     return v
 
@@ -97,7 +106,7 @@ elif cmd == "add":
         B["skip"].pop(c, None)
     B["updated"] = today
     json.dump(B, open(BP, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    left = [c for c in by if c not in B["co"] and c not in B["skip"]]
+    left = [c for c in by if need(c)]
     print("추가", len(new), "전체", len(B["co"]), "남음", len(left))
 else:
     print(len(todo))
