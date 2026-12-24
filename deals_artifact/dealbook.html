@@ -1657,10 +1657,10 @@ html.st-deals :is(.lsplit,.ledger,.comps,.newsband)[data-pg=deals],html.st-inv :
 .ns-mt .fbx,.dpane .ns-mt .fbx{margin:-10px -10px -10px auto;display:inline-flex;align-items:center}
 .fbx button{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;color:var(--faint);opacity:.8;-webkit-tap-highlight-color:transparent}
 .fbx button svg{width:15px;height:15px}.fbx button.dn svg{transform:rotate(180deg)}
-.fbx button[aria-pressed="true"]{color:#16866B;opacity:1}
-[data-theme="dark"] .fbx button[aria-pressed="true"]{color:#9EF0D6}
+.fbx button[aria-pressed="true"]{color:#16866B;opacity:1}.fbx button.dn[aria-pressed="true"]{color:#5F6C7B}
+[data-theme="dark"] .fbx button[aria-pressed="true"]{color:#6FE3C0}[data-theme="dark"] .fbx button.dn[aria-pressed="true"]{color:#AAB7C6}
 .fbx button:focus-visible{outline:2px solid #3CC5A0;outline-offset:-6px;border-radius:12px}
-@media(hover:hover){.fbx button:hover{opacity:1;color:var(--ink,#1a1f36)}}
+@media(hover:hover){.fbx button[aria-pressed="false"]:hover{opacity:1;color:var(--ink,#1a1f36)}}
 .opt.hrm b{margin-left:4px;font-weight:400;opacity:.6}
 
 .ns-hrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;width:100%;min-height:44px;padding:10px 14px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--faint)}
@@ -1893,7 +1893,7 @@ html[data-page="fda"]:not(.st-fda) .content:has(>.newsband[data-pg="fda"]:not([h
 .cob .xf{border-top:1px solid var(--line2);margin:8px 0 12px}.cob .xf div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--line2);font-size:13.5px;line-height:1.5}.cob .xf span{color:var(--muted);font-size:12.5px}.cob .xf b{font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
 .cob .xr{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;min-height:44px;padding:8px 0;border:0;border-top:1px solid var(--line2);background:none;color:var(--ink);font:inherit;font-size:13.5px;text-align:left;cursor:pointer}.cob .xr span{color:var(--muted);font-size:12.5px}.cob .xr b{font-weight:600;overflow-wrap:anywhere}.cob .xr small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}.cob .xr em{font-style:normal;font-weight:700;white-space:nowrap}
 /* 12/23 테마 「자동」 + 기기 다크: data-theme="dark" 에만 있던 규칙 보완 */
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--segbg:#141B33;--segon:#2A3566;--segsh:0 1px 3px rgba(0,0,0,.4)}:root:not([data-theme="light"]) .stx-kpi .v.g,:root:not([data-theme="light"]) .fbx button[aria-pressed="true"],:root:not([data-theme="light"]) .ns-hback,:root:not([data-theme="light"]) .ns-mt .ns-rec,:root:not([data-theme="light"]) #nchips .chip[data-rg="rec"],:root:not([data-theme="light"]) #setSheet .syn.ok{color:#9EF0D6}:root:not([data-theme="light"]) .new{color:var(--accent-ink)}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--segbg:#141B33;--segon:#2A3566;--segsh:0 1px 3px rgba(0,0,0,.4)}:root:not([data-theme="light"]) .stx-kpi .v.g,:root:not([data-theme="light"]) .ns-hback,:root:not([data-theme="light"]) .ns-mt .ns-rec,:root:not([data-theme="light"]) #nchips .chip[data-rg="rec"],:root:not([data-theme="light"]) #setSheet .syn.ok{color:#9EF0D6}:root:not([data-theme="light"]) .fbx button[aria-pressed="true"]{color:#6FE3C0}:root:not([data-theme="light"]) .fbx button.dn[aria-pressed="true"]{color:#AAB7C6}:root:not([data-theme="light"]) .new{color:var(--accent-ink)}}
 /* 12/24 승인 상세 제목줄 한 줄(시안 B)과 탭 아래 빈 공간 */
 .fhead>div{display:flex;align-items:baseline;gap:10px}
 .fhead h2{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -6156,7 +6156,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
     state:()=>({on:!!tok(),at:SY.at||0,n:Object.keys(SY.v).filter(k=>SY.v[k].s).length+Object.keys(SY.star).filter(k=>SY.star[k].on).length,busy:SYB,err:SYE}),go:()=>sync(true,true)};
   syMark();fbApply();if(tok())setTimeout(()=>sync(SYD,true),1500);
   const TUP=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 10v10H4V10h3zm0 0l4-7c1.4 0 2.3 1.1 2 2.5L12.4 9H18c1.2 0 2.1 1.1 1.9 2.3l-1.3 7c-.2 1-1 1.7-2 1.7H7"/></svg>`;
-  const fbSvg=on=>on?TUP.replace('fill="none"','fill="currentColor" fill-opacity=".2"'):TUP;
+  const fbSvg=on=>on?TUP.replace('fill="none"','fill="currentColor"'):TUP;
   const fbx=x=>{const v=FB.v[x.id],s=v?v.s:0;return `<span class="fbx"><button type="button" data-fb="1" aria-pressed="${s>0}" aria-label="좋아요" title="좋아요">${fbSvg(s>0)}</button><button type="button" data-fb="-1" class="dn" aria-pressed="${s<0}" aria-label="관심 없음" title="관심 없음">${fbSvg(s<0)}</button></span>`};
   /* 누른 기사의 엄지 표시만 그 자리에서 바꿈(목록은 다시 그리지 않음) */
   function fbPaint(id){const s=(FB.v[id]||{}).s||0,q=[`#secNews .ns-row[data-nid="${CSS.escape(id)}"] [data-fb]`];if(SEL===id)q.push("#nsPane [data-fb]");
