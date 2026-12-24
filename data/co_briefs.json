@@ -20717,6 +20717,460 @@
 ]
 ],
 "at": "2026-12-24"
+},
+"Akero Therapeutics": {
+"facts": [
+[
+"현재 상태",
+"2025년 12월 Novo Nordisk가 인수 완료"
+],
+[
+"인수 조건",
+"주당 $54와 최대 $6의 조건부 권리"
+],
+[
+"인수 규모",
+"최대 $5.2B"
+],
+[
+"선두 물질",
+"efruxifermin(FGF21 유사체)"
+],
+[
+"단계",
+"MASH 3상 SYNCHRONY"
+]
+],
+"co": [
+"대사이상 지방간염 약을 개발하던 회사로 사우스샌프란시스코에 있었다. Novo Nordisk가 현금 약 $4.7B에 인수했다. efruxifermin이 보상성 간경변으로 미국 허가를 받으면 약 $500M을 더 준다."
+],
+"asset": [
+"efruxifermin은 간경변 전 환자의 조직 개선, 보상성 간경변 환자의 임상 사건, 실제 진료 환경의 안전성을 보는 3상 세 건을 진행한다. 앞서 2b상 HARMONY와 SYMMETRY를 마쳤다. 확인한 자료에 3상 결과는 없다."
+],
+"src": [
+[
+"DCAT, 인수 완료",
+"https://www.dcatvci.org/top-industry-news/novo-nordisk-completes-acquisition-of-akero-therapeutics-in-5-2-bn-deal/"
+],
+[
+"Medical Dialogues, 인수 완료",
+"https://medicaldialogues.in/amp/news/industry/pharma/novo-nordisk-concludes-usd-47-billion-acquisition-of-akero-therapeutics-160343"
+]
+],
+"at": "2026-12-24"
+},
+"BridgeBio Pharma": {
+"facts": [
+[
+"본사",
+"미국 팔로알토"
+],
+[
+"대표",
+"Neil Kumar"
+],
+[
+"제품",
+"Attruby(acoramidis), Welgemda(BBP-418)"
+],
+[
+"매출",
+"2026년 3분기 $353.2M"
+],
+[
+"다음 일정",
+"infigratinib 심사 기한 2027년 2월 4일"
+],
+[
+"현금",
+"2026년 3분기 말 $1.5B"
+]
+],
+"co": [
+"유전질환 약을 여러 개 동시에 개발해 파는 회사이다. 2026년 3분기 Attruby 미국 매출은 $253.2M이고 Bayer 마일스톤 $75.0M도 받았다. 보통주 귀속 순손실은 $83.0M이다."
+],
+"asset": [
+"Attruby는 트랜스티레틴 심근병증 약이다. 환자 2,684명의 비교 분석에서 tafamidis보다 복합 위험이 18% 낮았다. 2026년 11월에는 지대형 근이영양증 2I/R9형의 첫 치료제 Welgemda가 FDA 허가를 받았다. 3상에서 12개월째 100m 이동 속도가 위약보다 초당 0.27m 빨랐다.",
+"연골무형성증의 infigratinib은 2027년 2월, 상염색체 우성 저칼슘혈증의 encaleret은 2027년 5월 8일이 심사 기한이다. Ascendis는 infigratinib 허가에 반대하는 청원을 냈다."
+],
+"src": [
+[
+"Finviz, 2026년 3분기 실적",
+"https://finviz.com/news/411978/bridgebio-reports-third-quarter-2026-financial-results-and-corporate-updates"
+],
+[
+"Finviz, 실적 해설",
+"https://finviz.com/news/412333/bridgebio-beats-as-bayer-milestone-flatters-the-quarter-but-slowing-attruby-adds-become-the-debate-ahead-of-three-pdufas"
+],
+[
+"Fierce Pharma, Welgemda 허가",
+"https://www.fiercepharma.com/pharma/bridgebio-breaks-ground-inherited-muscle-disorder-1st-3-hoped-fda-approvals-comes-through"
+]
+],
+"at": "2026-12-24"
+},
+"Arcutis Biotherapeutics": {
+"facts": [
+[
+"본사",
+"미국 캘리포니아 웨스트레이크빌리지"
+],
+[
+"대표",
+"Frank Watanabe"
+],
+[
+"제품",
+"ZORYVE(roflumilast 크림, 폼)"
+],
+[
+"매출",
+"2026년 3분기 $143.9M"
+],
+[
+"다음 일정",
+"영아 적응증 심사 기한 2027년 2월 23일"
+],
+[
+"현금",
+"2026년 3분기 말 $259.8M"
+]
+],
+"co": [
+"바르는 PDE4 저해제 ZORYVE를 파는 피부질환 회사이다. 2026년 3분기 매출은 전년보다 45% 늘었고 순이익 $8.8M을 냈다. 연간 매출 전망은 $535M~$545M으로 올렸다."
+],
+"asset": [
+"ZORYVE는 농도와 제형을 나눠 적응증을 넓혀 왔다. 생후 3~24개월 영아용 0.05% 크림은 FDA가 심사하고 있다. 소아청소년 백반증 21명의 단일군 2상에서는 24주째 42.9%가 얼굴 병변을 절반 이상 회복했고 2027년 허가용 임상을 시작한다.",
+"화농성 한선염 2상 결과는 2027년 1분기에 나온다. CD200 수용체 작용제 ARQ-234는 아토피피부염 1상 단계이다."
+],
+"src": [
+[
+"Finviz, 2026년 3분기 실적",
+"https://finviz.com/news/415770/arcutis-announces-third-quarter-2026-financial-results-and-provides-business-update"
+],
+[
+"24/7 Wall St., 실적 요약",
+"https://247wallst.com/cards/arcutis-biotherapeutics-q3-2026-earnings-arqt-01m6m7500z71nnwekcyq2eap31"
+],
+[
+"Finviz, 백반증 2상",
+"https://finviz.com/news/431009/arcutis-announces-positive-results-from-proof-of-concept-study-of-zoryve-roflumilast-foam-03-in-vitiligo-and-decision-to-advance-into-registrational-program"
+]
+],
+"at": "2026-12-24"
+},
+"Ocular Therapeutix": {
+"facts": [
+[
+"본사",
+"미국 매사추세츠 베드퍼드"
+],
+[
+"대표",
+"Pravin U. Dugel"
+],
+[
+"선두 물질",
+"AXPAXLI(axitinib 유리체내 하이드로겔)"
+],
+[
+"단계",
+"습성 황반변성 3상 SOL-1 성공"
+],
+[
+"제품",
+"DEXTENZA"
+],
+[
+"현금",
+"2026년 3분기 말 $530.6M"
+]
+],
+"co": [
+"녹아 없어지는 하이드로겔로 약을 눈 안에 오래 머물게 하는 회사이다. 2026년 3분기 매출은 $12.9M, 순손실은 $94.8M이다. 자금은 2028년까지 쓸 수 있으나 본격적인 생산 확대 비용은 빠져 있다."
+],
+"asset": [
+"AXPAXLI는 티로신 키나아제 저해제 axitinib을 담은 유리체내 주사제이다. 습성 황반변성 3상 SOL-1에서 36주째 시력을 유지한 환자가 74.1%로 aflibercept군보다 17.5%포인트 많았고, 52주째에도 65.9%로 유의한 차이를 지켰다. 2026년 9월 FDA 사전 협의를 마쳤고 허가 신청 목표는 4분기로 제시했다.",
+"두 번째 3상 SOL-R은 평가 시점을 56주에서 40주로 당겨 2028년 1분기에 결과가 나온다. 비증식성 당뇨망막병증 약 620명의 HELIOS-3도 진행한다."
+],
+"src": [
+[
+"Finviz, 2026년 3분기 실적",
+"https://finviz.com/news/418892/ocular-therapeutix-reports-third-quarter-2026-financial-results-and-business-highlights"
+],
+[
+"Finviz, 실적 해설",
+"https://finviz.com/news/419255/ocular-therapeutix-misses-as-spending-climbs-but-the-axpaxli-nda-filing-and-a-redrawn-sol-r-timeline-define-the-quarter"
+]
+],
+"at": "2026-12-24"
+},
+"Iovance Biotherapeutics": {
+"facts": [
+[
+"대표",
+"Frederick Vogt(임시)"
+],
+[
+"제품",
+"Amtagvi(lifileucel), Proleukin"
+],
+[
+"적응증",
+"진행성 흑색종"
+],
+[
+"매출",
+"2026년 3분기 $121.5M"
+],
+[
+"다음 일정",
+"비소세포폐암 허가 신청 2027년"
+],
+[
+"현금",
+"2026년 3분기 말 $382.3M"
+]
+],
+"co": [
+"환자 종양에서 꺼낸 림프구를 늘려 다시 넣는 세포치료제를 파는 회사이다. 2026년 3분기 매출은 전년보다 80% 늘었고 Amtagvi가 $101.6M을 차지했다. 순손실은 $22.3M으로 줄었으며 연간 전망은 $410M~$420M이다. 2029년까지 자금이 충분하다고 설명했다."
+],
+"asset": [
+"Amtagvi는 고형암 T세포치료제로는 처음 FDA 허가를 받았다. 비편평 비소세포폐암 환자의 반응률은 24.6%, 미분화다형성육종과 탈분화지방육종에서는 확정 반응률이 55.6%였다. 폐암은 2027년에 허가를 신청할 계획이다.",
+"영국과 스위스 승인은 2027년 1분기에 나올 수 있고 유럽연합에는 2027년 다시 신청한다."
+],
+"src": [
+[
+"Quartr, 2026년 3분기 요약",
+"https://quartr.com/events/iovance-biotherapeutics-inc-iova-q3-2026_oC77dK4a"
+],
+[
+"24/7 Wall St., 실적 요약",
+"https://247wallst.com/cards/iovance-biotherapeutics-q3-2026-earnings-iova-01m6nsynkj1317xesk23d1pep7"
+]
+],
+"at": "2026-12-24"
+},
+"KalVista Pharmaceuticals": {
+"facts": [
+[
+"현재 상태",
+"2026년 6월 Chiesi가 인수"
+],
+[
+"인수 조건",
+"주당 $27.00, 약 $1.9B"
+],
+[
+"인수 당시 대표",
+"Ben Palleiko"
+],
+[
+"제품",
+"EKTERLY(sebetralstat)"
+],
+[
+"적응증",
+"유전성 혈관부종 급성 발작, 12세 이상"
+]
+],
+"co": [
+"유전성 혈관부종의 먹는 응급약을 개발해 판 회사이다. 2025년 7월 미국에 출시해 그해 매출 $49M을 올렸다. 이탈리아 Chiesi가 30일 평균 주가에 36%를 얹어 사들였다. 공개매수에는 주식의 약 77.8%가 응했다."
+],
+"asset": [
+"EKTERLY는 혈장 칼리크레인을 막아 발작이 왔을 때 먹는 약이다. 미국, 유럽연합, 영국, 일본에서 허가됐다. 2~11세 소아 임상을 진행하고 있으며 미국 신청은 2026년으로 계획했다."
+],
+"src": [
+[
+"BioSpace, 인수 완료",
+"https://www.biospace.com/press-releases/chiesi-group-completes-acquisition-of-kalvista-pharmaceuticals"
+],
+[
+"BioSpace, 인수 계약",
+"https://www.biospace.com/press-releases/chiesi-group-to-acquire-kalvista-pharmaceuticals-expanding-its-global-rare-disease-portfolio"
+]
+],
+"at": "2026-12-24"
+},
+"ProfoundBio": {
+"facts": [
+[
+"현재 상태",
+"2024년 5월 Genmab이 인수"
+],
+[
+"인수 규모",
+"$1.8B"
+],
+[
+"선두 물질",
+"Rina-S(FRα ADC)"
+],
+[
+"단계",
+"백금저항성 난소암 3상 성공"
+],
+[
+"인수 회사",
+"덴마크 Genmab"
+]
+],
+"co": [
+"항체약물접합체 회사로 시애틀과 쑤저우에 거점을 뒀다. Genmab이 인수한 뒤 선두 물질을 3상 네 건으로 넓혔다. AbbVie는 Genmab이 영업비밀 도용을 알고도 외면했다고 주장하며 다투고 있고 Genmab은 이를 부인한다."
+],
+"asset": [
+"Rina-S는 엽산 수용체 알파에 붙는 항체에 토포이소머라제1 저해제를 단 약이다. 2상에서 백금저항성 난소암 109명의 확정 반응률은 45.9%, 무진행생존 중앙값은 9.5개월이었다.",
+"2026년 10월 발표한 582명 3상은 화학요법보다 질병 진행 위험을 71% 줄여 1차 목표를 이뤘고 전체생존 위험비는 0.43이었다. 같은 표적의 경쟁약은 AbbVie의 Elahere이다."
+],
+"src": [
+[
+"Fierce Biotech, 3상 결과",
+"https://www.fiercebiotech.com/biotech/esmo-genmabs-phase-3-win-elahere-rival-ahead-very-interesting-data-merus-buyout"
+],
+[
+"Finviz, RAINFOL-01 결과",
+"https://finviz.com/news/398441/genmab-announces-rinatabart-sesutecan-rina-s-phase-2-rainfol-01-results-demonstrated-durable-and-clinically-meaningful-responses-in-patients-with-platinum-resistant-ovarian-cancer"
+]
+],
+"at": "2026-12-24"
+},
+"Immunome": {
+"facts": [
+[
+"본사",
+"미국 워싱턴주 보셀"
+],
+[
+"대표",
+"Clay B. Siegall"
+],
+[
+"선두 물질",
+"varegacestat(감마 세크레타제 저해제)"
+],
+[
+"단계",
+"데스모이드 종양 허가 심사 중"
+],
+[
+"다음 일정",
+"심사 기한 2027년 4월 28일"
+],
+[
+"현금",
+"2026년 3분기 말 $461.6M"
+]
+],
+"co": [
+"항체약물접합체와 방사성의약품, 저분자 약을 함께 개발하는 항암제 회사이다. 2026년 3분기 순손실은 $85.8M이고 2028년까지 운영할 자금이 있다."
+],
+"asset": [
+"varegacestat는 데스모이드 종양 약으로 2026년 7월 FDA가, 10월 유럽 규제기관이 허가 신청을 접수했다.",
+"ROR1 항체약물접합체 IM-1021은 B세포 림프종 환자 19명 중 10명(53%)이 반응했고 5명은 완전관해였다. 3등급 이상 이상반응은 52%였다. IM-1617과 FAP 방사성의약품 IM-3050도 1상 단계이다."
+],
+"src": [
+[
+"Finviz, 2026년 3분기 실적",
+"https://finviz.com/news/419521/immunome-reports-third-quarter-2026-financial-results-and-provides-business-update"
+],
+[
+"Quartr, 2026년 3분기 요약",
+"https://quartr.com/events/immunome-inc-imnm-q3-2026_Fe9DmuZX"
+]
+],
+"at": "2026-12-24"
+},
+"Larimar Therapeutics": {
+"facts": [
+[
+"본사",
+"미국 펜실베이니아 발라킨위드"
+],
+[
+"대표",
+"Carole Ben-Maimon"
+],
+[
+"선두 물질",
+"nomlabofusp(프라탁신 보충)"
+],
+[
+"단계",
+"프리드라이히 운동실조증 가속승인 신청 완료"
+],
+[
+"규제",
+"FDA 혁신치료제"
+],
+[
+"현금",
+"2026년 3분기 말 $128.7M"
+]
+],
+"co": [
+"모자란 단백질을 미토콘드리아까지 넣어 주는 치료제를 개발하는 회사이다. 2026년 3분기 순손실은 $31.1M이고 자금은 2027년 2분기 말까지 쓸 수 있다."
+],
+"asset": [
+"nomlabofusp는 프리드라이히 운동실조증 환자에게 부족한 프라탁신을 보충한다. 1년 투여한 평가 가능 환자 모두 피부 프라탁신이 증상 없는 보인자 수준에 들었다고 밝혔다. 이 수치를 대리지표로 삼아 2026년 11월 9일 가속승인 신청을 마쳤다.",
+"승인은 2027년 중반, 미국 출시는 3분기를 목표로 한다. 임상 효과를 확인하는 18개월 위약 대조 3상 FORWARD-FA는 환자를 모집하고 있다."
+],
+"src": [
+[
+"Finviz, 2026년 3분기 실적",
+"https://finviz.com/news/423018/larimar-therapeutics-reports-third-quarter-2026-financial-and-business-update"
+],
+[
+"Finviz, 허가 신청 완료",
+"https://finviz.com/news/419467/larimar-therapeutics-completes-rolling-bla-submission-seeking-accelerated-approval-of-nomlabofusp-for-friedreichs-ataxia"
+]
+],
+"at": "2026-12-24"
+},
+"CRISPR Therapeutics": {
+"facts": [
+[
+"본사",
+"스위스 추크"
+],
+[
+"대표",
+"Samarth Kulkarni"
+],
+[
+"제품",
+"CASGEVY(exa-cel), Vertex 주도"
+],
+[
+"매출",
+"CASGEVY 2026년 3분기 $99M"
+],
+[
+"후속 물질",
+"CTX310(ANGPTL3), CTX611(FXI siRNA)"
+],
+[
+"현금",
+"2026년 3분기 말 $2,276.6M"
+]
+],
+"co": [
+"유전자 편집 약을 처음 상용화한 회사이다. CASGEVY는 Vertex가 판매를 이끌고 이익은 Vertex 60, CRISPR 40으로 나눈다. 39개국에서 허가됐고 치료를 시작한 환자는 750명을 넘었다. 2026년 3월 전환사채로 순 $585.4M을 받았으며 3분기 순손실은 $111.4M이다."
+],
+"asset": [
+"CASGEVY는 2026년 7월 미국에서 2세 이상으로 사용 연령을 넓혔다.",
+"CTX310은 간에서 ANGPTL3 유전자를 끄는 1회 투여 약이다. 1a상 최고 용량에서 1년 뒤 중성지방이 48%, LDL 콜레스테롤이 53% 줄었고 FDA의 RMAT 지정을 받았다. Sirius와 개발하는 혈액응고 11인자 siRNA CTX611은 2상 등록을 마쳤다."
+],
+"src": [
+[
+"Finviz, 2026년 3분기 실적",
+"https://finviz.com/news/413465/crispr-therapeutics-provides-business-update-and-reports-third-quarter-2026-financial-results"
+],
+[
+"Securities.io, CASGEVY 매출",
+"https://www.securities.io/crispr-therapeutics-q3-casgevy-revenue-reaches-99-million/"
+]
+],
+"at": "2026-12-24"
 }
 },
 "inv": {
@@ -23453,6 +23907,67 @@
 "if998f0b3": [
 "2024년 3월 주당 $23.00에 $140M을 공모했다. 앱에 수록된 단계 미상 후속공모 중앙값 $175M(125건)보다 적다.",
 "황반변성과 뒤셴 두 과제를 모두 허가 직전까지 끌고 왔다. 두 결과가 몇 달 안에 잇따라 나와 로열티 감소를 대신할 제품 매출이 생길지 곧 가려질 것으로 보인다."
+],
+"i514e11fb": [
+"2024년 3월 주당 $29.00에 $319M을 공모했다. 앱에 수록된 3상 단계 후속공모 중앙값 $250M(61건)보다 크다.",
+"3상 비용을 채운 뒤 인수가는 공모가의 두 배 가까이 됐다. 추가 대금을 간경변 허가에 묶은 조건은, 섬유화 초기보다 간경변 효과를 불확실하게 본 결과로 보인다."
+],
+"i7e3ec1ec": [
+"2022년 9월 주당 $26.00에 $200M을 공모했다. 앱에 수록된 2상 단계 후속공모 중앙값 $210M(11건)과 비슷하다."
+],
+"i4aabc6e5": [
+"2024년 3월 주당 $29.00에 $250M을 공모했다. 앱에 수록된 여러 단계 물질 보유 회사의 후속공모 중앙값 $200M(23건)보다 크다.",
+"첫 대형 제품의 허가와 출시를 준비하던 때의 조달이었다. 이제 제품 매출이 개발비의 상당 부분을 대고 있어, 남은 두 건의 심사 결과가 흑자 시점을 정할 것으로 보인다."
+],
+"i0873169d": [
+"2023년 3월 주당 $17.00에 $150M을 공모했다. 앱에 수록된 단계 미상 후속공모 중앙값 $172.5M(155건)보다 조금 적다."
+],
+"i385ccefb": [
+"2024년 2월 주당 $9.50에 $150M을 공모했다. 앱에 수록된 허가 단계 후속공모 중앙값 $226.4M(24건)보다 적다.",
+"출시 초기 비용을 메운 자금이었고 이후 매출이 빠르게 늘어 흑자로 돌아섰다. 앞으로는 새 물질보다 같은 성분의 적응증 확대가 성장을 이끌 것으로 보인다."
+],
+"i6d858c93": [
+"2023년 10월 주당 $2.50에 $100M을 공모했다. 앱에 수록된 단계 미상 후속공모 중앙값 $172.6M(154건)보다 적다. 한 해 전 공모가의 8분의 1 수준이다."
+],
+"idb482469": [
+"2022년 8월 주당 $20.00에 $150M을 공모했다. 앱에 수록된 단계 미상 후속공모 중앙값 $172.5M(146건)보다 조금 적다."
+],
+"ic465d77f": [
+"2024년 2월 주당 $7.52에 $325M을 사모로 받았다. Venrock, TCGX, Deep Track Capital 등이 참여했고 습성 황반변성 3상 두 건에 배정했다. 앱에 비슷한 조건의 사례가 적어 중앙값 비교는 하지 않았다.",
+"이 자금으로 치른 첫 3상이 성공했다. 한 건의 3상으로 신청한 뒤 두 번째 결과가 2028년에 나오므로, FDA가 이를 어떻게 받아들이는지가 출시 시점을 정할 것으로 보인다."
+],
+"i92794eb0": [
+"2023년 12월 주당 $3.25에 $100.1M을 공모했다. 앱에 수록된 3상 단계 후속공모 중앙값 $200M(37건)의 절반이다."
+],
+"ice3339b1": [
+"2024년 2월 Amtagvi 허가 직후 주당 $9.15에 $211M을 공모했다. 앱에 수록된 허가 단계 후속공모 중앙값 $226.4M(24건)과 비슷하다. 자금은 출시와 폐암 등록 임상, 흑색종 1차 치료 3상에 배정했다.",
+"분기 매출이 $100M을 넘으면서 자금 부담은 줄었다. 환자마다 따로 만드는 약이어서 폐암으로 넓힐 때 생산 능력과 낮은 반응률을 함께 풀어야 할 것으로 보인다."
+],
+"i1a4c5d3d": [
+"2023년 7월 주당 $7.50에 $150M을 공모했다. 앱에 수록된 단계 미상 후속공모 중앙값 $172.5M(155건)보다 조금 적다."
+],
+"ief4d90d8": [
+"2024년 2월 주당 $15.25에 $160.1M을 공모했다. 앱에 수록된 3상 단계 후속공모 중앙값 $250M(61건)보다 적다. 자금은 sebetralstat 허가와 출시 준비에 배정했다.",
+"직접 출시해 초기 매출을 확인시킨 뒤 판 사례이다. 임상 성공보다 실제 처방이 인수가를 뒷받침한 것으로 보인다."
+],
+"ia4bbd4fc": [
+"2021년 2월 주당 $36.00에 초과배정을 포함해 $222.5M을 공모했다. 앱에 수록된 2상 단계 후속공모 중앙값 $186.2M(6건)보다 크다. 당시 공모가는 2026년 인수가보다 높았다."
+],
+"i09e412e0": [
+"2024년 2월 Series B로 $112M을 받았다. Ally Bridge Group이 주도했고 앱에 수록된 2상 단계 Series B 중앙값 $132M(13건)보다 조금 적다.",
+"투자 약 석 달 뒤 조달액의 16배에 팔렸다. 이후 3상이 큰 폭의 생존 차이를 보여, 당시 인수가는 지금 기준으로 싸게 산 편으로 보인다."
+],
+"i7c091882": [
+"2024년 2월 주당 $20.00에 $200M을 공모했다. 앱에 수록된 단계 미상 후속공모 중앙값 $175M(125건)보다 조금 크다.",
+"사들인 물질을 허가 심사까지 끌고 간 자금이다. varegacestat가 승인되면 희귀 종양 매출이 항체약물접합체 개발비를 받쳐 주겠지만, 회사의 장기 가치는 IM-1021에서 나올 것으로 보인다."
+],
+"i0aea4b9f": [
+"2024년 2월 주당 $8.74에 초과배정을 포함해 $172.5M을 공모했다. 앱에 수록된 단계 미상 후속공모 중앙값 $175M(125건)과 비슷하다.",
+"허가 신청까지는 갔으나 현금이 예상 승인 시점과 비슷한 때 바닥난다. 심사 접수 여부가 정해지는 2027년 초에 출시 자금을 추가로 조달할 것으로 보인다."
+],
+"ic7236df8": [
+"2024년 2월 주당 $71.50, 30일 평균 주가보다 10% 넘게 높은 가격에 $280M을 받았다. EcoR1 Capital과 SR One이 주도했고 앱에 수록된 여러 단계 물질 보유 회사의 후속공모 중앙값 $200M(23건)보다 크다.",
+"CASGEVY 매출은 늘었지만 회사는 아직 큰 적자이다. 투자자가 기대하는 다음 가치는 환자 수가 훨씬 많은 심혈관 질환에서 한 번 투여로 효과가 이어지는지에 있는 것으로 보인다."
 ]
 },
 "skip": {},
