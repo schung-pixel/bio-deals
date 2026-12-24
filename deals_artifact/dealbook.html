@@ -1894,6 +1894,19 @@ html[data-page="fda"]:not(.st-fda) .content:has(>.newsband[data-pg="fda"]:not([h
 .cob .xr{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;min-height:44px;padding:8px 0;border:0;border-top:1px solid var(--line2);background:none;color:var(--ink);font:inherit;font-size:13.5px;text-align:left;cursor:pointer}.cob .xr span{color:var(--muted);font-size:12.5px}.cob .xr b{font-weight:600;overflow-wrap:anywhere}.cob .xr small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}.cob .xr em{font-style:normal;font-weight:700;white-space:nowrap}
 /* 12/23 테마 「자동」 + 기기 다크: data-theme="dark" 에만 있던 규칙 보완 */
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--segbg:#141B33;--segon:#2A3566;--segsh:0 1px 3px rgba(0,0,0,.4)}:root:not([data-theme="light"]) .stx-kpi .v.g,:root:not([data-theme="light"]) .fbx button[aria-pressed="true"],:root:not([data-theme="light"]) .ns-hback,:root:not([data-theme="light"]) .ns-mt .ns-rec,:root:not([data-theme="light"]) #nchips .chip[data-rg="rec"],:root:not([data-theme="light"]) #setSheet .syn.ok{color:#9EF0D6}:root:not([data-theme="light"]) .new{color:var(--accent-ink)}}
+/* 12/24 승인 상세 제목줄 한 줄(시안 B)과 탭 아래 빈 공간 */
+.fhead>div{display:flex;align-items:baseline;gap:10px}
+.fhead h2{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fhead h2 .g{font-weight:400;font-size:13px;color:rgba(255,255,255,.76);margin-left:3px}
+.sheet-head.fhead .sback{margin-block:-7px}
+.fhead .dt{flex:none;font-size:11.5px;font-weight:600;color:#9EF0D6}
+#sheet .ptabs{height:44px;margin-bottom:-44px}
+#sheet .sbody.has-ptabs{padding-top:55px;scroll-padding-top:55px}
+#sheet .gfull{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+#sheet .gfull b{color:var(--ink);font-weight:600;margin-right:6px}
+@media (min-width:821px){.fhead h2 .g{font-size:15px}.fhead .dt{font-size:13px}.sheet-head.fhead .sback{margin-block:-5px}}
+/* 뒤로 가기 버튼: 흰 바탕에 흰 화살표라 안 보이던 것 */
+#sheet .sheet-head .sback{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.28)!important;box-shadow:none!important}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -4890,20 +4903,29 @@ const PTABS=[["ov","개요"],["tr","임상 결과"],["ds","용법·용량"],["ae
 function openFda(a,tab){
   const s=$("sheet"),wasOpen=!s.hidden;if(!wasOpen){lastFocus=document.activeElement;SHEET_STACK.length=0}
   ensureFdaPi();
-  s.innerHTML=`<div class="sheet-head"><div><div class="label">${esc(a.date)} · FDA ${esc(a.center||"")} 승인</div><h2 id="sTitle">${esc(a.brand||a.generic)}</h2>${a.brand&&a.generic?`<div class="sub">${esc(a.generic)}</div>`:""}</div><button class="xbtn glass" id="sClose" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  s.innerHTML=`<div class="sheet-head fhead"><div><h2 id="sTitle">${esc(a.brand||a.generic)}${a.brand&&a.generic?` <span class="g">${esc(a.generic)}</span>`:""}</h2><span class="dt" aria-label="승인일 ${esc(a.date)}">${esc(a.date)}</span></div><button class="xbtn glass" id="sClose" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
    <div class="ptabs"><div class="pglass"><div class="chips" id="ptabs" role="tablist" aria-label="처방정보 구분"><span class="ind" aria-hidden="true"></span>${PTABS.map(([k,t])=>`<button type="button" class="chip" role="tab" data-t="${k}" aria-pressed="false">${t}</button>`).join("")}</div></div></div><div class="sbody has-ptabs"><div id="ppanes"></div></div>`;
   $("sheetBg").hidden=false;s.hidden=false;lockSync();if(!wasOpen)pushLayer("sheet");
   s._fda=a;
   $("sClose").onclick=closeSheet;
   $("ptabs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)showPTab(a,b.dataset.t,true)});
   showPTab(a,tab||"ov",false);
+  fHeadRO.disconnect();fHeadRO.observe($("sTitle"));
   addBack();$("sClose").focus();const sb=s.querySelector(".sbody");if(sb)sb.scrollTop=0;
+}
+/* 제목줄에서 이름이 「…」로 잘리면 개요 맨 위에 전체 성분명을 보임 */
+const fHeadRO=new ResizeObserver(()=>fGenFull());
+function fGenFull(){
+  const s=$("sheet"),h=s.querySelector(".fhead h2"),p=s.querySelector('.ppane[data-t="ov"]'),a=s._fda;if(!h||!p||!a)return;
+  const cut=h.clientWidth>0&&h.scrollWidth>h.clientWidth,q=p.querySelector(".gfull");
+  if(!cut){if(q)q.remove();return}
+  if(!q)p.insertAdjacentHTML("afterbegin",`<p class="gfull"><b>${a.brand&&a.generic?"성분명":"이름"}</b>${esc(a.generic||a.brand)}</p>`);
 }
 function showPTab(a,t,scroll){
   const s=$("sheet");if(s.hidden||s._fda!==a)return;
   $("ptabs").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===t)));
   s._tab=t;$("ppanes").innerHTML=`<div class="ppane" data-t="${t}">${piPane(a,t)}</div>`;
-  bindPane(a);
+  fGenFull();bindPane(a);
   const sb=s.querySelector(".sbody");if(sb&&scroll)sb.scrollTop=0;
   pTabInd(true);if(sb)fadeMask(sb);
   if(t==="ov")requestAnimationFrame(()=>drawChem($("ppanes")));
