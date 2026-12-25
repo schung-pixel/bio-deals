@@ -1941,6 +1941,18 @@ html[data-page="fda"]:not(.st-fda) .content:has(>.newsband[data-pg="fda"]:not([h
 @media (min-width:821px){.fhead h2 .g{font-size:15px}.fhead .dt{font-size:13px}.sheet-head.fhead .sback{margin-block:-5px}}
 /* 뒤로 가기 버튼: 흰 바탕에 흰 화살표라 안 보이던 것 */
 #sheet .sheet-head .sback{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.28)!important;box-shadow:none!important}
+/* 12/25 투자 상세 빈 공간(시안 A): 제목 한 줄, 금액 옆 태그 */
+#sheet .ivb{gap:0;padding-top:10px}
+#sheet .ivb>div:has(>.sstar){margin-bottom:12px}
+#sheet .ivtop{display:flex;align-items:center;gap:6px 12px;margin:0 0 10px}
+#sheet .ivtop .iamt.big{flex:none;font-size:26px;line-height:1.15}
+#sheet .ivtop .tags{display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center;min-width:0;flex:1 1 0}
+#sheet .ivtop .tag{white-space:normal;max-width:100%;overflow-wrap:anywhere;border-radius:9px}
+#sheet .ivb>.hint{margin:-4px 0 8px}
+#sheet .ivb>.gfull{margin:0 0 6px}
+#sheet .ivb .brf.cob{padding:12px 14px 10px;margin-bottom:12px}
+#sheet .ivb .cob .xf{margin:6px 0 10px}#sheet .ivb .cob .xf div{padding:5px 0}
+#sheet .ivb .fsec br{display:none}#sheet .ivb>.irow{padding:7px 0}#sheet .ivb>.fsec{margin:10px 0 6px}
 </style>
   <header class="top glass" id="top">
     <div class="brand"><h1><span class="bt"><svg class="lg-word" viewBox="92.7 188.4 339.3 141.6" role="img" aria-label="신약 딜북 BIO"><path d="M94.67822265625 322.0H155.69189453125C183.76513671875 322.0 200.36572265625 306.529296875 200.36572265625 285.322265625C200.36572265625 267.0703125 187.67626953125 254.5546875 170.98876953125 253.9462890625V253.7724609375C186.02490234375 250.904296875 196.02001953125 239.8662109375 196.02001953125 224.830078125C196.02001953125 205.9697265625 180.37548828125 192.498046875 150.82470703125 192.498046875H94.67822265625ZM129.79150390625 294.8828125V269.330078125H148.91259765625C157.69091796875 269.330078125 163.34033203125 274.37109375 163.34033203125 282.1064453125C163.34033203125 289.841796875 157.69091796875 294.8828125 148.91259765625 294.8828125ZM129.79150390625 243.77734375V219.615234375H146.73974609375C154.73583984375 219.615234375 159.86376953125 224.3955078125 159.86376953125 231.6962890625C159.86376953125 238.9970703125 154.73583984375 243.77734375 146.73974609375 243.77734375ZM245.51708984375 192.498046875H209.36083984375V322.0H245.51708984375ZM317.87255859375 324.0859375C353.07275390625 324.0859375 380.79833984375 300.5322265625 380.79833984375 257.3359375C380.79833984375 214.052734375 353.07275390625 190.412109375 317.87255859375 190.412109375C282.49853515625 190.412109375 254.94677734375 214.052734375 254.94677734375 257.3359375C254.94677734375 300.271484375 282.49853515625 324.0859375 317.87255859375 324.0859375ZM317.87255859375 292.796875C300.92431640625 292.796875 291.45068359375 279.6728515625 291.45068359375 257.3359375C291.45068359375 234.912109375 300.92431640625 221.701171875 317.87255859375 221.701171875C334.90771484375 221.701171875 344.29443359375 234.912109375 344.29443359375 257.3359375C344.29443359375 279.6728515625 334.90771484375 292.796875 317.87255859375 292.796875Z" fill="currentColor"/><circle cx="410" cy="308" r="20" fill="#3CC5A0"/></svg></span><span class="pt" id="pgTitle">기술거래</span></h1><span class="upd" id="updStamp" hidden><span class="ul">업데이트</span><span class="ud" id="updDate"></span></span></div>
@@ -5132,7 +5144,7 @@ function iDrawKpi(){
   const b=big(cur);$$("ikB",b?`$${fmt(b.amount_usd)}<small>M</small>`:"–",b?b.company:" ");
 }
 const iNew=a=>(Date.now()-Date.parse(a.date))/864e5<=14?'<span class="new">NEW</span>':"";
-const iTags=a=>[(a.sector&&a.sector!=="신약"?`<span class="cls oth">${esc(a.sector)}</span>`:""),`<span class="tag ${a.type==="IPO"?"plat":""}">${esc(a.type==="시리즈/비공개"?(a.round||"비공개 라운드"):a.type+(a.exchange?" · "+a.exchange:""))}</span>`,a._mod!=="Microbiome/Other"||!modUnk(a._mod,a._msub)?`${modPill(a._mod,a._msub,"",a.mod_multi)}`:"",a.area&&a.area!=="Other"?`<span class="tag">${esc(a.area)}</span>`:"",a.stage&&a.stage!=="미상"?`<span class="tag">${esc(a.stage)}</span>`:""].join("");
+const iTags=(a,rd)=>[(a.sector&&a.sector!=="신약"?`<span class="cls oth">${esc(a.sector)}</span>`:""),`<span class="tag ${a.type==="IPO"?"plat":""}">${esc(rd?rd:a.type==="시리즈/비공개"?(a.round||"비공개 라운드"):a.type+(a.exchange?" · "+a.exchange:""))}</span>`,a._mod!=="Microbiome/Other"||!modUnk(a._mod,a._msub)?`${modPill(a._mod,a._msub,"",a.mod_multi)}`:"",a.area&&a.area!=="Other"?`<span class="tag">${esc(a.area)}</span>`:"",a.stage&&a.stage!=="미상"?`<span class="tag">${esc(a.stage)}</span>`:""].join("");
 const iStageShort=s=>({"Discovery":"탐색","Preclinical":"전임상","Phase 1":"1상","Phase 2":"2상","Phase 3":"3상","Phase 1/2":"1/2상","허가신청·승인":"허가","상업화":"상업화","미확인":""}[s]??(String(s||"").startsWith("미확인")?"":s||""));
 function iPipeLine(a){const p=(a.pipeline||[]).slice(0,3);
   if(p.length)return `<div class="ipipe"><b>주요 파이프라인</b>${p.map(x=>`<span class="ipp"><i>${esc(x.name||"")}</i>${x.target?` · ${esc(x.target)}`:""}${x.indication?` · ${esc(x.indication)}`:""}${x.stage?` <em>${esc(iStageShort(x.stage))}</em>`:""}</span>`).join("")}</div>`;
@@ -5176,14 +5188,18 @@ function openInv(a){
   const s=$("sheet"),wasOpen=!s.hidden;if(!wasOpen){lastFocus=document.activeElement;SHEET_STACK.length=0}
   const row=(k,v)=>v==null||v===""||(Array.isArray(v)&&!v.length)?"":`<div class="irow"><span class="label">${k}</span><span>${Array.isArray(v)?v.map(esc).join(", "):v}</span></div>`;
   const val=a.valuation_post!=null||a.valuation_pre!=null?[a.valuation_pre!=null?`프리 $${fmt(a.valuation_pre)}M`:"",a.valuation_post!=null?`포스트 $${fmt(a.valuation_post)}M`:""].filter(Boolean).join(" · "):"";
-  s.innerHTML=`<div class="sheet-head"><div><div class="label">${esc(a.date)}${a.date_approx?" (대략)":""} · ${esc(a.type)}</div><h2 id="sTitle">${esc(a.company)}</h2><div class="sub">${esc(a.country||"")} · ${esc(a.round||"")}</div></div><button class="xbtn glass" id="sClose" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="sbody"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm sstar" id="isStar" type="button">${ICOMPS.has(a.id)?"★ 관심 사례에서 빼기":"☆ 관심 사례에 담기"}</button>${(a.sources||[])[0]?`<a class="btn sm nw-go" href="${esc(a.sources[0])}" target="_blank" rel="noopener noreferrer">원문 보기</a>`:""}</div><div class="iamt big num">${iAmt(a)}</div>${isKR(a)&&a.amount_usd!=null?`<p class="hint">환산 약 $${fmt(a.amount_usd,1)}M (월평균 환율 추정)</p>`:""}
-  <div class="tags" style="margin:8px 0 12px">${iTags(a)}</div>${coBlock(a)}
+  s.innerHTML=`<div class="sheet-head fhead"><div><h2 id="sTitle">${esc(a.company)}</h2><span class="dt" aria-label="${a.date_approx?"발표일(대략)":"발표일"} ${esc(a.date)}">${esc(a.date)}${a.date_approx?" (대략)":""}</span></div><button class="xbtn glass" id="sClose" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sbody ivb"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm sstar" id="isStar" type="button">${ICOMPS.has(a.id)?"★ 관심 사례에서 빼기":"☆ 관심 사례에 담기"}</button>${(a.sources||[])[0]?`<a class="btn sm nw-go" href="${esc(a.sources[0])}" target="_blank" rel="noopener noreferrer">원문 보기</a>`:""}</div><div class="ivtop"><div class="iamt big num">${iAmt(a)}</div><div class="tags">${a.country?`<span class="tag">${esc(a.country)}</span>`:""}${iTags(a,a.round)}</div></div>${isKR(a)&&a.amount_usd!=null?`<p class="hint">환산 약 $${fmt(a.amount_usd,1)}M (월평균 환율 추정)</p>`:""}
+  ${coBlock(a)}
   ${(a.pipeline||[]).length?`<div class="fsec"><div class="label">주요 파이프라인${a.as_of?` <span class="hint">(${esc(a.as_of)} 기준)</span>`:""}</div>${a.pipeline.map(x=>`<div class="ipr"><b>${esc(x.name||"")}</b><span>${[x.target,x.indication].filter(Boolean).map(esc).join(" · ")}</span>${x.stage?`<span class="tag">${esc(iStageShort(x.stage))}</span>`:""}</div>`).join("")}${(a.co_src||[]).map(u=>`<a class="src" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/,"").slice(0,60))}</a>`).join("<br>")}</div>`:""}
   ${row(a.type==="IPO"?"주관사":"리드 투자자",a.lead)}${row(a.type==="IPO"?"참여 투자자·기관":"참여 투자자",a.investors)}${row("밸류에이션",val)}${row("밸류 비고",a.valuation_note?esc(a.valuation_note):"")}${row("상장",[a.exchange,a.ticker].filter(Boolean).join(" · "))}${(a.pipeline||[]).length?"":row("리드 파이프라인",a.lead_asset?esc(a.lead_asset):"")}${row("자금 용도",a.use_of_proceeds?esc(a.use_of_proceeds):"")}${row("이후 경과",a.outcome?esc(a.outcome):"")}${a.note?row("메모",esc(a.note)):""}
   <div class="fsec"><div class="label">출처</div>${(a.sources||[]).map(u=>`<a class="src" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/,"").slice(0,60))}</a>`).join("<br>")}</div></div>`;
-  $("sheetBg").hidden=false;s.hidden=false;lockSync();if(!wasOpen)pushLayer("sheet");s._fda=null;
+  $("sheetBg").hidden=false;s.hidden=false;lockSync();ivHeadRO.disconnect();ivHeadRO.observe($("sTitle"));if(!wasOpen)pushLayer("sheet");s._fda=null;
   $("sClose").onclick=closeSheet;{const ib=$("isStar");if(ib)ib.onclick=async()=>{await toggleIStar(a.id);ib.textContent=ICOMPS.has(a.id)?"★ 관심 사례에서 빼기":"☆ 관심 사례에 담기"}}$("sClose").focus();const sb=s.querySelector(".sbody");if(sb){sb.scrollTop=0;fadeMask(sb)}}
+/* 회사명이 제목줄에서 「…」로 잘리면 본문 맨 위에 전체 이름을 보임 */
+const ivHeadRO=new ResizeObserver(()=>{const s=$("sheet"),h=s.querySelector(".fhead h2"),t=s.querySelector(".ivb>.ivtop");if(!h||!t)return;
+  const cut=h.clientWidth>0&&h.scrollWidth>h.clientWidth,q=s.querySelector(".ivb>.gfull");
+  if(!cut){if(q)q.remove()}else if(!q)t.insertAdjacentHTML("beforebegin",`<p class="gfull"><b>회사명</b>${esc(h.textContent)}</p>`)});
 const istar=a=>`<button type="button" class="starbtn" data-istar="${esc(a.id)}" aria-pressed="${ICOMPS.has(a.id)}" aria-label="${ICOMPS.has(a.id)?"관심 사례에서 빼기":"관심 사례에 담기"}">★</button>`;
 function iDrawComps(){
   $("icmpCnt").textContent=ICOMPS.size?String(ICOMPS.size):"";$("icomps").hidden=!ICOMPS.size;if(!ICOMPS.size)return;
