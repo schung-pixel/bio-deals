@@ -25,6 +25,8 @@ jobs:
       - run: pip install --quiet rdkit
       - name: 수집
         run: python tools/daily_collect.py
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
       - name: 커밋
         run: |
           git config user.name "dealbook-bot"
@@ -33,3 +35,5 @@ jobs:
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "딜북 일일 자동 수집 $(TZ=Asia/Seoul date +%F)"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 10; done
+      - name: 출처 점검(48시간 넘게 못 받은 출처가 있으면 실패)
+        run: python tools/daily_collect.py --check
