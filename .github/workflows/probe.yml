@@ -1,0 +1,13 @@
+name: 출처 접속 점검(임시)
+on:
+  push:
+    branches: [probe-sources]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/probe.py
