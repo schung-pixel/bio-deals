@@ -13,7 +13,7 @@ def save(n, o): open(P(n), "w", encoding="utf-8").write(json.dumps(o, ensure_asc
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d")
 D = load("deals.json"); C = load("candidates.json")["items"]
 CK = load("cand_checked.json") if os.path.exists(P("cand_checked.json")) else {}
-KINDS = ("deal", "deal_kr", "deal_filing")
+KINDS = ("deal", "deal_kr", "deal_filing", "deal_lead")   # deal_lead: 제목에 금액이 없는 거래 기사(앱에는 안 보임)
 SUF = r"( (therapeutics|pharmaceuticals?|pharma|biosciences?|biotech|biopharma|bio|sciences|medicines|inc|corp|ltd|holdings))+$"
 clean = lambda s: re.sub(r"[^a-z0-9가-힣&]+", " ", re.sub(r"[’']s\b", "", s.lower())).strip()
 day = lambda s: datetime.date.fromisoformat(s[:10]).toordinal()

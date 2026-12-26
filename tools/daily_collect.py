@@ -2,17 +2,18 @@
 
 1) FDA CDER 신약 승인: FDA Novel Drug Approvals 표 + openFDA(허가 보유사, 우선심사) + PubChem(구조)
    → data/fda.json에 바로 추가(auto: true). 한국어 요약과 정밀 분류는 주간 Claude 작업이 채운다.
-2) CBER 신규 BLA, 기술거래, 투자 후보: FDA CBER 표, 보도자료 RSS, SEC EDGAR 전문검색
-   → data/candidates.json에 후보로만 쌓는다(앱은 읽지 않음). 주간 Claude 작업이 원문 확인 후 반영.
+2) CBER 신규 BLA, 기술거래, 투자 후보: FDA CBER 표, 보도자료와 전문지 RSS, Google News 사이트 검색, 뉴스 탭 자료(feed.json)
+   → data/candidates.json에 후보로만 쌓는다. 앱은 deal_lead 를 뺀 후보를 「새 소식」에 보여 주고, 매일/주간 Claude 작업이 원문 확인 후 반영.
+3) python tools/daily_collect.py --check : 마지막 수집의 출처별 결과(candidates.json sources)를 보고, 48시간 넘게 못 받은 출처가 있으면 실패로 끝낸다.
 """
-import datetime as dt, hashlib, html, json, os, re, sys, time, urllib.parse, urllib.request
+import datetime as dt, email.utils, hashlib, html, json, os, re, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, 'data')
 UA = 'Mozilla/5.0 (compatible; bio-deals-dealbook/1.0; +https://github.com/schung-pixel/bio-deals)'
-SEC_UA = os.environ.get('SEC_UA', 'bio-deals-dealbook schung-pixel@users.noreply.github.com')
+SEC_UA = os.environ.get('SEC_UA', '').strip()  # SEC 는 실제 연락 이메일이 든 User-Agent 를 요구한다. 저장소 시크릿 SEC_UA 가 있을 때만 수집
 TODAY = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(hours=9)  # KST
 LOG = []
 
@@ -184,22 +185,89 @@ def classify(title, desc):
     if INV_RX.search(s) and amt >= 100: return ('ipo' if re.search(r'initial public offering|\bipo\b', s, re.I) else 'invest'), amt
     return None
 
-FEEDS = [
-    ('PR Newswire biotech', 'https://www.prnewswire.com/rss/health-latest-news/biotechnology-list.rss'),
-    ('PR Newswire pharma', 'https://www.prnewswire.com/rss/health-latest-news/pharmaceuticals-list.rss'),
-    ('GlobeNewswire biotech', 'https://www.globenewswire.com/RssFeed/industry/4573-Biotechnology/feedTitle/GlobeNewswire%20-%20Industry%20News%20on%20Biotechnology'),
-    ('GlobeNewswire pharma', 'https://www.globenewswire.com/RssFeed/industry/4577-Pharmaceuticals/feedTitle/GlobeNewswire%20-%20Industry%20News%20on%20Pharmaceuticals'),
-    ('Endpoints', 'https://endpts.com/feed/'),
-    ('Fierce Biotech', 'https://www.fiercebiotech.com/rss/xml'),
-    ('BioSpace', 'https://www.biospace.com/feed'),
+# 제목에 금액이 없는 거래 기사(deal_lead)와 Google News 결과는 신약과 관련된 낱말이 제목에 있어야 남긴다
+DRUG_RX = re.compile(r"pharma|therap|\bbio(?!diesel|metric|fuel|gas|mass)|bio(tech|logics?|sciences?)\b|medicines?\b|\bdrugs?\b|antibod|bispecific|RNA\b|CAR-?T\b|oncolog|cancer|tumou?r|vaccin|inhibitor|agonist|\bgen(e|omic)\b|peptide|\bADCs?\b|\bT-?cell|cell therapy|molecul|conjugate|degrader|obesity|\bGLP-1|immunolog", re.I)
+LEAD_T_RX = re.compile(r"licen[cs](e|es|ing) (agreement|deal|pact|option)|in-?licens|out-?licens|\blicenses\b|exclusive (global |worldwide )?(licen|rights|option)|option to acquire|exercise of option|exercises? .{0,30}option|collaborat|alliance|co-develop|worldwide rights|to acquire|acquires|acquisition of|to be acquired|merger agreement|\bbuys\b|to buy|buy ?out|\bpact\b|\bdeal\b|royalt", re.I)
+LEAD_X_RX = re.compile(r"biosimilar|shareholder|stockholder|law firm|investigat|class action|clinical trial access|diagnos|device|software|distribution agreement|supply agreement|academy|universit|\bCDMO\b|manufactur|layoff|stock tracker|top .{0,30}stories|acquisition of shares|completes|closing of|biologics license application|\b[sn]?BLA\b|priority review|animal|veterinar|medical cannabis", re.I)
+
+def lead(title):
+    """금액이 제목과 요약에 없는 신약 거래 기사. 앱에는 보이지 않고 매일 등록 작업(cand_deals.py)만 원문으로 확인한다."""
+    return bool(LEAD_T_RX.search(title) and DRUG_RX.search(title)) and not any(
+        rx.search(title) for rx in (LEAD_X_RX, EXCL_RX, NONEN_RX, NONDRUG_RX, OFFER_RX, FUND_RX))
+
+# 출처: (이름, RSS 주소들, Google News 검색어들, Google News 를 쓰는 때)
+# always: RSS 가 최근 20건뿐이라 하루치가 밀려나는 보도자료 배포처. fallback: RSS 가 막혔을 때만.
+# GlobeNewswire 와 Fierce 는 GitHub 서버의 접속을 막을 때가 많다(12/26 확인). 우회하지 않고 Google News 로 대신 받는다.
+_W = ['"license agreement" therapeutics', 'collaboration therapeutics upfront', 'acquire therapeutics', '"exclusive license" pharmaceuticals']
+SOURCES = [
+    ('PR Newswire', ['https://www.prnewswire.com/rss/health-latest-news/biotechnology-list.rss',
+                     'https://www.prnewswire.com/rss/health-latest-news/pharmaceuticals-list.rss'],
+     ['site:prnewswire.com ' + q for q in _W], 'always'),
+    ('GlobeNewswire', ['https://www.globenewswire.com/RssFeed/industry/4573-Biotechnology/feedTitle/GlobeNewswire%20-%20Industry%20News%20on%20Biotechnology',
+                       'https://www.globenewswire.com/RssFeed/industry/4577-Pharmaceuticals/feedTitle/GlobeNewswire%20-%20Industry%20News%20on%20Pharmaceuticals'],
+     ['site:globenewswire.com ' + q for q in _W], 'always'),
+    ('Business Wire', [], ['site:businesswire.com ' + q for q in _W], 'always'),
+    ('Endpoints', ['https://endpts.com/feed/'], ['site:endpoints.news'], 'fallback'),
+    ('Fierce Biotech', ['https://www.fiercebiotech.com/rss/xml'], ['site:fiercebiotech.com'], 'fallback'),
+    ('BioSpace', ['https://www.biospace.com/all-news.rss', 'https://www.biospace.com/deals.rss', 'https://www.biospace.com/press-releases.rss'],
+     ['site:biospace.com (license OR acquire OR collaboration)'], 'fallback'),
 ]
+GN_DAYS = 3
+
+def gnews(name, query, span=None):
+    """Google News RSS 검색. 요청이 몰리면 429 가 나므로 잠시 쉬고 두 번 더 시도한다."""
+    q = query + (f' after:{span[0]} before:{span[1]}' if span else f' when:{GN_DAYS}d')
+    url = 'https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=' + urllib.parse.quote(q)
+    for k in range(3):
+        try:
+            root = ET.fromstring(get(url).encode('utf-8')); break
+        except Exception:
+            if k == 2: raise
+            time.sleep(8 * (k + 1))
+    out = []
+    for it in root.iter('item'):
+        src = (it.findtext('source') or '').strip()
+        t = re.sub(r'\s+-\s+' + re.escape(src) + r'$', '', text(it.findtext('title') or '')) if src else text(it.findtext('title') or '')
+        try:
+            date = (email.utils.parsedate_to_datetime(it.findtext('pubDate')) + dt.timedelta(hours=9)).strftime('%Y-%m-%d')
+        except (TypeError, ValueError):
+            continue
+        if not span and date < (TODAY - dt.timedelta(days=GN_DAYS + 1)).strftime('%Y-%m-%d'): continue  # 색인만 새로 된 옛 기사
+        out.append({'title': t, 'url': (it.findtext('link') or '').strip(), 'desc': '', 'date': date, 'source': name, 'gn': 1})
+    time.sleep(1.5)
+    return out
+
+def collect_sources():
+    """출처별로 받아 (기사 목록, {이름: {via, n, err}}) 를 돌려준다."""
+    raw, st = [], {}
+    for name, feeds, queries, mode in SOURCES:
+        got, via, errs = [], [], []
+        for u in feeds:
+            try:
+                x = rss(name, u); got += x
+                if x and 'RSS' not in via: via.append('RSS')
+            except Exception as e:
+                errs.append('RSS ' + str(e)[:60])
+        if mode == 'always' or not got:
+            for q in queries:
+                try:
+                    x = gnews(name, q); got += x
+                    if x and 'Google News' not in via: via.append('Google News')
+                except Exception as e:
+                    errs.append('Google News ' + str(e)[:60])
+        st[name] = {'via': ' + '.join(via), 'n': len(got), 'err': '; '.join(dict.fromkeys(errs))}
+        log('출처', name, len(got), st[name]['via'] or '실패', st[name]['err']); raw += got
+    # 뉴스 탭이 30분마다 모아 둔 해외 전문지 기사(Endpoints, STAT, BioPharma Dive, Fierce 등)
+    cut = (TODAY - dt.timedelta(days=4)).strftime('%Y-%m-%d')
+    fd = [{'title': x['title'], 'url': x['url'], 'desc': (x.get('d') or '')[:600], 'date': x['t'][:10], 'source': x['src']}
+          for x in load('feed.json', {'items': []})['items'] if x.get('rg') == 'us' and x.get('t', '') >= cut]
+    st['뉴스 탭 자료'] = {'via': 'feed.json', 'n': len(fd), 'err': '' if fd else '0건'}
+    log('출처 뉴스 탭 자료', len(fd))
+    return raw + fd, st
 
 def rss(name, url):
     out = []
-    try:
-        root = ET.fromstring(get(url).encode('utf-8'))
-    except Exception as e:
-        log('RSS 실패', name, str(e)[:80]); return out
+    root = ET.fromstring(get(url).encode('utf-8'))
     for it in root.iter('item'):
         te = it.find('title'); t = text(''.join(te.itertext())) if te is not None else ''
         if not t:
@@ -211,11 +279,11 @@ def rss(name, url):
         except ValueError:
             date = TODAY.strftime('%Y-%m-%d')
         out.append({'title': t, 'url': l, 'desc': d, 'date': date, 'source': name})
-    log('RSS', name, len(out))
     return out
 
 def sec_fts():
     out = []
+    if not SEC_UA: log('SEC 건너뜀(SEC_UA 없음)'); return out
     start = (TODAY - dt.timedelta(days=3)).strftime('%Y-%m-%d'); end = TODAY.strftime('%Y-%m-%d')
     for q in ['"upfront payment" "license agreement"', '"upfront payment" "collaboration"', '"exclusive license" "milestone payments"']:
         u = 'https://efts.sec.gov/LATEST/search-index?' + urllib.parse.urlencode({'q': q, 'forms': '8-K,6-K', 'dateRange': 'custom', 'startdt': start, 'enddt': end})
@@ -271,23 +339,30 @@ def candidates(fda):
         if norm(c['title'].split()[0]) in fda_names: continue
         if re.search(r'plasma|assay|blood group|reagent|\btest\b|cord blood|hpc|antibody to|nucleic acid|screening', c['title'] + ' ' + c['desc'][:120], re.I): continue
         if c['url'] + c['title'] not in known: new.append(c)
-    raw = []
-    for n, u in FEEDS: raw += rss(n, u)
-    for r in raw:
+    raw, status = collect_sources()
+    titles = {norm(c.get('title', '')) for c in cand['items']}
+    for r in sorted(raw, key=lambda r: bool(r.get('gn'))):  # 같은 기사면 원문 주소가 있는 쪽을 남긴다
+        t = norm(r['title'])
+        if not t or r['url'] in known or t in titles: continue
         k = classify(r['title'], r['desc'])
-        if not k or r['url'] in known or not r['title']: continue
+        if k and r.get('gn') and k[0] != 'deal_kr' and not DRUG_RX.search(r['title']) and r['source'] in ('PR Newswire', 'GlobeNewswire', 'Business Wire'): k = None  # 배포처 검색에는 다른 업종이 섞임
+        if not k and lead(r['title']): k = ('deal_lead', None)
+        if not k: continue
+        titles.add(t)
         new.append({'kind': k[0], 'title': r['title'], 'desc': r['desc'][:300], 'date': r['date'], 'url': r['url'], 'source': r['source'], 'amount_musd': k[1]})
         known.add(r['url'])
     for r in sec_fts():
         if r['url'] in known: continue
-        new.append({'kind': 'deal_filing', **r, 'amount_musd': None}); known.add(r['url'])
+        new.append({'kind': 'deal_lead', **r, 'amount_musd': None}); known.add(r['url'])
     for c in new:
         c['id'] = 'c' + hashlib.md5((c['url'] + c['title']).encode()).hexdigest()[:10]
         c['found'] = TODAY.strftime('%Y-%m-%d')
     cut = (TODAY - dt.timedelta(days=45)).strftime('%Y-%m-%d')
     cand['items'] = sorted([c for c in cand['items'] + new if c.get('found', c['date']) >= cut], key=lambda c: c['date'], reverse=True)
     cand['updated'] = TODAY.strftime('%Y-%m-%d %H:%M KST')
-    log('후보 신규', len(new), '누적', len(cand['items']))
+    old = cand.get('sources', {}); now = cand['updated']
+    cand['sources'] = {n: {**v, 'ok': now if v['n'] else old.get(n, {}).get('ok', ''), 'since': old.get(n, {}).get('since', now)} for n, v in status.items()}
+    log('후보 신규', {k: sum(c['kind'] == k for c in new) for k in sorted({c['kind'] for c in new})}, '누적', len(cand['items']))
     return cand, new
 
 def main():
@@ -303,10 +378,19 @@ def main():
         sw = os.path.join(ROOT, 'sw.js'); s = open(sw, encoding='utf-8').read()
         s = re.sub(r"const VERSION\s*=\s*'[^']*'", f"const VERSION = 'dealbook-{TODAY:%Y-%m-%d}-auto'", s, count=1)
         open(sw, 'w', encoding='utf-8').write(s)
-    if new or added:
-        save('candidates.json', cand)
+    save('candidates.json', cand)  # 새 후보가 없어도 출처별 결과를 남긴다
     with open(os.environ.get('GITHUB_STEP_SUMMARY', os.devnull), 'a') as f:
         f.write('\n'.join(LOG) + '\n')
 
+def check():
+    """출처별 마지막 결과. 이번에 못 받았으면 경고, 48시간 넘게 못 받았으면 실행을 실패로 표시한다."""
+    bad = 0; now = TODAY
+    for n, v in load('candidates.json', {}).get('sources', {}).items():
+        last = dt.datetime.strptime((v.get('ok') or v['since'])[:16], '%Y-%m-%d %H:%M')
+        down = not v['n']; old = down and now - last > dt.timedelta(hours=48); bad += old
+        if down: print(f"::{'error' if old else 'warning'}::거래 후보 출처 접속 실패: {n} (마지막 성공 {v.get('ok') or '없음'}) {v['err']}")
+        else: print(f"{n}: {v['n']}건, {v['via']}{', 일부 실패 ' + v['err'] if v['err'] else ''}")
+    return 1 if bad else 0
+
 if __name__ == '__main__':
-    main()
+    sys.exit(check() if '--check' in sys.argv else main())
