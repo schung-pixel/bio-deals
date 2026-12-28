@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-27",
+"updated": "2026-12-29",
 "items": {
 "d202612-101": {
 "deal": [
@@ -8132,6 +8132,36 @@
 ]
 ],
 "at": "2026-12-27"
+},
+"d202612-116": {
+"deal": [
+"Everest Medicines가 SinoCelltech의 항IL-17A 항체 SCT650C를 중국 본토, 홍콩, 마카오, 대만에서 개발하고 판매할 독점권을 도입했다. Upfront는 RMB 220M($32.9M)이고, 4개 적응증의 개발, 허가, 상업화 마일스톤 최대 RMB 810M과 판매 마일스톤 최대 RMB 3.35B를 더한 Total은 RMB 4.38B($654.8M)다. Royalty는 10%대 초반이며 정확한 요율은 비공개다.",
+"SinoCelltech는 시판 제품 5개를 보유한 중국 바이오의약품 회사다. SCT650C는 IL-17A/A와 IL-17A/F를 중화하고 IL-17F/F에는 작용하지 않는 피하주사 항체다. 건선 2상에서 16주 유도기에 2회, 이후 24주마다 투여해 높은 PASI 90과 PGA 0/1 반응률을 보였다고 하나 발표문에 수치는 없다. 건선과 강직척추염은 중국 3상, 류마티스관절염과 화농성 한선염은 2상 단계다."
+],
+"bg": [
+"Yifang Wu 이사회 의장은 SinoCelltech의 연구개발 역량과 자사의 상업화 역량을 결합하고 자가면역질환 포트폴리오를 강화하는 거래라고 밝혔다. 그는 2026년 상반기 실적 발표에서도 핵심 질환군에서 상업성이 큰 중후기 자산을 골라 도입하겠다고 했다. 상반기 매출은 NEFECON을 중심으로 157.3% 늘어 RMB 1,147.8M이었고, 7월에는 civorebrutinib 기술수출 Upfront 약 RMB 770M을 받았다. 이 재원으로 2027년 하반기 허가 신청이 예상되는 항체를 확보해, 이미 갖춘 영업 조직에 실을 제품을 늘리려는 거래로 보인다.",
+"중국 본토의 4개 적응증 개발과 비용은 SinoCelltech가 맡고 Everest 자회사가 허가권자가 되어, 3상 부담을 줄이면서 판매권을 얻은 구조로 보인다. Total의 약 76%는 연 순매출이 RMB 1B에서 10B에 이를 때 지급되는 판매 마일스톤이다. 앱에 수록된 3상 항체 라이선스의 중앙값은 Total $580M(7건), Upfront $100M(7건)이다. 이번 Total은 이보다 13% 높지만 Upfront는 3분의 1 수준이고 비중도 5%에 그친다. 2026년 7월 Fosun Wanbang은 허가 심사 중이던 Junshi의 IL-17A 항체 roconkibart를 같은 지역에서 Upfront RMB 215M, 마일스톤 최대 RMB 1,125M에 도입했다. 확정 대가는 비슷하고 Total 차이는 대부분 판매 마일스톤에서 난다.",
+"중국 건선 시장에는 Cosentyx, Taltz, vunakizumab, xeligekimab, gumokimab과 IL-17A/F를 함께 막는 Bimzelx가 이미 있고 Cosentyx 바이오시밀러도 허가됐다. Roconkibart의 3상 16주 PASI 90 반응률은 91%였다. 후발인 SCT650C의 차별점은 6개월 간격 유지 투여와, IL-17F/F를 남겨 칸디다 감염 위험을 낮출 수 있다는 회사 측 가설이다. 건선 3상에서 24주 간격의 효과가 유지되는지가 첫 관문이며, 투여 편의성으로 가격과 점유율을 확보할 수 있는지가 상업성을 좌우할 것으로 보인다."
+],
+"src": [
+[
+"Everest Medicines 보도자료",
+"https://www.prnewswire.com/apac/news-releases/everest-medicines-enters-into-an-exclusive-licensing-agreement-with-sinocelltech-for-sct650c-in-greater-china-302975086.html"
+],
+[
+"PharmaShots",
+"https://pharmashots.com/39599/everest-medicines-enters-into-an-exclusive-licensing-agreement-with-sinocelltech-for-anti-il-17a-antibody-sct650c-in-greater-china-worth-up-to-655m"
+],
+[
+"Everest 2026년 상반기 실적",
+"https://en.prnasia.com/releases/apac/everest-medicines-announces-interim-results-for-first-half-of-2026-544455.shtml"
+],
+[
+"Fierce Biotech(roconkibart)",
+"https://www.fiercebiotech.com/biotech/fosun-pays-32m-join-lilly-and-novartis-fiercely-competitive-psoriasis-market"
+]
+],
+"at": "2026-12-29"
 }
 },
 "skip": {}
