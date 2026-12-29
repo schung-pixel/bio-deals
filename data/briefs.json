@@ -8162,6 +8162,40 @@
 ]
 ],
 "at": "2026-12-29"
+},
+"d202607-101": {
+"deal": [
+"Fosun Pharma의 100% 자회사 Fosun Wanbang이 Junshi Biosciences의 항IL-17A 항체 roconkibart(JS005)를 중국 본토, 홍콩, 마카오, 대만에서 개발, 허가, 판매할 독점권을 도입했다. 생산 권리는 공동 독점이다. Upfront RMB 215M($31.6M)에 개발 마일스톤 최대 RMB 180M, 판매 마일스톤 최대 RMB 945M을 더한 Total은 RMB 1.34B($197.2M)다. Royalty는 두 자릿수 단계별이며 구간별 요율은 비공개다.",
+"Junshi는 PD-1 항체 toripalimab을 포함해 5개 제품을 허가받은 중국 회사다. Roconkibart는 IL-17A 동종이량체와 IL-17A/F 이종이량체에 결합한다. 중등도 이상 판상 건선 중국 3상에서 150mg군의 16주 PASI 90 반응률은 91%, 52주 PASI 100 반응률은 65%였다. 2025년 12월 중국에서 허가 신청이 접수됐고, 강직척추염은 2상 추적을 마쳤다."
+],
+"bg": [
+"Jing Li Fosun Pharma 공동 사장은 자가면역질환이 회사의 핵심 영역이며 이번 계약이 면역, 염증 파이프라인을 보강하는 단계라고 밝혔다. Fosun Pharma는 2026년 상반기 실적 발표에서 종양, 면역과 염증, 신경퇴행성 질환을 3대 핵심 영역으로 꼽았다. 이 발표에 소개된 면역, 염증 분야의 다른 자산은 보체 저해제 FXS6837(2b상)과 DPP1 저해제 FXS7553(2상)으로 모두 임상 중이다. 허가 심사 중인 항체를 들여와 이 분야에서 먼저 매출을 낼 제품을 확보하고, 자가면역 영업 조직을 활용하려는 거래로 보인다. Junshi도 공시에서 Fosun Wanbang의 상업화 조직을 활용해 출시를 앞당기는 것을 계약의 효과로 들었다.",
+"3상을 마치고 허가 심사에 들어간 뒤의 계약이라 개발 위험은 대부분 해소됐고, 마일스톤의 84%가 판매에 걸려 있다. 앱에 수록된 허가 신청, 승인 단계 항체 라이선스의 중앙값은 Total $645M(7건), Upfront $140M(5건)이다. 이 거래는 Total이 중앙값의 31%, Upfront가 23% 수준이다. 권리가 중화권에 한정되고 같은 표적의 경쟁 제품이 많은 점이 반영된 것으로 보인다. 2026년 12월 Everest Medicines가 3상 단계의 IL-17A 항체 SCT650C를 같은 지역 권리로 도입할 때도 Upfront는 RMB 220M으로 비슷했다. 다만 Total은 RMB 4.38B로 3배가 넘었는데, 차이는 대부분 판매 마일스톤이다.",
+"계약 당시 중국에는 Cosentyx, Taltz, vunakizumab, xeligekimab, gumokimab과 IL-17A/F를 함께 막는 Bimzelx가 건선에 허가돼 있었고, CSPC의 Cosentyx 바이오시밀러도 막 허가를 받았다. Cosentyx와의 직접 비교 시험에서 이긴 Livzon의 lecankitug도 심사 중이었다. Gumokimab의 52주 PASI 100 반응률이 68.9%로 roconkibart와 비슷해, 시험 간 비교이기는 하나 효능만으로 차별화하기는 어려워 보인다. 허가 시점과 강직척추염 적응증 확보, 바이오시밀러와의 가격 경쟁이 판매 마일스톤 달성을 좌우할 것으로 보인다."
+],
+"src": [
+[
+"Junshi 홍콩거래소 공시",
+"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0701/2026070100157.pdf"
+],
+[
+"Junshi 보도자료",
+"https://www.globenewswire.com/news-release/2026/07/02/3321058/0/en/junshi-biosciences-enters-licensing-collaboration-with-fosun-wanbang-on-roconkibart-il-17a.html"
+],
+[
+"Fierce Biotech",
+"https://www.fiercebiotech.com/biotech/fosun-pays-32m-join-lilly-and-novartis-fiercely-competitive-psoriasis-market"
+],
+[
+"Fosun Pharma 2026년 상반기 실적",
+"https://www.biospace.com/press-releases/fosun-pharma-announces-2026-interim-results"
+],
+[
+"Everest Medicines 보도자료(SCT650C)",
+"https://www.prnewswire.com/apac/news-releases/everest-medicines-enters-into-an-exclusive-licensing-agreement-with-sinocelltech-for-sct650c-in-greater-china-302975086.html"
+]
+],
+"at": "2026-12-29"
 }
 },
 "skip": {}
