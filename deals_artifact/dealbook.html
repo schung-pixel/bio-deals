@@ -6584,7 +6584,7 @@ function bDeals(m){const L=(typeof LVIEW!=="undefined"&&LVIEW)||[];const w=winF(
     cum:`전체 누적 ${L.length}건(라이선스, 2021년 이후). M&A, 로열티 매각은 섞지 않음`,
     blocks:[{id:"dta",t:"질환군",s:share(L,w,taDeal),alt:share(L,w,taDeal,d=>d.platform==="N"?d.upfront:0),altL:["건수","Upfront"],note:"한 거래가 두 질환군이면 각각 셈. Upfront는 개별 자산 공개 거래만"},
       {id:"dmod",t:"모달리티",s:share(L,w,d=>MS(d.modality))},
-      {id:"dsub",t:"세부 모달리티",s:share(L,w,d=>/Unspecified$/.test(d.mod_sub)||d.mod_sub==="Multiple Modalities"?null:d.mod_sub),rank:"dp",note:"늘어난 순. 타겟 계열을 대신 보여 줌"},
+      {id:"dsub",t:"세부 모달리티",s:share(L,w,d=>/Unspecified$/.test(d.mod_sub)||d.mod_sub==="Multiple Modalities"?null:d.mod_sub),note:"비중 순. 세부 분류를 알 수 없는 거래는 순위에서 빼고 n에는 포함"},
       {id:"dreg",t:"원천 지역",s:share(L,w,d=>d.lr_region)},
       {id:"dle",t:"도입사 유형",s:share(L,w,d=>d.le_type)},
       {id:"dtyp",t:"계약 형태",s:share(L,w,d=>d.deal_type&&d.deal_type.length<=26?d.deal_type:"기타")}],
