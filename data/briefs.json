@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-29",
+"updated": "2027-01-01",
 "items": {
 "d202612-101": {
 "deal": [
@@ -8196,6 +8196,48 @@
 ]
 ],
 "at": "2026-12-29"
+},
+"d202612-117": {
+"deal": [
+"Fosun Pharma의 100% 자회사 Fosun Wanbang이 Junshi Biosciences의 CD20/CD3 이중항체 JS203을 중화권에서 개발, 허가, 판매할 독점권을 도입했다. 생산은 공동 독점이다. Upfront RMB 218M($32.5M), Near-term 개발 마일스톤 RMB 53M($7.9M), 추가 개발, 기술이전, 판매 마일스톤 최대 RMB 1,637.7M을 더한 Total은 RMB 1,908.7M($284.9M)이다. 이미 쓴 3상 비용은 최대 RMB 25M까지 별도로 지급한다. Royalty는 두 자릿수이며 구간별 요율은 비공개다.",
+"Junshi는 PD-1 항체 toripalimab 등 5개 제품을 허가받은 중국 회사다. JS203은 CD3 결합력을 조절해 사이토카인 방출을 줄이도록 설계됐다. 1상 30mg 단독요법에서 재발성, 불응성 미만성 거대 B세포 림프종(R/R DLBCL) 33명의 ORR은 69.7%, CR은 39.4%였고, 안전성 대상 66명의 CRS는 27.3%, ICANS는 없었다. 2026년 10월 화학요법 병용 3상의 첫 환자 투여를 마쳤다."
+],
+"bg": [
+"Jing Li Fosun Pharma 공동 사장은 혈액암 파이프라인을 강화하고 자가면역질환에서 JS203의 가능성을 탐색할 기회라고 밝혔다. 회사가 2026년 상반기 실적에서 소개한 혈액암 자산은 판매 중인 rituximab(Han Li Kang)과 허가 심사 중인 다발골수종 BCMA/CD3 이중항체 velinotamig이다. JS203은 rituximab 이후 재발한 림프종에 쓸 T세포 이중항체를 더해 그 사이를 메우는 자산으로 보인다. 2026년 7월 roconkibart에 이어 Junshi에서 들여온 두 번째 항체로, 후기 자산을 외부에서 채우는 흐름이 이어졌다.",
+"Fosun 공시상 Upfront와 개발, 기술이전 마일스톤은 최대 RMB 758.6M이다. 나머지 약 RMB 1.15B는 판매 마일스톤으로 계산되며 Total의 60%다. Upfront 비중은 11%로, 임상과 시장 규모의 불확실성을 뒤로 미룬 구조로 보인다. 3상 다중항체 라이선스는 비교 거래가 부족해 중앙값 비교를 생략한다. 허가 심사 중에 계약한 roconkibart는 Upfront가 RMB 215M으로 거의 같고 Total은 RMB 1.34B로 더 작았다. 같은 표적의 GB261은 Total이 $443M이지만 중국 외 권리여서 직접 비교하기 어렵다.",
+"Fosun 공시에 따르면 중국에서 R/R DLBCL에 허가된 CD20/CD3 이중항체는 Roche glofitamab뿐이며, 2025년 중국 매출은 RMB 58M(약 $9M)으로 아직 작다. Glofitamab은 2025년 5월 이식이 어려운 환자의 2차 이상 치료에 GemOx 병용으로도 허가됐다. AbbVie epcoritamab은 2026년 5월 소포림프종에 허가됐고 R/R DLBCL 3상도 진행 중이다. JS203의 3상(NCT07808827)은 282명에서 rituximab 병용 화학요법과 OS를 비교한다. 대조군이 glofitamab 병용이 아니어서 성공하더라도 선발 약물 대비 우위는 따로 보여야 한다. OS 결과 시점과 약가, 11월 임상시험 계획이 승인된 원발성 막성신병증으로의 확장이 판매 마일스톤 달성을 좌우할 것으로 보인다."
+],
+"src": [
+[
+"Junshi 보도자료",
+"https://www.biospace.com/press-releases/junshi-biosciences-enters-into-license-agreement-for-js203-cd20-cd3-bsab-with-fosun-wanbang"
+],
+[
+"Fosun Pharma 공시 보도(Longbridge)",
+"https://longbridge.com/zh-CN/news/310158347"
+],
+[
+"Fosun Pharma 공시 보도(moomoo)",
+"https://www.moomoo.com/hans/news/post/1008938047/fosun-pharma-02196-subsidiary-fosun-wanbang-signs-license-agreement-with"
+],
+[
+"JS203 3상 보도자료",
+"https://macaubusiness.com/junshi-biosciences-announces-completion-of-first-patient-dosing-in-the-phase-3-clinical-trial-of-js203-in-combination-with-chemotherapy-for-the-treatment-of-diffuse-large-b-cell-lymphoma/"
+],
+[
+"Fosun Pharma 2026년 상반기 실적",
+"https://www.biospace.com/press-releases/fosun-pharma-announces-2026-interim-results"
+],
+[
+"glofitamab 중국 적응증 추가",
+"https://www.itiger.com/news/2533917658"
+],
+[
+"epcoritamab 중국 허가",
+"https://dengyuemed.com/news/epcoritamab-approved-in-china-for-follicular-lymphoma"
+]
+],
+"at": "2027-01-01"
 }
 },
 "skip": {}
