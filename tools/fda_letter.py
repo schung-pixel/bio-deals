@@ -20,6 +20,9 @@ def unshift(t):
 
 def clean(t):
     t = unshift(t or '')
+    # 기호 글꼴의 글머리표와 ≥ 를 보통 글자로, 일부 낱말만 29칸 밀린 경우도 되돌림
+    t = t.replace('\uf0b7', '•').replace('\uf0a7', '•').replace('\uf0b3', '≥')
+    t = re.sub(r'[!-~]*[\x0e-\x1b][!-~\x0e-\x1b]*', lambda m: ''.join(chr(ord(c) + 29) if ord(c) <= 97 else c for c in m.group()), t)
     t = re.sub(r'\s+', ' ', t)
     t = re.sub(r'U\.? ?S\.? Food (?:and|&) Drug Administration.{0,120}?www\.fda\.gov', ' ', t)
     t = re.sub(r'Reference ID: ?\d+', ' ', t)

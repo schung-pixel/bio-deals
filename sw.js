@@ -1,5 +1,5 @@
 // 신약 딜북 - 오프라인 캐시
-const VERSION = 'dealbook-2027-01-01-daily';
+const VERSION = 'dealbook-2027-01-02-fix5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './data/deals.json', './data/runs.json', './data/fda.json', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -8,7 +8,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('dealbook-') && k !== VERSION && k !== 'dealbook-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-const networkFirst = (req, key) => fetch(req, {cache: 'no-store'}).then(res => {
+const networkFirst = (req, key) => fetch(req, {cache: 'no-cache'}).then(res => {
   if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(key, copy)); }
   return res;
 }).catch(() => caches.match(key));

@@ -2469,7 +2469,7 @@ function resetFilters(){
 
 function apply(keepShown){
   const qRaw=F.q.trim(), q=qRaw.toLowerCase(), qNS=q.replace(/\s+/g,""), qPH=HG.test(qRaw)?PH(qRaw):"";
-  const qT=q.split(/\s+/).filter(Boolean),dHit=d=>(qT.length>1&&(d.hay.includes(q)||d.hayNS.includes(qNS)))||(qPH&&d.hayPH.includes(qPH))||termsHit(d.hay,qT,d);
+  const qT=qToks(q),dHit=d=>(qT.length>1&&(d.hay.includes(q)||d.hayNS.includes(qNS)))||(qPH&&d.hayPH.includes(qPH))||termsHit(d.hay,qT,d);
   const y0=Math.min(F.yFrom,F.yTo), y1=Math.max(F.yFrom,F.yTo);
   NLP=null;
   if(F.compsOnly){VIEW=ALL.filter(d=>COMPS.has(d.id))}
@@ -2909,6 +2909,88 @@ ophthalmology|안과|ophthalmic
 wet AMD|nAMD|습성황반변성|황반변성
 schizophrenia|조현병
 depression|MDD|우울증`;
+/* 국내에서 쓰는 약 이름(1/2): 제품명, 성분명, 한글 제품명, 한글 성분명 */
+const DRUG_RAW=`Keytruda|pembrolizumab|키트루다|펨브롤리주맙
+Opdivo|nivolumab|옵디보|니볼루맙
+Yervoy|ipilimumab|여보이|이필리무맙
+Tecentriq|atezolizumab|티쎈트릭|아테졸리주맙
+Imfinzi|durvalumab|임핀지|더발루맙
+Bavencio|avelumab|바벤시오|아벨루맙
+Libtayo|cemiplimab|리브타요|세미플리맙
+Tevimbra|tislelizumab|테빔브라|티슬렐리주맙
+Enhertu|trastuzumab deruxtecan|엔허투
+Herceptin|trastuzumab|허셉틴|트라스투주맙
+deruxtecan|데룩스테칸
+Kadcyla|ado-trastuzumab emtansine|캐싸일라
+Perjeta|pertuzumab|퍼제타|퍼투주맙
+Trodelvy|sacituzumab govitecan|트로델비|사시투주맙
+Datroway|datopotamab deruxtecan|다트로웨이|다토포타맙
+Padcev|enfortumab vedotin|파드셉|엔포투맙
+Adcetris|brentuximab vedotin|애드세트리스|브렌툭시맙
+Lazcluze|lazertinib|렉라자|레이저티닙
+Tagrisso|osimertinib|타그리소|오시머티닙
+Rybrevant|amivantamab|리브리반트|아미반타맙
+Alecensa|alectinib|알레센자|알렉티닙
+Lorbrena|lorlatinib|로비큐아|롤라티닙
+Lumakras|sotorasib|루마크라스|소토라십
+Krazati|adagrasib|크라자티|아다그라십
+Vyloy|zolbetuximab|빌로이|졸베툭시맙
+Ibrance|palbociclib|입랜스|팔보시클립
+Kisqali|ribociclib|키스칼리|리보시클립
+Verzenio|abemaciclib|버제니오|아베마시클립
+Lynparza|olaparib|린파자|올라파립
+Zejula|niraparib|제줄라|니라파립
+Xtandi|enzalutamide|엑스탄디|엔잘루타마이드
+Nubeqa|darolutamide|뉴베카|다로루타마이드
+Pluvicto|lutetium Lu 177 vipivotide tetraxetan|플루빅토
+Lenvima|lenvatinib|렌비마|렌바티닙
+Cabometyx|cabozantinib|카보메틱스|카보잔티닙
+Calquence|acalabrutinib|칼퀀스|아칼라브루티닙
+Brukinsa|zanubrutinib|브루킨사|자누브루티닙
+Imbruvica|ibrutinib|임브루비카|이브루티닙
+Venclexta|venetoclax|벤클렉스타|베네토클락스
+Darzalex|daratumumab|다잘렉스|다라투무맙
+Carvykti|ciltacabtagene autoleucel|카빅티|실타캡타진
+Kymriah|tisagenlecleucel|킴리아|티사젠렉류셀
+Yescarta|axicabtagene ciloleucel|예스카타|악시캅타진
+Epkinly|epcoritamab|엡킨리|엡코리타맙
+Columvi|glofitamab|컬럼비|글로피타맙
+Lunsumio|mosunetuzumab|룬수미오|모수네투주맙
+Imdelltra|tarlatamab|임델트라|탈라타맙
+Wegovy|Ozempic|Rybelsus|semaglutide|위고비|오젬픽|리벨서스|세마글루타이드
+Mounjaro|Zepbound|tirzepatide|마운자로|젭바운드|터제파타이드|티르제파타이드
+Foundayo|orforglipron|오르포글리프론
+retatrutide|레타트루타이드
+Saxenda|Victoza|liraglutide|삭센다|빅토자|리라글루타이드
+Jardiance|empagliflozin|자디앙|엠파글리플로진
+Farxiga|dapagliflozin|포시가|다파글리플로진
+Entresto|엔트레스토
+Repatha|evolocumab|레파타|에볼로쿠맙
+Praluent|alirocumab|프랄런트|알리로쿠맙
+Leqvio|inclisiran|렉비오|인클리시란
+Kerendia|finerenone|케렌디아|피네레논
+Leqembi|lecanemab|레켐비|레카네맙
+Kisunla|donanemab|키썬라|도나네맙
+Xcopri|cenobamate|엑스코프리|세노바메이트
+Spinraza|nusinersen|스핀라자|뉴시너센
+Zolgensma|onasemnogene abeparvovec|졸겐스마
+Evrysdi|risdiplam|에브리스디|리스디플람
+Dupixent|dupilumab|듀피젠트|두필루맙
+Skyrizi|risankizumab|스카이리치|리산키주맙
+Tremfya|guselkumab|트렘피어|구셀쿠맙
+Stelara|ustekinumab|스텔라라|우스테키누맙
+Cosentyx|secukinumab|코센틱스|세쿠키누맙
+Humira|adalimumab|휴미라|아달리무맙
+Rinvoq|upadacitinib|린버크|유파다시티닙
+Olumiant|baricitinib|올루미언트|바리시티닙
+Xolair|omalizumab|졸레어|오말리주맙
+Vyvgart|efgartigimod|비브가르트|에프가티지모드
+Eylea|aflibercept|아일리아|애플리버셉트
+Vabysmo|faricimab|바비스모|파리시맙
+Prolia|Xgeva|denosumab|프롤리아|엑스지바|데노수맙
+Zymfentra|짐펜트라
+Hemlibra|emicizumab|헴리브라|에미시주맙
+Botox|보톡스`;
 const CO_RAW=`1ST Biotherapeutics|퍼스트바이오테라퓨틱스|퍼스트바이오|1ST바이오
 2seventy bio|투세븐티 바이오|투세븐티바이오|2세븐티
 35Pharma|35파마|써티파이브파마
@@ -4441,10 +4523,12 @@ Marrow Therapeutics|매로우 테라퓨틱스|마로우`;
 let SYNM=null;
 function synMap(){if(SYNM)return SYNM;SYNM=new Map();
   const add=line=>{const m=[...new Set(line.split("|").map(SN).filter(x=>x.length>=2))];if(m.length<2)return;m.forEach(k=>{let s=SYNM.get(k);if(!s)SYNM.set(k,s=new Set());m.forEach(x=>s.add(x))})};
-  SYN_RAW.split("\n").forEach(add);CO_RAW.split("\n").forEach(add);return SYNM}
+  SYN_RAW.split("\n").forEach(add);DRUG_RAW.split("\n").forEach(add);CO_RAW.split("\n").forEach(add);return SYNM}
 const QALT={};
 function qAlts(t){if(QALT[t])return QALT[t];const n=SN(t),out=new Set(n?[n]:[]),M=synMap(),h=n&&M.get(n);if(h)h.forEach(x=>out.add(x));
   else if(n&&n.length>=(HG.test(n)?3:5))M.forEach((v,k)=>{if(k.startsWith(n))v.forEach(x=>out.add(x))});return QALT[t]=[...out]}
+/* 「PD-1/VEGF」「PD-1×VEGF」는 두 낱말로 나눔. 「1/2상」처럼 한쪽이 한 글자면 그대로 */
+const qToks=q=>String(q||"").trim().split(/\s+/).flatMap(t=>{const a=t.split(/[\/×]/);return a.length>1&&a.every(x=>x.length>=2)?a:[t]}).filter(Boolean);
 const ACR=/^[a-z]{2,4}$/;
 /* hay: 소문자 원문, o: 정규화 캐시(_hayN, _hayP)를 둘 객체 */
 function termsHit(hay,terms,o){o=o||{};const hn=o._hayN||(o._hayN=SN(hay));
@@ -4820,7 +4904,7 @@ function drawFYears(){
   el.innerHTML=by.map(b=>`<div class="hx" title="${b.y}년 승인 ${fmt(b.n)}건, CDER ${fmt(b.cd)}, CBER ${fmt(b.cb)}"><span class="hx-y">${b.y}${b.y===cy?"*":""}</span><span class="hx-t">${b.n?`<span class="hx-b" style="width:${(b.n/mx*100).toFixed(1)}%">${b.cd?`<i style="flex:${b.cd};background:var(--p0)"></i>`:""}${b.cb?`<i style="flex:${b.cb};background:var(--p1)"></i>`:""}</span>`:""}</span><span class="hx-v">${fmt(b.n)}</span></div>`).join("")+(years[0]===cy?`<p class="hxl">* ${cy}년은 연중 집계</p>`:"");
 }
 function fApply(keep){
-  const terms=FF.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const terms=qToks(FF.q.toLowerCase());
   FVIEW=FDA.filter(a=>(!FF.compsOnly||FCOMPS.has(a.id))&&(!FF.since||String(a.date)>=FF.since)&&FGS.every(g=>fMatch(a,g))&&termsHit(a._hay,terms,a));
   if(FMODE&&FMODE.type==='ai'&&!FMODE.loading&&!FMODE.error&&!FF.compsOnly){const by=new Map(FDA.map(a=>[a.id,a]));FVIEW=FMODE.ids.map(id=>by.get(id)).filter(Boolean);fshown=Math.max(fshown,FVIEW.length)}else fSort();
   if(!keep)fshown=60;
@@ -5084,7 +5168,7 @@ function iSort(){const k=isortK,dir=isortDir;
     const c=typeof x==="number"?x-y:String(x).localeCompare(String(y),"ko");return c*dir||String(b.date).localeCompare(String(a.date))})}
 function iMatch(a,g){const s=IF[g];if(!s.size)return true;if(IGROUPS[g].test)return IGROUPS[g].test(a);const v=IGROUPS[g].get(a);return IGROUPS[g].multi?v.some(x=>s.has(x)):s.has(v)}
 function iApply(keep){
-  const terms=IF.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const terms=qToks(IF.q.toLowerCase());
   IVIEW=INV.filter(a=>(!IF.compsOnly||ICOMPS.has(a.id))&&(IF.compsOnly||IF.icls.size||terms.length||ICLS(a)!=="신약 외 회사")&&(!IF.since||String(a.date)>=IF.since)&&(!IF.mega||(a.amount_usd||0)>=200)&&IGS.every(g=>iMatch(a,g))&&termsHit(a._hay,terms,a));
   iSort();if(!keep)ishown=40;
   iDrawChips();iDrawActive();iSyncPanel();iDrawKpi();iDrawComps();iDrawList();
@@ -5605,7 +5689,8 @@ function setData(arr){
   if(!ALL.length){$("rows").innerHTML=`<tr><td colspan="9" class="empty">아직 수록된 거래가 없습니다.</td></tr>`;$("cards").innerHTML=`<div class="empty">아직 수록된 거래가 없습니다.</div>`;return}
   buildPanel();apply(!first);if(FDA.length)fApply(true);
 }
-function setRuns(runs){updStamp(runs);
+let WKDAY="";
+function setRuns(runs){WKDAY=(runs||[]).filter(r=>/주간/.test(r.tag||"")).map(r=>String(r.run_at).slice(0,10)).sort().pop()||"";updStamp(runs);window.dispatchEvent(new Event("wkday"));
   if(!runs||!runs.length){$("stamp").innerHTML=`초기 구축 <b>2026-10-09</b>`;return}
   runs=[...runs].sort((a,b)=>String(b.run_at).localeCompare(String(a.run_at)));
   const r0=runs[0];latestTag=r0.tag||latestTag;$("stamp").innerHTML=`${esc(r0.period||"")} 반영 · <b>${esc(String(r0.run_at).slice(0,10))}</b>`;
@@ -6485,15 +6570,17 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
 (function(){
   const $=id=>document.getElementById(id),pg=()=>document.documentElement.dataset.page;
   const PG={deals:"deals",fda:"fda",inv:"inv"};
-  const conf=a=>{let m="";(a||[]).forEach(x=>{const r=/^(\d{4}-\d{2}-\d{2}) 주간/.exec(x&&x.added||"");if(r&&r[1]>m)m=r[1]});return m};
+  const conf=a=>{let m="";(a||[]).forEach(x=>{const r=/^(\d{4}-\d{2}-\d{2}) (?:주간|신규 등록)/.exec(x&&x.added||"");if(r&&r[1]>m)m=r[1]});return m};
   const src=p=>{try{return p==="fda"?FDA:p==="inv"?INV:ALL}catch(e){return[]}};
-  const cdate=p=>conf(src(p))||conf(src("deals"));
+  /* 새로 실린 건이 없던 주도 확인한 날로 침: 주간 업데이트 실행 기록(WKDAY)과 비교해 늦은 날 */
+  const cdate=p=>[conf(src(p))||conf(src("deals")),typeof WKDAY==="string"?WKDAY:""].sort().pop();
   let runDay="";
   function stamp(){const u=$("updDate"),s=$("updStamp");if(!u||!s)return;const p=pg();
     if(!PG[p]){s.classList.remove("conf");return}
     const d=cdate(p);if(!d){s.classList.remove("conf");return}
     if(!s.classList.contains("conf")&&/^\d{4}-\d{2}-\d{2}$/.test(u.textContent))runDay=u.textContent;
     const t=d.slice(5)+" 확정본";if(u.textContent!==t)u.textContent=t;s.classList.add("conf");s.hidden=false}
+  window.addEventListener("wkday",()=>stamp());
   const INVNOTE="수집 진행 중인 자료입니다. 신약 회사의 비상장 투자와 IPO가 중심이며, 상장 후 조달(후속공모, 유상증자, PIPE)과 신약 외 헬스케어 회사는 범위를 넓히며 채우는 중이라 건수와 합계가 실제보다 적을 수 있습니다.";
   const DEF={
     deals:[["라이선스 거래","거래 유형이 라이선스인 건입니다. 옵션 행사, M&A, 로열티 매각, 공동개발 등 다른 유형은 세지 않습니다. 지금 걸린 검색과 필터를 반영하고, 아래 줄은 최근 1년 건수와 그 전 1년 대비 증감입니다."],
@@ -6517,7 +6604,7 @@ if(typeof curPage!=="undefined"&&curPage==="info"){_sp("deals",false);openInfo(f
       document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sh.classList.contains("on"))close()})}
     const d=cdate(p),rows=DEF[p]||[];
     sh.innerHTML=`<div class="dim"></div><div class="bs"><div class="grab"></div><p class="hd">이 숫자의 기준</p><dl>${rows.map((r,k)=>`<div class="${k===i?"hit":""}"><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}
-      <div><dt>데이터 기준일</dt><dd>${d?`확정본 ${d}. 주간 업데이트에서 원문을 확인한 자료입니다.`:"확정본 날짜를 읽지 못했습니다."}${p==="deals"?" 이후 매일 자동 수집한 거래 후보는 「새 소식」에 미확인으로만 보이고 통계와 비교에는 들어가지 않습니다.":""}${runDay?` 마지막 수집 실행 ${runDay}.`:""}</dd></div></dl><button type="button" class="x">닫기</button></div>`;
+      <div><dt>데이터 기준일</dt><dd>${d?`확정본 ${d}. 주간 업데이트${p==="deals"?"와 매일 등록":""}에서 원문을 확인한 자료입니다.`:"확정본 날짜를 읽지 못했습니다."}${p==="deals"?" 이후 매일 자동 수집한 거래 후보는 「새 소식」에 미확인으로만 보이고 통계와 비교에는 들어가지 않습니다.":""}${runDay?` 마지막 수집 실행 ${runDay}.`:""}</dd></div></dl><button type="button" class="x">닫기</button></div>`;
     sh.classList.add("on");requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add("in")));
     const h=sh.querySelector(".hit");if(h)setTimeout(()=>h.scrollIntoView({block:"nearest"}),260);sh.querySelector(".x").focus({preventScroll:true})}
   function close(){if(!sh)return;sh.classList.remove("in");setTimeout(()=>sh.classList.remove("on"),220);if(last)try{last.focus({preventScroll:true})}catch(e){}}
